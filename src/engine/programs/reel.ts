@@ -21,7 +21,7 @@ const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs 
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
 const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
-const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
+const BLUR_DEG = 0.45, BLUR_REL = 0.035; // per-frame camera turn (deg) / travel (share of the distance to the target, 0.35 studs at 10) above which a frame is blurred
 
 type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
 
@@ -155,7 +155,7 @@ programs.add("reel", (e, props) => {
       if (mb === "off") return 1;
       if (Array.isArray(mb)) return mb.some(([a, z]) => local >= a && local <= z) ? SAMPLES : 1;
       const sp = cameraSpeed(b.stage.camera, b.spec.camera, local, b.seed);
-      return sp.deg > BLUR_DEG || sp.move > BLUR_MOVE ? SAMPLES : 1;
+      return sp.deg > BLUR_DEG || sp.rel > BLUR_REL ? SAMPLES : 1;
     },
   };
 });
