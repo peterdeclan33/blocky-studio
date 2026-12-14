@@ -687,7 +687,7 @@
   "line": "One.",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "wide, push-in 18 %"
+  "camera": "medium, push-in 18 %"
  },
  {
   "n": 70,
@@ -697,7 +697,7 @@
   "line": "Two.",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "wide, push-in 18 %"
+  "camera": "medium, push-in 18 %"
  },
  {
   "n": 71,
@@ -707,7 +707,7 @@
   "line": "Three.",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "wide, push-in 18 %"
+  "camera": "medium, push-in 18 %"
  },
  {
   "n": 72,
@@ -827,7 +827,7 @@
   "line": "I fell asleep.",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "very wide, push-in 14 %"
+  "camera": "medium, push-in 14 %"
  },
  {
   "n": 84,
@@ -847,7 +847,7 @@
   "line": "both snoring.",
   "look": "DUSK_MAGENTA",
   "set": "giantHill",
-  "camera": "very wide, push-in 18 %"
+  "camera": "medium, push-in 18 %"
  },
  {
   "n": 86,

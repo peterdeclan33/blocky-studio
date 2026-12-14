@@ -200,7 +200,7 @@ def ear_close(push=0.05, **kw): return cam([OWLP[0], 4.7, OWLP[1]], [OWLP[0] + 2
 def ear_two(push=0.12, **kw): return cam([OWLP[0] - 14, 22, OWLP[1] - 30], [OWLP[0] + 14, 7, OWLP[1] + 34], push=push, **kw)
 LYP = (74, 72); LYFACE = (LYP[0] - 4.56, 1.0, LYP[1] + 0.6)
 def lie_close(push=0.05, **kw): return cam([LYFACE[0], 1.1, LYFACE[2]], [LYFACE[0] + 1.2, 1.9, LYFACE[2] + 6.2], push=push, **kw)
-def lie_two(push=0.12, **kw): return cam([LYP[0] - 10, 14, LYP[1] - 24], [LYP[0] + 16, 7, LYP[1] + 30], push=push, **kw)
+def lie_two(push=0.12, **kw): return cam([LYP[0] - 3, 2.2, LYP[1] - 2], [LYP[0] + 5, 7.5, LYP[1] + 13], push=push, **kw)
 
 # ================================================================ A. hook (0-25)
 S("intown", 0, "hillN", [GIANT()], cam([0, 80, -110], [-80, 210, 360], push=0.22), sfx=[SX("whoosh_air", at=0)])
@@ -296,8 +296,8 @@ S("someone", 303, "earN", [A("owl", *OWLP, OWLYAW, "dotSmile"), GIANT("giantSad"
 S("laydown", 308, "earN", [LYING("owl", *LYP, 0, "neutralTalk"), GIANT("giantSad")], cam([LYP[0] - 3, 2, LYP[1]], [LYP[0] + 6, 9, LYP[1] + 16], push=0.2))
 S("countout", 315, "earN", [LYING("owl", *LYP, 0, "neutralTalk", talk=True), GIANT("giantSad")], lie_close())
 for k, (cue, n) in enumerate(((320, 1), (321, 2), (322, 3))):
-    S(f"count{n}", cue, "earN", [LYING("owl", *LYP, 0, ["bigHappy", "dotSmile", "happyArcs"][k], talk=True), GIANT("giantSad")], cam([LYP[0] - 6, 9, LYP[1] - 4], [LYP[0] + 12, 5, LYP[1] + 24], push=0.15),
-      vfx=[props(*SKY_SHEEP(LYP[0] - 4, 11, LYP[1] - 2, n, 5, 1.0, k))], sfx=[SX(["pop_soft_in", "pop_c", "pop_b"][k], at=0)])
+    S(f"count{n}", cue, "earN", [LYING("owl", *LYP, 0, ["bigHappy", "dotSmile", "happyArcs"][k], talk=True), GIANT("giantSad")], cam([LYP[0] - 2.6, 2.0, LYP[1]], [LYP[0] + 4, 7.5, LYP[1] + 12.5], push=0.15),
+      vfx=[props(*SKY_SHEEP(LYP[0] - 3, 4.6, LYP[1] - 0.5, n, 3.5, 0.8, k))], sfx=[SX(["pop_soft_in", "pop_c", "pop_b"][k], at=0)])
 S("countedwith", 323, "earN", [GIANT("giantSadTalk", [(324, "giantSad"), (325, "giantSadTalk"), (326, "giantSad")])], GFACE(170, side=50, ty=45, h=50, push=0.2), vfx=[props(*SKY_SHEEP(40, 135, 40, 6, 40, 3.0, 7))])
 S("by400", 327, "earN", [GIANT("giantGlare")], cam([0, 120, 20], [-40, 50, 300], push=0.15), vfx=[props(*SKY_SHEEP(0, 170, 0, 70, 140, 4.0, 9))], sfx=[SX("clock_tick", at=0, gain=-4)])
 S("justtalked", 333, "earN", [LYING("owl", *LYP, 0, "neutralTalk", talk=True), GIANT("giantDrowsy")], lie_close())

@@ -72,9 +72,9 @@
 | 66 | 102.07 | 1.57 | find someone else who can't. | giantHill | NIGHT_MOON | owl [dotSmile → happyArcs]; giant [giantSad] | props | medium, push-in 24 % | transition |
 | 67 | 103.63 | 1.67 | So I lay down by his ear | giantHill | NIGHT_MOON | owl [neutralTalk → eyesClosedTalk → neutralTalk]; giant [giantSad] | props | medium, push-in 24 % | — |
 | 68 | 105.30 | 1.87 | and counted sheep out loud. | giantHill | NIGHT_MOON | owl [neutralTalk → eyesClosedTalk]; giant [giantSad] | props | close-up, push-in 5 % | — |
-| 69 | 107.17 | 0.73 | One. | giantHill | NIGHT_MOON | owl [bigHappy]; giant [giantSad] | props, props | wide, push-in 18 % | pop_soft_in |
-| 70 | 107.90 | 0.77 | Two. | giantHill | NIGHT_MOON | owl [dotSmile]; giant [giantSad] | props, props | wide, push-in 18 % | pop_c |
-| 71 | 108.67 | 0.80 | Three. | giantHill | NIGHT_MOON | owl [happyArcs]; giant [giantSad] | props, props | wide, push-in 18 % | pop_b |
+| 69 | 107.17 | 0.73 | One. | giantHill | NIGHT_MOON | owl [bigHappy]; giant [giantSad] | props, props | medium, push-in 18 % | pop_soft_in |
+| 70 | 107.90 | 0.77 | Two. | giantHill | NIGHT_MOON | owl [dotSmile]; giant [giantSad] | props, props | medium, push-in 18 % | pop_c |
+| 71 | 108.67 | 0.80 | Three. | giantHill | NIGHT_MOON | owl [happyArcs]; giant [giantSad] | props, props | medium, push-in 18 % | pop_b |
 | 72 | 109.47 | 1.20 | He counted with me. | giantHill | NIGHT_MOON | giant [giantSadTalk → giantSad → giantSadTalk → giantSad] | props, props | very wide, push-in 24 % | — |
 | 73 | 110.67 | 2.10 | By 400, he was still awake. | giantHill | NIGHT_MOON | giant [giantGlare] | props, props | very wide, push-in 18 %, rising | clock_tick |
 | 74 | 112.77 | 0.90 | So I just talked | giantHill | NIGHT_MOON | owl [neutralTalk]; giant [giantDrowsy] | props | close-up, push-in 5 % | — |
@@ -86,9 +86,9 @@
 | 80 | 120.73 | 1.97 | Bo stopped one inch from the edge, | giantHill | NIGHT_MOON | bo [snore → deadpan → snore]; giant [giantDrowsy] | — | medium, push-in 12 % | — |
 | 81 | 122.70 | 1.13 | still snoring. | giantHill | NIGHT_MOON | bo [snore → deadpan] | — | close-up, push-in 5 % | — |
 | 82 | 123.83 | 3.03 | And then something happened that had never happened before. | giantHill | NIGHT_MOON | owl [blank → worried]; giant [giantDrowsy] | props | close-up, push-in 6 % | — |
-| 83 | 126.87 | 1.23 | I fell asleep. | giantHill | NIGHT_MOON | owl [deadpan → snore]; giant [giantSmile] | props | very wide, push-in 14 % | — |
+| 83 | 126.87 | 1.23 | I fell asleep. | giantHill | NIGHT_MOON | owl [deadpan → snore]; giant [giantSmile] | props | medium, push-in 14 % | — |
 | 84 | 128.10 | 2.57 | In the morning, the whole town found us on the hill, | giantHill | DUSK_MAGENTA | owl [snore → deadpan → snore]; giant [giantSmile] | 46 fire crowd | very wide, push-in 24 % | transition |
-| 85 | 130.67 | 1.03 | both snoring. | giantHill | DUSK_MAGENTA | owl [snore → deadpan]; giant [giantSmile] | 46 fire crowd | very wide, push-in 18 % | — |
+| 85 | 130.67 | 1.03 | both snoring. | giantHill | DUSK_MAGENTA | owl [snore → deadpan]; giant [giantSmile] | 46 fire crowd | medium, push-in 18 % | — |
 | 86 | 131.70 | 1.17 | Bo didn't say a word. | giantHill | DUSK_MAGENTA | bo [blank → dotSmile] | 46 fire crowd | close-up, push-in 6 % | — |
 | 87 | 132.87 | 1.47 | He just put a blanket on me. | giantHill | DUSK_MAGENTA | bo [dotSmile → happyArcs → dotSmile] (reachForward); owl [snore → deadpan → snore] | 46 fire crowd, props | medium, push-in 18 % | — |
 | 88 | 134.33 | 2.80 | Now Rolling Night is a sleepover on the Giant's ear. | giantHill | NIGHT_MOON | owl [bigHappy → laugh → bigHappy]; bo [happyArcs → dotSmile → happyArcs]; giant [giantSmile] | 12 fire crowd, props, props | very wide, push-in 24 % | whoosh |
