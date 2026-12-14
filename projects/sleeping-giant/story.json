@@ -81,6 +81,23 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "giant_snore",
+     "at": 4,
+     "gain": -4
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -161,6 +178,23 @@
     {
      "type": "pop_soft",
      "word": 7
+    },
+    {
+     "type": "giant_snore",
+     "at": 0,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -293,7 +327,38 @@
    "sound": "hit",
    "setParams": {
     "tilt": 4
-   }
+   },
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
+    },
+    {
+     "type": "creak",
+     "word": 10,
+     "gain": -4
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "04_better",
@@ -564,6 +629,24 @@
     {
      "type": "click",
      "word": 13
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -650,6 +733,23 @@
      "type": "riser",
      "at": 0,
      "lead": 1.84
+    },
+    {
+     "type": "giant_groan",
+     "word": 17,
+     "gain": -2
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ],
    "lookOverrides": {
@@ -830,6 +930,27 @@
     {
      "type": "whoosh_air",
      "word": 24
+    },
+    {
+     "type": "crowd_gasp",
+     "at": 0
+    },
+    {
+     "type": "creak",
+     "word": 24,
+     "gain": -6
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ],
    "setParams": {
@@ -970,6 +1091,12 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -1121,6 +1248,12 @@
     {
      "type": "whoosh_quick",
      "at": 0
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -1323,6 +1456,12 @@
     {
      "type": "pop_soft_in",
      "word": 39
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -1395,6 +1534,18 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ],
    "setParams": {
@@ -2170,6 +2321,26 @@
      "walk": 0.2,
      "walkDir": 0,
      "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -3209,6 +3380,24 @@
     {
      "type": "pop_b",
      "word": 52
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -3850,6 +4039,24 @@
     {
      "type": "pop_soft",
      "word": 54
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -4104,6 +4311,24 @@
     {
      "type": "click",
      "word": 62
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -4176,6 +4401,23 @@
     {
      "type": "click",
      "word": 65
+    },
+    {
+     "type": "giant_snore",
+     "at": 0,
+     "gain": -6
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ],
    "setParams": {
@@ -4797,6 +5039,24 @@
     {
      "type": "whoosh_short",
      "at": 0
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -4883,6 +5143,23 @@
      "word": 76,
      "lead": 0.6,
      "gain": -4
+    },
+    {
+     "type": "giant_groan",
+     "word": 76,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -5131,6 +5408,26 @@
      "facing": 0,
      "seed": 11,
      "mood": "worried"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -5437,6 +5734,11 @@
     {
      "type": "pop_soft_in",
      "word": 83
+    },
+    {
+     "type": "snore",
+     "word": 83,
+     "gain": -2
     }
    ]
   },
@@ -10844,6 +11146,23 @@
     {
      "type": "pop_soft",
      "word": 98
+    },
+    {
+     "type": "baa",
+     "word": 98,
+     "gain": -6
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -15314,6 +15633,23 @@
     {
      "type": "click",
      "word": 103
+    },
+    {
+     "type": "baa",
+     "word": 103,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -15631,6 +15967,11 @@
     {
      "type": "pop_soft",
      "word": 110
+    },
+    {
+     "type": "creak",
+     "word": 109,
+     "gain": -2
     }
    ]
   },
@@ -16231,6 +16572,31 @@
      "walk": 0.0,
      "walkDir": 0,
      "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "creak",
+     "word": 113,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -16900,6 +17266,23 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "snore",
+     "word": 121,
+     "gain": -4
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -17549,6 +17932,25 @@
      "walk": 0.5,
      "walkDir": 0,
      "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "snore",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -18232,6 +18634,18 @@
     {
      "type": "pop_b",
      "word": 132
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -18915,6 +19329,18 @@
     {
      "type": "pop_c",
      "word": 137
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -20858,6 +21284,18 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ],
    "setParams": {
@@ -20975,7 +21413,15 @@
     "houses": {
      "lit": 0.0
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 6
+    }
+   ]
   },
   {
    "id": "38_boom1",
@@ -21054,7 +21500,13 @@
      }
     ]
    },
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "giant_boom",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "39_boom2",
@@ -21139,7 +21591,18 @@
     "houses": {
      "lit": 0.0
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "giant_boom",
+     "at": 0
+    },
+    {
+     "type": "crowd_gasp",
+     "at": 6,
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "40_boom3",
@@ -21584,7 +22047,13 @@
      ]
     }
    ],
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "giant_boom",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "41_wakingup",
@@ -21673,6 +22142,17 @@
      "word": 188,
      "lead": 2.31,
      "gain": -3
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
+    },
+    {
+     "type": "giant_groan",
+     "word": 186,
+     "gain": -2
     }
    ]
   },
@@ -21769,7 +22249,19 @@
     "houses": {
      "lit": 0.0
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
+    },
+    {
+     "type": "creak",
+     "at": 0
+    }
+   ]
   },
   {
    "id": "43_cups",
@@ -21956,6 +22448,10 @@
     {
      "type": "pop_soft",
      "word": 191
+    },
+    {
+     "type": "clink",
+     "word": 191
     }
    ]
   },
@@ -22070,7 +22566,20 @@
     "houses": {
      "lit": 0.0
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    },
+    {
+     "type": "snore",
+     "word": 193,
+     "gain": -2
+    }
+   ]
   },
   {
    "id": "45_snored",
@@ -22182,6 +22691,16 @@
     {
      "type": "whoosh_quick",
      "word": 201
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
+    },
+    {
+     "type": "snore",
+     "word": 199
     }
    ],
    "setParams": {
@@ -22272,7 +22791,20 @@
     "houses": {
      "lit": 0.0
     }
-   }
+   },
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 6
+    },
+    {
+     "type": "giant_boom",
+     "at": 0,
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "47_bell",
@@ -22512,12 +23044,13 @@
    ],
    "sfx": [
     {
-     "type": "bell_pop",
+     "type": "bell_toll",
      "word": 208
     },
     {
-     "type": "bell_pop",
-     "word": 211
+     "type": "bell_toll",
+     "word": 211,
+     "gain": -5
     }
    ]
   },
@@ -22602,7 +23135,13 @@
      }
     ]
    },
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "giant_groan",
+     "word": 214
+    }
+   ]
   },
   {
    "id": "49_momssang",
@@ -23890,6 +24429,11 @@
     {
      "type": "hit",
      "word": 226
+    },
+    {
+     "type": "giant_groan",
+     "word": 226,
+     "gain": -6
     }
    ]
   },
@@ -24049,6 +24593,14 @@
        "glow": 1.2
       }
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 2
     }
    ]
   },
@@ -24216,6 +24768,21 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 6
+    },
+    {
+     "type": "crowd_gasp",
+     "word": 239
+    },
+    {
+     "type": "creak",
+     "word": 240,
+     "gain": -4
     }
    ],
    "setParams": {
@@ -24348,6 +24915,12 @@
     {
      "type": "whoosh_quick",
      "word": 244
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 6
     }
    ],
    "setParams": {
@@ -24433,7 +25006,20 @@
    },
    "setParams": {
     "tilt": 20
-   }
+   },
+   "sfx": [
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 4
+    },
+    {
+     "type": "snore",
+     "at": 0,
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "56_edge",
@@ -24549,6 +25135,12 @@
      "word": 253,
      "lead": 1.84,
      "gain": -3
+    },
+    {
+     "type": "rumble",
+     "at": 0,
+     "dur": "shot",
+     "gain": 6
     }
    ],
    "setParams": {
@@ -24944,6 +25536,18 @@
     {
      "type": "whoosh_air",
      "at": 0
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -25123,6 +25727,18 @@
     {
      "type": "pop_soft",
      "word": 270
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -25292,6 +25908,23 @@
      "type": "riser",
      "word": 275,
      "lead": 1.0,
+     "gain": -6
+    },
+    {
+     "type": "giant_groan",
+     "word": 275,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
      "gain": -6
     }
    ]
@@ -25463,7 +26096,21 @@
      ]
     }
    ],
-   "sound": "hit"
+   "sound": "hit",
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "62_becauseofus",
@@ -25612,6 +26259,20 @@
        "color": "#2a2420"
       }
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -25786,6 +26447,20 @@
       }
      ]
     }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    }
    ]
   },
   {
@@ -25939,7 +26614,21 @@
    ],
    "setParams": {
     "tilt": 20
-   }
+   },
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "65_echo",
@@ -26429,6 +27118,18 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -26605,6 +27306,20 @@
       }
      ]
     }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    }
    ]
   },
   {
@@ -26775,6 +27490,20 @@
        "color": "#2a2420"
       }
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -27054,6 +27783,23 @@
     {
      "type": "pop_soft_in",
      "at": 0
+    },
+    {
+     "type": "baa",
+     "at": 3,
+     "gain": -6
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -27434,6 +28180,23 @@
     {
      "type": "pop_c",
      "at": 0
+    },
+    {
+     "type": "baa",
+     "at": 3,
+     "gain": -6
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -27915,6 +28678,23 @@
     {
      "type": "pop_b",
      "at": 0
+    },
+    {
+     "type": "baa",
+     "at": 3,
+     "gain": -6
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -28688,6 +29468,20 @@
        "color": "#2a2420"
       }
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -35920,6 +36714,18 @@
      "type": "clock_tick",
      "at": 0,
      "gain": -4
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -36087,6 +36893,20 @@
        "color": "#2a2420"
       }
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -36998,6 +37818,26 @@
      "walk": 0.0,
      "walkDir": 0,
      "bothWays": true
+    }
+   ],
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -41468,6 +42308,23 @@
     {
      "type": "pop_c",
      "word": 348
+    },
+    {
+     "type": "baa",
+     "word": 349,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -41629,6 +42486,23 @@
      "type": "loading_soft",
      "word": 352,
      "gain": -4
+    },
+    {
+     "type": "giant_snore",
+     "word": 352,
+     "gain": -10
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -41747,7 +42621,27 @@
    ],
    "setParams": {
     "tilt": 20
-   }
+   },
+   "sfx": [
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    }
+   ]
   },
   {
    "id": "80_oneinch",
@@ -41841,6 +42735,18 @@
     {
      "type": "click",
      "word": 361
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ],
    "setParams": {
@@ -41915,7 +42821,26 @@
    },
    "setParams": {
     "tilt": 20
-   }
+   },
+   "sfx": [
+    {
+     "type": "snore",
+     "word": 366,
+     "gain": -2
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    }
+   ]
   },
   {
    "id": "82_something",
@@ -42093,6 +43018,18 @@
      "word": 376,
      "lead": 1.84,
      "gain": -4
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -42269,6 +43206,28 @@
     {
      "type": "camera_shutter",
      "word": 378
+    },
+    {
+     "type": "snore",
+     "word": 378,
+     "gain": -6
+    },
+    {
+     "type": "giant_snore",
+     "word": 378,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -42421,6 +43380,18 @@
     {
      "type": "transition",
      "at": 0
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -2
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -42564,6 +43535,30 @@
      "seed": 41,
      "mood": "stunned"
     }
+   ],
+   "sfx": [
+    {
+     "type": "snore",
+     "at": 0,
+     "gain": -4
+    },
+    {
+     "type": "giant_snore",
+     "at": 0,
+     "gain": -6
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -2
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    }
    ]
   },
   {
@@ -42685,6 +43680,20 @@
      "facing": 200,
      "seed": 41,
      "mood": "stunned"
+    }
+   ],
+   "sfx": [
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -2
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -42882,6 +43891,18 @@
     {
      "type": "pop_soft_in",
      "word": 401
+    },
+    {
+     "type": "birds_morning",
+     "at": 0,
+     "dur": "shot",
+     "gain": -2
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -43311,6 +44332,24 @@
     {
      "type": "pop_b",
      "word": 409
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
+    },
+    {
+     "type": "crowd_murmur",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
     }
    ]
   },
@@ -43710,6 +44749,18 @@
     {
      "type": "pop_c",
      "word": 416
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -43880,6 +44931,18 @@
     {
      "type": "whoosh_short",
      "at": 0
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -46467,6 +47530,25 @@
        "color": "#2a2420"
       }
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "type": "baa",
+     "word": 425,
+     "gain": -8
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   },
@@ -60768,6 +61850,23 @@
     {
      "type": "bell_pop",
      "word": 429
+    },
+    {
+     "type": "giant_snore",
+     "at": 0,
+     "gain": -10
+    },
+    {
+     "type": "crickets",
+     "at": 0,
+     "dur": "shot",
+     "gain": -4
+    },
+    {
+     "type": "wind_night",
+     "at": 0,
+     "dur": "shot",
+     "gain": -6
     }
    ]
   }

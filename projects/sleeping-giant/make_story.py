@@ -338,6 +338,41 @@ for i, s in enumerate(shots):
             a["faces"].append({"word": s["cue"] + (nxt - s["cue"] + 1) // 2, "v": PAIR[a["faces"][0]["v"]]})
             if nxt - s["cue"] >= 6: a["faces"].append({"word": nxt - 1, "v": a["faces"][0]["v"]})
 
+# world sounds (made by scripts/synth_world.py): events by shot, then background layers by look and crowd
+RUMBLE_L = lambda g=4: SX("rumble", at=0, dur="shot", gain=g)
+WORLD = {
+    "intown": [SX("giant_snore", at=4, gain=-4)], "onceayear": [SX("giant_snore", at=0, gain=-8)],
+    "rollsover": [RUMBLE_L(), SX("creak", 10, gain=-4)], "orelse": [SX("giant_groan", 17, gain=-2)],
+    "falloff": [SX("crowd_gasp", at=0), SX("creak", 24, gain=-6)], "sleeps": [SX("giant_snore", at=0, gain=-6)],
+    "mumbles": [SX("giant_groan", 76, gain=-8)], "everybodyasleep": [SX("snore", 83, gain=-2)],
+    "counted": [SX("baa", 98, gain=-6)], "all412": [SX("baa", 103, gain=-8)], "floorboards": [SX("creak", 109, gain=-2)],
+    "darkmakes": [SX("creak", 113, gain=-8)], "bo": [SX("snore", 121, gain=-4)], "standingup": [SX("snore", at=0, gain=-4)],
+    "groundshook": [RUMBLE_L(6)], "boom1": [SX("giant_boom", at=0)], "boom2": [SX("giant_boom", at=0), SX("crowd_gasp", at=6, gain=-6)],
+    "boom3": [SX("giant_boom", at=0)], "wakingup": [RUMBLE_L(), SX("giant_groan", 186, gain=-2)], "houses": [RUMBLE_L(), SX("creak", at=0)],
+    "cups": [SX("clink", 191)], "boharder": [RUMBLE_L(2), SX("snore", 193, gain=-2)], "snored": [RUMBLE_L(2), SX("snore", 199)],
+    "shookmore": [RUMBLE_L(6), SX("giant_boom", at=0, gain=-4)], "groaned": [SX("giant_groan", 214)],
+    "eyeopened": [SX("giant_groan", 226, gain=-6)], "townhall": [RUMBLE_L(2)],
+    "slide": [RUMBLE_L(6), SX("crowd_gasp", 239), SX("creak", 240, gain=-4)], "boslid": [RUMBLE_L(6)],
+    "stillasleep": [RUMBLE_L(4), SX("snore", at=0, gain=-4)], "edge": [RUMBLE_L(6)], "cantsleep": [SX("giant_groan", 275, gain=-8)],
+    "count1": [SX("baa", at=3, gain=-6)], "count2": [SX("baa", at=3, gain=-6)], "count3": [SX("baa", at=3, gain=-6)],
+    "sheepcall": [SX("baa", 349, gain=-8)], "heavy": [SX("giant_snore", 352, gain=-10)], "stillsnoring": [SX("snore", 366, gain=-2)],
+    "fellasleep": [SX("snore", 378, gain=-6), SX("giant_snore", 378, gain=-8)],
+    "bothsnoring": [SX("snore", at=0, gain=-4), SX("giant_snore", at=0, gain=-6)], "counting": [SX("baa", 425, gain=-8)],
+    "fourmillion": [SX("giant_snore", at=0, gain=-10)]}
+CHAOS = {"groundshook", "boom1", "boom2", "boom3", "wakingup", "houses", "cups", "boharder", "snored", "shookmore", "bell", "groaned",
+         "momssang", "offkey", "eyeopened", "townhall", "slide", "boslid", "stillasleep", "edge"}
+OUTDOOR = {"giantHill", "fireStreet", "waterCourtyard"}
+for s in shots:
+    name = s["id"].split("_", 1)[1]; fx = s.setdefault("sfx", [])
+    if name == "bell": fx[:] = [SX("bell_toll", 208), SX("bell_toll", 211, gain=-5)]
+    fx += WORLD.get(name, [])
+    if s["set"] in OUTDOOR and name not in CHAOS:
+        if s["look"] == "NIGHT_MOON": fx += [SX("crickets", at=0, dur="shot", gain=-4), SX("wind_night", at=0, dur="shot", gain=-6)]
+        elif s["look"] == "DAY_SUN": fx += [SX("birds_morning", at=0, dur="shot", gain=-6)]
+        else: fx += [SX("birds_morning", at=0, dur="shot", gain=-2)]
+        if s.get("crowds") and all(c.get("mood") not in ("panic", "scream") for c in s["crowds"]): fx += [SX("crowd_murmur", at=0, dur="shot", gain=-4)]
+    if not fx: del s["sfx"]
+
 story = {"audio": "audio/sleeping-giant.wav", "names": ["Bo", "Owl", "Grandma", "Giant", "Giant's"], "sfx": ["Boom"], "endHoldFrames": 32, "shots": shots}
 json.dump(story, open(os.path.join(HERE, "story.json"), "w", encoding="utf-8"), indent=1)
 print(f"{len(shots)} shots -> story.json; mean shot {W[-1]['end'] / len(shots):.2f} s; square y {SQY:.1f}, edge y {EDGEY:.1f}")
