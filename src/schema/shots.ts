@@ -29,6 +29,14 @@ export const actorSpec = z.object({
   /** false = never blink (default: blinks every 2.5 to 4 seconds) */
   blink: z.boolean().optional(),
   contactShadow: z.number().min(0).max(1).optional(),
+  /** size multiplier (1 = a normal avatar). The sleeping Giant is about 60 */
+  scale: z.number().positive().optional(),
+  /** tilt sideways in degrees about the facing axis: 90 = lying on the right side, head toward -X when yaw is 0 */
+  roll: z.number().optional(),
+  /** height of the feet above the ground, in studs (after scaling) */
+  lift: z.number().optional(),
+  /** show only the head (the sleeping Giant: his body is under the hill) */
+  headOnly: z.boolean().optional(),
   /** item carried in the right hand */
   prop: z.enum(["spear"]).optional(),
   propColor: z.string().optional(),
