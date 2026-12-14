@@ -199,7 +199,7 @@ def ear_med(push=0.15, **kw): return cam([OWLP[0], 4.0, OWLP[1]], [OWLP[0] + 3.6
 def ear_close(push=0.05, **kw): return cam([OWLP[0], 4.7, OWLP[1]], [OWLP[0] + 2.4, 4.9, OWLP[1] + 7.8], push=push, **kw)
 def ear_two(push=0.12, **kw): return cam([OWLP[0] - 14, 22, OWLP[1] - 30], [OWLP[0] + 14, 7, OWLP[1] + 34], push=push, **kw)
 LYP = (74, 72); LYFACE = (LYP[0] - 4.56, 1.0, LYP[1] + 0.6)
-def lie_close(push=0.05, **kw): return cam([LYFACE[0], 1.1, LYFACE[1]], [LYFACE[0] + 1.2, 1.9, LYFACE[1] + 6.2], push=push, **kw)
+def lie_close(push=0.05, **kw): return cam([LYFACE[0], 1.1, LYFACE[2]], [LYFACE[0] + 1.2, 1.9, LYFACE[2] + 6.2], push=push, **kw)
 def lie_two(push=0.12, **kw): return cam([LYP[0] - 10, 14, LYP[1] - 24], [LYP[0] + 16, 7, LYP[1] + 30], push=push, **kw)
 
 # ================================================================ A. hook (0-25)
@@ -279,17 +279,17 @@ S("boslid", 242, "squareN", [A("bo", SQ[0] - 8, SQ[1] + 10, 0, "snore", path=[{"
   track([SQ[0] - 8, SQY + 4, SQ[1] + 10], [SQ[0] - 1, SQY + 5, SQ[1] + 20], [0, 0, 12], shake=RUMBLE(0, 40, 0.4)), setParams={"tilt": 20}, crowds=SQUARE_CROWD("panic", 23), sfx=[SX("whoosh_quick", 244)])
 S("stillasleep", 247, "squareN", [A("bo", 0, -120, 0, "deadpan", faces=[(248, "snore")], y=hill(0, -120))], close(0, -120, hill(0, -120), push=0.15, shake=TREMBLE(0, 30, 0.3)), setParams={"tilt": 20})
 S("edge", 249, "hillN", [A("bo", EDGE[0], EDGE[1] - 4, 0, "snore", path=[{"u": 0, "pos": [EDGE[0], EDGE[1] - 9]}, {"u": 1, "pos": [EDGE[0], EDGE[1] - 3]}], y=EDGEY), GIANT("giantGlare")],
-  cam([EDGE[0] + 4, EDGEY - 8, EDGE[1] + 4], [EDGE[0] + 70, EDGEY + 16, EDGE[1] + 60], push=0.12, shake=RUMBLE(0, 30, 0.3)), setParams={"tilt": 20}, sfx=[SX("riser", 253, lead=1.84, gain=-3)])
+  cam([EDGE[0], EDGEY + 4.2, EDGE[1] - 6], [EDGE[0] + 5, EDGEY + 5.5, EDGE[1] + 7], push=0.12, shake=RUMBLE(0, 30, 0.3)), setParams={"tilt": 20}, sfx=[SX("riser", 253, lead=1.84, gain=-3)])
 
 # ================================================================ G. the act (253-378)
 S("brokeout", 253, "cellar", [A("owl", -2, -4, None, "angryTalk", clips=[("runLeaning", -1000)], to=[9, -2])], cam([2, 4.2, -3], [-3, 4.8, 9], push=0.1), vfx=[props(*DOOR(10, -6, True))], dress=False, sound="whoosh", sfx=[SX("pop_c", 254)])
 S("ranup", 259, "earN", [A("owl", 150, 140, None, "angryTalk", clips=[("runLeaning", -1000)], to=[112, 96]), GIANT("giantGlare")],
-  track([150, 5, 140], [165, 10, 165], [-38, 0, -44], shake=TREMBLE(0, 40, 0.2)), sfx=[SX("whoosh_air", at=0)])
+  track([150, 5, 140], [157, 7, 151], [-38, 0, -44], shake=TREMBLE(0, 40, 0.2)), sfx=[SX("whoosh_air", at=0)])
 S("heard", 267, "earN", [A("owl", *OWLP, OWLYAW, "worried", faces=[(270, "blank")], look=[-0.03, -0.02]), GIANT("giantGlare")], ear_med(), sfx=[SX("pop_soft", 270)])
 S("cantsleep", 275, "earN", [GIANT("giantSad", [(275, "giantSadTalk"), (276, "giantSad"), (276, "giantSadTalk")])], GFACE(180, side=60, ty=45, h=50, push=0.15), sfx=[SX("riser", 275, lead=1.0, gain=-6)])
 S("understood", 277, "earN", [A("owl", *OWLP, OWLYAW, "hollowShock", faces=[(280, "blank")]), GIANT("giantSad")], ear_close(), sound="hit")
 S("becauseofus", 281, "earN", [GIANT("giantSad")], GFACE(210, side=-40, ty=55, h=55, push=0.22))
-S("awake", 288, "earN", [A("owl", *OWLP, OWLYAW, "worried"), GIANT("giantSad")], ear_two())
+S("awake", 288, "earN", [A("owl", *OWLP, OWLYAW, "worried"), GIANT("giantSad")], GFACE(150, side=70, ty=60, h=58, push=0.15))
 S("alone", 295, "earN", [GIANT("giantSad")], cam([0, 60, -40], [-120, 30, 200], to=[-300, 160, 560]), setParams={"tilt": 20})
 S("echo", 299, "kitchen", [A("grandma", -3, -2, 25, "dotSmile", clips=[HELD("pointUp")], talk=[299, 303])], close(-3, -2, push=0.25), sfx=[SX("transition", at=0)])
 S("someone", 303, "earN", [A("owl", *OWLP, OWLYAW, "dotSmile"), GIANT("giantSad")], ear_med(push=0.2), sfx=[SX("transition", at=0)])
@@ -301,7 +301,7 @@ for k, (cue, n) in enumerate(((320, 1), (321, 2), (322, 3))):
 S("countedwith", 323, "earN", [GIANT("giantSadTalk", [(324, "giantSad"), (325, "giantSadTalk"), (326, "giantSad")])], GFACE(170, side=50, ty=45, h=50, push=0.2), vfx=[props(*SKY_SHEEP(40, 135, 40, 6, 40, 3.0, 7))])
 S("by400", 327, "earN", [GIANT("giantGlare")], cam([0, 120, 20], [-40, 50, 300], push=0.15), vfx=[props(*SKY_SHEEP(0, 170, 0, 70, 140, 4.0, 9))], sfx=[SX("clock_tick", at=0, gain=-4)])
 S("justtalked", 333, "earN", [LYING("owl", *LYP, 0, "neutralTalk", talk=True), GIANT("giantDrowsy")], lie_close())
-S("floorcall", 337, "kitchen", [A("owl", 0, -4, 0, "dotSmile", look=[0, 0.04])], cam([0, 1.4, -4], [2.5, 1.2, 4], push=0.2), sfx=[SX("pop_soft", 339)])
+S("floorcall", 337, "kitchen", [A("owl", 0, -4, 0, "dotSmile", look=[0, 0.04])], cam([0, 4.6, -4], [-1.6, 4.0, 4.2], push=0.06), sfx=[SX("pop_soft", 339)])
 S("darkcall", 340, "streetN", [A("owl", 0, -6, 12, "happyArcs", look=[0.03, -0.03])], med(0, -6, side=3, push=0.25), setParams={"houses": {**TOWN_HOUSES, "lit": 0.05, "sides": ["left", "right"], "rightX": 19}}, crowds=STREET_CROWD(seed=31, walk=0.0))
 S("sheepcall", 346, "valleyN", [A("owl", -300, 112, 190, "bigHappy")], cam([-300, 6, 130], [-286, 10, 92], push=0.22), sfx=[SX("pop_c", 348)])
 S("heavy", 350, "earN", [GIANT("giantSad", [(352, "giantDrowsy")])], GEYES(push=0.25), sfx=[SX("loading_soft", 352, gain=-4)])

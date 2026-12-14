@@ -247,7 +247,7 @@
   "line": "I know which floorboards creak",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "close-up, push-in 6 %"
+  "camera": "medium, push-in 6 %"
  },
  {
   "n": 26,
@@ -347,7 +347,7 @@
   "line": "I never found anyone.",
   "look": "INTERIOR_NEUTRAL",
   "set": "kitchen",
-  "camera": "medium, push-in 26 %"
+  "camera": "close-up, push-in 24 %"
  },
  {
   "n": 36,
@@ -557,7 +557,7 @@
   "line": "straight toward the edge.",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "very wide, push-in 14 %, shake"
+  "camera": "medium, push-in 14 %, shake"
  },
  {
   "n": 57,
@@ -577,7 +577,7 @@
   "line": "and ran up the hill to his ear.",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "wide, pan/whip, shake"
+  "camera": "medium, pan/whip, shake"
  },
  {
   "n": 59,
@@ -627,7 +627,7 @@
   "line": "He rolled over because he was awake,",
   "look": "NIGHT_MOON",
   "set": "giantHill",
-  "camera": "very wide, push-in 14 %"
+  "camera": "very wide, push-in 18 %"
  },
  {
   "n": 64,

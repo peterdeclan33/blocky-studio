@@ -28,7 +28,7 @@
 | 22 | 33.67 | 1.67 | not one single night. | kitchen | INTERIOR_NEUTRAL | owl [deadpan → blank] | props | close-up, push-in 6 % | — |
 | 23 | 35.33 | 2.00 | I've counted every sheep in the valley. | giantHill | NIGHT_MOON | owl [neutralTalk → eyesClosedTalk → neutralTalk] (pointUp) | props | wide, push-in 24 % | — |
 | 24 | 37.33 | 1.87 | All 412 of them. | giantHill | NIGHT_MOON | owl [smug → happyArcs] | props | close-up, push-in 6 % | — |
-| 25 | 39.20 | 1.43 | I know which floorboards creak | kitchen | INTERIOR_NEUTRAL | owl [worried → nervous] (walk) | props | close-up, push-in 6 % | — |
+| 25 | 39.20 | 1.43 | I know which floorboards creak | kitchen | INTERIOR_NEUTRAL | owl [worried → nervous] (walk) | props | medium, push-in 6 % | — |
 | 26 | 40.63 | 2.13 | and every sound the dark makes. | fireStreet | NIGHT_MOON | owl [worried → smug] | 30 fire crowd, 24 fire crowd, props | medium, push-in 30 % | — |
 | 27 | 42.77 | 2.03 | Bo is the best sleeper in town. | fireStreet | DAY_SUN | bo [deadpan → snore] | 30 fire crowd, 24 fire crowd, props | medium, whip-in, push-in 30 % | transition |
 | 28 | 44.80 | 1.33 | He can sleep standing up. | fireStreet | DAY_SUN | bo [snore → deadpan] | 30 fire crowd, 24 fire crowd, props | close-up, push-in 6 % | — |
@@ -38,7 +38,7 @@
 | 32 | 51.23 | 1.73 | with a pillow tied to my head. | kitchen | INTERIOR_NEUTRAL | owl [deadpan → nervous] | props, props | medium, push-in 6 % | — |
 | 33 | 52.97 | 1.93 | Grandma always says one thing. | kitchen | INTERIOR_NEUTRAL | grandma [dotSmile → happyArcs] | props | medium, push-in 26 % | — |
 | 34 | 54.90 | 2.57 | "If you can't sleep, find someone else who can't." | kitchen | INTERIOR_NEUTRAL | grandma [neutralTalk → eyesClosedTalk → neutralTalk] (pointUp) | props | close-up, push-in 6 % | — |
-| 35 | 57.47 | 1.00 | I never found anyone. | kitchen | INTERIOR_NEUTRAL | owl [worried → nervous] | props, props | medium, push-in 26 % | — |
+| 35 | 57.47 | 1.00 | I never found anyone. | kitchen | INTERIOR_NEUTRAL | owl [worried → nervous] | props, props | close-up, push-in 24 % | — |
 | 36 | 58.47 | 2.17 | Then came Rolling Night. | giantHill | NIGHT_MOON | giant [giantSleep] | — | very wide, push-in 26 %, rising | transition |
 | 37 | 60.63 | 1.77 | Then the ground shook. | giantHill | NIGHT_MOON | bo [snore → deadpan] | 40 fire crowd, 20 fire crowd | medium, push-in 24 %, shake | — |
 | 38 | 62.40 | 0.67 | Boom. | giantHill | NIGHT_MOON | giant [giantSleep] | — | very wide, push-in 12 %, shake | hit |
@@ -59,14 +59,14 @@
 | 53 | 81.97 | 2.07 | The whole town started to slide. | giantHill | NIGHT_MOON | baker [scream → hollowShock → scream] (runLeaning); moma [scream → hollowShock → scream] (runLeaning) | 40 fire crowd, 20 fire crowd | wide, push-in 24 %, shake | whoosh_air |
 | 54 | 84.03 | 1.33 | And Bo slid with it, | giantHill | NIGHT_MOON | bo [snore → deadpan] | 40 fire crowd, 20 fire crowd | medium, pan/whip, shake | — |
 | 55 | 85.37 | 0.87 | still asleep, | giantHill | NIGHT_MOON | bo [deadpan → snore] | — | close-up, push-in 6 %, shake | — |
-| 56 | 86.23 | 1.07 | straight toward the edge. | giantHill | NIGHT_MOON | bo [snore]; giant [giantGlare] | — | very wide, push-in 14 %, shake | — |
+| 56 | 86.23 | 1.07 | straight toward the edge. | giantHill | NIGHT_MOON | bo [snore]; giant [giantGlare] | — | medium, push-in 14 %, shake | — |
 | 57 | 87.30 | 1.47 | I broke out of the cellar | kitchen | INTERIOR_NEUTRAL | owl [angryTalk → angryFrown → angryTalk] (runLeaning) | props | medium, push-in 12 % | whoosh |
-| 58 | 88.77 | 1.67 | and ran up the hill to his ear. | giantHill | NIGHT_MOON | owl [angryTalk → angryFrown → angryTalk] (runLeaning); giant [giantGlare] | props | wide, pan/whip, shake | whoosh_air |
+| 58 | 88.77 | 1.67 | and ran up the hill to his ear. | giantHill | NIGHT_MOON | owl [angryTalk → angryFrown → angryTalk] (runLeaning); giant [giantGlare] | props | medium, pan/whip, shake | whoosh_air |
 | 59 | 90.43 | 2.13 | This time, I heard what he was mumbling. | giantHill | NIGHT_MOON | owl [worried → blank]; giant [giantGlare] | props | medium, push-in 18 % | — |
 | 60 | 92.57 | 1.10 | "Can't sleep." | giantHill | NIGHT_MOON | giant [giantSad → giantSadTalk → giantSad → giantSadTalk] | props | very wide, push-in 18 % | — |
 | 61 | 93.67 | 1.40 | That's when I understood. | giantHill | NIGHT_MOON | owl [hollowShock → blank]; giant [giantSad] | props | close-up, push-in 5 % | hit |
 | 62 | 95.07 | 1.90 | He never rolled over because of us. | giantHill | NIGHT_MOON | giant [giantSad] | props | very wide, push-in 26 % | — |
-| 63 | 96.97 | 1.90 | He rolled over because he was awake, | giantHill | NIGHT_MOON | owl [worried → nervous → worried]; giant [giantSad] | props | very wide, push-in 14 % | — |
+| 63 | 96.97 | 1.90 | He rolled over because he was awake, | giantHill | NIGHT_MOON | owl [worried → nervous → worried]; giant [giantSad] | props | very wide, push-in 18 % | — |
 | 64 | 98.87 | 2.07 | every year, all alone. | giantHill | NIGHT_MOON | giant [giantSad] | props | very wide, pull-back x2.5, rising | — |
 | 65 | 100.93 | 1.13 | If you can't sleep, | kitchen | INTERIOR_NEUTRAL | grandma [dotSmile → happyArcs] (pointUp) | props | close-up, push-in 6 % | transition |
 | 66 | 102.07 | 1.57 | find someone else who can't. | giantHill | NIGHT_MOON | owl [dotSmile → happyArcs]; giant [giantSad] | props | medium, push-in 24 % | transition |
