@@ -1,0 +1,922 @@
+[
+ {
+  "n": 1,
+  "id": "01_intown",
+  "t": 0,
+  "dur": 1.23,
+  "line": "In this town,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 26 %"
+ },
+ {
+  "n": 2,
+  "id": "02_onceayear",
+  "t": 1.23,
+  "dur": 1.2,
+  "line": "once a year the Giant",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 3,
+  "id": "03_rollsover",
+  "t": 2.43,
+  "dur": 1.7,
+  "line": "under us rolls over.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 26 %, shake"
+ },
+ {
+  "n": 4,
+  "id": "04_better",
+  "t": 4.13,
+  "dur": 1.27,
+  "line": "You better be asleep,",
+  "look": "NIGHT_MOON",
+  "set": "waterCourtyard",
+  "camera": "medium, whip-in, push-in 44 %"
+ },
+ {
+  "n": 5,
+  "id": "05_orelse",
+  "t": 5.4,
+  "dur": 1.03,
+  "line": "or else he stands up",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 30 %, shake"
+ },
+ {
+  "n": 6,
+  "id": "06_falloff",
+  "t": 6.43,
+  "dur": 1.63,
+  "line": "and we all fall off.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 30 %, shake"
+ },
+ {
+  "n": 7,
+  "id": "07_builtback",
+  "t": 8.07,
+  "dur": 2,
+  "line": "You see, we're built on his back.",
+  "look": "DAY_SUN",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 8,
+  "id": "08_shoulder",
+  "t": 10.07,
+  "dur": 1.57,
+  "line": "The hill is his shoulder.",
+  "look": "DAY_SUN",
+  "set": "giantHill",
+  "camera": "very wide, whip-in, push-in 20 %"
+ },
+ {
+  "n": 9,
+  "id": "09_ear",
+  "t": 11.63,
+  "dur": 1.53,
+  "line": "The lake is his ear.",
+  "look": "DAY_SUN",
+  "set": "giantHill",
+  "camera": "very wide, push-in 30 %"
+ },
+ {
+  "n": 10,
+  "id": "10_rollingnight",
+  "t": 13.17,
+  "dur": 1,
+  "line": "On Rolling Night,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 11,
+  "id": "11_bakers",
+  "t": 14.17,
+  "dur": 1.27,
+  "line": "the bakers whisper.",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 12,
+  "id": "12_dogs",
+  "t": 15.43,
+  "dur": 1.63,
+  "line": "The dogs wear socks.",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 24 %"
+ },
+ {
+  "n": 13,
+  "id": "13_moms",
+  "t": 17.07,
+  "dur": 2.37,
+  "line": "Moms sing lullabies down every street.",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "medium, pan/whip"
+ },
+ {
+  "n": 14,
+  "id": "14_onerule",
+  "t": 19.43,
+  "dur": 1.8,
+  "line": "And there's only one rule.",
+  "look": "NIGHT_MOON",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 15,
+  "id": "15_sleeps",
+  "t": 21.23,
+  "dur": 1.63,
+  "line": "Everybody sleeps.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 16,
+  "id": "16_weird",
+  "t": 22.87,
+  "dur": 1.47,
+  "line": "But here's the weird part.",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "close-up, whip-in, push-in 25 %"
+ },
+ {
+  "n": 17,
+  "id": "17_mumbles",
+  "t": 24.33,
+  "dur": 2.63,
+  "line": "Every Rolling Night, the Giant mumbles something,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 30 %"
+ },
+ {
+  "n": 18,
+  "id": "18_nobodyknows",
+  "t": 26.97,
+  "dur": 1.5,
+  "line": "and nobody knows what.",
+  "look": "NIGHT_MOON",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 19,
+  "id": "19_everybodyasleep",
+  "t": 28.47,
+  "dur": 1.5,
+  "line": "Everybody's asleep.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 20,
+  "id": "20_almost",
+  "t": 29.97,
+  "dur": 2.37,
+  "line": "Well, almost everybody.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, whip-in, push-in 17 %"
+ },
+ {
+  "n": 21,
+  "id": "21_neverslept",
+  "t": 32.33,
+  "dur": 1.33,
+  "line": "I have never slept,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 22,
+  "id": "22_onesingle",
+  "t": 33.67,
+  "dur": 1.67,
+  "line": "not one single night.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 23,
+  "id": "23_counted",
+  "t": 35.33,
+  "dur": 2,
+  "line": "I've counted every sheep in the valley.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 24 %"
+ },
+ {
+  "n": 24,
+  "id": "24_all412",
+  "t": 37.33,
+  "dur": 1.87,
+  "line": "All 412 of them.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 25,
+  "id": "25_floorboards",
+  "t": 39.2,
+  "dur": 1.43,
+  "line": "I know which floorboards creak",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 26,
+  "id": "26_darkmakes",
+  "t": 40.63,
+  "dur": 2.13,
+  "line": "and every sound the dark makes.",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 27,
+  "id": "27_bo",
+  "t": 42.77,
+  "dur": 2.03,
+  "line": "Bo is the best sleeper in town.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, whip-in, push-in 30 %"
+ },
+ {
+  "n": 28,
+  "id": "28_standingup",
+  "t": 44.8,
+  "dur": 1.33,
+  "line": "He can sleep standing up.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 29,
+  "id": "29_callsme",
+  "t": 46.13,
+  "dur": 1.27,
+  "line": "He calls me Owl.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 30,
+  "id": "30_everyone",
+  "t": 47.4,
+  "dur": 1.9,
+  "line": "Now everyone calls me Owl.",
+  "look": "DAY_SUN",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 31,
+  "id": "31_cellar",
+  "t": 49.3,
+  "dur": 1.93,
+  "line": "On Rolling Night, they lock me in the cellar",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 32,
+  "id": "32_pillow",
+  "t": 51.23,
+  "dur": 1.73,
+  "line": "with a pillow tied to my head.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 33,
+  "id": "33_grandma",
+  "t": 52.97,
+  "dur": 1.93,
+  "line": "Grandma always says one thing.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 34,
+  "id": "34_ifyoucant",
+  "t": 54.9,
+  "dur": 2.57,
+  "line": "\"If you can't sleep, find someone else who can't.\"",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 35,
+  "id": "35_neverfound",
+  "t": 57.47,
+  "dur": 1,
+  "line": "I never found anyone.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 36,
+  "id": "36_camenight",
+  "t": 58.47,
+  "dur": 2.17,
+  "line": "Then came Rolling Night.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 26 %, rising"
+ },
+ {
+  "n": 37,
+  "id": "37_groundshook",
+  "t": 60.63,
+  "dur": 1.77,
+  "line": "Then the ground shook.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 24 %, shake"
+ },
+ {
+  "n": 38,
+  "id": "38_boom1",
+  "t": 62.4,
+  "dur": 0.67,
+  "line": "Boom.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 12 %, shake"
+ },
+ {
+  "n": 39,
+  "id": "39_boom2",
+  "t": 63.07,
+  "dur": 0.7,
+  "line": "Boom.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 12 %, shake"
+ },
+ {
+  "n": 40,
+  "id": "40_boom3",
+  "t": 63.77,
+  "dur": 0.77,
+  "line": "Boom.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 41,
+  "id": "41_wakingup",
+  "t": 64.53,
+  "dur": 1.53,
+  "line": "The Giant was waking up.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 36 %, shake"
+ },
+ {
+  "n": 42,
+  "id": "42_houses",
+  "t": 66.07,
+  "dur": 1.17,
+  "line": "Houses tipped.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 18 %, shake"
+ },
+ {
+  "n": 43,
+  "id": "43_cups",
+  "t": 67.23,
+  "dur": 1.1,
+  "line": "Cups slid.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 44,
+  "id": "44_boharder",
+  "t": 68.33,
+  "dur": 1.6,
+  "line": "Bo slept harder than ever,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 26 %, shake"
+ },
+ {
+  "n": 45,
+  "id": "45_snored",
+  "t": 69.93,
+  "dur": 1.27,
+  "line": "and he snored so loud",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 46,
+  "id": "46_shookmore",
+  "t": 71.2,
+  "dur": 1.33,
+  "line": "the hill shook more.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 18 %, shake"
+ },
+ {
+  "n": 47,
+  "id": "47_bell",
+  "t": 72.53,
+  "dur": 1.8,
+  "line": "The mayor rang the lullaby bell.",
+  "look": "NIGHT_MOON",
+  "set": "waterCourtyard",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 48,
+  "id": "48_groaned",
+  "t": 74.33,
+  "dur": 1.4,
+  "line": "The Giant groaned.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 36 %, rising, shake"
+ },
+ {
+  "n": 49,
+  "id": "49_momssang",
+  "t": 75.73,
+  "dur": 1.67,
+  "line": "All the moms sang at once,",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "medium, push-in 26 %, shake"
+ },
+ {
+  "n": 50,
+  "id": "50_offkey",
+  "t": 77.4,
+  "dur": 0.9,
+  "line": "off key.",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 51,
+  "id": "51_eyeopened",
+  "t": 78.3,
+  "dur": 2.03,
+  "line": "Then an eye opened on the hilltop,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 36 %, shake"
+ },
+ {
+  "n": 52,
+  "id": "52_townhall",
+  "t": 80.33,
+  "dur": 1.63,
+  "line": "as big as the town hall.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 18 %"
+ },
+ {
+  "n": 53,
+  "id": "53_slide",
+  "t": 81.97,
+  "dur": 2.07,
+  "line": "The whole town started to slide.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 24 %, shake"
+ },
+ {
+  "n": 54,
+  "id": "54_boslid",
+  "t": 84.03,
+  "dur": 1.33,
+  "line": "And Bo slid with it,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, pan/whip, shake"
+ },
+ {
+  "n": 55,
+  "id": "55_stillasleep",
+  "t": 85.37,
+  "dur": 0.87,
+  "line": "still asleep,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 56,
+  "id": "56_edge",
+  "t": 86.23,
+  "dur": 1.07,
+  "line": "straight toward the edge.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 14 %, shake"
+ },
+ {
+  "n": 57,
+  "id": "57_brokeout",
+  "t": 87.3,
+  "dur": 1.47,
+  "line": "I broke out of the cellar",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 58,
+  "id": "58_ranup",
+  "t": 88.77,
+  "dur": 1.67,
+  "line": "and ran up the hill to his ear.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, pan/whip, shake"
+ },
+ {
+  "n": 59,
+  "id": "59_heard",
+  "t": 90.43,
+  "dur": 2.13,
+  "line": "This time, I heard what he was mumbling.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 60,
+  "id": "60_cantsleep",
+  "t": 92.57,
+  "dur": 1.1,
+  "line": "\"Can't sleep.\"",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 18 %"
+ },
+ {
+  "n": 61,
+  "id": "61_understood",
+  "t": 93.67,
+  "dur": 1.4,
+  "line": "That's when I understood.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 62,
+  "id": "62_becauseofus",
+  "t": 95.07,
+  "dur": 1.9,
+  "line": "He never rolled over because of us.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 26 %"
+ },
+ {
+  "n": 63,
+  "id": "63_awake",
+  "t": 96.97,
+  "dur": 1.9,
+  "line": "He rolled over because he was awake,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 14 %"
+ },
+ {
+  "n": 64,
+  "id": "64_alone",
+  "t": 98.87,
+  "dur": 2.07,
+  "line": "every year, all alone.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, pull-back x2.5, rising"
+ },
+ {
+  "n": 65,
+  "id": "65_echo",
+  "t": 100.93,
+  "dur": 1.13,
+  "line": "If you can't sleep,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 66,
+  "id": "66_someone",
+  "t": 102.07,
+  "dur": 1.57,
+  "line": "find someone else who can't.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 67,
+  "id": "67_laydown",
+  "t": 103.63,
+  "dur": 1.67,
+  "line": "So I lay down by his ear",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 24 %"
+ },
+ {
+  "n": 68,
+  "id": "68_countout",
+  "t": 105.3,
+  "dur": 1.87,
+  "line": "and counted sheep out loud.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 69,
+  "id": "69_count1",
+  "t": 107.17,
+  "dur": 0.73,
+  "line": "One.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 18 %"
+ },
+ {
+  "n": 70,
+  "id": "70_count2",
+  "t": 107.9,
+  "dur": 0.77,
+  "line": "Two.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 18 %"
+ },
+ {
+  "n": 71,
+  "id": "71_count3",
+  "t": 108.67,
+  "dur": 0.8,
+  "line": "Three.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 18 %"
+ },
+ {
+  "n": 72,
+  "id": "72_countedwith",
+  "t": 109.47,
+  "dur": 1.2,
+  "line": "He counted with me.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 73,
+  "id": "73_by400",
+  "t": 110.67,
+  "dur": 2.1,
+  "line": "By 400, he was still awake.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 18 %, rising"
+ },
+ {
+  "n": 74,
+  "id": "74_justtalked",
+  "t": 112.77,
+  "dur": 0.9,
+  "line": "So I just talked",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 75,
+  "id": "75_floorcall",
+  "t": 113.67,
+  "dur": 0.97,
+  "line": "about the floorboards,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 76,
+  "id": "76_darkcall",
+  "t": 114.63,
+  "dur": 1.3,
+  "line": "and the sounds the dark makes,",
+  "look": "NIGHT_MOON",
+  "set": "fireStreet",
+  "camera": "medium, push-in 30 %"
+ },
+ {
+  "n": 77,
+  "id": "77_sheepcall",
+  "t": 115.93,
+  "dur": 1.9,
+  "line": "and my 412 sheep.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 26 %"
+ },
+ {
+  "n": 78,
+  "id": "78_heavy",
+  "t": 117.83,
+  "dur": 1.4,
+  "line": "His eye got heavy.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 30 %"
+ },
+ {
+  "n": 79,
+  "id": "79_still",
+  "t": 119.23,
+  "dur": 1.5,
+  "line": "The ground went still.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "wide, push-in 10 %"
+ },
+ {
+  "n": 80,
+  "id": "80_oneinch",
+  "t": 120.73,
+  "dur": 1.97,
+  "line": "Bo stopped one inch from the edge,",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 12 %"
+ },
+ {
+  "n": 81,
+  "id": "81_stillsnoring",
+  "t": 122.7,
+  "dur": 1.13,
+  "line": "still snoring.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 5 %"
+ },
+ {
+  "n": 82,
+  "id": "82_something",
+  "t": 123.83,
+  "dur": 3.03,
+  "line": "And then something happened that had never happened before.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 83,
+  "id": "83_fellasleep",
+  "t": 126.87,
+  "dur": 1.23,
+  "line": "I fell asleep.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 14 %"
+ },
+ {
+  "n": 84,
+  "id": "84_morning",
+  "t": 128.1,
+  "dur": 2.57,
+  "line": "In the morning, the whole town found us on the hill,",
+  "look": "DUSK_MAGENTA",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 85,
+  "id": "85_bothsnoring",
+  "t": 130.67,
+  "dur": 1.03,
+  "line": "both snoring.",
+  "look": "DUSK_MAGENTA",
+  "set": "giantHill",
+  "camera": "very wide, push-in 18 %"
+ },
+ {
+  "n": 86,
+  "id": "86_boword",
+  "t": 131.7,
+  "dur": 1.17,
+  "line": "Bo didn't say a word.",
+  "look": "DUSK_MAGENTA",
+  "set": "giantHill",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 87,
+  "id": "87_blanket",
+  "t": 132.87,
+  "dur": 1.47,
+  "line": "He just put a blanket on me.",
+  "look": "DUSK_MAGENTA",
+  "set": "giantHill",
+  "camera": "medium, push-in 18 %"
+ },
+ {
+  "n": 88,
+  "id": "88_sleepover",
+  "t": 134.33,
+  "dur": 2.8,
+  "line": "Now Rolling Night is a sleepover on the Giant's ear.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %"
+ },
+ {
+  "n": 89,
+  "id": "89_nobodyowl",
+  "t": 137.13,
+  "dur": 1.67,
+  "line": "Nobody calls me Owl anymore.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "medium, push-in 26 %"
+ },
+ {
+  "n": 90,
+  "id": "90_andgiant",
+  "t": 138.8,
+  "dur": 0.77,
+  "line": "And the Giant?",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, whip-in, push-in 25 %"
+ },
+ {
+  "n": 91,
+  "id": "91_counting",
+  "t": 139.57,
+  "dur": 1.27,
+  "line": "He's still counting sheep.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, push-in 24 %, rising"
+ },
+ {
+  "n": 92,
+  "id": "92_fourmillion",
+  "t": 140.83,
+  "dur": 2.57,
+  "line": "He's up to 4 million.",
+  "look": "NIGHT_MOON",
+  "set": "giantHill",
+  "camera": "very wide, pull-back x1.4, rising"
+ }
+]

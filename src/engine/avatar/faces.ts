@@ -38,6 +38,8 @@ export const EXPRESSIONS: Record<string, FaceSpec> = {
   giantSadTalk: { eyes: "glow", brows: "worried", mouth: "fangsRoar", noBlush: true },
   giantDrowsy: { eyes: "glowHalf", brows: "worried", mouth: "fangsShut", noBlush: true },
   giantSmile: { eyes: "lines", brows: "none", mouth: "fangsSmile", noBlush: true },
+  giantSleepTalk: { eyes: "lines", brows: "heavy", mouth: "fangsRoar", noBlush: true },
+  snore: { eyes: "lines", mouth: "o" },
 };
 export const GLOWING: Eyes[] = ["glow", "glowHalf"];
 
