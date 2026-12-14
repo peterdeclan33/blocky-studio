@@ -236,7 +236,7 @@ S("neverslept", 87, "kitchen", [A("owl", 2, -5, -10, "neutralTalk")], med(2, -5,
 S("onesingle", 91, "kitchen", [A("owl", 2, -5, -10, "deadpan", faces=[(93, "blank")])], close(2, -5, push=0.25))
 S("counted", 95, "valleyN", [A("owl", -300, 112, 190, "neutralTalk", clips=[("pointUp", 97)])], cam([-300, 4.6, 118], [-297, 6.5, 97], push=0.2), sfx=[SX("pop_soft", 98)])
 S("all412", 102, "valleyN", [A("owl", -300, 112, 190, "smug")], cam([-300, 4.7, 112], [-301.6, 4.8, 104], push=0.2), sfx=[SX("click", 103)])
-S("floorboards", 106, "kitchen", [A("owl", 0, -4, 0, "worried", clips=[("walk", 107)], look=[0, 0.04])], cam([0, 1.4, -4], [2.5, 1.2, 4], push=0.2), sfx=[SX("pop_soft", 110)])
+S("floorboards", 106, "kitchen", [A("owl", 0, -4, 0, "worried", clips=[("walk", 107)], look=[0, 0.04])], cam([0, 3.6, -4], [2.4, 1.3, 4.5], push=0.2), sfx=[SX("pop_soft", 110)])
 S("darkmakes", 111, "streetN", [A("owl", 0, -6, 12, "worried", faces=[(115, "smug")], look=[0.03, -0.03])], med(0, -6, side=-3, push=0.25), crowds=STREET_CROWD(seed=12, walk=0.0), setParams={"houses": {**TOWN_HOUSES, "lit": 0.05, "sides": ["left", "right"], "rightX": 19}})
 
 # ================================================================ E. Bo, the nickname, the cellar, Grandma (117-171)
@@ -245,11 +245,11 @@ S("standingup", 124, "streetD", [A("bo", 0, -6, 10, "snore", faces=[(127, "deadp
 S("callsme", 129, "streetD", [A("bo", -3, -5, 40, "smug", clips=[("pointUp", 130)], talk=[129, 132]), A("owl", 3, -5.5, -35, "deadpan")], med(0, -5, side=0.5, push=0.22), crowds=STREET_CROWD(seed=14, walk=0.3), sfx=[SX("pop_b", 132)])
 S("everyone", 133, "streetD", [A("owl", 0, -4, 5, "deadpan", faces=[(137, "nervous")])], med(0, -4, side=-2, dist=13, push=0.25),
   crowds=[crowd([-12, -16, -3, -6], 10, 50, 15, mood="cheer", cheer=0.6), crowd([3, -16, 12, -6], 10, -50, 16, mood="cheer", cheer=0.6)] + STREET_CROWD(seed=17, walk=0.2), sfx=[SX("pop_c", 137)])
-S("cellar", 138, "cellar", [A("owl", -2, -4, 10, "deadpan")], cam([-2, 4.2, -4], [6, 6, 8], push=0.22), sfx=[SX("transition", at=0), SX("click", 142)])
+S("cellar", 138, "cellar", [A("owl", -2, -4, 10, "deadpan")], cam([-2, 4.1, -4], [2.5, 5.2, 6.5], push=0.22), sfx=[SX("transition", at=0), SX("click", 142)])
 S("pillow", 147, "cellar", [A("owl", -2, -4, 10, "deadpan", faces=[(152, "nervous")])], close(-2, -4, ty=5.0, h=5.2, dist=8.5, push=0.2), vfx=[props(*PILLOW(-2, -4))], sfx=[SX("pop_soft_in", 149)])
 S("grandma", 154, "kitchen", [A("grandma", -3, -2, 30, "dotSmile")], med(-3, -2, push=0.22), sfx=[SX("bell_pop", 157)])
 S("ifyoucant", 159, "kitchen", [A("grandma", -3, -2, 25, "neutralTalk", clips=[("pointUp", 160)], talk=[159, 167])], close(-3, -2, push=0.25))
-S("neverfound", 168, "cellar", [A("owl", -2, -4, 10, "worried", faces=[(170, "nervous")]) ], cam([-2, 4.4, -4], [7, 5.5, 10], push=0.22), vfx=[props(*PILLOW(-2, -4))])
+S("neverfound", 168, "cellar", [A("owl", -2, -4, 10, "worried", faces=[(170, "nervous")]) ], cam([-2, 4.6, -4], [1.5, 5.4, 5], push=0.2), vfx=[props(*PILLOW(-2, -4))])
 
 # ================================================================ F. the turn and the disaster (172-252)
 S("camenight", 172, "hillN", [GIANT()], cam([0, 70, -60], [-160, 40, 300], push=0.22), setParams={"houses": {"lit": 0.05}}, sfx=[SX("riser_fear", 180, lead=7.15, gain=-3), SX("transition", at=0)])
