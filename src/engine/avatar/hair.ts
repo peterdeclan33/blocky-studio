@@ -1,7 +1,7 @@
 // Hair and hats: separate faceted low-poly meshes sitting on the head (head: radius 0.6, height 1.2, origin at the chin).
 import * as THREE from "three";
 
-export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat";
+export type HairStyle = "sidePart" | "bob" | "long" | "ponytail" | "tufts" | "bun" | "curly" | "spikyTop" | "bald" | "beanie" | "rainHat" | "stoneHorns";
 
 const cap = (r: number, h: number, seg = 9) => {
   // faceted dome covering the top of the head
@@ -72,6 +72,18 @@ export const buildHair = (style: HairStyle, color: string) => {
       add(grp, cap(R + 0.04, 0.6, 20), mat, [0, 0.8, 0]);
       add(grp, new THREE.CylinderGeometry(R + 0.42, R + 0.5, 0.09, 24), mat, [0, 0.82, -0.06], [-0.12, 0, 0]);
       break;
+    case "stoneHorns": { // the Giant: two curved rocky horns and clumps of moss (color = the moss)
+      const rock = new THREE.MeshStandardMaterial({ color: "#a49c88", roughness: 0.9, flatShading: true });
+      const seg = new THREE.ConeGeometry(1, 1, 6);
+      for (const sx of [-1, 1]) {
+        // three stacked, narrowing segments bending outward then up
+        const parts: [number, number, number, number, number][] = [[0.36, 1.12, 0.24, 0.36, 0.75], [0.55, 1.3, 0.17, 0.34, 0.45], [0.66, 1.52, 0.1, 0.32, 0.1]];
+        for (const [x, y, r, h, tilt] of parts) add(grp, seg, rock, [sx * x, y, -0.05], [0, 0, -sx * tilt], [r, h, r]);
+      }
+      for (let i = 0; i < 7; i++) add(grp, new THREE.IcosahedronGeometry(0.17 + (i % 3) * 0.05, 0), mat, [Math.cos(i * 0.95) * 0.36, 1.08 + (i % 2) * 0.06, Math.sin(i * 0.95) * 0.32 - 0.08]);
+      add(grp, cap(R - 0.04, 0.16), mat, [0, 1.12, -0.04]);
+      break;
+    }
     case "beanie": // H11
       mat.flatShading = false;
       add(grp, cap(R + 0.03, 0.62, 20), mat, [0, 0.78, 0]);

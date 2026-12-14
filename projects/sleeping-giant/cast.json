@@ -149,18 +149,19 @@
   }
  },
  "giant": {
-  "skin": "#d4a882",
+  "skin": "#71766a",
+  "skinPattern": "stone",
   "hair": {
-   "style": "curly",
-   "color": "#4e8a3c"
+   "style": "stoneHorns",
+   "color": "#4a7a36"
   },
   "outfit": {
    "torso": {
     "kind": "plain",
-    "color": "#4e8a3c"
+    "color": "#4a7a36"
    },
    "legs": {
-    "color": "#4e8a3c"
+    "color": "#4a7a36"
    }
   }
  }

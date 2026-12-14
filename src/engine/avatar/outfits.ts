@@ -1,6 +1,6 @@
 // Clothing is flat print on the boxes: canvas textures for the torso front, torso sides/back, sleeves and legs.
 import * as THREE from "three";
-import { drawFace, EXPRESSIONS, faceKey, type FaceOpts } from "./faces";
+import { drawFace, EXPRESSIONS, faceKey, GLOWING, type FaceOpts } from "./faces";
 
 export type TorsoPrint =
   | { kind: "plain"; color: string }
@@ -112,11 +112,37 @@ export const legSide = (o: Outfit, skin: string) =>
  * Head texture: wraps the full 360 degrees (u = 0.5 is the front), skin colour with the face decal projected onto the
  * front half so that it looks like the flat drawing when seen from the front (x_projected = sin(angle)).
  */
-export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =>
-  tex("hd" + skin + faceKey(expression, opts), 1024, 512, (g) => {
+/** cracks, moss and speckles over the whole head (the Giant's stone skin) */
+const stoneSkin = (g: CanvasRenderingContext2D) => {
+  let s = 12345; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let k = 0; k < 700; k++) { g.fillStyle = `rgba(${r() < 0.55 ? "28,30,24" : "200,204,186"},${(0.04 + r() * 0.06).toFixed(3)})`; g.beginPath(); g.ellipse(r() * 1024, r() * 512, 4 + r() * 22, 3 + r() * 12, r() * 3, 0, Math.PI * 2); g.fill(); }
+  for (let k = 0; k < 26; k++) { // moss patches
+    const x = r() * 1024, y = r() < 0.6 ? r() * 120 : 380 + r() * 132, rad = 20 + r() * 50, gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, "rgba(70,110,50,0.65)"); gr.addColorStop(1, "rgba(70,110,50,0)"); g.fillStyle = gr; g.fillRect(x - rad, y - rad, 2 * rad, 2 * rad);
+  }
+  g.strokeStyle = "rgba(25,24,20,0.75)"; g.lineCap = "round";
+  for (let k = 0; k < 16; k++) { // cracks: jagged lines, avoiding the centre of the face
+    let x = r() * 1024, y = r() * 512; if (Math.abs(x - 512) < 170 && y > 120 && y < 460) x += 360;
+    g.lineWidth = 2 + r() * 3; g.beginPath(); g.moveTo(x, y);
+    for (let q = 0; q < 6; q++) { x += (r() - 0.5) * 50; y += (r() - 0.3) * 40; g.lineTo(x, y); }
+    g.stroke();
+  }
+};
+const projectFace = (g: CanvasRenderingContext2D, face: HTMLCanvasElement, F: number) => {
+  // columns covering angles -80..80 degrees around the front
+  for (let x = 0; x < 1024; x++) {
+    const ang = (x / 1024 - 0.5) * Math.PI * 2;
+    if (Math.abs(ang) > 1.4) continue;
+    const sx = (0.5 + Math.sin(ang) / 2) * F;
+    g.drawImage(face, sx, 0, 1, F, x, 0, 1, 512);
+  }
+};
+export const headTexture = (skin: string, expression: string, opts?: FaceOpts, pattern?: "stone") =>
+  tex("hd" + skin + (pattern ?? "") + faceKey(expression, opts), 1024, 512, (g) => {
     const spec = EXPRESSIONS[expression];
     if (!spec) throw new Error(`unknown expression "${expression}". Known: ${Object.keys(EXPRESSIONS).join(", ")}`);
     g.fillStyle = skin; g.fillRect(0, 0, 1024, 512);
+    if (pattern === "stone") stoneSkin(g);
     // depth painted into the skin: darker toward the sides and back, a shadow under the hairline and under the chin
     for (let x = 0; x < 1024; x += 4) { const ang = Math.abs((x / 1024 - 0.5) * Math.PI * 2), k = Math.min(1, Math.max(0, (ang - 0.75) / 1.3)); g.fillStyle = `rgba(70,30,22,${(0.3 * k * k).toFixed(3)})`; g.fillRect(x, 0, 4, 512); }
     const top = g.createLinearGradient(0, 0, 0, 150); top.addColorStop(0, "rgba(60,25,18,0.34)"); top.addColorStop(1, "rgba(60,25,18,0)"); g.fillStyle = top; g.fillRect(0, 0, 1024, 150);
@@ -124,11 +150,16 @@ export const headTexture = (skin: string, expression: string, opts?: FaceOpts) =
     const F = 512, face = document.createElement("canvas");
     face.width = face.height = F;
     drawFace(face.getContext("2d")!, F, spec, opts);
-    // columns covering angles -80..80 degrees around the front
-    for (let x = 0; x < 1024; x++) {
-      const ang = (x / 1024 - 0.5) * Math.PI * 2;
-      if (Math.abs(ang) > 1.4) continue;
-      const sx = (0.5 + Math.sin(ang) / 2) * F;
-      g.drawImage(face, sx, 0, 1, F, x, 0, 1, 512);
-    }
+    projectFace(g, face, F);
   });
+/** emission map for glowing eyes (black elsewhere); null when the expression has no glowing eyes */
+export const headGlowTexture = (expression: string, opts?: FaceOpts) => {
+  const spec = EXPRESSIONS[expression];
+  if (!spec || !GLOWING.includes(spec.eyes) || opts?.blink) return null;
+  return tex("hg" + faceKey(expression, opts), 1024, 512, (g) => {
+    g.fillStyle = "#000"; g.fillRect(0, 0, 1024, 512);
+    const F = 512, face = document.createElement("canvas"); face.width = face.height = F;
+    drawFace(face.getContext("2d")!, F, spec, opts, true);
+    projectFace(g, face, F);
+  });
+};
