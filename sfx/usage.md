@@ -47,3 +47,22 @@ How to place them:
 | `crowd_panic` | 11.73 s | background layer (give it `dur`) | Crowd Screaming |
 | `crowd_cheer` | 5.13 s | background layer (give it `dur`) | Short Crowd Cheer 2.flac |
 | `hiss` | 3.0 s | single event | Steam.wav |
+
+## Made in code (`scripts/synth_world.py`, no licence needed)
+Made when the sound library host could not be reached. Regenerate with `python scripts/synth_world.py sfx [name,name]`.
+| Sound | Length | Kind | Where to use it |
+|---|---|---|---|
+| `giant_boom` | 2.8 s | single event | a giant's footfall or a huge impact; the ground jumping |
+| `rumble` | 12 s | background layer (give it `dur`) | the ground shaking; run it under every shot of a quake |
+| `snore` | 2.6 s | single event | a person snoring, on the snore face |
+| `giant_snore` | 3.1 s | single event | a huge creature breathing in its sleep |
+| `giant_groan` | 2.4 s | single event | a huge creature groaning or mumbling |
+| `bell_toll` | 5 s | single event | a large bell being rung |
+| `crowd_murmur` | 12 s | background layer | a calm or worried crowd talking low |
+| `crowd_gasp` | 1.2 s | single event | a crowd reacting in shock |
+| `wind_night` | 12 s | background layer | outdoor night ambience, with `crickets` |
+| `crickets` | 12 s | background layer | outdoor night ambience; drop it while the ground shakes so its return marks calm |
+| `birds_morning` | 12 s | background layer | outdoor day and dawn ambience |
+| `clink` | 0.6 s | single event | cups, plates, glass knocking |
+| `creak` | 1.4 s | single event | wood creaking: floorboards, houses tilting |
+| `baa` | 0.8 s | single event | a sheep bleating |
