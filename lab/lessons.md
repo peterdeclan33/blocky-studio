@@ -76,5 +76,21 @@ Earlier:
 
 ## Built in
 
+From sleeping-giant's render (2026-12-15), rendering without a GPU:
+- **Render with `scripts/render_parallel.sh <name>`**, never one plain `remotion render`. Each render draws in one
+  single-threaded GPU process, so one render used 1 of 4 cores (8+ hours for 143 s). The script queues 12 pieces,
+  4 at a time (= cores), joins them and adds the mix.
+- **Never run more renders than cores.** With 6–10 at once, frames outlasted Chrome's GPU watchdog, the WebGL context
+  was lost and the rest of each piece came out black or white with no error. `scripts/chrome-render.sh` turns the
+  watchdog off, and `Engine.renderFrame` now throws on a lost context so a render stops instead of writing black frames.
+- **Check every rendered piece with `scripts/check_frames.sh`** (near-black/white frames) and look at one frame per
+  shot. The storyboard (one frame per shot) cannot show bugs that only appear across many frames in a row.
+- **Motion blur is judged relative to the distance to the target** (`BLUR_REL`, camera/eval.ts): a slow push-in on a
+  set 200 studs away was drawn 8 times per frame. Camera shake alone gets 3 samples (`SHAKE_SAMPLES`), not 8: an
+  earthquake section was taking 37 s a frame.
+- **Released shots no longer break shared textures** (`Engine.release` re-flags a disposed texture for upload): cached
+  outfit prints reused by later shots were drawn black.
+
+
 - **Scenes are too still / frames too empty** (first two tests): push-ins of 15-25 %, crowds and effects in every shot. Camera rose from 48 to 78 and detail from 50-56 to 75 on rain-liars. Now the default in the story helpers (`projects/rain-liars/make_story.py`).
 - **Pauses too long:** `scripts/tighten_pauses.py` shortens them in the recording.
