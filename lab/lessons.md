@@ -7,6 +7,17 @@ Remove a lesson that turned out to be wrong, and say so in the report.
 
 ## Open
 
+From sleeping-giant (2026-12-15, QA 66.4: camera 34, detail 47, colour 59, pacing 75, sound 100):
+- **Keep the camera moving in every shot.** Frame-to-frame change had a median of 1.82 against 9.62 for the target, and 13 % of
+  frames were nearly still. Give every `cam(...)` a `push` of at least 0.12, or a track, and avoid `push=0.06` holds.
+- **Cut faster.** That video had 33 cuts a minute against 40, with a mean shot of 1.77 s. Split any shot over 2 s in `make_story.py`
+  into two framings.
+- **Night stories score low on colour and detail.** Luma was 76 against 101. Light faces with a warm practical (lantern or window) in
+  NIGHT_MOON shots, and add set dressing (fences, lamps, flowers) to open grass.
+- **Check close-up targets with a still before the storyboard is built.** The `LYFACE` index bug (`[1]` instead of `[2]`) framed empty
+  grass in every lying-down close-up.
+- **Join pieces with `apad`.** `-shortest` cut the silent end hold. `render_parallel.sh` now does this and runs `check_frames.sh`.
+
 From the user's sound pack (2026-11-21):
 - **Use the user's 18 labelled sounds in every video**, as `sfx/usage.md` says: pops and clicks on appearances and changes,
   whooshes on whips, risers ending on reveals (`lead` = the riser's length), `transition` on changes of place or time,
