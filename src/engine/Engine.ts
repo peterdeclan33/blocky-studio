@@ -81,7 +81,10 @@ export class Engine {
       this.renderer.toneMappingExposure = 1;
       this.renderer.render(s.scene, s.camera);
     }
-    this.renderer.getContext().finish();
+    const gl = this.renderer.getContext();
+    gl.finish();
+    // a lost context draws nothing: stop the render instead of writing black or white frames
+    if (gl.isContextLost()) throw new Error(`WebGL context lost at frame ${frame}: the GPU process was restarted`);
   }
 
   /** free a stage that will not be drawn again soon (long videos build one stage per shot; without this the GPU fills up) */

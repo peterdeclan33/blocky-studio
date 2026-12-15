@@ -5,7 +5,7 @@
 # rendered without sound, joined without re-encoding, and the mixed track public/audio/<name>.wav is added last.
 set -e
 n=$1; P=${2:-4}
-B=${REMOTION_BROWSER:-/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell}
+B=${REMOTION_BROWSER:-$PWD/scripts/chrome-render.sh}
 N=$(python3 -c "import json;print(sum(s['frames'] for s in json.load(open('projects/$n/final.json'))['shots']['shots']))")
 D=out/${n}_parts; rm -rf $D; mkdir -p $D; : > $D/list.txt
 echo "$N frames in $P parts"
