@@ -81,18 +81,24 @@ export class Engine {
       this.renderer.toneMappingExposure = 1;
       this.renderer.render(s.scene, s.camera);
     }
-    this.renderer.getContext().finish();
+    const gl = this.renderer.getContext();
+    gl.finish();
+    // a lost context draws nothing: stop the render instead of writing black or white frames
+    if (gl.isContextLost()) throw new Error(`WebGL context lost at frame ${frame}: the GPU process was restarted`);
   }
 
   /** free a stage that will not be drawn again soon (long videos build one stage per shot; without this the GPU fills up) */
   release(stage: Stage) {
+    // textures can be shared with later shots (cached outfit prints, set textures): after dispose three.js keeps the
+    // source marked as uploaded and would draw a reused texture black, so bump its version to force a fresh upload
+    const free = (tx: any) => { tx.dispose(); if (!tx.isRenderTargetTexture && tx.image) tx.needsUpdate = true; };
     const c = this.composers.get(stage);
     if (c) { c.dispose(); (c as any).renderTarget1?.dispose(); (c as any).renderTarget2?.dispose(); for (const pass of (c as any).passes ?? []) pass.dispose?.(); this.composers.delete(stage); }
     stage.scene.traverse((o: any) => {
       o.geometry?.dispose?.();
       for (const m of Array.isArray(o.material) ? o.material : o.material ? [o.material] : []) {
-        for (const v of Object.values(m)) if (v && (v as any).isTexture) (v as any).dispose();
-        for (const u of Object.values(m.uniforms ?? {})) if ((u as any)?.value?.isTexture) (u as any).value.dispose();
+        for (const v of Object.values(m)) if (v && (v as any).isTexture) free(v);
+        for (const u of Object.values(m.uniforms ?? {})) if ((u as any)?.value?.isTexture) free((u as any).value);
         m.dispose?.();
       }
       o.shadow?.dispose?.();

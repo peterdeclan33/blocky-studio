@@ -10,6 +10,7 @@ import { vfx, type Vfx } from "../vfx";
 import { buildCourtyard, FIRE_COURTYARD, WATER_COURTYARD, type CourtyardParams } from "./courtyard";
 import { buildVolcano, VOLCANO_DEFAULTS, type VolcanoParams } from "./volcano";
 import { buildKitchen, KITCHEN_DEFAULTS, type KitchenParams } from "./kitchen";
+import { buildGiantHill, GIANT_HILL_DEFAULTS, type GiantHillParams } from "./giantHill";
 import { buildNightField, NIGHT_FIELD_DEFAULTS, type NightFieldParams } from "./nightField";
 
 /** a set may return effects it placed itself (e.g. flames on its fire bowls); the shot updates them every frame */
@@ -49,4 +50,9 @@ sets.add("waterCourtyard", (scene, p, seed) => buildCourtyard(scene, { ...WATER_
 sets.add("volcano", (scene, p, seed) => {
   const q = p as Partial<VolcanoParams>;
   return buildVolcano(scene, { ...VOLCANO_DEFAULTS, ...q, houses: q.houses === null ? null : { ...VOLCANO_DEFAULTS.houses!, ...q.houses } }, seed);
+});
+sets.add("giantHill", (scene, p, seed) => {
+  const q = p as Partial<GiantHillParams>;
+  buildGiantHill(scene, { ...GIANT_HILL_DEFAULTS, ...q, houses: q.houses === null ? null : { ...GIANT_HILL_DEFAULTS.houses!, ...q.houses },
+    pond: q.pond === null ? null : { ...GIANT_HILL_DEFAULTS.pond!, ...q.pond }, moon: q.moon === null ? null : { ...GIANT_HILL_DEFAULTS.moon!, ...q.moon } }, seed);
 });

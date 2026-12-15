@@ -61,5 +61,7 @@ export const cameraSpeed = (cam: THREE.PerspectiveCamera, spec: CameraSpec, f: n
   const d0 = cam.getWorldDirection(new THREE.Vector3()), p0 = cam.position.clone();
   evalCamera(cam, spec, f, seed);
   const d1 = cam.getWorldDirection(new THREE.Vector3());
-  return { deg: (Math.acos(Math.min(1, d0.dot(d1))) * 180) / Math.PI, move: p0.distanceTo(cam.position) };
+  const move = p0.distanceTo(cam.position);
+  // rel: travel as a share of the distance to what the camera looks at, so a slow push-in on a huge set is not blurred
+  return { deg: (Math.acos(Math.min(1, d0.dot(d1))) * 180) / Math.PI, move, rel: move / Math.max(s.radius, 1e-3) };
 };

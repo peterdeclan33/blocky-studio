@@ -104,6 +104,17 @@ npx remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/fi
 ### 7. Render
 Run the command when the user says so. Use relative paths and always `--gl=angle`.
 
+**Without a GPU** (a cloud container: the engine logs `SOFTWARE RENDERER`), do not run the single command above. Use
+```
+scripts/render_parallel.sh <name>
+```
+It queues 12 pieces, as many at once as there are CPU cores, through `scripts/chrome-render.sh` (Chrome's GPU watchdog
+off), joins them and adds `public/audio/<name>.wav`. Expect about 4–8 s per frame per core: tell the user a range, not
+a single number, and count heavy sections (long camera shakes, whips) at the slow end. Never run more renders than cores:
+overloaded, the WebGL context is lost and frames come out black or white (the engine now stops on a lost context). Then
+run `scripts/check_frames.sh out/<name>.mp4` and look at one frame from every shot before the quality review: the
+storyboard draws one frame per shot and cannot show bugs that build up over a run.
+
 ### 8. Quality review
 Follow `references/qa-and-learning.md` (section 3): timing check, measured score against the target profile, then a visual review with fresh eyes (a sub-agent if you can start one), then `qa_score.py log`. Report to the user: the final score, the previous videos' scores, the weakest categories with their numbers, and the frames you looked at. If the log prints **GOAL REACHED** (85 or more), say so first: the user asked to be reminded so the self-improving loop can be switched off.
 

@@ -20,8 +20,8 @@ import type { Mouth } from "../avatar/faces";
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
-const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
-const BLUR_DEG = 0.45, BLUR_MOVE = 0.35; // per-frame camera turn (deg) / travel (studs) above which a frame is blurred
+const SAMPLES = 8, SHAKE_SAMPLES = 3; // the reference smears into about 8 discrete ghost copies
+const BLUR_DEG = 0.45, BLUR_REL = 0.035; // per-frame camera turn (deg) / travel (share of the distance to the target, 0.35 studs at 10) above which a frame is blurred
 
 type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
 
@@ -38,8 +38,12 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
     for (const c of a.clips ?? []) clips.get(c.clip); // fail early on unknown clips
     for (const f of a.faces ?? []) if (!EXPRESSIONS[f.v]) throw new Error(`shot ${spec.id}: unknown expression "${f.v}"`);
     const av = new Avatar(def, a.faces?.[0]?.v ?? "neutralTalk");
-    av.root.position.set(a.pos[0], 0, a.pos[1]);
+    av.root.position.set(a.pos[0], a.lift ?? 0, a.pos[1]);
+    av.root.rotation.order = "YXZ"; // yaw first, then the sideways roll about the facing axis
     av.root.rotation.y = THREE.MathUtils.degToRad(a.yaw ?? 0);
+    av.root.rotation.z = THREE.MathUtils.degToRad(a.roll ?? 0);
+    if (a.scale) av.root.scale.setScalar(a.scale);
+    if (a.headOnly) av.showOnlyHead();
     scene.add(av.root);
     if (a.prop === "spear") {
       // a pole standing on the ground beside the hand, with a small square flag (the arm stays down in the reference)
@@ -56,7 +60,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
       g.traverse((o) => { o.castShadow = true; });
       hand.add(g);
     }
-    const blob = contactShadow(3.4, a.contactShadow ?? 0.7);
+    const blob = contactShadow(3.4 * (a.scale ?? 1), a.roll ? 0 : a.contactShadow ?? 0.7);
     blob.position.set(a.pos[0], 0.02, a.pos[1]);
     scene.add(blob);
     // where the actor is at local frame f, and how far they have travelled by then
@@ -90,7 +94,7 @@ const buildShot = (e: Engine, spec: ShotSpec, start: number, index: number, CAST
   const update = (local: number) => {
     actors.forEach(({ av, a, at, blob, path }, ai) => {
       const [x, z, dist, heading] = at(local);
-      av.root.position.set(x, 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
+      av.root.position.set(x, a.lift ?? 0, z); av.root.rotation.y = heading; blob.position.set(x, 0.02, z);
       const pose: Pose = {};
       for (const c of [...(a.clips ?? [])].sort((p, q) => p.at - q.at)) if (local >= c.at) {
         // a walker's steps follow the ground: the loop advances with the distance covered, not with time
@@ -150,8 +154,14 @@ programs.add("reel", (e, props) => {
       const b = at(frame), mb = b.spec.motionBlur ?? "auto", local = frame - b.start + (b.spec.startAt ?? 0);
       if (mb === "off") return 1;
       if (Array.isArray(mb)) return mb.some(([a, z]) => local >= a && local <= z) ? SAMPLES : 1;
-      const sp = cameraSpeed(b.stage.camera, b.spec.camera, local, b.seed);
-      return sp.deg > BLUR_DEG || sp.move > BLUR_MOVE ? SAMPLES : 1;
+      // the camera's own path decides full blur; shake jitter alone gets a light 3-sample smear (8 samples on every
+      // frame of a long quake made those frames about 8x slower to draw on a software renderer, for little visible gain)
+      const cam = b.spec.camera, path = cam.shake?.length ? { ...cam, shake: undefined } : cam;
+      const sp = cameraSpeed(b.stage.camera, path, local, b.seed);
+      if (sp.deg > BLUR_DEG || sp.rel > BLUR_REL) return SAMPLES;
+      if (path === cam) return 1;
+      const all = cameraSpeed(b.stage.camera, cam, local, b.seed);
+      return all.deg > BLUR_DEG ? SHAKE_SAMPLES : 1;
     },
   };
 });
