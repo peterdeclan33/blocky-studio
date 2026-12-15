@@ -20,7 +20,7 @@ import type { Mouth } from "../avatar/faces";
 const STRIDE: Record<string, number> = { walk: 4.6, runLeaning: 6.5 }; // studs covered by one loop of the clip
 const TALK: Mouth[] = ["bigD", "smallD", "o", "smallD"];                 // mouth shapes cycled while a word is spoken, 3 frames each
 
-const SAMPLES = 8; // the reference smears into about 8 discrete ghost copies
+const SAMPLES = 8, SHAKE_SAMPLES = 3; // the reference smears into about 8 discrete ghost copies
 const BLUR_DEG = 0.45, BLUR_REL = 0.035; // per-frame camera turn (deg) / travel (share of the distance to the target, 0.35 studs at 10) above which a frame is blurred
 
 type Built = { stage: Stage; spec: ShotSpec; start: number; update: (local: number) => void; seed: number };
@@ -154,8 +154,14 @@ programs.add("reel", (e, props) => {
       const b = at(frame), mb = b.spec.motionBlur ?? "auto", local = frame - b.start + (b.spec.startAt ?? 0);
       if (mb === "off") return 1;
       if (Array.isArray(mb)) return mb.some(([a, z]) => local >= a && local <= z) ? SAMPLES : 1;
-      const sp = cameraSpeed(b.stage.camera, b.spec.camera, local, b.seed);
-      return sp.deg > BLUR_DEG || sp.rel > BLUR_REL ? SAMPLES : 1;
+      // the camera's own path decides full blur; shake jitter alone gets a light 3-sample smear (8 samples on every
+      // frame of a long quake made those frames about 8x slower to draw on a software renderer, for little visible gain)
+      const cam = b.spec.camera, path = cam.shake?.length ? { ...cam, shake: undefined } : cam;
+      const sp = cameraSpeed(b.stage.camera, path, local, b.seed);
+      if (sp.deg > BLUR_DEG || sp.rel > BLUR_REL) return SAMPLES;
+      if (path === cam) return 1;
+      const all = cameraSpeed(b.stage.camera, cam, local, b.seed);
+      return all.deg > BLUR_DEG ? SHAKE_SAMPLES : 1;
     },
   };
 });
