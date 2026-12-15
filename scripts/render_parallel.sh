@@ -24,5 +24,6 @@ for ((k=0; k<P; k++)); do f=part$(printf %02d $k)
   grep -q "Encoded" $D/$f.log && [ -s $D/$f.mp4 ] || { echo "$f did not finish: re-run its frames"; tail -3 $D/$f.log; exit 1; }
   echo "file '$f.mp4'" >> $D/list.txt
 done
-ffmpeg -v error -y -f concat -safe 0 -i $D/list.txt -i public/audio/$n.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest out/$n.mp4
+ffmpeg -v error -y -f concat -safe 0 -i $D/list.txt -i public/audio/$n.wav -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 256k -shortest out/$n.mp4   # apad: the mix stops at the last word; the picture holds on (endHoldFrames)
+scripts/check_frames.sh out/$n.mp4
 echo "wrote out/$n.mp4"
