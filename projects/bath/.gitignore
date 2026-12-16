@@ -16,3 +16,6 @@ out/*.txt
 out/cues.json
 out/critics/
 out/drafts/
+out/stills/
+out/stills_*.jpg
+out/npm.log
