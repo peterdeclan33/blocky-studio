@@ -16,3 +16,4 @@ out/*.txt
 out/cues.json
 out/critics/
 out/drafts/
+out/qa/
