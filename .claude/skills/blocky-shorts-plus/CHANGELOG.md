@@ -108,3 +108,14 @@ The 10 s template, its references and scripts (62 files).
 - tools/render_fast.sh: full-size sharp final + mix; 48 s in 23 min on 4 CPUs (motion blur would be ~4-5 h).
 - Cat-monologue format: the animal narrates, the human never speaks (the cat reports her lines); ending flips the
   hook back on the narrator ("Not today" -> "I've never respected her more").
+
+## 2.5 (The Christmas Tree)
+- examples/christmas-tree: a decorated blocky Christmas tree kit (xmas.tsx) that can be dressed bit by bit, lit, wobbled
+  and tipped over with characters riding it (treeW), presents, star, card, turkey, lights wrapped round a character.
+- House night mode (`Home night`): night windows, dark ceiling, lamp off; a warm point light from the tree.
+- Storyboard before the voice: vo/estimate_timings.py writes timings from the script; re-run plan_src.py once the
+  real voice arrives and every shot moves with its word.
+- Lens rule: face lenses come from the actor's yaw (`faceAz`, `deg(yaw)+off`); people face the room and turn their head
+  to the prop. Any flat one-colour storyboard tile means the lens is inside something.
+- Cloud setup: Remotion with the preinstalled headless shell (`--browser-executable`, `--gl=swangle`), Hugging Face
+  with `HF_HUB_DISABLE_XET=1`.

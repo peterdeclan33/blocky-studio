@@ -1,55 +1,32 @@
-# blocky-shorts template
+# The Christmas Tree 🎄
 
-A Remotion + three.js project with the 10 s example Short: a boy whose happy steps grow flowers trips, his top scoop
-flies into a sad girl's empty cone, her ground blooms and his wilts. Our own characters and world.
+A cat's honest thoughts, Christmas edition. 65 s, vertical 1080×1920, 52 shots, blocky 3D (Remotion + three.js).
+Sequel to `projects/cat` ("Not Today, Mother"): same cat, Mother, dog and house.
 
-```bash
-npm ci
-bash render.sh 1 BlockyTestSub 0-89      # 3 s smoke test  -> out/renders/v1.mp4
-bash tools/checks.sh                     # motion + framing checks (no GPU)
-bash tools/stills.sh look 15 75 165 255  # look-dev stills at 0.4 scale -> out/stills_look.jpg
-bash render.sh 2                         # the full 10 s with motion blur + QA
-```
+**Final video:** `final/The_Christmas_Tree.mp4`
+**Titles:** see `plan/titles.md`
 
-`render.sh` and `tools/stills.sh` need the skill's `scripts/` folder next to this project (`./scripts` or `../scripts`)
-or `BLOCKY_SCRIPTS=/path/to/scripts`, plus ffmpeg, ffprobe and Python 3 with numpy on PATH (or `PYTHON=...`).
-
-**First-run downloads** (the skill's own code makes no network calls; npm itself talks to registry.npmjs.org on
-`npm ci`, its audit, and `npx --no-install` lookups): `npm ci` installs the
-locked npm packages from registry.npmjs.org; the first `render.sh` or `stills.sh` makes Remotion download Chrome
-Headless Shell (~300 MB unpacked, from remotion.media or Google's Chrome for Testing storage) into
-`node_modules/.remotion/`; the first `vo/transcribe.py` downloads the Whisper `small` model (~0.5 GB) from Hugging Face
-into `~/.cache/huggingface/` (set `HF_HOME` to move it; afterwards `HF_HUB_OFFLINE=1` works offline). The scripts call
-`npx --no-install`, so a missing `npm ci` fails instead of fetching packages. Python packages, in a venv if you
-like: `python -m pip install numpy pillow "faster-whisper==1.2.*" "av<16"`.
-
-**Remotion's license:** Remotion is not open source and is not covered by this skill's MIT license: `npm ci` installs
-it under the Remotion License (https://www.remotion.dev/docs/license). It is free for individuals, for-profit
-companies with up to 3 employees, non-profits and evaluation; any larger company needs a Remotion Company License
-before using it (https://www.remotion.dev/docs/license/pricing). The other npm dependencies keep their own licenses.
-
-`npm run studio` (Remotion Studio) is reachable from your local network while it runs and checks npm for a newer
-Remotion version; renders use 127.0.0.1 only.
-
+## What's where
 | path | what |
 |---|---|
-| `src/blocky/Blocky.tsx` | the character builder (spec in `motion.ts` `SPEC`, looks `KID_A`, `KID_B`) |
-| `src/blocky/World.tsx` | the suburban world and props |
-| `src/blocky/Flowers.tsx` | flowers, grey patches, flying scoop, sparkles, pop ring, dust |
-| `src/blocky/Contact.tsx` | contact shadows and footprints |
-| `src/blocky/mood.ts` | the sunny lighting rig per shot |
-| `src/blocky/motion.ts` | poses, walk, trip, timing `T`, all pure functions of `t` |
-| `src/blocky/plan.ts` | the 9 shots, 8 hard cuts (lens, fov, face height, push, roll) |
-| `src/blocky/BlockyTest.tsx` | the composition; `BlockyTestSub` = 4 sub-frames per frame for motion blur |
-| `src/engine/` | view, lights, sky, shadows, post chain, materials, camera maths |
-| `plan/plan_src.py` | a word-anchored shot planner for voiced Shorts |
-| `public/fonts/` | Poppins (SIL OFL 1.1) for captions |
+| `plan/script.txt` | the script with what we see on every line; `plan/voice_script.txt` the spoken lines only |
+| `plan/plan_src.py` -> `src/plan.gen.ts`, `plan/SHOTS.md`, `plan/cues.json` | 52 shots and 75 sound cues anchored to words |
+| `plan/storyboard/sheet_1..6.jpg` | the storyboard: the mid-frame of every shot, with time and words |
+| `vo/voice_elevenlabs.mp3` | the uploaded ElevenLabs take (Jerry B.) |
+| `vo/voice.wav`, `vo/voice_tight.wav`, `vo/timings.json` | after `bored_voice.sh` 1.3x and `prep_voice.py`: 64.5 s, 241 wpm, every word timed |
+| `src/cat/xmas.tsx` | the tree and every Christmas prop |
+| `src/cat/Film.tsx` | the staging and lens of every shot |
+| `tools/render_fast.sh` | full render + sound mix |
 
-## Library and tools (1.1)
-- `src/library/`: reusable characters (`characters.ts`), planets, props, sets (planet store, kid's room, shop in space),
-  cinematic moods, pop-in captions. Typechecked with the template.
-- `vo/transcribe.py`: word timings for a voice-over (faster-whisper, aligned to the words of your script text file).
-- `tools/stills.sh` (refuses a used tag), `tools/compare.sh` (before/after sheet), `tools/shot_sheet.py` (the middle
-  frame of every shot), `tools/critic.py` (sync / static / caption edges / sound).
-- `render.sh`: `NAME=short_v bash render.sh <N> <COMP>` numbers a full film apart from tests; never overwrites; keeps
-  `<name><N>_sub.mp4`. Send its output to a log file: `> out/renders/<name><N>_render.txt 2>&1`.
+## Rebuild
+```bash
+npm ci
+bash vo/bored_voice.sh vo/voice_tight_orig.wav vo/voice.wav 1.3
+HF_HUB_DISABLE_XET=1 python3 vo/prep_voice.py vo/voice.wav plan/voice_script.txt
+python3 plan/plan_src.py vo/timings.json
+bash tools/render_fast.sh 2        # -> out/renders/The_Christmas_Tree_v2.mp4 (~35 min on 4 CPUs)
+```
+Storyboard: render `CatMids` frames 0-51 as a jpeg sequence, then `python3 tools/board_sheet.py <dir> <out> 9`.
+
+## Known weak shots (v1)
+S20 (the 3:00 clock is small), S50 (Mother cut at the frame edge), S52 (the cat small beside the turkey).
