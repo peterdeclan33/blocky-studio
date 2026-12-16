@@ -18,3 +18,5 @@ out/critics/
 out/drafts/
 out/board/
 out/stills/
+out/*.log
+out/*.jpg
