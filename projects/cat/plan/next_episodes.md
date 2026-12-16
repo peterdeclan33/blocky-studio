@@ -5,7 +5,7 @@ Every idea stages in the two sets we already built (HOME, BEDROOM), so only smal
 | # | title | the hook | the twist | new props |
 |---|---|---|---|---|
 | 1 | **Forty Dollar Bed 📦** | Mother buys the cat a fancy bed; the cat sits in the box it came in | Mother throws the box out, and the dog takes the bed | cat bed, cardboard box (flat and open) |
-| 2 | **Mother Left 🧳** | Mother packs a suitcase; the cat "doesn't care" and sits in it | three days alone; the cat secretly sleeps on her pillow, then races to the fridge when her key turns | suitcase, socks, sweater |
+| 2 | **Mother Left 🧳** | Mother packs a suitcase; the cat "doesn't care" and sits in it | three days alone; the cat secretly sleeps on her pillow, then races to the fridge when her key turns | suitcase, socks, sweater, phone screen showing the pet camera |
 | 3 | The Vacuum 😾 | Mother gets out the vacuum; the cat declares war | the robot vacuum is the dog's new best friend | vacuum |
 | 4 | Glass of Water 🥛 | the cat explains why every glass on the table must fall | Mother buys a cup with a lid | glass, lidded cup |
 | 5 | The New Kitten 🐱 | Mother brings home a kitten; the cat plans its removal | the kitten copies everything the cat does, and the cat loves it | a second, smaller cat |
