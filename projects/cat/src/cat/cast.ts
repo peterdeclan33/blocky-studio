@@ -3,7 +3,7 @@
 import type { Look } from "../blocky/Blocky";
 
 const mother = (shirt: string, pants: string, print: Look["print"], extra: Partial<Look> = {}): Look => ({
-  skin: "#e6ad7e", shirt, pants, shoes: "#f4f0e8", sole: "#e86a8a", hair: "#5a2e1a", hairStyle: "puffs", accent: "#ffd23a",
+  skin: "#e6ad7e", shirt, pants, shoes: "#f4f0e8", sole: "#8a6a52", hair: "#5a2e1a", hairStyle: "puffs", accent: "#ffd23a",
   print, cheeks: "blush", eyeScale: 1.12, ...extra,
 });
 /** Mother by day: a soft pink sweater with a heart, blue jeans, slippers */

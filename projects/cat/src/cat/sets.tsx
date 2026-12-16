@@ -297,7 +297,7 @@ export const BED = {
 const Clock: React.FC<{ p: V3; text: string }> = ({ p, text }) => (
   <group position={p}>
     <Bx s={[0.28, 0.13, 0.12]} p={[0, 0.065, 0]} c="#1a1c22" />
-    <Card tex={textTex(`clock|${text}`, [text], { w: 256, h: 112, fg: "#ff3a2a", bg: "#120808" })} w={0.24} h={0.1} p={[0, 0.065, 0.061]} e={1.6} />
+    <Card tex={textTex(`clock|${text}`, [text], { w: 256, h: 112, fg: "#ff3a2a", bg: "#120808" })} w={0.24} h={0.1} p={[0, 0.065, 0.061]} e={0.3} />
   </group>
 );
 export const Bedroom: React.FC<{ t: number; clock?: string; doorOpen?: number; children?: React.ReactNode }> = ({ clock = "3:00", doorOpen = 0.35, children }) => {
@@ -341,7 +341,7 @@ export const Bedroom: React.FC<{ t: number; clock?: string; doorOpen?: number; c
         <Bx s={[w + 0.12, 1.1, 0.1]} p={[0, 0.55, -l / 2 - 0.05]} c="#6a4428" round={0.05} />
         <Bx s={[w, top - 0.28, l]} p={[0, 0.28 + (top - 0.28) / 2, 0]} c="#f4f0e8" round={0.05} />
       </group>
-      <Bx s={[0.95, 0.26, 0.42]} p={[BED.pillow[0], top + 0.11, BED.pillow[2]]} r={[-0.35, 0, 0]} c="#e8e4f8" round={0.1} />
+      <Bx s={[1.4, 0.26, 0.42]} p={[BED.pillow[0], top + 0.11, BED.pillow[2]]} r={[-0.35, 0, 0]} c="#e8e4f8" round={0.1} />
       {/* nightstand + clock + glass */}
       <group position={BED.stand}>
         <Bx s={[0.5, 0.55, 0.42]} p={[0, 0.275, 0]} c="#7a5232" />
@@ -377,8 +377,9 @@ export const boxesOf = (place: "home" | "bed"): Box[] => {
       B([f.p[0], f.s[1] / 2, f.p[2]], f.s, "fridge"),
       B([(c.x0 + c.x1) / 2, c.h / 2, HOME.back + c.d / 2], [c.x1 - c.x0, c.h, c.d], "counter"),
       B([(c.x0 + c.x1) / 2, 2.15, HOME.back + 0.18], [c.x1 - c.x0, 0.7, 0.36], "wallCabinets"),
-      B([cp[0], 0.2, cp[2]], [HOME.couch.w, 0.4, 0.92], "couchSeat"),
+      B([cp[0], HOME.seat / 2, cp[2]], [HOME.couch.w, HOME.seat, 0.92], "couchSeat"),
       B([cp[0], HOME.seat + 0.2, cp[2] - 0.34], [HOME.couch.w, 0.5, 0.24], "couchBack"),
+      ...[-1, 1].map((k) => B([cp[0] + k * (HOME.couch.w / 2 - 0.1), HOME.seat + 0.09, cp[2]], [0.2, 0.18, 0.92], k < 0 ? "armrestL" : "armrestR")),
       B([tb.p[0], tb.s[1] - 0.025, tb.p[2]], [tb.s[0], 0.05, tb.s[2]], "tableTop"),
       B([HOME.lamp[0], 0.8, HOME.lamp[2]], [0.4, 1.6, 0.4], "lamp"),
       B([5.7, 0.6, -1.4], [0.6, 1.2, 1.6], "tv"),
@@ -394,6 +395,7 @@ export const boxesOf = (place: "home" | "bed"): Box[] => {
     B([p[0], top / 2, p[2]], [w, top, l], "bed"),
     B([p[0], 0.55, p[2] - l / 2 - 0.05], [w + 0.12, 1.1, 0.1], "headboard"),
     B([BED.stand[0], 0.275, BED.stand[2]], [0.5, 0.55, 0.42], "nightstand"),
+    B([BED.pillow[0], top + 0.12, BED.pillow[2]], [1.4, 0.24, 0.42], "pillow"),
     B([BED.o[0], 1.45, -4.05], [7, 2.9, 0.1], "backWall"),
     B([BED.o[0] - 3.55, 1.45, 0.5], [0.1, 2.9, 9], "leftWall"),
     B([BED.o[0], 3.4, 0.5], [7, 1, 10], "ceiling"),
