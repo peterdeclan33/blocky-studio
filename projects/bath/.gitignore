@@ -21,3 +21,6 @@ out/stills_*.jpg
 out/npm.log
 out/board*/
 build/
+out/bath_mix.wav
+out/render.log
+out/renders/bath_v1.mp4
