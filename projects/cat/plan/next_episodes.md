@@ -13,3 +13,9 @@ Every idea stages in the two sets we already built (HOME, BEDROOM), so only smal
 
 **Picked: #1 and #2.** Both are about Mother's attention (the series' rule), both end on the cat's deadpan callback,
 and both reuse the HOME and BEDROOM sets with one or two simple box props, so production cost stays low.
+
+## Added on request
+| title | the hook | the twist | new props |
+|---|---|---|---|
+| **Dinner Is at Six 🍽️** | the cat ignores Mother all day, then loves her desperately at 5:55 | three bites, then "We did. It was dinner." | food bowl, can, laptop, wall clock |
+| **The Cucumber 🥒** | the fearless cat meets a cucumber behind its bowl and jumps higher than the fridge | the dog eats half of it; at 3 a.m. the cat leaves the rest on Mother's pillow | cucumber (whole and half), sink, phone |
