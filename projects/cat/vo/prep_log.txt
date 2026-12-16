@@ -1,41 +1,38 @@
-voice: 45.99s -> 44.76s (27 pauses cut, 1.23s removed)
-pace: 186 words, 242.7 -> 249.3 wpm (target 260): OK
-WARNING: 2 script words not heard by Whisper (times guessed): I I
-audio 44.76 s, whisper 183 words, script 186 words, 16.2 s
-first word 0.00 s, last word ends 44.56 s
+voice: 45.21s -> 44.20s (25 pauses cut, 1.01s removed)
+pace: 189 words, 250.8 -> 256.5 wpm (target 260): OK
+WARNING: 3 script words not heard by Whisper (times guessed): I I I
+audio 44.20 s, whisper 186 words, script 189 words, 16.7 s
+first word 0.00 s, last word ends 44.02 s
 differences script | whisper:
   'I' | ''
-  'at three a.m.' | 'a 3A M'
+  'at three a.m.' | 'a 3a -m'
   "She's" | 'is'
   'I' | ''
-  'I jumped' | 'Jump'
-  'Walked' | 'walk'
-  'She picked' | 'You pick'
+  'I' | ''
+  'She picked' | 'you pick'
   'max.' | 'Macs,'
-  'Three a.m.' | '3A M,'
-  'Mother.' | 'Although'
-  L 1   0.00-  2.10  Today, Mother tried to give me attention. Not today.
-  L 2   2.32-  3.08  Who's a pretty kitty?
-  L 3   3.44-  4.96  Me. Obviously. I walked away anyway.
-  L 4   5.34-  7.02  Now I'm watching her from the top of the fridge.
-  L 5   7.40-  8.36  She doesn't know I'm here.
-  L 6   8.60-  9.84  She definitely knows I'm here.
-  L 7  10.10- 12.34  She shook the treat bag. I did not move. I am not a dog.
-  L 8  12.62- 14.80  She shook it again. One ear moved. That's all she gets.
-  L 9  14.80- 17.78  I might let her pet me later. Maybe at three a.m. On her face.
-  L10  18.12- 18.96  But for now? Nothing.
-  L11  19.36- 21.10  Then she sat on the couch, and picked up the dog.
-  L12  21.38- 21.76  The dog.
-  L13  21.76- 24.40  She's scratching his ears. He's making that stupid happy noise.
-  L14  24.70- 25.36  Who's a good boy?
-  L15  25.36- 27.60  I could be a good boy. I've never tried, but I could.
-  L16  27.60- 30.62  I jumped down. Walked past her. Slowly. Tail up. She didn't look.
-  L17  30.84- 32.16  So I knocked her phone off the table.
-  L18  32.48- 33.06  Now she's looking.
-  L19  33.46- 36.04  She picked me up. Two pets. Three, max. Then I left. Obviously.
-  L20  36.48- 37.90  That night, she went to bed without me.
-  L21  38.14- 39.68  Three a.m. I sat on her face.
-  L22  39.94- 40.96  Mother. Attention. Now.
-  L23  41.24- 42.24  She rolled over and said,
-  L24  42.50- 43.14  Not today.
-  L25  43.50- 44.56  I've never respected her more.
+  'Three a.m.' | '3a -m'
+  'Mother.' | 'Other'
+  L 1   0.00-  2.08  Today, Mother tried to give me attention. Not today.
+  L 2   2.36-  4.64  She called me a pretty kitty. Correct. I walked away anyway.
+  L 3   5.00-  6.68  Now I'm watching her from the top of the fridge.
+  L 4   7.04-  8.02  She doesn't know I'm here.
+  L 5   8.26-  9.50  She definitely knows I'm here.
+  L 6   9.74- 12.02  She shook the treat bag. I did not move. I am not a dog.
+  L 7  12.30- 14.48  She shook it again. One ear moved. That's all she gets.
+  L 8  14.48- 17.46  I might let her pet me later. Maybe at three a.m. On her face.
+  L 9  17.74- 18.60  But for now? Nothing.
+  L10  19.00- 20.74  Then she sat on the couch, and picked up the dog.
+  L11  21.00- 21.40  The dog.
+  L12  21.40- 24.04  She's scratching his ears. He's making that stupid happy noise.
+  L13  24.34- 25.28  She called him a good boy.
+  L14  25.28- 27.50  I could be a good boy. I've never tried, but I could.
+  L15  27.50- 30.52  I jumped down. Walked past her. Slowly. Tail up. She didn't look.
+  L16  30.76- 32.08  So I knocked her phone off the table.
+  L17  32.38- 32.96  Now she's looking.
+  L18  33.36- 35.96  She picked me up. Two pets. Three, max. Then I left. Obviously.
+  L19  36.38- 37.80  That night, she went to bed without me.
+  L20  38.04- 39.58  Three a.m. I sat on her face.
+  L21  39.84- 40.86  Mother. Attention. Now.
+  L22  41.18- 42.68  She rolled over and said, not today.
+  L23  43.00- 44.02  I've never respected her more.
