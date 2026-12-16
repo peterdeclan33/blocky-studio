@@ -1,0 +1,31 @@
+voice: 47.76s -> 47.76s (0 pauses cut, 0.00s removed)
+pace: 189 words, 237.4 -> 237.4 wpm (target 260): WARN
+  too slow: record a faster take (do not time-stretch)
+audio 47.76 s, whisper 189 words, script 189 words, 16.0 s
+first word 0.00 s, last word ends 47.60 s
+differences script | whisper:
+  'three' | '3'
+  'Three' | '3'
+  L 1   0.00-  2.54  Today, Mother tried to give me attention. Not today.
+  L 2   2.80-  5.40  She called me a pretty kitty. Correct. I walked away anyway.
+  L 3   5.76-  7.26  Now I'm watching her from the top of the fridge.
+  L 4   7.54-  8.38  She doesn't know I'm here.
+  L 5   8.62-  9.88  She definitely knows I'm here.
+  L 6  10.12- 12.86  She shook the treat bag. I did not move. I am not a dog.
+  L 7  13.14- 15.64  She shook it again. One ear moved. That's all she gets.
+  L 8  15.90- 18.56  I might let her pet me later. Maybe at three a.m. On her face.
+  L 9  18.82- 19.84  But for now? Nothing.
+  L10  20.10- 22.04  Then she sat on the couch, and picked up the dog.
+  L11  22.28- 22.82  The dog.
+  L12  23.12- 25.68  She's scratching his ears. He's making that stupid happy noise.
+  L13  25.98- 26.98  She called him a good boy.
+  L14  27.22- 29.34  I could be a good boy. I've never tried, but I could.
+  L15  29.34- 32.98  I jumped down. Walked past her. Slowly. Tail up. She didn't look.
+  L16  33.14- 34.40  So I knocked her phone off the table.
+  L17  34.64- 35.28  Now she's looking.
+  L18  35.56- 38.84  She picked me up. Two pets. Three, max. Then I left. Obviously.
+  L19  39.20- 40.74  That night, she went to bed without me.
+  L20  40.92- 42.28  Three a.m. I sat on her face.
+  L21  42.62- 44.20  Mother. Attention. Now.
+  L22  44.44- 46.14  She rolled over and said, not today.
+  L23  46.42- 47.60  I've never respected her more.

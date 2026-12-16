@@ -1,0 +1,24 @@
+v1  comp=BlockyTestSub  frames=90  render=320 s  total=331 s  audio=none
+== flicker.py v1.mp4
+v1.mp4: 90 frames, 2 spikes; stride pattern: None
+spike frames: 30 34
+strongest odd-one-out frames (frame, time s, score): (30, 1.00, 3.7), (34, 1.13, 3.6), (23, 0.77, 2.3), (10, 0.33, 1.8), (43, 1.43, 1.4), (87, 2.90, 1.3), (36, 1.20, 1.3), (24, 0.80, 1.2), (75, 2.50, 1.1), (17, 0.57, 1.0)
+== analyze_pacing.py v1.mp4
+{
+ "frames": 90,
+ "duration_s": 3.0,
+ "beats": 5,
+ "beats_per_min": 100.0,
+ "beats_per_10s": [
+  5
+ ],
+ "frac_still": 0.1,
+ "frac_fast": 0.2,
+ "hard_cuts": 1,
+ "cut_times_s": [
+  1.4
+ ],
+ "L_mean": 54.3,
+ "L_p5": 52.8,
+ "L_p95": 57.3
+}
