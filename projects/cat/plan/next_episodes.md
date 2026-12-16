@@ -19,3 +19,9 @@ and both reuse the HOME and BEDROOM sets with one or two simple box props, so pr
 |---|---|---|---|
 | **Dinner Is at Six 🍽️** | the cat ignores Mother all day, then loves her desperately at 5:55 | three bites, then "We did. It was dinner." | food bowl, can, laptop, wall clock |
 | **The Cucumber 🥒** | the fearless cat meets a cucumber behind its bowl and jumps higher than the fridge | the dog eats half of it; at 3 a.m. the cat leaves the rest on Mother's pillow | cucumber (whole and half), sink, phone |
+
+## Hooks (first two seconds)
+- **Dinner Is at Six:** cold open on 5:55 p.m. The cat screams up at Mother, nose to nose, mouth wide: "MOTHER! MOTHER! FEED ME!"
+  Hard cut on "Oh. Sorry." to the cat sitting calm and bored; "That's later." snaps to the 9 a.m. scene.
+- **The Cucumber:** freeze on the cat mid-air above the fridge, eyes huge, every leg straight out, the cucumber tiny on
+  the floor below, on "This is me, not being afraid of anything." Hard cut on "Let me explain."
