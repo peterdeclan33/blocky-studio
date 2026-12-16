@@ -98,6 +98,18 @@ The 10 s template, its references and scripts (62 files).
   dog, bird, nest, ladder, basket, watering can, hole, rain; a comedic marimba score (score_tree.py), cue list builder.
 - Voice prep at --max-gap 0.3 for deadpan comedy (keeps the beat before punchlines).
 
+## 2.5 (The Bath)
+- examples/bath: a bathroom set (hollow tub, water, foam, tap stream, splash, vanity seat over the tub, towel rail,
+  duck), a wet / soapy / screaming cat, a sad / soapy / wet / fluffy / sleeping dog, a daylight bedroom, `bath` and
+  `bedday` moods, a 46-shot Film with lens recipes for a small room (placed wides, Fit close-ups, MCAM + lookAt for a
+  character facing the back wall), look-dev and storyboard sheet tools.
+- Script lesson: the user asked for a stronger draft; the approved one has a joke on almost every line, a cruel
+  choice before the fall, an off-screen fall ("That's all I'll say about that."), and a hook-flipping callback ending.
+- Voice: this user prefers the 1.3x bored treatment (215 wpm) to 1.45x (236 wpm); offer both. Use
+  HF_HUB_DISABLE_XET=1 where the Xet CDN is blocked. Report TTS ad-libs (an extra "Ow!") and ask.
+- Render: storyboard stills at --concurrency=1 (2 tore frames on CPU angle); 66 s full-size sharp final in 28 min.
+- Pitfalls: anchors are case-insensitive (count the nth); Fit in small rooms; opacity needs transparent.
+
 ## 2.4 (Not Today, Mother)
 - examples/cat: a blocky grey tabby (`kitty.tsx`, 10 decal faces, sit/loaf/walk/jump/swat, tail), a dog, a house
   (kitchen, fridge top, couch, table, phone) and a bedroom at night (bed, duvet, 3:00 clock); a seated and a lying adult.
