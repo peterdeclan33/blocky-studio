@@ -97,3 +97,14 @@ The 10 s template, its references and scripts (62 files).
 - examples/treetown: the town with giant family trees, pods with baby faces, photo frames on ribbons, a name-tag twig,
   dog, bird, nest, ladder, basket, watering can, hole, rain; a comedic marimba score (score_tree.py), cue list builder.
 - Voice prep at --max-gap 0.3 for deadpan comedy (keeps the beat before punchlines).
+
+## 2.4 (Not Today, Mother)
+- examples/cat: a blocky grey tabby (`kitty.tsx`, 10 decal faces, sit/loaf/walk/jump/swat, tail), a dog, a house
+  (kitchen, fridge top, couch, table, phone) and a bedroom at night (bed, duvet, 3:00 clock); a seated and a lying adult.
+- examples/cat/cat_check.ts: every-frame clash checker for people + animals + set boxes (overlap, sink/hover, paws on
+  surfaces, lens inside geometry, subject facing/blocked/cut off). Run until 0 shots flagged before any render.
+- examples/cat/bored_voice.sh: speed an uploaded TTS voice to ~240 wpm and make it deadpan (rubberband tempo + lower
+  pitch, formants kept, EQ, compression).
+- tools/render_fast.sh: full-size sharp final + mix; 48 s in 23 min on 4 CPUs (motion blur would be ~4-5 h).
+- Cat-monologue format: the animal narrates, the human never speaks (the cat reports her lines); ending flips the
+  hook back on the narrator ("Not today" -> "I've never respected her more").
