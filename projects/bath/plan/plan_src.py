@@ -70,7 +70,7 @@ SHOTS = [
 ACTIONS = [
     (2, "rug", 1, "thud", -10), (3, "carried", 1, "swish", -8), (4, "seat", 1, "step", -10), (5, "Water", 1, "swish", -6),
     (6, "Soap", 1, "sparkle", -8), (7, "licked", 1, "click", -8), (10, "shook", 1, "whoosh", -4), (10, "Not", 1, "sparkle", -8),
-    (13, "slippery", 1, "whoosh", -6), (14, "about", 1, "hit", -2), (15, "screaming", 1, "boing", -8), (16, "wagging", 1, "sparkle", -8),
+    (13, "slippery", 1, "whoosh", -6), (14, "about", 1, "hit", -2), (9, "tongue", 1, "squeak", -12), (15, "bath", 1, "bloop", -8), (15, "screaming", 1, "boing", -8), (16, "wagging", 1, "sparkle", -8),
     (17, "sat", 1, "thud", -8), (18, "towel", 1, "swish", -8), (20, "Fluffy", 1, "sparkle", -8), (23, "word", 1, "ding", -8),
 ]
 REACTS = []

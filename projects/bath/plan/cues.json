@@ -170,6 +170,13 @@
    "gain": -9
   },
   {
+   "t": 28.7,
+   "kind": "squeak",
+   "var": 55,
+   "gain": -12,
+   "word": "tongue"
+  },
+  {
    "t": 29.66,
    "kind": "cut",
    "var": 22,
@@ -252,6 +259,13 @@
    "gain": -9
   },
   {
+   "t": 41.4,
+   "kind": "bloop",
+   "var": 56,
+   "gain": -8,
+   "word": "bath"
+  },
+  {
    "t": 41.84,
    "kind": "cut",
    "var": 31,
@@ -260,7 +274,7 @@
   {
    "t": 42.76,
    "kind": "boing",
-   "var": 55,
+   "var": 57,
    "gain": -8,
    "word": "screaming"
   },
@@ -279,7 +293,7 @@
   {
    "t": 46.34,
    "kind": "sparkle",
-   "var": 56,
+   "var": 58,
    "gain": -8,
    "word": "wagging"
   },
@@ -304,7 +318,7 @@
   {
    "t": 51.46,
    "kind": "thud",
-   "var": 57,
+   "var": 59,
    "gain": -8,
    "word": "sat"
   },
@@ -317,7 +331,7 @@
   {
    "t": 53.12,
    "kind": "swish",
-   "var": 58,
+   "var": 60,
    "gain": -8,
    "word": "towel"
   },
@@ -342,7 +356,7 @@
   {
    "t": 57.66,
    "kind": "sparkle",
-   "var": 59,
+   "var": 61,
    "gain": -8,
    "word": "Fluffy"
   },
@@ -379,7 +393,7 @@
   {
    "t": 65.04,
    "kind": "ding",
-   "var": 60,
+   "var": 62,
    "gain": -8,
    "word": "word"
   }
