@@ -6,7 +6,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 src, dst = Path(sys.argv[1]), sys.argv[2]
 per = int(sys.argv[3]) if len(sys.argv) > 3 else 7
-plan = Path(__file__).resolve().parent.parent / "src" / "plan.gen.ts"
+import os
+plan = Path(os.environ["PLAN"]) if os.environ.get("PLAN") else Path(__file__).resolve().parent.parent / "src" / "plan.gen.ts"
 shots = json.loads(re.search(r"export const SHOTS = (\[.*?\]) as const;", plan.read_text(), re.S).group(1))
 words = json.loads(re.search(r"export const WORDS = (\[.*?\]);", plan.read_text(), re.S).group(1))
 imgs = sorted(src.glob("*.jpeg")) + sorted(src.glob("*.jpg"))

@@ -9,6 +9,8 @@ import type { Opts } from "../library/mood";
 const O: Record<string, Opts> = {
   home: { hemi: ["#fff0dc", "#8a6a4a", 1.0], key: ["#ffe2b8", 3.3, 42], fill: ["#b8c8ff", 0.5], rim: ["#fff0d0", 3.4], exposure: 0.52, sat: 1.12, hi: "#fff0d8", vignette: [0.24, "#2a1a10"], bloom: [0.82, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.24 },
   shade: { hemi: ["#c8b8d8", "#4a3a3a", 0.75], key: ["#ffd8a8", 2.6, 30], fill: ["#8a9ae0", 0.55], rim: ["#a8d8ff", 4.6], exposure: 0.46, sat: 1.05, vignette: [0.42, "#100810"], bloom: [0.7, 0.55, 44], sky: { ...blockyDay.sky }, camFill: 0.2 },
+  dusk: { hemi: ["#ffd0a0", "#6a4a3a", 0.95], key: ["#ffb070", 3.5, 22], fill: ["#a8b0ff", 0.5], rim: ["#ffc890", 3.9], exposure: 0.5, sat: 1.18, hi: "#ffe0b0", vignette: [0.32, "#2a1008"], bloom: [0.8, 0.5, 42], sky: { ...blockyDay.sky }, camFill: 0.24 },
+  evening: { hemi: ["#8a90d0", "#2a2030", 0.85], key: ["#ffc88a", 2.9, 34], fill: ["#7a8ae0", 0.6], rim: ["#b8c8ff", 4.3], exposure: 0.48, sat: 1.05, vignette: [0.4, "#06081a"], bloom: [0.66, 0.6, 44], sky: { ...blockyDay.sky }, camFill: 0.28 },
   night: { hemi: ["#5a6ac8", "#1a1a30", 0.75], key: ["#9ab0ff", 2.6, 38], fill: ["#ffb060", 0.7], rim: ["#b8d0ff", 4.6], exposure: 0.5, sat: 1.0, vignette: [0.42, "#04061a"], bloom: [0.62, 0.65, 46], sky: { ...blockyDay.sky }, camFill: 0.3 },
 };
 const cache = new Map<string, MoodPreset>();

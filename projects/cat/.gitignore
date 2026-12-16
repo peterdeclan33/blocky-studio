@@ -16,3 +16,8 @@ out/*.txt
 out/cues.json
 out/critics/
 out/drafts/
+vo/*/raw.wav
+vo/*/voice.wav
+vo/*/voice_tight.wav
+out/board/d25*/
+out/board/cfix*

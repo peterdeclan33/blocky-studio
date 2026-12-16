@@ -8,11 +8,13 @@ import { Blob } from "../blocky/Contact";
 import { Ball, Bx } from "./sets";
 // (cat edition: happy = 0..1, the tail wags faster and the tongue hangs out more)
 
-export const Dog: React.FC<{ p: V3; yaw?: number; t: number; float?: number }> = ({ p, yaw = 0, t, float = 0 }) => {
+/** dip: nose down to the floor (rad), pivoting on the front paws (licking, eating) */
+export const Dog: React.FC<{ p: V3; yaw?: number; t: number; float?: number; dip?: number }> = ({ p, yaw = 0, t, float = 0, dip = 0 }) => {
   const c = "#e8c08a", d = "#a8703a";
   const pad = Math.sin(t * 9) * 0.35 * float;
   return (
     <group position={p} rotation={[0, yaw, 0]}>
+      <group position={[0, 0, 0.16]} rotation={[dip, 0, 0]}><group position={[0, 0, -0.16]}>
       <Bx s={[0.26, 0.22, 0.48]} p={[0, 0.32, 0]} c={c} round={0.08} />
       <Bx s={[0.24, 0.22, 0.24]} p={[0, 0.5, 0.3]} c={c} round={0.08} />
       <Bx s={[0.12, 0.1, 0.1]} p={[0, 0.46, 0.45]} c="#f4dcb8" round={0.04} />
@@ -35,6 +37,7 @@ export const Dog: React.FC<{ p: V3; yaw?: number; t: number; float?: number }> =
       <group position={[0, 0.42, -0.24]} rotation={[-0.7, Math.sin(t * 18) * 0.5, 0]}>
         <Bx s={[0.04, 0.18, 0.04]} p={[0, 0.09, 0]} c={d} round={0.015} />
       </group>
+      </group></group>
       {float < 0.5 ? <Blob p={[0, 0, 0]} sx={0.5} sz={0.7} op={0.5} /> : null}
     </group>
   );

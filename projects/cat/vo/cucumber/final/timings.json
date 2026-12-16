@@ -1,0 +1,1213 @@
+{
+ "source": {
+  "audio": "vo/cucumber/voice_tight.wav",
+  "script": "vo/cucumber/recorded_script.txt",
+  "model": "small",
+  "duration": 55.058
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "I am not afraid of anything.",
+   "words": [
+    {
+     "w": "I",
+     "t": 0.0,
+     "end": 0.42
+    },
+    {
+     "w": "am",
+     "t": 0.42,
+     "end": 0.54
+    },
+    {
+     "w": "not",
+     "t": 0.54,
+     "end": 0.74
+    },
+    {
+     "w": "afraid",
+     "t": 0.74,
+     "end": 0.98
+    },
+    {
+     "w": "of",
+     "t": 0.98,
+     "end": 1.18
+    },
+    {
+     "w": "anything.",
+     "t": 1.18,
+     "end": 1.52
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "I've stared down the vacuum. I've beaten the dog in every fight. He doesn't know we were fighting.",
+   "words": [
+    {
+     "w": "I've",
+     "t": 1.76,
+     "end": 2.0
+    },
+    {
+     "w": "stared",
+     "t": 2.0,
+     "end": 2.12
+    },
+    {
+     "w": "down",
+     "t": 2.12,
+     "end": 2.34
+    },
+    {
+     "w": "the",
+     "t": 2.34,
+     "end": 2.44
+    },
+    {
+     "w": "vacuum.",
+     "t": 2.44,
+     "end": 2.68
+    },
+    {
+     "w": "I've",
+     "t": 2.92,
+     "end": 3.18
+    },
+    {
+     "w": "beaten",
+     "t": 3.18,
+     "end": 3.32
+    },
+    {
+     "w": "the",
+     "t": 3.32,
+     "end": 3.46
+    },
+    {
+     "w": "dog",
+     "t": 3.46,
+     "end": 3.66
+    },
+    {
+     "w": "in",
+     "t": 3.66,
+     "end": 3.84
+    },
+    {
+     "w": "every",
+     "t": 3.84,
+     "end": 4.1
+    },
+    {
+     "w": "fight.",
+     "t": 4.1,
+     "end": 4.36
+    },
+    {
+     "w": "He",
+     "t": 4.56,
+     "end": 4.7
+    },
+    {
+     "w": "doesn't",
+     "t": 4.7,
+     "end": 4.86
+    },
+    {
+     "w": "know",
+     "t": 4.86,
+     "end": 4.98
+    },
+    {
+     "w": "we",
+     "t": 4.98,
+     "end": 5.1
+    },
+    {
+     "w": "were",
+     "t": 5.1,
+     "end": 5.16
+    },
+    {
+     "w": "fighting.",
+     "t": 5.16,
+     "end": 5.38
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "This morning, I went to my bowl.",
+   "words": [
+    {
+     "w": "This",
+     "t": 5.38,
+     "end": 5.78
+    },
+    {
+     "w": "morning,",
+     "t": 5.78,
+     "end": 5.98
+    },
+    {
+     "w": "I",
+     "t": 5.98,
+     "end": 6.36
+    },
+    {
+     "w": "went",
+     "t": 6.36,
+     "end": 6.48
+    },
+    {
+     "w": "to",
+     "t": 6.48,
+     "end": 6.58
+    },
+    {
+     "w": "my",
+     "t": 6.58,
+     "end": 6.66
+    },
+    {
+     "w": "bowl.",
+     "t": 6.66,
+     "end": 6.9
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "And behind me, there was a thing.",
+   "words": [
+    {
+     "w": "And",
+     "t": 6.9,
+     "end": 7.24
+    },
+    {
+     "w": "behind",
+     "t": 7.24,
+     "end": 7.5
+    },
+    {
+     "w": "me,",
+     "t": 7.5,
+     "end": 7.72
+    },
+    {
+     "w": "there",
+     "t": 7.78,
+     "end": 8.04
+    },
+    {
+     "w": "was",
+     "t": 8.04,
+     "end": 8.14
+    },
+    {
+     "w": "a",
+     "t": 8.14,
+     "end": 8.26
+    },
+    {
+     "w": "thing.",
+     "t": 8.26,
+     "end": 8.48
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "Long. Green. Silent. It wasn't there before.",
+   "words": [
+    {
+     "w": "Long.",
+     "t": 8.48,
+     "end": 9.12
+    },
+    {
+     "w": "Green.",
+     "t": 9.12,
+     "end": 9.76
+    },
+    {
+     "w": "Silent.",
+     "t": 9.76,
+     "end": 10.56
+    },
+    {
+     "w": "It",
+     "t": 10.7,
+     "end": 10.96
+    },
+    {
+     "w": "wasn't",
+     "t": 10.96,
+     "end": 11.14
+    },
+    {
+     "w": "there",
+     "t": 11.14,
+     "end": 11.3
+    },
+    {
+     "w": "before.",
+     "t": 11.3,
+     "end": 11.52
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "I jumped higher than the fridge. I didn't know I could do that. Neither did the fridge.",
+   "words": [
+    {
+     "w": "I",
+     "t": 11.52,
+     "end": 11.98
+    },
+    {
+     "w": "jumped",
+     "t": 11.98,
+     "end": 12.12
+    },
+    {
+     "w": "higher",
+     "t": 12.12,
+     "end": 12.38
+    },
+    {
+     "w": "than",
+     "t": 12.38,
+     "end": 12.52
+    },
+    {
+     "w": "the",
+     "t": 12.52,
+     "end": 12.62
+    },
+    {
+     "w": "fridge.",
+     "t": 12.62,
+     "end": 12.82
+    },
+    {
+     "w": "I",
+     "t": 12.82,
+     "end": 13.24
+    },
+    {
+     "w": "didn't",
+     "t": 13.24,
+     "end": 13.36
+    },
+    {
+     "w": "know",
+     "t": 13.36,
+     "end": 13.46
+    },
+    {
+     "w": "I",
+     "t": 13.46,
+     "end": 13.52
+    },
+    {
+     "w": "could",
+     "t": 13.52,
+     "end": 13.62
+    },
+    {
+     "w": "do",
+     "t": 13.62,
+     "end": 13.78
+    },
+    {
+     "w": "that.",
+     "t": 13.78,
+     "end": 14.04
+    },
+    {
+     "w": "Neither",
+     "t": 14.04,
+     "end": 14.38
+    },
+    {
+     "w": "did",
+     "t": 14.38,
+     "end": 14.52
+    },
+    {
+     "w": "the",
+     "t": 14.52,
+     "end": 14.62
+    },
+    {
+     "w": "fridge.",
+     "t": 14.62,
+     "end": 14.84
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "I landed in the sink. I live in the sink now.",
+   "words": [
+    {
+     "w": "I",
+     "t": 14.98,
+     "end": 15.26
+    },
+    {
+     "w": "landed",
+     "t": 15.26,
+     "end": 15.5
+    },
+    {
+     "w": "in",
+     "t": 15.5,
+     "end": 15.64
+    },
+    {
+     "w": "the",
+     "t": 15.64,
+     "end": 15.72
+    },
+    {
+     "w": "sink.",
+     "t": 15.72,
+     "end": 15.94
+    },
+    {
+     "w": "I",
+     "t": 15.94,
+     "end": 16.34
+    },
+    {
+     "w": "live",
+     "t": 16.34,
+     "end": 16.56
+    },
+    {
+     "w": "in",
+     "t": 16.56,
+     "end": 16.68
+    },
+    {
+     "w": "the",
+     "t": 16.68,
+     "end": 16.76
+    },
+    {
+     "w": "sink",
+     "t": 16.76,
+     "end": 16.9
+    },
+    {
+     "w": "now.",
+     "t": 16.9,
+     "end": 17.16
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "From the sink, I watched it. It didn't move. That's how you know it's planning something.",
+   "words": [
+    {
+     "w": "From",
+     "t": 17.16,
+     "end": 17.5
+    },
+    {
+     "w": "the",
+     "t": 17.5,
+     "end": 17.62
+    },
+    {
+     "w": "sink,",
+     "t": 17.62,
+     "end": 17.82
+    },
+    {
+     "w": "I",
+     "t": 17.96,
+     "end": 18.18
+    },
+    {
+     "w": "watched",
+     "t": 18.18,
+     "end": 18.44
+    },
+    {
+     "w": "it.",
+     "t": 18.44,
+     "end": 18.62
+    },
+    {
+     "w": "It",
+     "t": 18.7,
+     "end": 18.92
+    },
+    {
+     "w": "didn't",
+     "t": 18.92,
+     "end": 19.08
+    },
+    {
+     "w": "move.",
+     "t": 19.08,
+     "end": 19.36
+    },
+    {
+     "w": "That's",
+     "t": 19.36,
+     "end": 19.8
+    },
+    {
+     "w": "how",
+     "t": 19.8,
+     "end": 19.88
+    },
+    {
+     "w": "you",
+     "t": 19.88,
+     "end": 19.98
+    },
+    {
+     "w": "know",
+     "t": 19.98,
+     "end": 20.2
+    },
+    {
+     "w": "it's",
+     "t": 20.2,
+     "end": 20.34
+    },
+    {
+     "w": "planning",
+     "t": 20.34,
+     "end": 20.54
+    },
+    {
+     "w": "something.",
+     "t": 20.54,
+     "end": 20.86
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "Mother was filming. Mother was laughing. Mother was in on it.",
+   "words": [
+    {
+     "w": "Mother",
+     "t": 20.86,
+     "end": 21.34
+    },
+    {
+     "w": "was",
+     "t": 21.34,
+     "end": 21.54
+    },
+    {
+     "w": "filming.",
+     "t": 21.54,
+     "end": 21.86
+    },
+    {
+     "w": "Mother",
+     "t": 21.86,
+     "end": 22.34
+    },
+    {
+     "w": "was",
+     "t": 22.34,
+     "end": 22.52
+    },
+    {
+     "w": "laughing.",
+     "t": 22.52,
+     "end": 22.86
+    },
+    {
+     "w": "Mother",
+     "t": 22.86,
+     "end": 23.34
+    },
+    {
+     "w": "was",
+     "t": 23.34,
+     "end": 23.52
+    },
+    {
+     "w": "in",
+     "t": 23.52,
+     "end": 23.68
+    },
+    {
+     "w": "on",
+     "t": 23.68,
+     "end": 23.84
+    },
+    {
+     "w": "it.",
+     "t": 23.84,
+     "end": 23.98
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "Then the dog walked up and licked it.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 23.98,
+     "end": 24.26
+    },
+    {
+     "w": "the",
+     "t": 24.26,
+     "end": 24.36
+    },
+    {
+     "w": "dog",
+     "t": 24.36,
+     "end": 24.58
+    },
+    {
+     "w": "walked",
+     "t": 24.58,
+     "end": 24.76
+    },
+    {
+     "w": "up",
+     "t": 24.76,
+     "end": 24.94
+    },
+    {
+     "w": "and",
+     "t": 24.94,
+     "end": 25.08
+    },
+    {
+     "w": "licked",
+     "t": 25.08,
+     "end": 25.34
+    },
+    {
+     "w": "it.",
+     "t": 25.34,
+     "end": 25.58
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "He licked it.",
+   "words": [
+    {
+     "w": "He",
+     "t": 25.58,
+     "end": 25.82
+    },
+    {
+     "w": "licked",
+     "t": 25.82,
+     "end": 26.12
+    },
+    {
+     "w": "it.",
+     "t": 26.12,
+     "end": 26.34
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "Then he ate half of it.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 26.34,
+     "end": 26.598
+    },
+    {
+     "w": "he",
+     "t": 26.598,
+     "end": 26.727
+    },
+    {
+     "w": "ate",
+     "t": 26.727,
+     "end": 26.92
+    },
+    {
+     "w": "half",
+     "t": 26.92,
+     "end": 27.08
+    },
+    {
+     "w": "of",
+     "t": 27.08,
+     "end": 27.16
+    },
+    {
+     "w": "it.",
+     "t": 27.16,
+     "end": 27.32
+    }
+   ]
+  },
+  {
+   "turn": 13,
+   "text": "He's either the bravest creature alive, or the dumbest. It's the dumbest.",
+   "words": [
+    {
+     "w": "He's",
+     "t": 27.32,
+     "end": 27.68
+    },
+    {
+     "w": "either",
+     "t": 27.68,
+     "end": 27.88
+    },
+    {
+     "w": "the",
+     "t": 27.88,
+     "end": 28.02
+    },
+    {
+     "w": "bravest",
+     "t": 28.02,
+     "end": 28.48
+    },
+    {
+     "w": "creature",
+     "t": 28.48,
+     "end": 28.72
+    },
+    {
+     "w": "alive,",
+     "t": 28.72,
+     "end": 29.12
+    },
+    {
+     "w": "or",
+     "t": 29.12,
+     "end": 29.6
+    },
+    {
+     "w": "the",
+     "t": 29.6,
+     "end": 29.74
+    },
+    {
+     "w": "dumbest.",
+     "t": 29.74,
+     "end": 30.2
+    },
+    {
+     "w": "It's",
+     "t": 30.54,
+     "end": 30.68
+    },
+    {
+     "w": "the",
+     "t": 30.68,
+     "end": 30.78
+    },
+    {
+     "w": "dumbest.",
+     "t": 30.78,
+     "end": 31.14
+    }
+   ]
+  },
+  {
+   "turn": 14,
+   "text": "So I climbed out of the sink. Slowly. I walked up to what was left.",
+   "words": [
+    {
+     "w": "So",
+     "t": 31.14,
+     "end": 31.52
+    },
+    {
+     "w": "I",
+     "t": 31.52,
+     "end": 31.64
+    },
+    {
+     "w": "climbed",
+     "t": 31.64,
+     "end": 31.84
+    },
+    {
+     "w": "out",
+     "t": 31.84,
+     "end": 32.0
+    },
+    {
+     "w": "of",
+     "t": 32.0,
+     "end": 32.08
+    },
+    {
+     "w": "the",
+     "t": 32.08,
+     "end": 32.16
+    },
+    {
+     "w": "sink.",
+     "t": 32.16,
+     "end": 32.38
+    },
+    {
+     "w": "Slowly.",
+     "t": 32.38,
+     "end": 33.2
+    },
+    {
+     "w": "I",
+     "t": 33.2,
+     "end": 33.88
+    },
+    {
+     "w": "walked",
+     "t": 33.88,
+     "end": 34.1
+    },
+    {
+     "w": "up",
+     "t": 34.1,
+     "end": 34.24
+    },
+    {
+     "w": "to",
+     "t": 34.24,
+     "end": 34.38
+    },
+    {
+     "w": "what",
+     "t": 34.38,
+     "end": 34.46
+    },
+    {
+     "w": "was",
+     "t": 34.46,
+     "end": 34.58
+    },
+    {
+     "w": "left.",
+     "t": 34.58,
+     "end": 34.84
+    }
+   ]
+  },
+  {
+   "turn": 15,
+   "text": "I sniffed it. It smelled like a sad salad.",
+   "words": [
+    {
+     "w": "I",
+     "t": 35.12,
+     "end": 35.54
+    },
+    {
+     "w": "sniffed",
+     "t": 35.54,
+     "end": 35.88
+    },
+    {
+     "w": "it.",
+     "t": 35.88,
+     "end": 35.98
+    },
+    {
+     "w": "It",
+     "t": 36.08,
+     "end": 36.28
+    },
+    {
+     "w": "smelled",
+     "t": 36.28,
+     "end": 36.5
+    },
+    {
+     "w": "like",
+     "t": 36.5,
+     "end": 36.68
+    },
+    {
+     "w": "a",
+     "t": 36.68,
+     "end": 36.74
+    },
+    {
+     "w": "sad",
+     "t": 36.74,
+     "end": 37.02
+    },
+    {
+     "w": "salad.",
+     "t": 37.02,
+     "end": 37.38
+    }
+   ]
+  },
+  {
+   "turn": 16,
+   "text": "I hit it once. It rolled. I won.",
+   "words": [
+    {
+     "w": "I",
+     "t": 37.58,
+     "end": 37.78
+    },
+    {
+     "w": "hit",
+     "t": 37.78,
+     "end": 37.92
+    },
+    {
+     "w": "it",
+     "t": 37.92,
+     "end": 38.0
+    },
+    {
+     "w": "once.",
+     "t": 38.0,
+     "end": 38.18
+    },
+    {
+     "w": "It",
+     "t": 38.18,
+     "end": 38.64
+    },
+    {
+     "w": "rolled.",
+     "t": 38.64,
+     "end": 38.92
+    },
+    {
+     "w": "I",
+     "t": 38.92,
+     "end": 39.32
+    },
+    {
+     "w": "won.",
+     "t": 39.32,
+     "end": 39.66
+    }
+   ]
+  },
+  {
+   "turn": 17,
+   "text": "Mother said, it's just a cucumber, baby.",
+   "words": [
+    {
+     "w": "Mother",
+     "t": 39.66,
+     "end": 40.1
+    },
+    {
+     "w": "said,",
+     "t": 40.1,
+     "end": 40.36
+    },
+    {
+     "w": "it's",
+     "t": 40.36,
+     "end": 40.78
+    },
+    {
+     "w": "just",
+     "t": 40.78,
+     "end": 40.94
+    },
+    {
+     "w": "a",
+     "t": 40.94,
+     "end": 41.08
+    },
+    {
+     "w": "cucumber,",
+     "t": 41.08,
+     "end": 41.26
+    },
+    {
+     "w": "baby.",
+     "t": 41.46,
+     "end": 41.66
+    }
+   ]
+  },
+  {
+   "turn": 18,
+   "text": "Just a cucumber. That's what it wants you to think.",
+   "words": [
+    {
+     "w": "Just",
+     "t": 41.82,
+     "end": 42.2
+    },
+    {
+     "w": "a",
+     "t": 42.2,
+     "end": 42.38
+    },
+    {
+     "w": "cucumber.",
+     "t": 42.38,
+     "end": 42.62
+    },
+    {
+     "w": "That's",
+     "t": 42.62,
+     "end": 43.28
+    },
+    {
+     "w": "what",
+     "t": 43.28,
+     "end": 43.38
+    },
+    {
+     "w": "it",
+     "t": 43.38,
+     "end": 43.46
+    },
+    {
+     "w": "wants",
+     "t": 43.46,
+     "end": 43.68
+    },
+    {
+     "w": "you",
+     "t": 43.68,
+     "end": 43.82
+    },
+    {
+     "w": "to",
+     "t": 43.82,
+     "end": 43.92
+    },
+    {
+     "w": "think.",
+     "t": 43.92,
+     "end": 44.14
+    }
+   ]
+  },
+  {
+   "turn": 19,
+   "text": "That night, Mother went to bed.",
+   "words": [
+    {
+     "w": "That",
+     "t": 44.14,
+     "end": 44.56
+    },
+    {
+     "w": "night,",
+     "t": 44.56,
+     "end": 44.74
+    },
+    {
+     "w": "Mother",
+     "t": 44.74,
+     "end": 45.22
+    },
+    {
+     "w": "went",
+     "t": 45.22,
+     "end": 45.38
+    },
+    {
+     "w": "to",
+     "t": 45.38,
+     "end": 45.5
+    },
+    {
+     "w": "bed.",
+     "t": 45.5,
+     "end": 45.66
+    }
+   ]
+  },
+  {
+   "turn": 20,
+   "text": "At three a.m., she rolled over, and something was on her pillow.",
+   "words": [
+    {
+     "w": "At",
+     "t": 45.66,
+     "end": 46.02
+    },
+    {
+     "w": "three",
+     "t": 46.02,
+     "end": 46.406
+    },
+    {
+     "w": "a.m.,",
+     "t": 46.406,
+     "end": 46.56
+    },
+    {
+     "w": "she",
+     "t": 46.56,
+     "end": 46.92
+    },
+    {
+     "w": "rolled",
+     "t": 46.92,
+     "end": 47.14
+    },
+    {
+     "w": "over,",
+     "t": 47.14,
+     "end": 47.4
+    },
+    {
+     "w": "and",
+     "t": 47.4,
+     "end": 47.78
+    },
+    {
+     "w": "something",
+     "t": 47.78,
+     "end": 48.1
+    },
+    {
+     "w": "was",
+     "t": 48.1,
+     "end": 48.3
+    },
+    {
+     "w": "on",
+     "t": 48.3,
+     "end": 48.4
+    },
+    {
+     "w": "her",
+     "t": 48.4,
+     "end": 48.5
+    },
+    {
+     "w": "pillow.",
+     "t": 48.5,
+     "end": 48.74
+    }
+   ]
+  },
+  {
+   "turn": 21,
+   "text": "Long. Green. Half eaten.",
+   "words": [
+    {
+     "w": "Long.",
+     "t": 48.74,
+     "end": 49.48
+    },
+    {
+     "w": "Green.",
+     "t": 49.48,
+     "end": 50.16
+    },
+    {
+     "w": "Half",
+     "t": 50.16,
+     "end": 50.86
+    },
+    {
+     "w": "eaten.",
+     "t": 50.86,
+     "end": 51.2
+    }
+   ]
+  },
+  {
+   "turn": 22,
+   "text": "She screamed so loud the dog barked.",
+   "words": [
+    {
+     "w": "She",
+     "t": 51.36,
+     "end": 51.66
+    },
+    {
+     "w": "screamed",
+     "t": 51.66,
+     "end": 51.9
+    },
+    {
+     "w": "so",
+     "t": 51.9,
+     "end": 52.2
+    },
+    {
+     "w": "loud",
+     "t": 52.2,
+     "end": 52.42
+    },
+    {
+     "w": "the",
+     "t": 52.42,
+     "end": 52.56
+    },
+    {
+     "w": "dog",
+     "t": 52.56,
+     "end": 52.8
+    },
+    {
+     "w": "barked.",
+     "t": 52.8,
+     "end": 53.36
+    }
+   ]
+  },
+  {
+   "turn": 23,
+   "text": "I've never been prouder of myself.",
+   "words": [
+    {
+     "w": "I've",
+     "t": 53.36,
+     "end": 53.56
+    },
+    {
+     "w": "never",
+     "t": 53.56,
+     "end": 53.84
+    },
+    {
+     "w": "been",
+     "t": 53.84,
+     "end": 54.02
+    },
+    {
+     "w": "prouder",
+     "t": 54.02,
+     "end": 54.38
+    },
+    {
+     "w": "of",
+     "t": 54.38,
+     "end": 54.48
+    },
+    {
+     "w": "myself.",
+     "t": 54.48,
+     "end": 54.8
+    }
+   ]
+  }
+ ]
+}

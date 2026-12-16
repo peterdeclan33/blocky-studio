@@ -8,7 +8,7 @@ import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
 import type { V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
 
-export type CatFace = "bored" | "smug" | "annoyed" | "wide" | "side" | "squint" | "content" | "stare" | "blink" | "meow";
+export type CatFace = "bored" | "smug" | "annoyed" | "wide" | "side" | "squint" | "content" | "stare" | "blink" | "meow" | "scream";
 export type CatPose = {
   x: number; z: number; yaw: number;
   /** the floor under the paws (m) */
@@ -32,6 +32,8 @@ export type CatPose = {
   paw?: number;
   /** where the eyes look (-1..1), on the face */
   lookX?: number; lookY?: number;
+  /** body roll onto its side (rad, + = falls to its left); pair with loaf 1 for lying on its side */
+  roll?: number;
 };
 
 export const FUR = "#8e939c", STRIPE = "#5c616b", WHITE = "#f4f1ea", PINK = "#ff9aa8", IRIS = "#c8dc3a";
@@ -82,6 +84,7 @@ const faceTex = (face: CatFace, lx: number, ly: number) =>
       let rx = 0.042, ry = 0.047;
       if (face === "wide") { rx *= 1.28; ry *= 1.32; }
       if (face === "stare") { rx *= 1.12; ry *= 1.12; }
+      if (face === "scream") { rx *= 1.15; ry *= 1.15; }
       if (face === "blink" || face === "content") {
         g.strokeStyle = ink;
         g.lineWidth = 0.011 * S;
@@ -100,7 +103,7 @@ const faceTex = (face: CatFace, lx: number, ly: number) =>
       const px = cx + (face === "side" ? 0.022 * side * 0 + 0.024 * (lx || 1) : 0.018 * lx), py = cy + 0.014 * ly;
       g.fillStyle = ink;
       g.beginPath();
-      if (face === "wide") g.ellipse(X(px), Y(py), 0.012 * S, 0.013 * S, 0, 0, Math.PI * 2);
+      if (face === "wide" || face === "scream") g.ellipse(X(px), Y(py), 0.012 * S, 0.013 * S, 0, 0, Math.PI * 2);
       else if (face === "stare") g.ellipse(X(px), Y(py), 0.034 * S, 0.038 * S, 0, 0, Math.PI * 2);
       else g.ellipse(X(px), Y(py), 0.009 * S, 0.036 * S, 0, 0, Math.PI * 2);
       g.fill();
@@ -111,7 +114,7 @@ const faceTex = (face: CatFace, lx: number, ly: number) =>
       // lids (fur coloured), cut with a straight edge; tilt + = the inner corner lower (annoyed)
       const lid: Record<string, [number, number, number]> = {
         bored: [0.52, 0, 0], smug: [0.46, -0.25, 0.22], annoyed: [0.38, 0.45, 0], side: [0.42, 0, 0],
-        squint: [side < 0 ? 0.68 : 0.3, side < 0 ? 0.2 : 0, side < 0 ? 0.2 : 0], stare: [0.04, 0, 0], meow: [0.2, 0, 0], wide: [0, 0, 0],
+        squint: [side < 0 ? 0.68 : 0.3, side < 0 ? 0.2 : 0, side < 0 ? 0.2 : 0], stare: [0.04, 0, 0], meow: [0.2, 0, 0], wide: [0, 0, 0], scream: [0.22, 0.7, 0],
       };
       const [top, tilt, bottom] = lid[face] ?? [0.4, 0, 0];
       g.save();
@@ -156,6 +159,13 @@ const muzzleTex = (face: CatFace) =>
     if (face === "wide") {
       g.fillStyle = "#5a1a24";
       g.ellipse(X(0), Y(-0.014), 0.011 * S, 0.012 * S, 0, 0, Math.PI * 2); g.fill();
+    } else if (face === "scream") {
+      // the whole lower muzzle is an open mouth: dark, a pink tongue, two fangs
+      g.fillStyle = "#4a0f1a";
+      g.ellipse(X(0), Y(-0.02), 0.04 * S, 0.024 * S, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#ff7a8a"; g.beginPath(); g.ellipse(X(0), Y(-0.034), 0.022 * S, 0.01 * S, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "#ffffff";
+      for (const sx of [-1, 1]) { g.beginPath(); g.moveTo(X(sx * 0.024), Y(0.002)); g.lineTo(X(sx * 0.016), Y(0.002)); g.lineTo(X(sx * 0.02), Y(-0.012)); g.closePath(); g.fill(); }
     } else if (face === "meow") {
       g.fillStyle = "#5a1a24";
       g.moveTo(X(-0.022), Y(-0.004)); g.quadraticCurveTo(X(0), Y(-0.04), X(0.022), Y(-0.004)); g.closePath(); g.fill();
@@ -253,9 +263,10 @@ export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: bool
   const hy = c.headYaw ?? 0, hpch = c.headPitch ?? 0, hr = c.headRoll ?? 0;
   const ft = faceTex(face, Math.round((c.lookX ?? 0) * 10) / 10, Math.round((c.lookY ?? 0) * 10) / 10);
   const mt = muzzleTex(face);
-  const earBack = (s: number) => (s < 0 ? c.earL ?? 0 : c.earR ?? 0) + (face === "annoyed" ? 0.5 : 0) + (face === "wide" ? -0.25 : 0);
+  const earBack = (s: number) => (s < 0 ? c.earL ?? 0 : c.earR ?? 0) + (face === "annoyed" || face === "scream" ? 0.5 : 0) + (face === "wide" ? -0.25 : 0);
   return (
     <group position={[c.x, gy, c.z]} rotation={[0, c.yaw, 0]}>
+      <group position={[0, (CAT.bw / 2) * Math.abs(Math.sin(c.roll ?? 0)), 0]} rotation={[0, 0, c.roll ?? 0]}>
       {/* body: striped back, white chest */}
       <group position={k.bc} rotation={[k.a, 0, 0]}>
         <B s={[CAT.bw, CAT.bh, CAT.bl]} p={[0, 0, 0]} map={fur} round={0.06} />
@@ -277,7 +288,7 @@ export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: bool
               </>
             ) : null}
             {/* haunches when sitting */}
-            {k.sit > 0.3 ? <B s={[0.07, 0.13, 0.2]} p={[s * (CAT.bw / 2 - 0.01), 0.07, -CAT.bl / 2 + 0.12]} map={fur} round={0.05} /> : null}
+            {k.sit > 0.3 ? <B s={[0.07, 0.13, 0.2]} p={[s * (CAT.bw / 2 - 0.01), 0.07 + (c.air ?? 0), -CAT.bl / 2 + 0.12]} map={fur} round={0.05} /> : null}
           </group>
         );
       })}
@@ -298,6 +309,7 @@ export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: bool
             <Pyr r={0.045} h={0.075} c={PINK} p={[0, 0.042, 0.022]} />
           </group>
         ))}
+      </group>
       </group>
       {shadow ? <Blob p={[0, 0.003, 0]} sx={0.55} sz={0.75} op={0.5 / (1 + (c.air ?? 0) * 3)} /> : null}
     </group>
