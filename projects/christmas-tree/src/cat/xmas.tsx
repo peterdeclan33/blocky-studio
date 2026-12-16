@@ -34,16 +34,98 @@ export const BAUBLES: [number, number, number, number][] = [
   [-0.48, 0.42, 0.5, 2], [0.5, 0.74, 0.5, 4], [-0.3, 0.72, 0.55, 5], [0.22, 1.06, 0.44, 2],
   [-0.32, 1.08, 0.38, 0], [0.12, 1.4, 0.32, 1], [-0.2, 1.38, 0.3, 4], [0.08, 1.7, 0.2, 0],
 ];
+/** distance from the trunk to the tier's face in direction a (tiers are squares, every other one turned 45°) */
+const surfR = (y: number, a: number) => {
+  let k = TIERS.length - 1;
+  for (let i = 0; i < TIERS.length; i++) if (y <= TIERS[i][0] + TIER_H / 2) { k = i; break; }
+  const h = TIERS[k][1] / 2, rot = k % 2 ? Math.PI / 4 : 0;
+  return h / Math.max(Math.abs(Math.cos(a - rot)), Math.abs(Math.sin(a - rot)));
+};
+const onSurf = (y: number, a: number, out = 0.02): V3 => { const r = surfR(y, a) + out; return [Math.sin(a) * r, y, Math.cos(a) * r]; };
 const LIGHTS: V3[] = (() => {
   const out: V3[] = [];
-  for (let i = 0; i < 46; i++) {
-    const y = 0.38 + (i / 46) * 1.55;
-    const a = i * 0.9;
-    const r = treeR(y) + 0.03;
-    out.push([Math.sin(a) * r * 0.95, y, Math.cos(a) * r * 0.95]);
+  const N = 96;
+  for (let i = 0; i < N; i++) {
+    const y = 0.36 + (i / N) * 1.6;
+    out.push(onSurf(y, i * 0.62, 0.02));
   }
   return out;
 })();
+// ------------------------------------------------------------------ everything else on the tree (dressed only)
+const hash = (n: number) => { const x = Math.sin(n * 91.7 + 17.3) * 43758.55; return x - Math.floor(x); };
+/** more baubles all round every tier: [pos, colour, radius] (the front of the bottom tier is left to the two paw ones) */
+const MORE_BAUBLES: [V3, string, number][] = (() => {
+  const out: [V3, string, number][] = [];
+  const cols = ["#e8302a", "#ffc61a", "#2a7de1", "#c04ae0", "#f4f4f8", "#3fae4a", "#ff7a1a", "#e8302a"];
+  const per = [11, 9, 8, 6, 4];
+  TIERS.forEach(([c], k) => {
+    for (let j = 0; j < per[k]; j++) {
+      const a = (j / per[k]) * Math.PI * 2 + k * 0.5 + 0.2;
+      const fa = Math.atan2(Math.sin(a), Math.cos(a));
+      if (k === 0 && Math.abs(fa) < 0.6) continue;
+      const y = c - 0.12 + 0.1 * hash(k * 13 + j);
+      out.push([onSurf(y, a, 0.06), cols[(k * 3 + j) % cols.length], 0.045 + 0.025 * hash(k * 7 + j * 3)]);
+    }
+  });
+  return out;
+})();
+const CANES: [V3, number][] = (() => {
+  const out: [V3, number][] = [];
+  [[0, 4], [1, 4], [2, 3], [3, 2]].forEach(([k, n]) => {
+    for (let j = 0; j < n; j++) {
+      const a = (j / n) * Math.PI * 2 + 0.9 + k;
+      out.push([onSurf(TIERS[k][0] + 0.02, a, 0.03), a]);
+    }
+  });
+  return out;
+})();
+const BOWS: [V3, number, string][] = (() => {
+  const out: [V3, number, string][] = [];
+  [[1, 3], [2, 3], [3, 2], [4, 2]].forEach(([k, n]) => {
+    for (let j = 0; j < n; j++) {
+      const a = (j / n) * Math.PI * 2 + 0.4 + k * 1.3;
+      out.push([onSurf(TIERS[k][0] + TIER_H / 2 - 0.04, a, 0.01), a, j % 2 ? "#ffc61a" : "#e8302a"]);
+    }
+  });
+  return out;
+})();
+const Cane: React.FC<{ p: V3; a: number }> = ({ p, a }) => (
+  <group position={p} rotation={[0, a, 0.12]}>
+    <Bx s={[0.022, 0.17, 0.022]} p={[0, -0.04, 0]} c="#f8f4f0" round={0.008} />
+    {[0, 1, 2, 3].map((i) => <Bx key={i} s={[0.026, 0.018, 0.026]} p={[0, -0.11 + i * 0.045, 0]} r={[0, 0, 0.4]} c="#e8302a" round={0.004} />)}
+    <Bx s={[0.07, 0.022, 0.022]} p={[0.025, 0.05, 0]} c="#f8f4f0" round={0.008} />
+    <Bx s={[0.022, 0.05, 0.022]} p={[0.055, 0.03, 0]} c="#e8302a" round={0.008} />
+  </group>
+);
+const Bow: React.FC<{ p: V3; a: number; c: string }> = ({ p, a, c }) => (
+  <group position={p} rotation={[0, a, 0]}>
+    <Bx s={[0.08, 0.06, 0.03]} p={[-0.045, 0, 0]} r={[0, 0, 0.35]} c={c} round={0.012} />
+    <Bx s={[0.08, 0.06, 0.03]} p={[0.045, 0, 0]} r={[0, 0, -0.35]} c={c} round={0.012} />
+    <Bx s={[0.035, 0.035, 0.04]} p={[0, 0, 0.005]} c={c} round={0.01} />
+    <Bx s={[0.025, 0.09, 0.015]} p={[-0.02, -0.06, 0]} r={[0, 0, -0.25]} c={c} round={0.006} />
+    <Bx s={[0.025, 0.09, 0.015]} p={[0.02, -0.06, 0]} r={[0, 0, 0.25]} c={c} round={0.006} />
+  </group>
+);
+/** presents under the tree (world space, they stay put when the tree falls): centre, size, wrap, ribbon, yaw */
+const GIFTS: [V3, V3, string, string, number][] = [
+  [[-0.05, 0, -2.78], [0.34, 0.26, 0.3], "#e8302a", "#ffd23a", 0.2],
+  [[0.02, 0, -3.28], [0.28, 0.34, 0.28], "#2a7de1", "#f4f4f8", -0.3],
+  [[0.3, 0, -2.4], [0.24, 0.18, 0.22], "#3fae4a", "#e8302a", 0.5],
+  [[-0.32, 0, -2.45], [0.2, 0.2, 0.2], "#c04ae0", "#ffd23a", -0.1],
+  [[1.18, 0, -2.05], [0.2, 0.16, 0.18], "#ffc61a", "#e8302a", -0.4],
+];
+export const Gifts: React.FC = () => (
+  <>
+    {GIFTS.map(([p, sz, c, rb, yaw], i) => (
+      <group key={i} position={p} rotation={[0, yaw, 0]}>
+        <Bx s={sz} p={[0, sz[1] / 2, 0]} c={c} round={0.02} />
+        <Bx s={[sz[0] + 0.006, sz[1] + 0.006, 0.04]} p={[0, sz[1] / 2, 0]} c={rb} round={0.004} />
+        <Bx s={[0.04, sz[1] + 0.006, sz[2] + 0.006]} p={[0, sz[1] / 2, 0]} c={rb} round={0.004} />
+        <Bow p={[0, sz[1] + 0.03, 0]} a={0} c={rb} />
+      </group>
+    ))}
+  </>
+);
 const LCOL = ["#ff4a3a", "#ffd23a", "#4ac8ff", "#5aff7a", "#ff7ae0"];
 
 const starGeo = () =>
@@ -106,13 +188,16 @@ export const ChristmasTree: React.FC<TreeProps> = ({ t, dressed = 1, baubles, st
       {dressed > 0 ? (
         <>
           {/* a gold garland: short bars around three tiers */}
-          {[0.6, 1.0, 1.36].map((y, k) =>
-            [0, 1, 2, 3, 4, 5, 6, 7].map((j) => {
-              const a = (j / 8) * Math.PI * 2 + k;
-              const r = treeR(y) * 1.02;
-              return <Bx key={`${k}|${j}`} s={[0.16, 0.025, 0.025]} p={[Math.sin(a) * r, y + 0.03 * Math.sin(j * 1.7), Math.cos(a) * r]} r={[0, a + Math.PI / 2, 0.15]} c="#ffe48a" e={0.25} round={0.01} />;
+          {TIERS.map(([y0], k) =>
+            Array.from({ length: 16 - 2 * k }, (_, j) => {
+              const n = 16 - 2 * k, a = (j / n) * Math.PI * 2 + k;
+              const y = y0 + 0.02 + 0.05 * Math.sin(j * 1.9 + k);
+              return <Bx key={`${k}|${j}`} s={[0.13, 0.026, 0.026]} p={onSurf(y, a, 0.015)} r={[0, a + Math.PI / 2, 0.18 * Math.sin(j * 2.3)]} c={k % 2 ? "#dfe6f0" : "#ffe48a"} e={0.25} round={0.01} />;
             }),
           )}
+          {MORE_BAUBLES.map(([q, c, r], i) => <Ball key={`b${i}`} r={r} p={q} c={c} rough={0.15} />)}
+          {CANES.map(([q, a], i) => <Cane key={`c${i}`} p={q} a={a} />)}
+          {BOWS.map(([q, a, c], i) => <Bow key={`w${i}`} p={q} a={a} c={c} />)}
           {LIGHTS.map((p, i) => <Bulb key={i} p={p} i={i} t={t} lit={lit} />)}
         </>
       ) : null}

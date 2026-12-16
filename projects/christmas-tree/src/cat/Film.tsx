@@ -26,7 +26,7 @@ import type { CatFace, CatPose } from "./kitty";
 import { Dog } from "./dog";
 import { Ball, Bx, Home, HOME, Phone } from "./sets";
 import {
-  BAUBLES, CARD, CLOCK_P, COUNTER_TOP, ChristmasTree, Clock, Flash, FloorBaubles, GLASS0, Glass, KCAT, LightWrap, STOOL, Star, Stool,
+  BAUBLES, CARD, CLOCK_P, COUNTER_TOP, ChristmasTree, Clock, Flash, FloorBaubles, GLASS0, Gifts, Glass, KCAT, LightWrap, STOOL, Star, Stool,
   TOP_Y, TREE, TURKEY, Turkey, XmasCard, treeR, treeW,
 } from "./xmas";
 import type { TreeProps } from "./xmas";
@@ -603,6 +603,7 @@ export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = fa
   const world = (
     <>
       {tr ? <ChristmasTree t={t} {...tr} /> : null}
+      {tr && (tr.dressed ?? 1) > 0 && (tr.baubles ?? 99) >= 10 ? <Gifts /> : null}
       {stg.glow ? <pointLight position={glowAt} intensity={5 * stg.glow} distance={5.5} decay={1.6} color="#ffb070" /> : null}
       {stg.stool ? <Stool /> : null}
       {stg.clock ? <Clock p={CLOCK_P} text="3:00" /> : null}
