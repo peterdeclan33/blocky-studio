@@ -8,3 +8,6 @@ out/board/b2*
 out/board/b3*
 out/board/b4*
 __pycache__/
+out/*.log
+out/drafts/_silent.mp4
+out/*_sub.mp4
