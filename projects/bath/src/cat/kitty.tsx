@@ -7,6 +7,7 @@ import * as THREE from "three";
 import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
 import type { V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
+import { Ball } from "./sets";
 
 export type CatFace = "bored" | "smug" | "annoyed" | "wide" | "side" | "squint" | "content" | "stare" | "blink" | "meow" | "scream";
 export type CatPose = {
@@ -34,7 +35,7 @@ export type CatPose = {
   lookX?: number; lookY?: number;
 };
 
-export const FUR = "#8e939c", STRIPE = "#5c616b", WET_FUR = "#5f646e", WET_STRIPE = "#3c4049", WHITE = "#f4f1ea", PINK = "#ff9aa8", IRIS = "#c8dc3a";
+export const FUR = "#8e939c", STRIPE = "#5c616b", WET_FUR = "#555a64", WET_STRIPE = "#33363e", WHITE = "#f4f1ea", PINK = "#ff9aa8", IRIS = "#c8dc3a";
 // sizes (m)
 export const CAT = { bw: 0.27, bh: 0.23, bl: 0.48, leg: 0.15, lw: 0.075, hw: 0.3, hh: 0.25, hd: 0.23 };
 
@@ -185,8 +186,8 @@ const muzzleTex = (face: CatFace) =>
   });
 
 // ------------------------------------------------------------------ pieces
-const B: React.FC<{ s: V3; p: V3; c?: string; r?: V3; map?: THREE.Texture; round?: number }> = ({ s, p, c = FUR, r, map, round }) => (
-  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.025, Math.min(...s) * 0.22))} material={plastic(map ? "#ffffff" : c, { rough: 0.75, map })} position={p} rotation={r} castShadow receiveShadow />
+const B: React.FC<{ s: V3; p: V3; c?: string; r?: V3; map?: THREE.Texture; round?: number; rough?: number }> = ({ s, p, c = FUR, r, map, round, rough = 0.75 }) => (
+  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.025, Math.min(...s) * 0.22))} material={plastic(map ? "#ffffff" : c, { rough, map })} position={p} rotation={r} castShadow receiveShadow />
 );
 const Pyr: React.FC<{ r: number; h: number; c: string; p: V3; rot?: V3 }> = ({ r, h, c, p, rot }) => (
   <mesh geometry={geoOf(`pyr${r}|${h}`, () => { const gg = new THREE.ConeGeometry(r, h, 4); gg.rotateY(Math.PI / 4); return gg; })} material={plastic(c, { rough: 0.7 })} position={p} rotation={rot} castShadow receiveShadow />
@@ -251,9 +252,10 @@ const geom = (c: CatPose) => {
   return { a, bc, headC, hp, sh, hip, tail, foot, pawR, lift, sit, loaf };
 };
 
-export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: boolean; wet?: boolean }> = ({ c, face, t, shadow = true, wet = false }) => {
+export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: boolean; wet?: boolean; soap?: number }> = ({ c, face, t, shadow = true, wet = false, soap = 0 }) => {
   const FC = wet ? WET_FUR : FUR, SC = wet ? WET_STRIPE : STRIPE, WC = wet ? "#cfcdc6" : WHITE;
-  const thin = wet ? 0.8 : 1;
+  const thin = wet ? 0.72 : 1;
+  const shine = wet ? 0.22 : 0.75; // soaked fur is glossy
   const k = geom(c);
   const fur = furTex(wet);
   const gy = c.gy ?? 0;
@@ -265,7 +267,7 @@ export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: bool
     <group position={[c.x, gy, c.z]} rotation={[0, c.yaw, 0]}>
       {/* body: striped back, white chest */}
       <group position={k.bc} rotation={[k.a, 0, 0]}>
-        <B s={[CAT.bw * thin, CAT.bh * (wet ? 0.86 : 1), CAT.bl]} p={[0, wet ? -0.015 : 0, 0]} map={fur} round={wet ? 0.03 : 0.06} />
+        <B s={[CAT.bw * thin, CAT.bh * (wet ? 0.86 : 1), CAT.bl]} p={[0, wet ? -0.015 : 0, 0]} map={fur} round={wet ? 0.03 : 0.06} rough={shine} />
         <B s={[CAT.bw * 0.72 * thin, CAT.bh * 0.7 * thin, 0.06]} p={[0, -0.02, CAT.bl / 2 - 0.015]} c={WC} round={0.03} />
       </group>
       {/* legs: from the shoulders / hips straight down to the floor, white socks */}
@@ -292,7 +294,7 @@ export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: bool
       {k.tail.slice(1).map((p, i) => <Seg key={i} a={k.tail[i]} b={p} w={(0.055 - i * 0.004) * (wet ? 0.5 : 1)} c={i % 2 || i === 5 ? SC : FC} />)}
       {/* head (kept level, cats do that) */}
       <group position={k.headC} rotation={[hpch, hy, hr]}>
-        <B s={[CAT.hw * (wet ? 0.9 : 1), CAT.hh * (wet ? 0.92 : 1), CAT.hd]} p={[0, 0, 0]} c={FC} round={wet ? 0.035 : 0.06} />
+        <B s={[CAT.hw * (wet ? 0.9 : 1), CAT.hh * (wet ? 0.92 : 1), CAT.hd]} p={[0, 0, 0]} c={FC} round={wet ? 0.035 : 0.06} rough={shine} />
         {/* face decal */}
         <mesh geometry={geoOf("catFacePlane", () => new THREE.PlaneGeometry(FWm, FHm))} material={plastic("#ffffff", { decal: true, rough: 0.45, map: ft })} position={[0, 0, CAT.hd / 2 + 0.0045]} />
         {/* muzzle */}
@@ -306,9 +308,34 @@ export const Cat: React.FC<{ c: CatPose; face: CatFace; t: number; shadow?: bool
           </group>
         ))}
       </group>
-      {wet ? Array.from({ length: 5 }, (_, i) => {
+      {/* soaked: spiky wet clumps along the back and on the head */}
+      {wet ? (
+        <group position={k.bc} rotation={[k.a, 0, 0]}>
+          {[-0.17, -0.08, 0.01, 0.1].map((zz, i) => [-1, 0, 1].map((xx) => <Pyr key={`${i}${xx}`} r={0.026} h={0.07 + 0.02 * ((i + xx + 3) % 2)} c={WET_STRIPE} p={[xx * 0.06, CAT.bh * 0.86 / 2 + 0.02, zz]} rot={[-0.5 + 0.15 * xx, 0, 0.35 * xx]} />))}
+        </group>
+      ) : null}
+      {wet ? (
+        <group position={k.headC} rotation={[hpch, hy, hr]}>
+          {[[-0.07, -0.4], [-0.02, 0.15], [0.04, -0.2], [0.09, 0.35]].map(([x, rz], i) => <Pyr key={i} r={0.024} h={0.075} c={WET_FUR} p={[x, CAT.hh * 0.92 / 2 + 0.025, 0.03]} rot={[0.3, 0, rz]} />)}
+          {/* a drip off the chin and a water sheen line under the eyes */}
+          <mesh geometry={geoOf("chinDrip", () => new THREE.SphereGeometry(0.014, 8, 6))} material={plastic("#9ad8ff", { rough: 0.1, emissive: "#9ad8ff", ei: 0.3 })} position={[0.02, -CAT.hh / 2 - 0.02 - 0.03 * ((t * 1.3) % 1), CAT.hd / 2 - 0.01]} scale={[1, 1.6, 1]} />
+        </group>
+      ) : null}
+      {/* bubble coat (0..1): a foam hat, foam on the back and the tail, one on the nose */}
+      {soap > 0 ? (
+        <>
+          <group position={k.headC} rotation={[hpch, hy, hr]}>
+            {[[0, 0.15, 0, 0.075], [-0.07, 0.13, 0.03, 0.055], [0.075, 0.135, -0.02, 0.06], [0.02, 0.19, -0.03, 0.05], [-0.1, 0.06, 0.06, 0.04], [0.04, -0.06, CAT.hd / 2 + 0.05, 0.028]].map(([x, y, z, r], i) => <Ball key={i} r={(r as number) * Math.min(1, soap * 1.2) * (1 + 0.05 * Math.sin(t * 4 + i))} p={[x, y, z]} c="#ffffff" rough={0.3} seg={12} />)}
+          </group>
+          <group position={k.bc} rotation={[k.a, 0, 0]}>
+            {[[-0.06, 0.13, -0.15, 0.07], [0.07, 0.13, -0.05, 0.075], [-0.03, 0.14, 0.06, 0.065], [0.1, 0.08, 0.14, 0.05], [-0.12, 0.06, 0.0, 0.05], [0.0, 0.15, -0.22, 0.055], [-0.07, 0.02, CAT.bl / 2 + 0.03, 0.05], [0.06, -0.01, CAT.bl / 2 + 0.035, 0.055], [0.0, 0.07, CAT.bl / 2 + 0.02, 0.045], [0.13, 0.0, 0.05, 0.045], [-0.13, 0.02, -0.12, 0.045]].map(([x, y, z, r], i) => <Ball key={i} r={(r as number) * soap * (1 + 0.05 * Math.sin(t * 3.5 + i))} p={[x, y, z]} c="#ffffff" rough={0.3} seg={12} />)}
+          </group>
+          {(() => { const tp = k.tail[k.tail.length - 1]; return <Ball r={0.05 * soap} p={tp} c="#ffffff" rough={0.3} seg={12} />; })()}
+        </>
+      ) : null}
+      {wet ? Array.from({ length: 8 }, (_, i) => {
         const ph = (t * 0.9 + i * 0.37) % 1;
-        const sx = [-0.1, 0.09, -0.04, 0.11, 0.0][i], sz = [0.12, -0.08, -0.18, 0.15, 0.02][i];
+        const sx = [-0.1, 0.09, -0.04, 0.11, 0.0, -0.07, 0.06, 0.02][i], sz = [0.12, -0.08, -0.18, 0.15, 0.02, -0.25, 0.22, -0.12][i];
         return <mesh key={`d${i}`} geometry={geoOf("drip", () => new THREE.SphereGeometry(0.012, 8, 6))} material={plastic("#9ad8ff", { rough: 0.1, emissive: "#9ad8ff", ei: 0.25 })} position={[sx, Math.max(0.01, k.lift * (1 - ph)), sz]} scale={[1, 1.5, 1]} />;
       }) : null}
       {shadow ? <Blob p={[0, 0.003, 0]} sx={0.55} sz={0.75} op={0.5 / (1 + (c.air ?? 0) * 3)} /> : null}

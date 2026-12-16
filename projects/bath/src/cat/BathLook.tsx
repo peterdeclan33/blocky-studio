@@ -63,12 +63,12 @@ export const BathLook: React.FC = () => {
     set = { foam: 0.4, splash: 0.55 };
     body = <><Dog p={dogP} yaw={0.6} t={t} wet shake={1} /><Cat c={sinkCat({ lookX: -0.5 })} face="content" t={t} /></>;
     cam = aim([39.9, 1.45, -0.2], [39.85, 0.62, -2.1], 44, 0.45);
-  } else if (f === 5 || f === 6) {
+  } else if (f === 5 || f === 6 || f === 11) {
     // two of us in the bath: the wet cat screaming, the dog delighted
     set = { foam: 0.6, splash: f === 5 ? 0.5 : 0 };
     const c: CatPose = { x: tub.p[0] + 0.45, z: tub.p[2] + 0.05, yaw: -0.3, gy: tubIn + 0.12, sit: 1, tailUp: 0.9, earL: 0.5, earR: 0.5 };
     const h = catPoints(c).head;
-    body = <><Cat c={c} face="scream" t={t} wet /><Dog p={[tub.p[0] - 0.3, tubIn, tub.p[2]]} yaw={0.9} t={t} wet wag={0.9} /></>;
+    body = <><Cat c={c} face="scream" t={t} wet soap={f === 11 ? 0 : 1} /><Dog p={[tub.p[0] - 0.3, tubIn, tub.p[2]]} yaw={0.9} t={t} wet wag={0.9} /></>;
     cam = f === 5 ? aim([40.3, 1.25, -0.6], [39.6, 0.55, -2.1], 40, 0.45) : aim([h[0] + 0.15, h[1] + 0.1, h[2] + 1.1], [h[0], h[1] - 0.05, h[2]], 32, 0.5);
   } else if (f === 7) {
     // Mother on the floor laughing
