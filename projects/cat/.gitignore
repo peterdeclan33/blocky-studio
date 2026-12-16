@@ -1,0 +1,10 @@
+node_modules/
+build/
+out/renders/
+out/board/*/
+out/board/fix*
+out/board/b1*
+out/board/b2*
+out/board/b3*
+out/board/b4*
+__pycache__/

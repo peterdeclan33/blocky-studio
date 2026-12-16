@@ -1,0 +1,41 @@
+voice: 45.99s -> 44.76s (27 pauses cut, 1.23s removed)
+pace: 186 words, 242.7 -> 249.3 wpm (target 260): OK
+WARNING: 2 script words not heard by Whisper (times guessed): I I
+audio 44.76 s, whisper 183 words, script 186 words, 16.2 s
+first word 0.00 s, last word ends 44.56 s
+differences script | whisper:
+  'I' | ''
+  'at three a.m.' | 'a 3A M'
+  "She's" | 'is'
+  'I' | ''
+  'I jumped' | 'Jump'
+  'Walked' | 'walk'
+  'She picked' | 'You pick'
+  'max.' | 'Macs,'
+  'Three a.m.' | '3A M,'
+  'Mother.' | 'Although'
+  L 1   0.00-  2.10  Today, Mother tried to give me attention. Not today.
+  L 2   2.32-  3.08  Who's a pretty kitty?
+  L 3   3.44-  4.96  Me. Obviously. I walked away anyway.
+  L 4   5.34-  7.02  Now I'm watching her from the top of the fridge.
+  L 5   7.40-  8.36  She doesn't know I'm here.
+  L 6   8.60-  9.84  She definitely knows I'm here.
+  L 7  10.10- 12.34  She shook the treat bag. I did not move. I am not a dog.
+  L 8  12.62- 14.80  She shook it again. One ear moved. That's all she gets.
+  L 9  14.80- 17.78  I might let her pet me later. Maybe at three a.m. On her face.
+  L10  18.12- 18.96  But for now? Nothing.
+  L11  19.36- 21.10  Then she sat on the couch, and picked up the dog.
+  L12  21.38- 21.76  The dog.
+  L13  21.76- 24.40  She's scratching his ears. He's making that stupid happy noise.
+  L14  24.70- 25.36  Who's a good boy?
+  L15  25.36- 27.60  I could be a good boy. I've never tried, but I could.
+  L16  27.60- 30.62  I jumped down. Walked past her. Slowly. Tail up. She didn't look.
+  L17  30.84- 32.16  So I knocked her phone off the table.
+  L18  32.48- 33.06  Now she's looking.
+  L19  33.46- 36.04  She picked me up. Two pets. Three, max. Then I left. Obviously.
+  L20  36.48- 37.90  That night, she went to bed without me.
+  L21  38.14- 39.68  Three a.m. I sat on her face.
+  L22  39.94- 40.96  Mother. Attention. Now.
+  L23  41.24- 42.24  She rolled over and said,
+  L24  42.50- 43.14  Not today.
+  L25  43.50- 44.56  I've never respected her more.
