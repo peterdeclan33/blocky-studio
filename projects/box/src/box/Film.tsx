@@ -167,6 +167,10 @@ const SPECS: Record<string, Shot> = {
     },
     lens: () => ({ pos: [1.0, 0.38, 1.35], look: [0.95, 1.0, -2.6], fov: 54, face: 0.5, push: 0.08 }),
   },
+  S04b: {
+    stage: () => ({ people: [], castle: { built: 1 }, box: {} }),
+    lens: (c) => { const up = ss(0, 1.1, c.tau); return { pos: [0.85, 0.25, -1.55], look: [0.45, lerp(0.55, 1.55, up), -2.9], fov: 46, face: 0.5, push: 0.05 }; },
+  },
   S05: {
     stage: (c) => ({ people: [], castle: { built: 1 }, box: {} }),
     lens: () => ({ fit: [24, 14, 30], pts: around([HAM[0], HAMMOCK_Y + 0.05, HAM[2]], 0.28), o: { pad: 0.84, face: 0.5, push: 0.1 } }),
@@ -253,6 +257,13 @@ const SPECS: Record<string, Shot> = {
       };
     },
     lens: (c, s) => ({ fit: [8, 6, 36], pts: [...headOf(who(s, "mother")), heldWorld(who(s, "mother").pose, "L", ADULT), ...catHead(s.cat!.c)], o: { pad: 0.84, face: 0.44, push: 0.1 } }),
+  },
+  S15b: {
+    stage: (c) => ({
+      people: [mother(c.t, { ...MBX, armL: 1.5, outL: 1.2 + 0.08 * Math.sin(c.tau * 8), armR: 0.5, outR: 0.3, headPitch: 0.15, headYaw: 0.35 * ss(0.2, 0.6, c.tau) }, "shock")],
+      cat: { c: { ...CB, yaw: 0.2 }, face: "bored" }, castle: { built: 1 }, box: {},
+    }),
+    lens: (c, s) => ({ fit: [-6, 4, 30], pts: headOf(who(s, "mother")), o: { pad: 0.88, face: 0.5, push: 0.1 } }),
   },
   S16: {
     stage: (c) => ({ people: [], cat: { c: { ...CB, yaw: 0.15, headYaw: 0.1 * Math.sin(c.tau * 2) }, face: "bored" }, castle: { built: 1 }, box: {} }),
@@ -370,6 +381,10 @@ const SPECS: Record<string, Shot> = {
   S30: {
     stage: (c) => ({ people: [], cat: { c: { ...CB, yaw: 0.5, headYaw: 0.3, earL: -0.25, earR: -0.25, lookX: 1 }, face: "wide" }, castle: { built: 1 }, box: {}, dog: dogLoves(c.tau) }),
     lens: (c, s) => ({ fit: [-10, 2, 30], pts: catHead(s.cat!.c, 0.17), o: { pad: 0.84, face: 0.5, push: 0.3 } }),
+  },
+  S30b: {
+    stage: (c) => ({ people: [], dog: { p: HAM, yaw: 0.35 * Math.sin(c.tau * 2) }, cat: { c: { ...CB, yaw: 0.9 }, face: "wide" }, castle: { built: 1 }, box: {} }),
+    lens: () => ({ fit: [-18, 12, 38], pts: castlePts(), o: { pad: 0.82, face: 0.5, push: 0.06 } }),
   },
   S31: {
     stage: (c) => ({ people: [], dog: dogLoves(c.tau), castle: { built: 1 }, box: {}, hearts: [{ p: [HAM[0] + 0.2, HAM[1] + 0.75, HAM[2] + 0.2], at: 0.2, s: 0.8 }] }),
