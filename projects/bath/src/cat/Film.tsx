@@ -1,7 +1,6 @@
-// "Not Today, Mother": a cat's honest thoughts. 37 shots, hard cuts on the words (plan.gen.ts, locked to the voice),
-// a push-in inside every shot. Each shot stages its actors (Mother, the cat, the dog) and props as pure functions of
-// the time inside the shot (tau) and frames them with a lens (placed, or Fit around what must be seen).
-// stageAt / camFor are also what tools/cat_check.ts tests on every frame (clashes, lens, faces, framing).
+// "The Bath": a cat watches the dog's bath from the sink, gloats, leans in, falls in. 46 shots, hard cuts on the
+// words (plan.gen.ts, locked to the voice), a push-in inside every shot. Each shot stages its actors (Mother, the
+// cat, the dog) as pure functions of the time inside the shot (tau) and frames them with a lens (placed, or Fit).
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { SUB, subFrame, useFonts } from "../engine/core/frame";
@@ -19,12 +18,13 @@ import { facePoint, heldWorld } from "../library/characters";
 import { Fit } from "../library/fit";
 import type { FitOpts } from "../library/fit";
 import { DURATION, SHOTS, WORDS } from "../plan.gen";
-import { ADULT, MOTHER, MOTHER_PJ } from "./cast";
+import { ADULT, MOTHER } from "./cast";
 import { moodOf } from "./moods";
 import { Cat, catPoints } from "./kitty";
 import type { CatFace, CatPose } from "./kitty";
 import { Dog } from "./dog";
-import { Ball, BED, Bedroom, Bx, Duvet, FRIDGE_TOP, Home, HOME, Phone, TreatBag } from "./sets";
+import type { DogLook } from "./dog";
+import { Ball, BATH, Bathroom, BED, Bedroom, Bx, Home, Towel } from "./sets";
 
 export const FILM_FRAMES = DURATION;
 const FPS = 30;
@@ -35,481 +35,485 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
 // ------------------------------------------------------------------ actors
 export type Person = { key: string; look: Look; pose: Pose; emo: Emotion; s: number; seed: number; blink?: boolean };
-export type CatA = { c: CatPose; face: CatFace };
-export type DogA = { p: V3; yaw: number };
+export type CatA = { c: CatPose; face: CatFace; wet?: boolean; soap?: number };
+export type DogA = { p: V3; yaw: number; look?: DogLook; roll?: number };
 const STAND_Y = (L - 0.004) * ADULT;
-const LEG_T = (SPEC.shoe.d * U * ADULT) / 2; // half the leg thickness, legs held out level (sitting)
-const SIT_Y = HOME.seat + LEG_T + 0.008;
-export const LAP_Y = SIT_Y + LEG_T; // top of the legs of Mother sitting on the couch
+const LEG_T = (SPEC.shoe.d * U * ADULT) / 2;
+const FLOOR_SIT_Y = LEG_T + 0.008;
 const P0: Pose = { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, legL: 0, legR: 0, armL: 0.06, armR: 0.06, outL: 0.05, outR: 0.05, headPitch: 0, headYaw: 0 };
-const mother = (t: number, p: Partial<Pose>, emo: Emotion = "happy", look: Look = MOTHER, blink?: boolean): Person => {
-  // a forward lean keeps the legs vertical (they swing back against the pitch)
+const mother = (t: number, p: Partial<Pose>, emo: Emotion = "happy"): Person => {
   const lean = p.pitch ?? 0;
   const pose: Pose = { ...P0, y: STAND_Y, legL: lean, legR: lean, ...p };
-  return { key: "mother", look, pose: alivePose(pose, t, 2, 0.7), emo, s: ADULT, seed: 2, blink };
+  return { key: "mother", look: MOTHER, pose: alivePose(pose, t, 2, 0.7), emo, s: ADULT, seed: 2 };
 };
-/** Mother sitting on the couch (blocky sit: legs straight out) */
-const SEAT_X = 2.3, SEAT_Z = -3.02;
-const sitting = (t: number, p: Partial<Pose>, emo: Emotion = "happy"): Person => mother(t, { x: SEAT_X, z: SEAT_Z, yaw: 0, y: SIT_Y, ...p, legL: Math.PI / 2, legR: Math.PI / 2 }, emo);
-/** head turned to look at a point (yaw relative to the body, pitch + = down) */
-const lookAt = (p: Partial<Pose> & { x: number; z: number; yaw: number }, eye: V3, to: V3): Partial<Pose> => {
+const floorSit = (t: number, p: Partial<Pose>, emo: Emotion): Person => mother(t, { y: FLOOR_SIT_Y, ...p, legL: Math.PI / 2, legR: Math.PI / 2 }, emo);
+const lookAt = (p: { x: number; z: number; yaw: number }, eye: V3, to: V3): Partial<Pose> => {
   const hy = clamp(wrap(yawTo([p.x, p.z], [to[0], to[2]]) - p.yaw), -1.1, 1.1);
   const d = Math.hypot(to[0] - eye[0], to[2] - eye[2]);
   return { headYaw: hy, headPitch: clamp(-Math.atan2(to[1] - eye[1], d), -0.75, 0.75) };
 };
-const EYE_STAND = STAND_Y + 1.0;
 
-// the cat on the fridge
-const FR: V3 = [HOME.fridge.p[0], FRIDGE_TOP, HOME.fridge.p[2] + 0.06];
-const onFridge = (o: Partial<CatPose>): CatPose => ({ x: FR[0], z: FR[2], gy: FR[1], yaw: -1.09, loaf: 1, tailUp: 0, tailSwish: 0.3, ...o });
-const FRIDGE_LIVING = 1.45; // the cat on the fridge facing the living room (after it turns its back)
-// the kitchen marks
-const MK: [number, number] = [-2.9, -2.85]; // Mother at the counter (faces the counter, -z)
-const MB: [number, number] = [-2.55, -2.5]; // Mother shaking the bag up at the fridge
-const DOG_SEAT: V3 = [3.4, HOME.seat, -3.0];
+// ------------------------------------------------------------------ marks
+const TUB = BATH.tub;
+const TUB_IN = TUB.wall; // the tub floor
+const SEAT_X = BATH.seat[0] + 0.1, SEAT_Z = BATH.seat[2]; // the cat on the counter corner
+const COUNTER = BATH.vanity.s[1];
+/** the cat on the counter corner, facing the tub (-x) */
+const onSink = (o: Partial<CatPose> = {}): CatPose => ({ x: SEAT_X, z: SEAT_Z, yaw: -Math.PI / 2, gy: COUNTER, sit: 1, tailUp: 0.25, tailSwish: 0.35, ...o });
+/** the dog standing in the tub */
+const DOG_TUB: V3 = [TUB.p[0] + 0.15, TUB_IN, TUB.p[2] + 0.02];
+const DOG_TUB_YAW = 0.9; // facing the cat (+x) and the room (+z)
+/** Mother leaning over the tub from the front */
+const MLEAN = { x: TUB.p[0] - 0.45, z: TUB.p[2] + TUB.d / 2 + 0.4, yaw: Math.PI };
+/** the lens for Mother's close-ups: above the tub's back corner, she turns her head to it */
+const MCAM: V3 = [39.85, 1.55, -2.4];
+const leaning = (t: number, o: Partial<Pose> = {}, emo: Emotion = "happy") => mother(t, { ...MLEAN, pitch: 0.42, armL: 1.25, armR: 1.25, outL: 0.1, outR: 0.1, headPitch: 0.35, ...o }, emo);
+/** the cat in the tub (after the fall) */
+const CAT_TUB = (o: Partial<CatPose> = {}): CatPose => ({ x: TUB.p[0] + 0.5, z: TUB.p[2] + 0.04, yaw: -0.35, gy: TUB_IN + 0.12, sit: 1, tailUp: 0.9, earL: 0.5, earR: 0.5, ...o });
+const DOG_TUB2: V3 = [TUB.p[0] - 0.3, TUB_IN, TUB.p[2]];
+// the bed
+const TOP = BED.bed.top;
+const CAT_BED = (o: Partial<CatPose> = {}): CatPose => ({ x: BED.bed.p[0] - 0.25, z: BED.bed.p[2] + 0.25, yaw: 0.15, gy: TOP, loaf: 1, earL: 0.5, earR: 0.5, ...o });
+const DOG_BED: V3 = [BED.bed.p[0] + 0.32, TOP, BED.bed.p[2] + 0.15];
+// the living room
+const RUG: V3 = [2.4, 0, -0.55]; // in front of the coffee table
 
 // ------------------------------------------------------------------ framing helpers
 const box = (lo: V3, hi: V3): V3[] => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]] as V3);
 const around = (c: V3, r: number, ry = r): V3[] => box([c[0] - r, c[1] - ry, c[2] - r], [c[0] + r, c[1] + ry, c[2] + r]);
 const headOf = (a: Person): V3[] => around(facePoint(a.pose, a.s), 0.19 * a.s, 0.21 * a.s);
 const upperOf = (a: Person): V3[] => { const p = a.pose, f = facePoint(p, a.s); return [...around(f, 0.2 * a.s), ...around([p.x, p.y + 0.15, p.z], 0.3 * a.s)]; };
-const bodyOf = (a: Person): V3[] => { const p = a.pose; return [...headOf(a), ...box([p.x - 0.35, p.y - L * a.s, p.z - 0.3], [p.x + 0.35, p.y, p.z + 0.3])]; };
 const catHead = (c: CatPose, r = 0.19): V3[] => around(catPoints(c).head, r);
-const catAll = (c: CatPose): V3[] => { const k = catPoints(c); return [...around(k.head, 0.2), ...around(k.body, 0.26), ...around(k.toW([0, 0, 0]), 0.05)]; };
-const dogAll = (d: DogA): V3[] => around([d.p[0] + Math.sin(d.yaw) * 0.15, d.p[1] + 0.35, d.p[2] + Math.cos(d.yaw) * 0.15], 0.33);
-const dogHead = (d: DogA): V3[] => around([d.p[0] + Math.sin(d.yaw) * 0.33, d.p[1] + 0.5, d.p[2] + Math.cos(d.yaw) * 0.33], 0.17);
+const catAll = (c: CatPose): V3[] => { const k = catPoints(c); return [...around(k.head, 0.2), ...around(k.body, 0.26)]; };
+const dogHead = (d: DogA): V3[] => around([d.p[0] + Math.sin(d.yaw) * 0.3, d.p[1] + 0.52 - 0.13 * (d.look?.lie ?? 0), d.p[2] + Math.cos(d.yaw) * 0.3], 0.17);
+const dogAll = (d: DogA): V3[] => around([d.p[0] + Math.sin(d.yaw) * 0.12, d.p[1] + 0.35, d.p[2] + Math.cos(d.yaw) * 0.12], 0.34);
 
-// ------------------------------------------------------------------ hearts (a pop that rises and fades)
-const Heart: React.FC<{ p: V3; u: number; s?: number }> = ({ p, u, s = 1 }) => {
+// ------------------------------------------------------------------ little effects
+const Sparkle: React.FC<{ p: V3; u: number; s?: number; c?: string }> = ({ p, u, s = 1, c = "#fff4a0" }) => {
   if (u <= 0 || u >= 1) return null;
-  const k = s * (u < 0.2 ? ss(0, 0.2, u) * 1.15 : 1.15 - 0.15 * ss(0.2, 0.4, u)) * (1 - ss(0.75, 1, u));
+  const k = s * Math.sin(u * Math.PI);
   return (
-    <group position={[p[0], p[1] + 0.35 * u, p[2]]} scale={[k, k, k]}>
-      <Ball r={0.055} p={[-0.045, 0.03, 0]} c="#ff3a6a" e={0.6} />
-      <Ball r={0.055} p={[0.045, 0.03, 0]} c="#ff3a6a" e={0.6} />
-      <Bx s={[0.085, 0.085, 0.09]} p={[0, -0.02, 0]} r={[0, 0, Math.PI / 4]} c="#ff3a6a" e={0.6} round={0.02} />
+    <group position={[p[0], p[1] + 0.12 * u, p[2]]} scale={[k, k, k]} rotation={[0, 0, u * 2]}>
+      <Bx s={[0.02, 0.12, 0.02]} p={[0, 0, 0]} c={c} e={1.2} round={0.005} cast={false} />
+      <Bx s={[0.12, 0.02, 0.02]} p={[0, 0, 0]} c={c} e={1.2} round={0.005} cast={false} />
     </group>
   );
 };
-type Fx = { p: V3; at: number; s?: number };
+type Fx = { p: V3; at: number; s?: number; c?: string };
+/** water drops flying out from a point (the shake) */
+const Spray: React.FC<{ p: V3; u: number; n?: number; r?: number }> = ({ p, u, n = 22, r = 1.6 }) => (
+  <group position={p}>
+    {Array.from({ length: n }, (_, i) => {
+      const a = (i / n) * Math.PI * 2 + i * 0.37, up = 0.4 + ((i * 37) % 10) / 10;
+      const d = r * u * (0.5 + ((i * 53) % 10) / 20);
+      return <Ball key={i} r={0.028} p={[Math.cos(a) * d, 0.3 + up * d * 0.8 - 1.2 * u * u, Math.sin(a) * d * 0.8]} c="#8ad0ff" rough={0.1} seg={8} />;
+    })}
+  </group>
+);
 
 // ------------------------------------------------------------------ shots
 type Ctx = { t: number; tau: number; d: number; u: number };
-export type Place = "home" | "bed";
+export type Place = "home" | "bath" | "bed";
 export type Stage = {
-  place: Place; people: Person[]; cat?: CatA; dog?: DogA; props?: React.ReactNode; hearts?: Fx[];
-  /** faces that must read in this shot (mother / cat / dog) */
+  place: Place; people: Person[]; cat?: CatA; dog?: DogA; props?: React.ReactNode; fx?: Fx[];
   subj: string[];
-  /** contacts that are meant (holding, sitting on): "a|b" with a and b as "who" or "who.part" prefixes */
   soft?: string[];
   closeUp?: boolean;
-  /** time flash (the 3 a.m. flash-forward): the clock reads */
-  clock?: string;
+  set?: { waterOn?: boolean; water?: boolean; foam?: number; towel?: boolean; splash?: number };
 };
 type Lens = { pos: V3; look: V3; fov: number; face?: number; push?: number } | { fit: [number, number, number]; pts: V3[]; o?: FitOpts };
 type Shot = { stage: (c: Ctx) => Stage; lens: (c: Ctx, s: Stage) => Lens; dof?: number };
 const who = (s: Stage, k: string) => s.people.find((a) => a.key === k)!;
-
-// the opening on the couch: the cat sits on the seat, Mother leans in from the left
-const C0: CatPose = { x: 1.95, z: -2.98, gy: HOME.seat, yaw: 0.35, sit: 1, tailUp: 0.2, tailSwish: 0.5 };
-const M0 = { x: 1.42, z: -2.2, yaw: 0 };
-M0.yaw = yawTo([M0.x, M0.z], [C0.x, C0.z]);
-
-// the bedroom: Mother propped on the pillow, asleep
-const BEDP = { x: BED.pillow[0], z: BED.pillow[2] + 1.0, yaw: 0, pitch: -1.2, y: BED.bed.top + 0.2, outL: 0, outR: 0, armL: 0, armR: 0 };
-const sleeper = (t: number, p: Partial<Pose> = {}, emo: Emotion = "happy") => mother(t, { ...BEDP, legL: 0, legR: 0, ...p }, emo, MOTHER_PJ, true);
-const FACE_B = facePoint({ ...P0, ...BEDP } as Pose, ADULT);
-const FACE_TOP = FACE_B[1] + 0.5 * SPEC.head.d * U * ADULT;
-const PILLOW_TOP = BED.bed.top + 0.24;
-const onFace = (o: Partial<CatPose> = {}): CatPose => ({ x: FACE_B[0], z: FACE_B[2] - 0.17, yaw: 0, gy: FACE_TOP, loaf: 1, tailUp: 0, tailSwish: 0.5, ...o });
-const BEDSOFT = ["mother|bed", "mother|headboard", "mother|pillow"];
-
-// the cat's jump from the fridge (S24): start on top, land in front of it, to the right
-const JUMP_TO: V3 = [-0.75, 0, -3.0];
+const dogTub = (look: DogLook = {}, o: Partial<DogA> = {}): DogA => ({ p: DOG_TUB, yaw: DOG_TUB_YAW, look: { sad: true, soap: 1, ...look }, ...o });
 
 const SPECS: Record<string, Shot> = {
-  // ---------------------------------------------------------------- not today (the couch)
+  // ---------------------------------------------------------------- the hook: front row seat
   S01: {
-    stage: (c) => {
-      const reach = ss(0.0, 0.9, c.tau);
-      const lean = ss(0.3, 1.1, c.tau);
-      return {
-        place: "home", subj: ["cat"],
-        people: [mother(c.t, { ...M0, pitch: 0.42, armR: 1.05 + 0.35 * reach, outR: 0.12, armL: 0.3, ...lookAt(M0, [M0.x, 1.4, M0.z], [C0.x, 0.9, C0.z]) }, "love")],
-        cat: { c: { ...C0, headYaw: 0.35 * lean, headRoll: -0.12 * lean, lookX: -0.6 * lean }, face: "bored" },
-      };
-    },
-    lens: (c, s) => ({ fit: [28, 6, 32], pts: [...catHead(s.cat!.c, 0.22), heldWorld(who(s, "mother").pose, "R", ADULT)], o: { pad: 0.86, face: 0.5, push: 0.09 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], set: { waterOn: true, foam: 0.5 },
+      cat: { c: onSink({ lookX: -0.7, lookY: -0.5, headPitch: 0.25, headYaw: 0.25, tailSwish: 0.6 }), face: "smug" },
+    }),
+    lens: (c, s) => ({ fit: [-35, 14, 34], pts: [...catAll(s.cat!.c), [TUB.p[0] + 0.4, BATH.water, TUB.p[2]]], o: { pad: 0.8, face: 0.42, push: 0.08 } }),
   },
   S02: {
     stage: (c) => ({
-      place: "home", subj: ["cat"],
-      people: [mother(c.t, { ...M0, pitch: 0.42, armR: 1.4 + 0.08 * Math.sin(c.tau * 9), outR: 0.12, armL: 0.3, headPitch: 0.4 }, "love")],
-      cat: { c: { ...C0, headYaw: 0.35 + 0.55 * ss(0, 0.35, c.tau), headRoll: -0.12, lookX: -1 }, face: "side" },
+      place: "bath", subj: ["cat"], people: [], set: { waterOn: true, foam: 0.5 }, closeUp: true,
+      cat: { c: onSink({ headYaw: 0.6, headPitch: -0.1, tailSwish: 0.8 }), face: c.tau > 0.25 ? "content" : "smug" },
+      fx: [{ p: [SEAT_X - 0.1, COUNTER + 0.55, SEAT_Z + 0.12], at: 0.4 }, { p: [SEAT_X + 0.12, COUNTER + 0.62, SEAT_Z + 0.05], at: 0.8, s: 0.7 }],
     }),
-    lens: (c, s) => ({ fit: [40, 4, 28], pts: catHead(s.cat!.c, 0.17), o: { pad: 0.9, face: 0.52, push: 0.1 } }),
+    lens: (c, s) => ({ fit: [-20, 6, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.1 } }),
   },
+  // ---------------------------------------------------------------- the rug
   S03: {
-    stage: (c) => {
-      const open = ss(0, 0.5, c.tau);
-      return {
-        place: "home", subj: ["mother"], closeUp: true,
-        people: [mother(c.t, { ...M0, pitch: 0.38, armL: 0.6 + 0.4 * open, armR: 0.6 + 0.4 * open, outL: 0.25 + 0.6 * open, outR: 0.25 + 0.6 * open, headPitch: 0.25 + 0.05 * Math.sin(c.tau * 5) }, "love")],
-        cat: { c: { ...C0, headYaw: 0.8, lookX: -1 }, face: "side" },
-        hearts: [{ p: [M0.x + 0.15, 1.75, M0.z - 0.25], at: 0.35 }, { p: [M0.x - 0.2, 1.85, M0.z - 0.1], at: 0.7, s: 0.8 }],
-      };
-    },
-    lens: (c, s) => { const f = facePoint(who(s, "mother").pose, ADULT); return { pos: [3.05, 0.92, -2.5], look: [f[0], f[1] - 0.3, f[2]], fov: 50, face: 0.56, push: 0.07 }; },
+    stage: (c) => ({
+      place: "home", subj: ["dog"], people: [], closeUp: true,
+      dog: { p: [RUG[0], 0, RUG[2] - 0.3], yaw: 0.15, look: { sad: true, wag: 0 } },
+    }),
+    lens: (c, s) => ({ fit: [10, 8, 32], pts: dogHead(s.dog!), o: { pad: 0.85, face: 0.5, push: 0.12 } }),
   },
   S04: {
-    stage: (c) => {
-      const w = ss(0.1, 1.68, c.tau);
-      return {
-        place: "home", subj: ["cat"],
-        people: [mother(c.t, { ...M0, pitch: 0.38, armL: 1.0, armR: 1.0, outL: 0.85, outR: 0.85, headPitch: 0.3 }, "love")],
-        cat: { c: { x: lerp(C0.x + 0.05, 2.95, w), z: C0.z + 0.02, gy: HOME.seat, yaw: lerp(0.9, Math.PI / 2, ss(0, 0.3, c.tau)), sit: 1 - ss(0, 0.25, c.tau), walk: c.tau * 7, stride: ss(0.05, 0.3, c.tau), tailUp: ss(0, 0.5, c.tau), tailSwish: 0.15, headYaw: -0.35, lookX: -0.5 }, face: "smug" },
-      };
-    },
-    lens: (c, s) => ({ fit: [22, 8, 36], pts: [...catAll(s.cat!.c), ...headOf(who(s, "mother"))], o: { pad: 0.84, face: 0.5, push: 0.07, follow: true } }),
+    stage: (c) => ({
+      place: "home", subj: ["dog"], people: [],
+      dog: { p: [RUG[0], 0, RUG[2] - 0.3], yaw: 0.15, look: { sad: true, lie: ss(0, 0.35, c.tau), wag: 0 } },
+    }),
+    lens: (c, s) => ({ pos: [RUG[0] + 0.05, 2.6, RUG[2] + 0.2], look: [RUG[0], 0.1, RUG[2] - 0.32], fov: 40, face: 0.5, push: 0.06 }),
   },
-  // ---------------------------------------------------------------- the fridge
   S05: {
     stage: (c) => ({
-      place: "home", subj: ["cat"], closeUp: true,
-      people: [mother(c.t, { x: MK[0], z: MK[1], yaw: Math.PI, armL: 0.9, armR: 0.9 + 0.1 * Math.sin(c.t * 6), headPitch: 0.55 }, "happy")],
-      cat: { c: onFridge({ lookY: -0.6, lookX: -0.3, headPitch: 0.35, headYaw: 0.1 }), face: "bored" },
+      place: "home", subj: ["dog"], people: [], closeUp: true,
+      dog: { p: [RUG[0], 0, RUG[2] - 0.3], yaw: 0.15, look: { sad: true, lie: 1, wag: 0 } },
     }),
-    lens: (c, s) => { const h = catPoints(s.cat!.c).head; return { pos: [-2.05, 0.75, -1.75], look: [h[0], h[1] - 0.05, h[2]], fov: 30, face: 0.6, push: 0.1 }; },
-    dof: 0.6,
+    lens: (c, s) => ({ fit: [12, 3, 30], pts: dogHead(s.dog!), o: { pad: 0.82, face: 0.5, push: 0.08 } }),
   },
   S06: {
-    stage: (c) => ({
-      place: "home", subj: [],
-      people: [mother(c.t, { x: MK[0], z: MK[1], yaw: Math.PI, armL: 0.95 + 0.12 * Math.sin(c.t * 7), armR: 0.95 + 0.12 * Math.sin(c.t * 7 + 2), headPitch: 0.6, headYaw: 0.15 * Math.sin(c.t * 2.5) }, "happy")],
-      cat: { c: onFridge({ headPitch: 0.4 }), face: "bored" },
-    }),
-    lens: () => ({ pos: [-1.5, 2.72, -2.9], look: [MK[0], 1.05, MK[1]], fov: 44, face: 0.45, push: 0.06 }),
-  },
-  S07: {
     stage: (c) => {
-      const up = ss(0.15, 0.55, c.tau);
-      const m0 = { x: MK[0], z: MK[1], yaw: Math.PI };
-      const la = lookAt(m0, [MK[0], EYE_STAND + 0.35, MK[1]], [-1.4, 2.6, -3.7]);
+      const w = ss(0, 0.8, c.tau);
+      const m = { x: lerp(4.6, 3.45, w), z: lerp(0.9, -0.15, w), yaw: -2.3 };
       return {
-        place: "home", subj: up > 0.6 ? ["mother"] : [], closeUp: true,
-        people: [mother(c.t, { ...m0, armL: 0.95, armR: 0.95, headPitch: lerp(0.6, la.headPitch!, up), headYaw: lerp(0, la.headYaw!, up) }, up > 0.5 ? "sly" : "happy")],
-        cat: { c: onFridge({ headPitch: 0.4 }), face: "bored" },
+        place: "home", subj: ["mother"],
+        people: [mother(c.t, { ...m, legL: 0.4 * Math.sin(c.tau * 9) * (1 - w), legR: -0.4 * Math.sin(c.tau * 9) * (1 - w), ...lookAt(m, [m.x, 2.2, m.z], [RUG[0], 0.1, RUG[2] - 0.3]) }, c.tau > 0.5 ? "sly" : "curious")],
+        dog: { p: [RUG[0], 0, RUG[2] - 0.3], yaw: 0.15, look: { sad: true, lie: 1, wag: 0 } },
       };
     },
-    lens: (c, s) => { const f = facePoint(who(s, "mother").pose, ADULT); return { pos: [-1.5, 2.72, -2.9], look: [f[0], f[1] - 0.2, f[2]], fov: 38, face: 0.55, push: 0.12 }; },
+    lens: () => ({ pos: [1.75, 0.95, -1.3], look: [3.2, 0.85, 0.05], fov: 52, face: 0.45, push: 0.05 }),
+  },
+  // ---------------------------------------------------------------- carried in
+  S07: {
+    stage: (c) => {
+      const w = ss(0, 0.94, c.tau);
+      const m = { x: lerp(41.6, 40.7, w), z: lerp(-0.2, -0.6, w), yaw: -1.8 };
+      const P = mother(c.t, { ...m, armL: 0.25, outL: 0.35, legL: 0.45 * Math.sin(c.tau * 9), legR: -0.45 * Math.sin(c.tau * 9), headPitch: 0.1 }, "happy");
+      const h = heldWorld(P.pose, "L", ADULT);
+      return {
+        place: "bath", subj: ["mother"], people: [P], set: { waterOn: true, foam: 0.5 },
+        dog: { p: [h[0], h[1] - 0.36, h[2]], yaw: m.yaw + Math.PI / 2, look: { sad: true, wag: 0 } },
+        cat: { c: onSink({ headYaw: -0.9, lookX: 1 }), face: "smug" },
+      };
+    },
+    lens: (c, s) => ({ fit: [-20, 8, 44], pts: [...upperOf(who(s, "mother")), ...dogAll(s.dog!)], o: { pad: 0.8, face: 0.45, push: 0.06 } }),
   },
   S08: {
     stage: (c) => {
-      const m0 = { x: MB[0], z: MB[1], yaw: yawTo(MB, [FR[0], FR[2]]) };
-      const m = mother(c.t, { ...m0, armL: 2.55 + 0.18 * Math.sin(c.tau * 26), outL: 0.1, armR: 0.2, ...lookAt(m0, [m0.x, EYE_STAND + 0.35, m0.z], FR) }, "happy");
-      const h = heldWorld(m.pose, "L", ADULT, [0, -0.04, 0]);
+      const m = { x: 40.7, z: -0.6, yaw: -1.8 };
+      const P = mother(c.t, { ...m, armL: 0.25, outL: 0.35, headPitch: 0.2 }, "happy");
+      const h = heldWorld(P.pose, "L", ADULT);
       return {
-        place: "home", subj: ["mother"], people: [m], closeUp: true,
-        cat: { c: onFridge({ lookY: -0.6, headPitch: 0.35 }), face: "bored" },
-        props: <TreatBag p={[h[0], h[1] + 0.06, h[2]]} r={[0.25 * Math.sin(c.tau * 26), m0.yaw, 0]} />,
+        place: "bath", subj: ["dog"], people: [P], closeUp: true, set: { waterOn: true, foam: 0.5 },
+        dog: { p: [h[0], h[1] - 0.36, h[2]], yaw: m.yaw + Math.PI / 2, look: { sad: true, wag: 0 } },
       };
     },
-    lens: (c, s) => { const m = who(s, "mother").pose; const f = facePoint(m, ADULT), h = heldWorld(m, "L", ADULT); return { pos: [-1.5, 2.72, -2.9], look: [(f[0] * 3 + h[0]) / 4, (f[1] * 3 + h[1]) / 4, (f[2] * 3 + h[2]) / 4], fov: 56, face: 0.44, push: 0.06 }; },
+    lens: (c, s) => ({ fit: [-30, 4, 32], pts: dogHead(s.dog!), o: { pad: 0.84, face: 0.5, push: 0.1 } }),
   },
+  // ---------------------------------------------------------------- the front-row seat
   S09: {
-    stage: () => ({ place: "home", subj: ["cat"], people: [], cat: { c: onFridge({ lookY: -0.7, headPitch: 0.3 }), face: "bored" } }),
-    lens: (c, s) => ({ fit: [-64, -12, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.06 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [leaning(c.t, {}, "happy")], set: { waterOn: true, foam: 0.6 },
+      cat: { c: onSink({ sit: ss(0, 0.5, c.tau), headYaw: 0.4, lookX: -0.5 }), face: "smug" },
+      dog: dogTub({ soap: 0 }),
+    }),
+    lens: () => ({ pos: [41.3, 1.75, 1.0], look: [39.95, 0.72, -2.05], fov: 50, face: 0.45, push: 0.05 }),
   },
   S10: {
-    stage: (c) => {
-      const m0 = { x: MB[0], z: MB[1], yaw: yawTo(MB, [FR[0], FR[2]]) };
-      const m = mother(c.t, { ...m0, armL: 2.55 + 0.18 * Math.sin(c.tau * 26), outL: 0.1, armR: 0.2, ...lookAt(m0, [m0.x, EYE_STAND + 0.35, m0.z], FR) }, "happy");
-      const h = heldWorld(m.pose, "L", ADULT, [0, -0.04, 0]);
-      const hop = 0.2 * Math.abs(Math.sin(c.tau * 8));
-      const dp: V3 = [-1.65, hop, -1.8];
-      return {
-        place: "home", subj: ["dog"], people: [m], dog: { p: dp, yaw: 0.35 + 0.35 * Math.sin(c.tau * 8) },
-        cat: { c: onFridge({}), face: "bored" },
-        props: <TreatBag p={[h[0], h[1] + 0.06, h[2]]} r={[0.25 * Math.sin(c.tau * 26), m0.yaw, 0]} />,
-      };
-    },
-    lens: (c, s) => ({ fit: [20, 6, 40], pts: [...dogAll({ ...s.dog!, p: [s.dog!.p[0], 0, s.dog!.p[2]] }), ...headOf(who(s, "mother"))], o: { pad: 0.84, face: 0.5, push: 0.08, follow: false } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { waterOn: true, foam: 0.6 },
+      cat: { c: onSink({ headYaw: 0.35, lookX: -0.8, lookY: -0.4, tailSwish: 0.5 }), face: "smug" },
+    }),
+    lens: (c, s) => ({ fit: [-30, 8, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.1 } }),
   },
+  // ---------------------------------------------------------------- the bath
   S11: {
-    stage: (c) => {
-      const m0 = { x: MB[0], z: MB[1], yaw: yawTo(MB, [FR[0], FR[2]]) };
-      const m = mother(c.t, { ...m0, armL: 2.55 + 0.2 * Math.sin(c.tau * 28), outL: 0.1, armR: 0.2, ...lookAt(m0, [m0.x, EYE_STAND + 0.35, m0.z], FR) }, "happy");
-      const h = heldWorld(m.pose, "L", ADULT, [0, -0.04, 0]);
-      return {
-        place: "home", subj: [], people: [m], cat: { c: onFridge({}), face: "bored" },
-        props: <TreatBag p={[h[0], h[1] + 0.06, h[2]]} r={[0.3 * Math.sin(c.tau * 28), m0.yaw, 0]} />,
-      };
-    },
-    lens: (c, s) => { const h = heldWorld(who(s, "mother").pose, "L", ADULT, [0, -0.04, 0]); return { fit: [95, -14, 30], pts: around([h[0], h[1] + 0.06, h[2]], 0.22), o: { pad: 0.9, face: 0.5, push: 0.08, follow: false } }; },
+    stage: (c) => ({
+      place: "bath", subj: ["dog"], people: [], set: { waterOn: true, foam: 0.5 },
+      dog: dogTub({ soap: 0 }),
+    }),
+    lens: () => ({ pos: [38.95, 1.15, -1.25], look: [38.75, 0.55, -2.25], fov: 40, face: 0.5, push: 0.08 }),
   },
   S12: {
-    stage: (c) => ({ place: "home", subj: ["cat"], people: [], cat: { c: onFridge({ lookY: -0.7, headPitch: 0.3, earR: c.tau > 0.35 && c.tau < 0.6 ? 0.9 * Math.sin(((c.tau - 0.35) / 0.25) * Math.PI) : 0 }), face: "bored" }, closeUp: true }),
-    lens: (c, s) => ({ fit: [-50, 6, 26], pts: around(catPoints(s.cat!.c).head, 0.16, 0.2), o: { pad: 0.92, face: 0.46, push: 0.08 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["dog"], people: [], closeUp: true, set: { waterOn: true, foam: 0.5 },
+      dog: dogTub({ soap: 0, shake: 0.12 }),
+    }),
+    lens: (c, s) => ({ fit: [52, 10, 30], pts: dogHead(s.dog!), o: { pad: 0.84, face: 0.5, push: 0.1 } }),
   },
   S13: {
-    stage: (c) => ({ place: "home", subj: ["cat"], people: [], cat: { c: onFridge({ lookY: -0.5, headPitch: 0.25, headRoll: 0.1 * ss(0, 1, c.tau) }), face: c.tau > 0.45 && c.tau < 0.8 ? "blink" : "smug" }, closeUp: true }),
-    lens: (c, s) => ({ fit: [-66, -6, 28], pts: catHead(s.cat!.c, 0.18), o: { pad: 0.9, face: 0.5, push: 0.1 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["dog"], people: [leaning(c.t, { armL: 1.35 + 0.1 * Math.sin(c.tau * 12), armR: 1.35 + 0.1 * Math.sin(c.tau * 12 + 2) }, "happy")], set: { foam: 0.7 },
+      dog: dogTub({ soap: ss(0, 0.8, c.tau) }),
+    }),
+    lens: (c, s) => ({ fit: [40, 14, 36], pts: [...dogHead(s.dog!), ...headOf(who(s, "mother"))], o: { pad: 0.82, face: 0.45, push: 0.07 } }),
   },
   S14: {
-    stage: (c) => ({ place: "bed", subj: [], people: [sleeper(c.t)], soft: BEDSOFT, clock: "3:00" }),
-    lens: () => ({ pos: [BED.stand[0] + 0.55, 0.82, BED.stand[2] + 0.7], look: [BED.stand[0] - 0.05, 0.62, BED.stand[2] + 0.02], fov: 32, face: 0.5, push: 0.12 }),
-    dof: 1.6,
+    stage: (c) => ({
+      place: "bath", subj: ["dog", "cat"], people: [], set: { foam: 0.7 },
+      dog: dogTub({}, { yaw: 1.35 }), cat: { c: onSink({ headPitch: 0.3, lookY: -0.6 }), face: "bored" },
+    }),
+    lens: (c, s) => ({ fit: [-5, 20, 40], pts: [...dogHead(s.dog!), ...catHead(s.cat!.c)], o: { pad: 0.82, face: 0.45, push: 0.07 } }),
   },
   S15: {
-    stage: (c) => {
-      const turn = ss(0.1, 1.0, c.tau);
-      return { place: "home", subj: [], people: [], cat: { c: onFridge({ yaw: lerp(-1.09, FRIDGE_LIVING, turn), loaf: 1 - ss(0, 0.25, c.tau) + ss(0.9, 1.2, c.tau), walk: c.tau * 9, stride: 0.5 * (ss(0.1, 0.3, c.tau) - ss(0.8, 1.0, c.tau)), tailUp: 0.6 * turn, tailSwish: 0.6 }), face: "annoyed" } };
-    },
-    lens: () => ({ pos: [-2.35, 1.05, -1.6], look: [FR[0], FR[1] + 0.25, FR[2]], fov: 38, face: 0.5, push: 0.08 }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7 },
+      cat: { c: onSink({ headYaw: 0.45, lookX: -0.5, headPitch: 0.1 }), face: c.tau > 0.3 ? "squint" : "bored" },
+    }),
+    lens: (c, s) => ({ fit: [-25, 6, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.1 } }),
   },
-  // ---------------------------------------------------------------- the dog
   S16: {
     stage: (c) => {
-      const drop = 1 - ss(0, 0.38, c.tau);
-      const bounce = 0.04 * Math.sin(ss(0.38, 0.7, c.tau) * Math.PI);
+      const lick = Math.sin(c.tau * 10) > 0 ? "blink" : "content";
       return {
-        place: "home", subj: ["mother"],
-        people: [sitting(c.t, { y: SIT_Y + 0.28 * drop + bounce, armL: 0.5, armR: 0.5, outL: 0.15 + 0.2 * drop, outR: 0.3 + 0.2 * drop, headPitch: -0.1 }, "joy")],
-        dog: { p: DOG_SEAT, yaw: -0.5 },
+        place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7 },
+        cat: { c: onSink({ paw: 1, headPitch: 0.35 + 0.08 * Math.sin(c.tau * 10), headYaw: 0.2 }), face: lick },
       };
     },
-    lens: (c, s) => ({ fit: [10, 12, 46], pts: [...bodyOf(who(s, "mother")), ...dogAll(s.dog!)], o: { pad: 0.82, face: 0.42, push: 0.06, follow: false } }),
+    lens: (c, s) => ({ fit: [-40, 8, 32], pts: [...catHead(s.cat!.c, 0.2), catPoints(s.cat!.c).paw], o: { pad: 0.84, face: 0.5, push: 0.08 } }),
   },
   S17: {
-    stage: (c) => {
-      const u = ss(0.1, 0.7, c.tau);
-      const to: V3 = [SEAT_X + 0.05, LAP_Y, SEAT_Z + 0.48];
-      const dp: V3 = [lerp(DOG_SEAT[0], to[0], ss(0.25, 1, u)), lerp(DOG_SEAT[1], to[1], u) + 0.25 * Math.sin(u * Math.PI), lerp(DOG_SEAT[2], to[2], ss(0, 0.45, u))];
-      return {
-        place: "home", subj: u > 0.5 && u < 0.95 ? [] : ["mother"],
-        people: [sitting(c.t, { armL: 0.5 + 0.5 * u, armR: 0.9 + 0.2 * u - 0.5 * (1 - u), outR: 0.2 * (1 - u) + 0.1, outL: 0.1, headYaw: 0.5 * (1 - u), headPitch: 0.2 }, "love")],
-        dog: { p: dp, yaw: lerp(-0.5, 0, ss(0.75, 1, u)) },
-        soft: ["mother.arm|dog", "mother.leg|dog"],
-      };
-    },
-    lens: (c, s) => ({ fit: [18, 8, 40], pts: [...upperOf(who(s, "mother")), ...dogAll({ p: DOG_SEAT, yaw: 0 })], o: { pad: 0.82, face: 0.44, push: 0.07, follow: false } }),
+    stage: (c) => ({
+      place: "bath", subj: ["mother"], people: [leaning(c.t, { ...lookAt(MLEAN, [MLEAN.x, 1.6, MLEAN.z - 0.4], MCAM) }, "love")], set: { foam: 0.7 }, closeUp: true,
+      dog: dogTub(),
+      fx: [{ p: [MLEAN.x + 0.2, 1.75, MLEAN.z - 0.55], at: 0.1, c: "#ff6a9a" }, { p: [MLEAN.x - 0.25, 1.85, MLEAN.z - 0.45], at: 0.45, s: 0.8, c: "#ff6a9a" }],
+    }),
+    lens: (c, s) => { const f = facePoint(who(s, "mother").pose, ADULT); return { pos: MCAM, look: f, fov: 42, face: 0.5, push: 0.06 }; },
   },
   S18: {
-    stage: (c) => ({ place: "home", subj: ["cat"], people: [], cat: { c: onFridge({ yaw: FRIDGE_LIVING, loaf: 1 - ss(0, 0.12, c.tau), sit: ss(0, 0.12, c.tau), tailUp: 0.9 * ss(0, 0.15, c.tau), earL: -0.25, earR: -0.25 }), face: "wide" }, closeUp: true }),
-    lens: (c, s) => ({ fit: [84, 0, 30], pts: catHead(s.cat!.c, 0.17), o: { pad: 0.84, face: 0.5, push: 0.3 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7 },
+      cat: { c: onSink({ headYaw: 0.75, lookX: -1 }), face: "side" },
+    }),
+    lens: (c, s) => ({ fit: [-10, 4, 30], pts: catHead(s.cat!.c, 0.19), o: { pad: 0.88, face: 0.5, push: 0.1 } }),
   },
   S19: {
     stage: (c) => ({
-      place: "home", subj: ["mother", "dog"],
-      people: [sitting(c.t, { armL: 0.95, armR: 1.35 + 0.15 * Math.sin(c.tau * 14), outR: 0.05, outL: 0.15, headPitch: 0.3 }, "love")],
-      dog: { p: [SEAT_X + 0.05, LAP_Y, SEAT_Z + 0.48], yaw: 0.15 * Math.sin(c.tau * 3) },
-      soft: ["mother.arm|dog", "mother.leg|dog"],
-      hearts: [{ p: [SEAT_X + 0.2, 1.4, SEAT_Z + 0.5], at: 0.2 }, { p: [SEAT_X - 0.15, 1.55, SEAT_Z + 0.45], at: 0.55, s: 0.8 }],
+      place: "bath", subj: ["dog"], people: [], closeUp: true, set: { foam: 0.3 },
+      dog: dogTub({ soap: 0, wet: true }),
     }),
-    lens: (c, s) => ({ fit: [14, 10, 38], pts: [...headOf(who(s, "mother")), ...dogAll(s.dog!)], o: { pad: 0.84, face: 0.46, push: 0.07 } }),
+    lens: (c, s) => ({ fit: [50, 6, 30], pts: dogHead(s.dog!), o: { pad: 0.8, face: 0.5, push: 0.1 } }),
   },
+  // ---------------------------------------------------------------- me? never wet
   S20: {
     stage: (c) => ({
-      place: "home", subj: ["dog"],
-      people: [sitting(c.t, { armL: 0.95, armR: 1.35 + 0.15 * Math.sin(c.tau * 14), outR: 0.05, outL: 0.15, headPitch: 0.3 }, "love")],
-      dog: { p: [SEAT_X + 0.05, LAP_Y, SEAT_Z + 0.48], yaw: 0.2 * Math.sin(c.tau * 4) }, closeUp: true,
-      soft: ["mother.arm|dog", "mother.leg|dog"],
-      hearts: [{ p: [SEAT_X + 0.3, 1.25, SEAT_Z + 0.75], at: 0.3, s: 0.8 }, { p: [SEAT_X - 0.15, 1.3, SEAT_Z + 0.8], at: 0.9, s: 0.7 }],
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.3 },
+      cat: { c: onSink({ headYaw: 1.2, headPitch: -0.2 * ss(0, 0.4, c.tau), tailUp: 0.8 }), face: "smug" },
     }),
-    lens: (c, s) => ({ fit: [8, 4, 30], pts: dogHead(s.dog!), o: { pad: 0.88, face: 0.5, push: 0.09 } }),
+    lens: (c, s) => ({ fit: [15, -6, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.1 } }),
   },
   S21: {
-    stage: (c) => {
-      const m = sitting(c.t, { armL: 1.45, armR: 1.45, outL: 0.05, outR: 0.05, headPitch: -0.05, headYaw: 0.08 * Math.sin(c.tau * 5) }, "love");
-      const fp = facePoint(m.pose, ADULT);
-      return {
-        place: "home", subj: ["mother"], people: [m], closeUp: true,
-        dog: { p: [fp[0], fp[1] - 0.5, fp[2] + 0.75], yaw: Math.PI },
-        soft: ["mother.arm|dog"],
-        hearts: [{ p: [fp[0], fp[1] + 0.3, fp[2] + 0.35], at: 0.3 }],
-      };
-    },
-    lens: (c, s) => ({ fit: [52, 4, 32], pts: [...headOf(who(s, "mother")), ...dogHead(s.dog!)], o: { pad: 0.86, face: 0.5, push: 0.08 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.3 },
+      cat: { c: onSink({ paw: 1, headYaw: 0.9, headPitch: 0.3 + 0.08 * Math.sin(c.tau * 11) }), face: "content" },
+    }),
+    lens: (c, s) => ({ fit: [-15, 6, 32], pts: [...catHead(s.cat!.c, 0.2), catPoints(s.cat!.c).paw], o: { pad: 0.84, face: 0.5, push: 0.08 } }),
   },
   S22: {
-    stage: (c) => ({ place: "home", subj: ["cat"], people: [], cat: { c: onFridge({ yaw: FRIDGE_LIVING, loaf: 0, sit: 1, tailUp: 0.2, tailSwish: 0.8, headRoll: 0.18 * ss(0, 0.6, c.tau), lookX: 0.4, lookY: 0.3 }), face: "squint" }, closeUp: true }),
-    lens: (c, s) => ({ fit: [70, -8, 30], pts: catHead(s.cat!.c, 0.19), o: { pad: 0.88, face: 0.5, push: 0.08 } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.3 },
+      cat: { c: onSink({ headYaw: 1.25 }), face: c.tau > 0.3 && c.tau < 0.7 ? "blink" : "bored" },
+    }),
+    lens: (c, s) => ({ fit: [30, 2, 28], pts: catHead(s.cat!.c, 0.18), o: { pad: 0.88, face: 0.5, push: 0.11 } }),
   },
+  // ---------------------------------------------------------------- the shake
   S23: {
-    stage: () => ({ place: "home", subj: ["cat"], people: [], cat: { c: onFridge({ yaw: FRIDGE_LIVING, loaf: 0, sit: 1, tailUp: 0.2, tailSwish: 0.6, headYaw: -0.45, lookX: 1 }), face: "side" }, closeUp: true }),
-    lens: (c, s) => ({ fit: [100, 2, 26], pts: catHead(s.cat!.c, 0.17), o: { pad: 0.9, face: 0.52, push: 0.1 } }),
-  },
-  // ---------------------------------------------------------------- the plan
-  S24: {
     stage: (c) => {
-      const u = ss(0.12, 0.62, c.tau);
-      const fly = c.tau > 0.12 && c.tau < 0.62;
-      const land = ss(0.62, 0.72, c.tau) - ss(0.72, 0.95, c.tau);
-      const ux = Math.pow(u, 0.55);
-      const x = lerp(FR[0] + 0.15, JUMP_TO[0], ux), z = lerp(FR[2], JUMP_TO[2], ux);
-      const h = lerp(FR[1], 0, u * u) + 0.25 * Math.sin(u * Math.PI);
-      const crouch = c.tau < 0.12 ? ss(0, 0.12, c.tau) : 0;
-      const cp: CatPose = c.tau <= 0.12
-        ? { x: FR[0] + 0.15, z: FR[2], gy: FR[1], yaw: FRIDGE_LIVING, pitch: 0.15 * crouch, tailUp: 0.4 }
-        : { x, z, gy: 0, air: fly ? h : 0, yaw: FRIDGE_LIVING, pitch: fly ? lerp(0, 0.45, u) : 0.1 * land, tailUp: 0.5, tailSwish: 0.2 };
+      const u = ss(0.1, 0.6, c.tau);
       return {
-        place: "home", subj: ["cat"],
-        people: [sitting(c.t, { armL: 0.95, armR: 1.35 + 0.15 * Math.sin(c.tau * 14), outR: 0.05, outL: 0.15, headPitch: 0.3 }, "love")],
-        dog: { p: [SEAT_X + 0.05, LAP_Y, SEAT_Z + 0.48], yaw: 0 },
-        soft: ["mother.arm|dog", "mother.leg|dog"],
-        cat: { c: cp, face: "smug" },
+        place: "bath", subj: ["dog"], people: [leaning(c.t, { pitch: 0.42 - 0.3 * u, armL: 1.25 - 0.5 * u, armR: 1.25 - 0.5 * u }, u > 0.5 ? "shock" : "happy")], set: { foam: 0.3 },
+        dog: dogTub({ soap: 0, wet: true, sad: false, shake: u }),
+        cat: { c: onSink({ headYaw: 0.3 }), face: "bored" },
+        props: <Spray p={[DOG_TUB[0], DOG_TUB[1] + 0.2, DOG_TUB[2]]} u={u} />,
       };
     },
-    lens: () => ({ pos: [0.9, 1.35, -0.35], look: [-1.2, 1.15, -3.2], fov: 50, face: 0.5, push: 0.04 }),
+    lens: () => ({ pos: [40.6, 1.7, 1.2], look: [39.6, 0.7, -2.05], fov: 50, face: 0.45, push: 0.05 }),
+  },
+  S24: {
+    stage: (c) => ({
+      place: "bath", subj: [], people: [], set: { foam: 0.3 },
+      dog: dogTub({ soap: 0, wet: true, sad: false, shake: 1 }),
+      props: <Spray p={[DOG_TUB[0], DOG_TUB[1] + 0.2, DOG_TUB[2]]} u={0.55 + 0.4 * ss(0, 1, c.tau)} n={30} r={2.2} />,
+    }),
+    lens: () => ({ pos: [40.1, 0.75, -0.2], look: [39.45, 1.05, -2.3], fov: 62, face: 0.5, push: 0.05 }),
   },
   S25: {
-    stage: (c) => {
-      const x = lerp(0.55, 1.6, c.tau / 1.5);
-      return {
-        place: "home", subj: ["cat"],
-        people: [sitting(c.t, { armL: 1.45, armR: 1.45, outL: 0.05, outR: 0.05, headPitch: -0.05 }, "love")],
-        dog: (() => { const fp = facePoint(sitting(c.t, { armL: 1.45, armR: 1.45 }).pose, ADULT); return { p: [fp[0], fp[1] - 0.5, fp[2] + 0.75] as V3, yaw: Math.PI }; })(),
-        soft: ["mother.arm|dog"],
-        cat: { c: { x, z: -1.0, yaw: Math.PI / 2, walk: c.tau * 5.5, stride: 0.85, tailUp: 1, tailSwish: 0.15, headYaw: 0.35, lookX: 0.5 }, face: "smug" },
-      };
-    },
-    lens: (c, s) => ({ fit: [52, 4, 36], pts: catAll(s.cat!.c), o: { pad: 0.7, face: 0.62, push: 0.05, follow: true } }),
+    stage: (c) => ({
+      place: "bath", subj: ["mother"], people: [leaning(c.t, { pitch: 0.1, armL: 0.6, armR: 0.6, outL: 0.5, outR: 0.5, ...lookAt(MLEAN, [MLEAN.x, 1.7, MLEAN.z - 0.1], MCAM) }, "shock")], set: { foam: 0.3 }, closeUp: true,
+      props: <Spray p={[MLEAN.x, 1.5, MLEAN.z - 0.3]} u={0.3 + 0.3 * c.u} n={14} r={0.9} />,
+    }),
+    lens: (c, s) => { const f = facePoint(who(s, "mother").pose, ADULT); return { pos: MCAM, look: f, fov: 44, face: 0.5, push: 0.06 }; },
   },
   S26: {
-    stage: (c) => {
-      const x = lerp(1.6, 2.35, c.tau / 1.22);
-      return {
-        place: "home", subj: [],
-        people: [sitting(c.t, { armL: 1.45, armR: 1.45, outL: 0.05, outR: 0.05, headPitch: -0.05 }, "love")],
-        dog: (() => { const fp = facePoint(sitting(c.t, { armL: 1.45, armR: 1.45 }).pose, ADULT); return { p: [fp[0], fp[1] - 0.5, fp[2] + 0.75] as V3, yaw: Math.PI }; })(),
-        soft: ["mother.arm|dog"],
-        cat: { c: { x, z: -1.0, yaw: Math.PI / 2, walk: c.tau * 5.5, stride: 0.85, tailUp: 1, tailSwish: 0.2 }, face: "smug" },
-      };
-    },
-    lens: (c, s) => ({ pos: [s.cat!.c.x - 0.55, 0.34, -0.3], look: [SEAT_X + 0.1, 1.05, SEAT_Z], fov: 44, face: 0.5, push: 0.04 }),
-    dof: 1.8,
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.3 },
+      cat: { c: onSink({ headYaw: 0.9, tailUp: 1 }), face: "content" },
+      fx: [{ p: [SEAT_X - 0.2, COUNTER + 0.45, SEAT_Z + 0.15], at: 0.1 }, { p: [SEAT_X + 0.15, COUNTER + 0.6, SEAT_Z + 0.1], at: 0.35, s: 0.8 }, { p: [SEAT_X - 0.05, COUNTER + 0.2, SEAT_Z + 0.22], at: 0.6, s: 0.7 }],
+    }),
+    lens: (c, s) => ({ fit: [10, 6, 32], pts: catAll(s.cat!.c), o: { pad: 0.8, face: 0.5, push: 0.08 } }),
   },
+  // ---------------------------------------------------------------- closer… slippery
   S27: {
     stage: (c) => {
-      const tb = HOME.table;
-      const cp: CatPose = { x: 2.95, z: tb.p[2] + 0.08, gy: tb.s[1], yaw: Math.PI, sit: 0.3, paw: 0.35 + 0.65 * ss(0.15, 0.5, c.tau), headPitch: -0.12, lookY: 0.2 };
-      const pw = catPoints(cp).paw;
-      const slide = 0.28 * ss(0.2, 0.75, c.tau);
-      const fall = ss(0.75, 1.15, c.tau);
-      const edge = tb.p[2] - tb.s[2] / 2;
-      const pz = Math.min(pw[2] - 0.08 - slide, edge + 0.02) - 0.3 * fall;
-      const py = tb.s[1] + 0.001 - (tb.s[1] - 0.006) * (fall * fall);
+      const u = ss(0, 2.0, c.tau);
       return {
-        place: "home", subj: ["cat"], closeUp: true,
-        people: [sitting(c.t, { armL: 0.6, armR: 0.6, outL: 0.25, outR: 0.25, headPitch: -0.05 }, "happy")],
-        dog: { p: DOG_SEAT, yaw: -0.4 },
-        cat: { c: cp, face: "smug" },
-        props: <Phone p={[pw[0] - 0.02, py, pz]} r={[-1.4 * fall, 0.25, 0.6 * fall]} />,
+        place: "bath", subj: ["cat"], people: [], set: { foam: 0.4 },
+        dog: dogTub({ soap: 0, wet: true }),
+        cat: { c: onSink({ x: SEAT_X - 0.06 * u, sit: 1 - 0.7 * u, pitch: 0.35 * u, headPitch: 0.25 * u, lookY: -0.7, lookX: 0 }), face: "smug" },
       };
     },
-    lens: (c, s) => { const h = catPoints(s.cat!.c).head; return { pos: [3.85, 0.95, -2.72], look: [h[0] - 0.05, h[1] - 0.14, h[2] - 0.12], fov: 56, face: 0.5, push: 0.03 }; },
+    lens: (c, s) => ({ pos: [39.15, 0.75, -0.55], look: [SEAT_X - 0.1, COUNTER + 0.22, SEAT_Z], fov: 34, face: 0.5, push: 0.07 }),
   },
   S28: {
     stage: (c) => ({
-      place: "home", subj: ["mother"], closeUp: true,
-      people: [sitting(c.t, { armL: 0.9, armR: 0.9, outL: 0.3, outR: 0.5, headPitch: 0.35, headYaw: 0.25 }, "shock")],
-      dog: { p: DOG_SEAT, yaw: -0.4 },
-      cat: { c: { x: 2.95, z: HOME.table.p[2] + 0.08, gy: HOME.table.s[1], yaw: Math.PI, sit: 1, tailUp: 0.6 }, face: "smug" },
-      props: <Phone p={[2.93, 0.006, -2.34]} r={[0, 1.1, Math.PI]} lit={0} />,
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.4 },
+      cat: { c: onSink({ x: SEAT_X - 0.06 - 0.06 * c.u, sit: 0.3, pitch: 0.35 + 0.2 * c.u, headPitch: 0.35, lookY: -0.8 }), face: "smug" },
     }),
-    lens: (c, s) => ({ fit: [14, 4, 34], pts: [...headOf(who(s, "mother"))], o: { pad: 0.86, face: 0.5, push: 0.12 } }),
+    lens: (c, s) => ({ fit: [-80, -18, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.14 } }),
   },
   S29: {
-    stage: (c) => ({
-      place: "home", subj: ["mother", "cat"],
-      people: [sitting(c.t, { armL: 0.75, armR: 1.05 + 0.18 * Math.max(0, Math.sin(c.tau * 9)), outL: 0.25, outR: 0.12, headPitch: 0.3 }, "love")],
-      dog: { p: DOG_SEAT, yaw: -0.4 },
-      cat: { c: { x: SEAT_X + 0.02, z: SEAT_Z + 0.55, gy: LAP_Y, yaw: -0.75, loaf: 1, tailUp: 0, tailSwish: 0.6, headYaw: 0.3, lookX: 0.6 }, face: "bored" },
-      soft: ["mother.arm|cat", "mother.leg|cat"],
-    }),
-    lens: (c, s) => ({ fit: [16, 8, 38], pts: [...headOf(who(s, "mother")), ...catAll(s.cat!.c)], o: { pad: 0.84, face: 0.46, push: 0.07 } }),
+    stage: (c) => {
+      const sl = ss(0.15, 0.85, c.tau);
+      return {
+        place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.4 },
+        cat: { c: onSink({ x: SEAT_X - 0.12 - 0.12 * sl, sit: 0.3 * (1 - sl), pitch: 0.55 + 0.35 * sl, headPitch: 0.1, earL: -0.3, earR: -0.3, tailUp: 1 }), face: sl > 0.2 ? "wide" : "smug" },
+      };
+    },
+    lens: (c, s) => ({ fit: [-60, 4, 34], pts: catAll(s.cat!.c), o: { pad: 0.82, face: 0.5, push: 0.06, follow: true } }),
   },
   S30: {
     stage: (c) => ({
-      place: "home", subj: ["cat"],
-      people: [sitting(c.t, { armL: 0.75, armR: 1.05 + 0.18 * Math.max(0, Math.sin(c.tau * 9)), outL: 0.25, outR: 0.12, headPitch: 0.3 }, "love")],
-      dog: { p: DOG_SEAT, yaw: -0.4 },
-      cat: { c: { x: SEAT_X + 0.02, z: SEAT_Z + 0.55, gy: LAP_Y, yaw: -0.75, loaf: 1, tailUp: 0, tailSwish: 1.0, headYaw: 0.35, earL: 0.4, earR: 0.4 }, face: "annoyed" },
-      soft: ["mother.arm|cat", "mother.leg|cat"],
-      closeUp: true,
+      place: "bath", subj: [], people: [], set: { foam: 0.4, splash: ss(0.05, 0.9, c.tau) },
     }),
-    lens: (c, s) => ({ fit: [-10, 6, 28], pts: catHead(s.cat!.c, 0.18), o: { pad: 0.9, face: 0.5, push: 0.1 } }),
+    lens: () => ({ pos: [41.0, 1.35, -0.6], look: [40.3, 0.9, -2.15], fov: 38, face: 0.5, push: 0.05 }),
   },
+  // ---------------------------------------------------------------- two of us in the bath
   S31: {
-    stage: (c) => {
-      const u = ss(0.1, 0.5, c.tau);
-      const fly = c.tau > 0.1 && c.tau < 0.5;
-      const walk = Math.max(0, c.tau - 0.5);
-      const x0 = SEAT_X + 0.02, z0 = SEAT_Z + 0.55;
-      const lx = 1.55, lz = -2.3;
-      const cp: CatPose = c.tau <= 0.1
-        ? { x: x0, z: z0, gy: LAP_Y, yaw: -0.75, loaf: 0, tailUp: 0.5 }
-        : fly
-          ? { x: lerp(x0, lx, u), z: lerp(z0, lz, u), gy: 0, air: lerp(LAP_Y, 0, u) + 0.3 * Math.sin(u * Math.PI), yaw: -0.75, pitch: lerp(0, 0.35, u), tailUp: 0.5 }
-          : { x: lx - 0.5 * walk, z: lz + 0.45 * walk, gy: 0, yaw: -0.75, headYaw: 0.3, walk: walk * 6, stride: 0.8, tailUp: 1, tailSwish: 0.2 };
-      return {
-        place: "home", subj: ["cat"],
-        people: [sitting(c.t, { armL: 0.75, armR: 0.75, outL: 0.25, outR: 0.25, headPitch: 0.2, headYaw: -0.35 }, "sad")],
-        dog: { p: DOG_SEAT, yaw: -0.4 },
-        cat: { c: cp, face: "smug" },
-        soft: c.tau < 0.42 ? ["mother.arm|cat", "mother.leg|cat"] : [],
-      };
-    },
-    lens: (c, s) => ({ fit: [20, 10, 42], pts: [...catAll(s.cat!.c), ...headOf(who(s, "mother"))], o: { pad: 0.8, face: 0.48, push: 0.05, follow: true } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat", "dog"], people: [], set: { foam: 0.7, splash: 0.4 + 0.3 * c.u },
+      cat: { c: CAT_TUB(), face: "scream" }, dog: { p: DOG_TUB2, yaw: 0.9, look: { wet: true, wag: 0.9 } },
+    }),
+    lens: () => ({ pos: [40.35, 1.3, -0.55], look: [39.55, 0.5, -2.1], fov: 40, face: 0.45, push: 0.06 }),
   },
-  // ---------------------------------------------------------------- 3 a.m.
   S32: {
     stage: (c) => ({
-      place: "bed", subj: [], people: [sleeper(c.t)], soft: BEDSOFT,
-      cat: { c: { x: 22.05 - 0.35 * c.tau, z: -1.3, gy: 0, yaw: -Math.PI / 2 - 0.2, walk: c.tau * 5, stride: 0.6, tailUp: 0.8, tailSwish: 0.3 }, face: "stare" },
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7 },
+      cat: { c: CAT_TUB({ headPitch: -0.15 }), face: "scream", wet: true, soap: 1 }, dog: { p: DOG_TUB2, yaw: 0.9, look: { wet: true, wag: 0.9 } },
     }),
-    lens: () => ({ pos: [BED.o[0] + 2.85, 2.15, 1.9], look: [BED.o[0] + 1.0, 0.6, -2.0], fov: 52, face: 0.46, push: 0.05 }),
+    lens: (c, s) => ({ fit: [-10, 8, 30], pts: catHead(s.cat!.c, 0.22), o: { pad: 0.86, face: 0.5, push: 0.1 } }),
   },
   S33: {
-    stage: (c) => {
-      const plop = ss(0.0, 0.25, c.tau);
-      return {
-        place: "bed", subj: ["cat"], people: [sleeper(c.t, {}, plop > 0.5 ? "shock" : "happy")], soft: [...BEDSOFT, "cat|mother.head"],
-        cat: { c: onFace({ air: 0.25 * (1 - plop), lookY: -0.3 }), face: "stare" },
-      };
-    },
-    lens: (c, s) => ({ fit: [25, 38, 40], pts: [...catHead(s.cat!.c), ...headOf(who(s, "mother"))], o: { pad: 0.82, face: 0.5, push: 0.07, follow: false } }),
+    stage: (c) => ({
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7 },
+      cat: { c: CAT_TUB({ headPitch: -0.2, headRoll: 0.05 * Math.sin(c.tau * 30) }), face: "scream", wet: true, soap: 1 },
+    }),
+    lens: (c, s) => ({ fit: [-20, 0, 26], pts: catHead(s.cat!.c, 0.15), o: { pad: 0.94, face: 0.5, push: 0.12 } }),
   },
   S34: {
     stage: (c) => ({
-      place: "bed", subj: ["cat"], people: [sleeper(c.t, {}, "shock")], soft: [...BEDSOFT, "cat|mother.head"],
-      cat: { c: onFace({ lookY: -1, headPitch: 0.35 + 0.05 * Math.sin(c.tau * 3) }), face: "stare" }, closeUp: true,
+      place: "bath", subj: ["dog"], people: [], closeUp: true, set: { foam: 0.7 },
+      dog: { p: DOG_TUB2, yaw: 0.9, look: { wet: true, wag: 1 } },
     }),
-    lens: (c, s) => { const h = catPoints(s.cat!.c).head; return { pos: [h[0] + 0.35, h[1] - 0.1, h[2] + 1.1], look: h, fov: 42, face: 0.5, push: 0.06 }; },
+    lens: (c, s) => ({ fit: [50, 6, 32], pts: dogHead(s.dog!), o: { pad: 0.82, face: 0.5, push: 0.1 } }),
   },
   S35: {
-    stage: (c) => {
-      const r = ss(0.1, 0.8, c.tau);
-      return {
-        place: "bed", subj: ["mother"], closeUp: true, people: [sleeper(c.t, { headYaw: 0.55 * r }, "happy")], soft: [...BEDSOFT, "cat|mother.head"],
-        cat: { c: onFace({ x: FACE_B[0] + lerp(0, -0.45, ss(0.2, 0.9, c.tau)), gy: lerp(FACE_TOP, PILLOW_TOP, ss(0.25, 0.85, c.tau)), z: FACE_B[2] - lerp(0.17, 0.1, ss(0.25, 0.85, c.tau)), loaf: 1 - ss(0.3, 0.9, c.tau), sit: ss(0.5, 1.0, c.tau), tailUp: 0 }), face: "wide" },
-      };
-    },
-    lens: () => ({ pos: [FACE_B[0] + 0.3, 2.1, FACE_B[2] + 1.95], look: [FACE_B[0] - 0.22, FACE_B[1] + 0.05, FACE_B[2] - 0.05], fov: 44, face: 0.5, push: 0.05 }),
+    stage: (c) => ({
+      place: "bath", subj: ["dog", "cat"], people: [], set: { foam: 0.7 },
+      dog: { p: [DOG_TUB2[0] + 0.15 * ss(0, 0.6, c.tau), DOG_TUB2[1], DOG_TUB2[2]], yaw: 1.4, look: { wet: true, wag: 1 } },
+      cat: { c: CAT_TUB({ yaw: -0.9, headYaw: 0.5, lookX: -1 }), face: "annoyed", wet: true, soap: 0.8 },
+    }),
+    lens: (c, s) => ({ fit: [10, 12, 38], pts: [...dogHead(s.dog!), ...catHead(s.cat!.c)], o: { pad: 0.8, face: 0.45, push: 0.07 } }),
   },
   S36: {
     stage: (c) => ({
-      place: "bed", subj: ["mother"], people: [sleeper(c.t, { headYaw: 0.55 }, "sly")], soft: BEDSOFT,
-      cat: { c: { x: FACE_B[0] - 0.45, z: FACE_B[2] - 0.1, gy: PILLOW_TOP, yaw: 0.3, sit: 1, tailUp: 0 }, face: "wide" }, closeUp: true,
+      place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7 },
+      cat: { c: CAT_TUB({ yaw: -0.2, earL: 0.9, earR: 0.9 }), face: "annoyed", wet: true, soap: 0.8 },
     }),
-    lens: (c, s) => { const f = facePoint(who(s, "mother").pose, ADULT); return { pos: [f[0] + 0.55, f[1] + 0.75, f[2] + 1.05], look: f, fov: 40, face: 0.5, push: 0.02 }; },
+    lens: (c, s) => ({ fit: [-10, 4, 28], pts: catHead(s.cat!.c, 0.18), o: { pad: 0.9, face: 0.5, push: 0.12 } }),
   },
+  // ---------------------------------------------------------------- the towel
   S37: {
+    stage: (c) => {
+      const drop = ss(0, 0.35, c.tau);
+      const m = { x: 40.55, z: -0.9, yaw: -0.7 };
+      const P = drop < 1 ? mother(c.t, { ...m, y: lerp(STAND_Y, FLOOR_SIT_Y, drop), legL: Math.PI / 2 * drop, legR: Math.PI / 2 * drop, armL: 0.5, armR: 0.5, outL: 0.3, outR: 0.3, headPitch: -0.25 }, "joy")
+        : floorSit(c.t, { ...m, armL: 0.5 + 0.15 * Math.sin(c.tau * 14), armR: 0.5 + 0.15 * Math.sin(c.tau * 14 + 1), outL: 0.35, outR: 0.35, headPitch: -0.3 + 0.08 * Math.sin(c.tau * 14) }, "joy");
+      return { place: "bath", subj: ["mother"], people: [P], set: { foam: 0.7 } };
+    },
+    lens: (c, s) => ({ pos: [39.75, 1.15, 0.6], look: [40.45, 0.6, -0.95], fov: 44, face: 0.45, push: 0.06 }),
+  },
+  S38: {
+    stage: (c) => {
+      const ck: CatPose = { x: BATH.mat[0] + 0.25, z: BATH.mat[1] + 0.05, yaw: -0.5, gy: 0.015, loaf: 1, earL: 0.5, earR: 0.5 };
+      const b = catPoints(ck).body;
+      const m = { x: BATH.mat[0] + 0.85, z: BATH.mat[1] - 0.45, yaw: -0.93 };
+      return {
+        place: "bath", subj: ["cat"], set: { foam: 0.7, towel: false },
+        people: [floorSit(c.t, { ...m, armL: 0.75 + 0.08 * Math.sin(c.tau * 8), armR: 0.75 + 0.08 * Math.sin(c.tau * 8 + 2), outL: 0.2, outR: 0.2, headPitch: 0.35 }, "joy")],
+        cat: { c: ck, face: "annoyed", wet: true },
+        props: <Towel p={[b[0], b[1] + 0.02, b[2]]} s={[0.4, 0.28, 0.5]} r={[0, -0.5, 0]} />,
+      };
+    },
+    lens: () => ({ pos: [38.45, 1.25, 0.7], look: [39.85, 0.35, -1.15], fov: 44, face: 0.45, push: 0.06 }),
+  },
+  S39: {
+    stage: (c) => {
+      const ck: CatPose = { x: BATH.mat[0] + 0.25, z: BATH.mat[1] + 0.05, yaw: 0.35, gy: 0.015, loaf: 1, earL: 0.5, earR: 0.5, headPitch: -0.1 };
+      const b = catPoints(ck).body;
+      return {
+        place: "bath", subj: ["cat"], people: [], closeUp: true, set: { foam: 0.7, towel: false },
+        cat: { c: ck, face: c.tau > 0.6 ? "squint" : "annoyed", wet: true },
+        props: <Towel p={[b[0], b[1] + 0.02, b[2] - 0.03]} s={[0.4, 0.28, 0.5]} r={[0, 0.35, 0]} />,
+      };
+    },
+    lens: (c, s) => ({ fit: [20, 14, 32], pts: catHead(s.cat!.c, 0.24), o: { pad: 0.84, face: 0.5, push: 0.1 } }),
+  },
+  // ---------------------------------------------------------------- the bed: best day of his life
+  S40: {
     stage: (c) => ({
-      place: "bed", subj: ["cat"], people: [sleeper(c.t, { headYaw: 0.55 }, "sly")], soft: BEDSOFT,
-      cat: { c: { x: FACE_B[0] - 0.45, z: FACE_B[2] - 0.1, gy: PILLOW_TOP, yaw: 0.3, sit: 1, tailUp: 0, earL: -0.2, earR: -0.2, headPitch: 0.25 * (ss(1.15, 1.35, c.tau) - ss(1.4, 1.6, c.tau)) }, face: "wide" }, closeUp: true,
+      place: "bed", subj: ["cat"], people: [],
+      cat: { c: CAT_BED({ lookX: 0 }), face: "annoyed", wet: true },
     }),
-    lens: (c, s) => ({ fit: [16, 6, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.9, face: 0.5, push: 0.09 } }),
+    lens: (c, s) => ({ fit: [-15, 22, 40], pts: catAll(s.cat!.c), o: { pad: 0.55, face: 0.5, push: 0.08 } }),
+  },
+  S41: {
+    stage: (c) => ({
+      place: "bed", subj: ["cat", "dog"], people: [],
+      cat: { c: CAT_BED({ lookX: 0.8 }), face: "annoyed", wet: true },
+      dog: { p: DOG_BED, yaw: -0.3, look: { fluffy: true, lie: 1, sleep: true, wag: 0.15 } },
+    }),
+    lens: (c, s) => ({ fit: [0, 16, 38], pts: [...catAll(s.cat!.c), ...dogAll(s.dog!)], o: { pad: 0.82, face: 0.45, push: 0.06 } }),
+  },
+  S42: {
+    stage: (c) => ({
+      place: "bed", subj: ["dog"], people: [], closeUp: true,
+      dog: { p: DOG_BED, yaw: -0.3, look: { fluffy: true, lie: 1, sleep: true, wag: 0.15 } },
+      fx: [0, 1, 2].map((i) => ({ p: [DOG_BED[0] - 0.1 + i * 0.12, TOP + 0.6 + 0.05 * i, DOG_BED[2] + 0.2] as V3, at: 0.2 + 0.45 * i, s: 0.6, c: i === 1 ? "#ff9ad0" : "#fff4a0" })),
+    }),
+    lens: (c, s) => ({ fit: [-20, 10, 32], pts: dogHead(s.dog!), o: { pad: 0.72, face: 0.5, push: 0.08 } }),
+  },
+  S43: {
+    stage: (c) => ({
+      place: "bed", subj: ["cat"], people: [], closeUp: true,
+      cat: { c: CAT_BED({ headYaw: -0.5, lookX: 1 }), face: "side", wet: true },
+      dog: { p: DOG_BED, yaw: -0.3, look: { fluffy: true, lie: 1, sleep: true, wag: 0.15 } },
+    }),
+    lens: (c, s) => ({ fit: [-35, 6, 32], pts: [...catHead(s.cat!.c, 0.2)], o: { pad: 0.84, face: 0.5, push: 0.08 } }),
+  },
+  S44: {
+    stage: (c) => ({
+      place: "bed", subj: ["cat"], people: [], closeUp: true,
+      cat: { c: CAT_BED({ headYaw: -0.15 }), face: "bored", wet: true },
+    }),
+    lens: (c, s) => ({ fit: [0, 4, 30], pts: catHead(s.cat!.c, 0.2), o: { pad: 0.86, face: 0.5, push: 0.08 } }),
+  },
+  S45: {
+    stage: (c) => ({
+      place: "bed", subj: ["cat"], people: [], closeUp: true,
+      cat: { c: CAT_BED({ headYaw: -0.15, headRoll: 0.08 }), face: "squint", wet: true },
+    }),
+    lens: (c, s) => ({ fit: [8, 2, 28], pts: catHead(s.cat!.c, 0.18), o: { pad: 0.88, face: 0.5, push: 0.1 } }),
+  },
+  S46: {
+    stage: (c) => ({
+      place: "bed", subj: ["cat"], people: [], closeUp: true,
+      cat: { c: CAT_BED({ headYaw: -0.15 }), face: "stare", wet: true },
+    }),
+    lens: (c, s) => ({ fit: [0, 2, 26], pts: catHead(s.cat!.c, 0.16), o: { pad: 0.92, face: 0.5, push: 0.12 } }),
   },
 };
 export const SPEC_IDS = Object.keys(SPECS);
@@ -567,21 +571,22 @@ export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = fa
   const cam: Cam = { ...c0, roll };
   const mood = moodOf(shot.mood, shot.id, camFor(i, shot.t));
   const tc = n0 / FPS;
-  const bedChest = stg.place === "bed" ? facePoint(stg.people[0]?.pose ?? ({ ...P0, ...BEDP } as Pose), ADULT)[2] + 0.2 : 0;
+  // the cat is soaked and bubbly from the fall on (S31): shots after it default to wet
+  const ca = stg.cat;
+  const fell = i >= SHOTS.findIndex((s) => s.id === "S31");
   const world = (
     <>
       {stg.props}
-      {(stg.hearts ?? []).map((h, k) => <Heart key={k} p={h.p} u={(tau - h.at) / 0.9} s={h.s} />)}
+      {(stg.fx ?? []).map((h, k) => <Sparkle key={k} p={h.p} u={(tau - h.at) / 0.6} s={h.s} c={h.c} />)}
       {stg.people.map((a) => <Blocky key={a.key} pose={a.pose} look={a.look} emotion={a.emo} blink={a.blink ?? autoBlink(t, a.seed)} scale={a.s} />)}
-      {stg.cat ? <Cat c={stg.cat.c} face={stg.cat.face} t={t} shadow={(stg.cat.c.gy ?? 0) < 0.5 || (stg.cat.c.gy ?? 0) === FRIDGE_TOP || (stg.cat.c.gy ?? 0) === HOME.table.s[1] || (stg.cat.c.gy ?? 0) === HOME.seat} /> : null}
-      {stg.dog ? <Dog p={stg.dog.p} yaw={stg.dog.yaw} t={t} /> : null}
-      {stg.place === "bed" && stg.people.length ? <Duvet chestZ={bedChest} /> : null}
+      {ca ? <Cat c={ca.c} face={ca.face} t={t} wet={ca.wet ?? fell} soap={ca.soap ?? (fell && stg.place === "bath" && !stg.props ? 1 : 0)} shadow={(ca.c.gy ?? 0) < 0.9} /> : null}
+      {stg.dog ? <group rotation={[0, 0, 0]}><Dog p={stg.dog.p} yaw={stg.dog.yaw} t={t} {...(stg.dog.look ?? {})} /></group> : null}
     </>
   );
   return (
     <AbsoluteFill style={{ background: "#0a0c14" }}>
       <View mood={mood} cam={cam} t={t} blur={spec.dof ?? 1.2} sky={false}>
-        {stg.place === "home" ? <Home t={t} phone={!["S27", "S28"].includes(shot.id)}>{world}</Home> : <Bedroom t={t} clock={stg.clock ?? "3:00"}>{world}</Bedroom>}
+        {stg.place === "home" ? <Home t={t}>{world}</Home> : stg.place === "bath" ? <Bathroom t={t} {...(stg.set ?? {})}>{world}</Bathroom> : <Bedroom t={t} day>{world}</Bedroom>}
       </View>
       {captions && ready ? <PopCaptions chunks={CHUNKS} t={tc} until={CAP_UNTIL} /> : null}
     </AbsoluteFill>

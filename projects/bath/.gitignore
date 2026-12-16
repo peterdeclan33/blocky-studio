@@ -19,3 +19,5 @@ out/drafts/
 out/stills/
 out/stills_*.jpg
 out/npm.log
+out/board*/
+build/

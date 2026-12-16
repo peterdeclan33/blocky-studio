@@ -1,0 +1,619 @@
+{
+ "duration": 65.86,
+ "cues": [
+  {
+   "t": 2.32,
+   "kind": "cut",
+   "var": 1,
+   "gain": -9
+  },
+  {
+   "t": 4.2,
+   "kind": "cut",
+   "var": 2,
+   "gain": -9
+  },
+  {
+   "t": 5.08,
+   "kind": "cut",
+   "var": 3,
+   "gain": -9
+  },
+  {
+   "t": 5.68,
+   "kind": "thud",
+   "var": 45,
+   "gain": -10,
+   "word": "rug"
+  },
+  {
+   "t": 6.14,
+   "kind": "cut",
+   "var": 4,
+   "gain": -9
+  },
+  {
+   "t": 7.54,
+   "kind": "cut",
+   "var": 5,
+   "gain": -9
+  },
+  {
+   "t": 8.94,
+   "kind": "cut",
+   "var": 6,
+   "gain": -9
+  },
+  {
+   "t": 9.38,
+   "kind": "swish",
+   "var": 46,
+   "gain": -8,
+   "word": "carried"
+  },
+  {
+   "t": 9.88,
+   "kind": "cut",
+   "var": 7,
+   "gain": -9
+  },
+  {
+   "t": 11.52,
+   "kind": "cut",
+   "var": 8,
+   "gain": -9
+  },
+  {
+   "t": 12.12,
+   "kind": "step",
+   "var": 47,
+   "gain": -10,
+   "word": "seat"
+  },
+  {
+   "t": 13.04,
+   "kind": "cut",
+   "var": 9,
+   "gain": -9
+  },
+  {
+   "t": 13.94,
+   "kind": "cut",
+   "var": 10,
+   "gain": -9
+  },
+  {
+   "t": 13.98,
+   "kind": "swish",
+   "var": 48,
+   "gain": -6,
+   "word": "Water"
+  },
+  {
+   "t": 15.24,
+   "kind": "cut",
+   "var": 11,
+   "gain": -9
+  },
+  {
+   "t": 16.94,
+   "kind": "cut",
+   "var": 12,
+   "gain": -9
+  },
+  {
+   "t": 16.98,
+   "kind": "sparkle",
+   "var": 49,
+   "gain": -8,
+   "word": "Soap"
+  },
+  {
+   "t": 17.88,
+   "kind": "cut",
+   "var": 13,
+   "gain": -9
+  },
+  {
+   "t": 19.3,
+   "kind": "cut",
+   "var": 14,
+   "gain": -9
+  },
+  {
+   "t": 20.38,
+   "kind": "cut",
+   "var": 15,
+   "gain": -9
+  },
+  {
+   "t": 20.82,
+   "kind": "click",
+   "var": 50,
+   "gain": -8,
+   "word": "licked"
+  },
+  {
+   "t": 21.96,
+   "kind": "cut",
+   "var": 16,
+   "gain": -9
+  },
+  {
+   "t": 23.6,
+   "kind": "cut",
+   "var": 17,
+   "gain": -9
+  },
+  {
+   "t": 24.52,
+   "kind": "cut",
+   "var": 18,
+   "gain": -9
+  },
+  {
+   "t": 26.1,
+   "kind": "cut",
+   "var": 19,
+   "gain": -9
+  },
+  {
+   "t": 27.5,
+   "kind": "cut",
+   "var": 20,
+   "gain": -9
+  },
+  {
+   "t": 28.66,
+   "kind": "cut",
+   "var": 21,
+   "gain": -9
+  },
+  {
+   "t": 29.66,
+   "kind": "cut",
+   "var": 22,
+   "gain": -9
+  },
+  {
+   "t": 30.26,
+   "kind": "whoosh",
+   "var": 51,
+   "gain": -4,
+   "word": "shook"
+  },
+  {
+   "t": 30.8,
+   "kind": "cut",
+   "var": 23,
+   "gain": -9
+  },
+  {
+   "t": 31.82,
+   "kind": "cut",
+   "var": 24,
+   "gain": -9
+  },
+  {
+   "t": 33.02,
+   "kind": "cut",
+   "var": 25,
+   "gain": -9
+  },
+  {
+   "t": 33.06,
+   "kind": "sparkle",
+   "var": 52,
+   "gain": -8,
+   "word": "Not"
+  },
+  {
+   "t": 34.32,
+   "kind": "cut",
+   "var": 26,
+   "gain": -9
+  },
+  {
+   "t": 36.7,
+   "kind": "cut",
+   "var": 27,
+   "gain": -9
+  },
+  {
+   "t": 37.76,
+   "kind": "cut",
+   "var": 28,
+   "gain": -9
+  },
+  {
+   "t": 38.52,
+   "kind": "whoosh",
+   "var": 53,
+   "gain": -6,
+   "word": "slippery"
+  },
+  {
+   "t": 39.14,
+   "kind": "cut",
+   "var": 29,
+   "gain": -9
+  },
+  {
+   "t": 39.72,
+   "kind": "hit",
+   "var": 54,
+   "gain": -2,
+   "word": "about"
+  },
+  {
+   "t": 40.34,
+   "kind": "cut",
+   "var": 30,
+   "gain": -9
+  },
+  {
+   "t": 41.84,
+   "kind": "cut",
+   "var": 31,
+   "gain": -9
+  },
+  {
+   "t": 42.76,
+   "kind": "boing",
+   "var": 55,
+   "gain": -8,
+   "word": "screaming"
+  },
+  {
+   "t": 43.38,
+   "kind": "cut",
+   "var": 32,
+   "gain": -9
+  },
+  {
+   "t": 45.02,
+   "kind": "cut",
+   "var": 33,
+   "gain": -9
+  },
+  {
+   "t": 46.34,
+   "kind": "sparkle",
+   "var": 56,
+   "gain": -8,
+   "word": "wagging"
+  },
+  {
+   "t": 46.88,
+   "kind": "cut",
+   "var": 34,
+   "gain": -9
+  },
+  {
+   "t": 48.54,
+   "kind": "cut",
+   "var": 35,
+   "gain": -9
+  },
+  {
+   "t": 50.12,
+   "kind": "cut",
+   "var": 36,
+   "gain": -9
+  },
+  {
+   "t": 51.46,
+   "kind": "thud",
+   "var": 57,
+   "gain": -8,
+   "word": "sat"
+  },
+  {
+   "t": 52.38,
+   "kind": "cut",
+   "var": 37,
+   "gain": -9
+  },
+  {
+   "t": 53.12,
+   "kind": "swish",
+   "var": 58,
+   "gain": -8,
+   "word": "towel"
+  },
+  {
+   "t": 53.64,
+   "kind": "cut",
+   "var": 38,
+   "gain": -9
+  },
+  {
+   "t": 54.94,
+   "kind": "cut",
+   "var": 39,
+   "gain": -9
+  },
+  {
+   "t": 56.84,
+   "kind": "cut",
+   "var": 40,
+   "gain": -9
+  },
+  {
+   "t": 57.66,
+   "kind": "sparkle",
+   "var": 59,
+   "gain": -8,
+   "word": "Fluffy"
+  },
+  {
+   "t": 58.08,
+   "kind": "cut",
+   "var": 41,
+   "gain": -9
+  },
+  {
+   "t": 60.08,
+   "kind": "cut",
+   "var": 42,
+   "gain": -9
+  },
+  {
+   "t": 61.48,
+   "kind": "cut",
+   "var": 43,
+   "gain": -9
+  },
+  {
+   "t": 63.58,
+   "kind": "cut",
+   "var": 44,
+   "gain": -9
+  },
+  {
+   "t": 64.72,
+   "kind": "cut",
+   "var": 45,
+   "gain": -9
+  },
+  {
+   "t": 65.04,
+   "kind": "ding",
+   "var": 60,
+   "gain": -8,
+   "word": "word"
+  }
+ ],
+ "beds": [
+  {
+   "t": 0.0,
+   "end": 2.36,
+   "place": "quiet"
+  },
+  {
+   "t": 2.36,
+   "end": 4.24,
+   "place": "quiet"
+  },
+  {
+   "t": 4.24,
+   "end": 5.12,
+   "place": "quiet"
+  },
+  {
+   "t": 5.12,
+   "end": 6.18,
+   "place": "quiet"
+  },
+  {
+   "t": 6.18,
+   "end": 7.58,
+   "place": "quiet"
+  },
+  {
+   "t": 7.58,
+   "end": 8.98,
+   "place": "quiet"
+  },
+  {
+   "t": 8.98,
+   "end": 9.92,
+   "place": "quiet"
+  },
+  {
+   "t": 9.92,
+   "end": 11.56,
+   "place": "quiet"
+  },
+  {
+   "t": 11.56,
+   "end": 13.08,
+   "place": "quiet"
+  },
+  {
+   "t": 13.08,
+   "end": 13.98,
+   "place": "quiet"
+  },
+  {
+   "t": 13.98,
+   "end": 15.28,
+   "place": "quiet"
+  },
+  {
+   "t": 15.28,
+   "end": 16.98,
+   "place": "quiet"
+  },
+  {
+   "t": 16.98,
+   "end": 17.92,
+   "place": "quiet"
+  },
+  {
+   "t": 17.92,
+   "end": 19.34,
+   "place": "quiet"
+  },
+  {
+   "t": 19.34,
+   "end": 20.42,
+   "place": "quiet"
+  },
+  {
+   "t": 20.42,
+   "end": 22.0,
+   "place": "quiet"
+  },
+  {
+   "t": 22.0,
+   "end": 23.64,
+   "place": "quiet"
+  },
+  {
+   "t": 23.64,
+   "end": 24.56,
+   "place": "quiet"
+  },
+  {
+   "t": 24.56,
+   "end": 26.14,
+   "place": "quiet"
+  },
+  {
+   "t": 26.14,
+   "end": 27.54,
+   "place": "quiet"
+  },
+  {
+   "t": 27.54,
+   "end": 28.7,
+   "place": "quiet"
+  },
+  {
+   "t": 28.7,
+   "end": 29.7,
+   "place": "quiet"
+  },
+  {
+   "t": 29.7,
+   "end": 30.84,
+   "place": "quiet"
+  },
+  {
+   "t": 30.84,
+   "end": 31.86,
+   "place": "quiet"
+  },
+  {
+   "t": 31.86,
+   "end": 33.06,
+   "place": "quiet"
+  },
+  {
+   "t": 33.06,
+   "end": 34.36,
+   "place": "quiet"
+  },
+  {
+   "t": 34.36,
+   "end": 36.74,
+   "place": "quiet"
+  },
+  {
+   "t": 36.74,
+   "end": 37.8,
+   "place": "quiet"
+  },
+  {
+   "t": 37.8,
+   "end": 39.18,
+   "place": "quiet"
+  },
+  {
+   "t": 39.18,
+   "end": 40.38,
+   "place": "quiet"
+  },
+  {
+   "t": 40.38,
+   "end": 41.88,
+   "place": "quiet"
+  },
+  {
+   "t": 41.88,
+   "end": 43.42,
+   "place": "quiet"
+  },
+  {
+   "t": 43.42,
+   "end": 45.06,
+   "place": "quiet"
+  },
+  {
+   "t": 45.06,
+   "end": 46.92,
+   "place": "quiet"
+  },
+  {
+   "t": 46.92,
+   "end": 48.58,
+   "place": "quiet"
+  },
+  {
+   "t": 48.58,
+   "end": 50.16,
+   "place": "quiet"
+  },
+  {
+   "t": 50.16,
+   "end": 52.42,
+   "place": "quiet"
+  },
+  {
+   "t": 52.42,
+   "end": 53.68,
+   "place": "quiet"
+  },
+  {
+   "t": 53.68,
+   "end": 54.98,
+   "place": "quiet"
+  },
+  {
+   "t": 54.98,
+   "end": 56.88,
+   "place": "quiet"
+  },
+  {
+   "t": 56.88,
+   "end": 58.12,
+   "place": "quiet"
+  },
+  {
+   "t": 58.12,
+   "end": 60.12,
+   "place": "quiet"
+  },
+  {
+   "t": 60.12,
+   "end": 61.52,
+   "place": "quiet"
+  },
+  {
+   "t": 61.52,
+   "end": 63.62,
+   "place": "quiet"
+  },
+  {
+   "t": 63.62,
+   "end": 64.76,
+   "place": "quiet"
+  },
+  {
+   "t": 64.76,
+   "end": 65.86,
+   "place": "quiet"
+  }
+ ]
+}

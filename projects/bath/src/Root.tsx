@@ -3,7 +3,6 @@ import { Composition } from "remotion";
 import { BLOCKY_FRAMES, BlockyTest } from "./blocky/BlockyTest";
 import { SUB } from "./engine/core/frame";
 import { Showcase, SHOWCASE_FRAMES } from "./library/Showcase";
-import { LookDev, LOOK_FRAMES } from "./cat/LookDev";
 import { Film, FILM_FRAMES } from "./cat/Film";
 import { Mids, MIDS_FRAMES } from "./cat/Mids";
 import { BathLook, BATH_LOOK_FRAMES } from "./cat/BathLook";
@@ -16,10 +15,9 @@ export const Root: React.FC = () => (
     <Composition id="BlockyTest" component={BlockyTest} durationInFrames={BLOCKY_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
     <Composition id="Showcase" component={Showcase} durationInFrames={SHOWCASE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BlockyTestSub" component={BlockyTest} durationInFrames={BLOCKY_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
-    <Composition id="Cat" component={Film} durationInFrames={FILM_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
-    <Composition id="CatSub" component={Film} durationInFrames={FILM_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
-    <Composition id="CatMids" component={Mids} durationInFrames={MIDS_FRAMES} fps={30} width={1080} height={1920} />
-    <Composition id="CatLook" component={LookDev} durationInFrames={LOOK_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Bath" component={Film} durationInFrames={FILM_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
+    <Composition id="BathSub" component={Film} durationInFrames={FILM_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />
+    <Composition id="BathMids" component={Mids} durationInFrames={MIDS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BathLook" component={BathLook} durationInFrames={BATH_LOOK_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
