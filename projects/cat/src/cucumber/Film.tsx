@@ -121,7 +121,7 @@ const SPECS: Record<string, Shot> = {
   // ---------------------------------------------------------------- the jump
   C10: {
     stage: (c) => ({ place: "home", subj: ["cat"], people: [], props: <><Bowl p={BOWL} />{cukeAt()}</>, cat: { c: scream({ ...jumpAt(0.42 * ss(0.05, 1.3, c.tau)), yaw: -0.5 }, c.tau), face: "scream" } }),
-    lens: (c, s) => ({ fit: [-20, -10, 40], pts: catAll(s.cat!.c), o: { pad: 0.7, face: 0.5, push: 0.04, follow: true } }),
+    lens: (c, s) => ({ fit: [-20, -8, 34], pts: [...catHead(s.cat!.c, 0.24), ...around(catPoints(s.cat!.c).body, 0.3)], o: { pad: 0.86, face: 0.5, push: 0.04, follow: true } }),
   },
   C11: {
     stage: (c) => ({ place: "home", subj: ["cat"], closeUp: true, people: [], cat: { c: { ...jumpAt(0.44 + 0.01 * c.tau), yaw: -0.3 }, face: "wide" } }),
@@ -133,11 +133,11 @@ const SPECS: Record<string, Shot> = {
   },
   C13: {
     stage: (c) => {
-      const u = lerp(0.62, 1, ss(0, 0.6, c.tau));
-      const sq = ss(0.55, 0.65, c.tau) - ss(0.65, 0.9, c.tau);
+      const u = lerp(0.9, 1, ss(0, 0.26, c.tau));
+      const sq = ss(0.26, 0.36, c.tau) - ss(0.36, 0.7, c.tau);
       return { place: "home", subj: [], people: [], soft: ["cat|sinkFloor"], cat: { c: u < 1 ? jumpAt(u) : { ...SINKC, loaf: 0.3 + 0.7 * sq, sit: 0, earL: -0.3, earR: -0.3 }, face: "wide" } };
     },
-    lens: () => ({ pos: [SINK.p[0] + 0.9, 1.65, SINK.p[2] + 1.5], look: [SINK.p[0], 1.25, SINK.p[2]], fov: 46, face: 0.5, push: 0.06 }),
+    lens: () => ({ pos: [SINK.p[0] + 0.95, 1.85, SINK.p[2] + 1.7], look: [SINK.p[0], 1.38, SINK.p[2]], fov: 48, face: 0.5, push: 0.06 }),
   },
   C14: {
     stage: (c) => ({ place: "home", subj: ["cat"], closeUp: true, people: [], soft: ["cat|sinkFloor"], cat: { c: { ...SINKC, yaw: 0.25, headPitch: -0.05 }, face: c.tau > 0.8 && c.tau < 1.0 ? "blink" : "bored" } }),
