@@ -11,3 +11,8 @@ __pycache__/
 out/*.log
 out/drafts/_silent.mp4
 out/*_sub.mp4
+out/*.mjs
+out/*.txt
+out/cues.json
+out/critics/
+out/drafts/
