@@ -1,0 +1,314 @@
+{
+ "duration": 20.34,
+ "cues": [
+  {
+   "t": 0.72,
+   "kind": "boing",
+   "var": 16,
+   "gain": -10,
+   "word": "cats"
+  },
+  {
+   "t": 1.7,
+   "kind": "cut",
+   "var": 1,
+   "gain": -9
+  },
+  {
+   "t": 2.06,
+   "kind": "pop",
+   "var": 17,
+   "gain": -8,
+   "word": "roof"
+  },
+  {
+   "t": 2.64,
+   "kind": "cut",
+   "var": 2,
+   "gain": -9
+  },
+  {
+   "t": 2.68,
+   "kind": "pop",
+   "var": 18,
+   "gain": -8,
+   "word": "car"
+  },
+  {
+   "t": 3.22,
+   "kind": "pop",
+   "var": 19,
+   "gain": -8,
+   "word": "bench"
+  },
+  {
+   "t": 3.74,
+   "kind": "cut",
+   "var": 3,
+   "gain": -9
+  },
+  {
+   "t": 4.14,
+   "kind": "hit",
+   "var": 20,
+   "gain": -6,
+   "word": "looks"
+  },
+  {
+   "t": 4.6,
+   "kind": "cut",
+   "var": 4,
+   "gain": -9
+  },
+  {
+   "t": 4.68,
+   "kind": "whoosh",
+   "var": 21,
+   "gain": -6,
+   "word": "run"
+  },
+  {
+   "t": 5.34,
+   "kind": "step",
+   "var": 22,
+   "gain": -6,
+   "word": "runs"
+  },
+  {
+   "t": 5.96,
+   "kind": "cut",
+   "var": 5,
+   "gain": -9
+  },
+  {
+   "t": 6.18,
+   "kind": "whoosh",
+   "var": 23,
+   "gain": -8,
+   "word": "runs"
+  },
+  {
+   "t": 6.98,
+   "kind": "swish",
+   "var": 24,
+   "gain": -8,
+   "word": "runs"
+  },
+  {
+   "t": 7.5,
+   "kind": "cut",
+   "var": 6,
+   "gain": -9
+  },
+  {
+   "t": 7.96,
+   "kind": "whoosh",
+   "var": 25,
+   "gain": -6,
+   "word": "fastest"
+  },
+  {
+   "t": 8.82,
+   "kind": "ding",
+   "var": 26,
+   "gain": -10,
+   "word": "ninety"
+  },
+  {
+   "t": 9.23,
+   "kind": "cut",
+   "var": 7,
+   "gain": -9
+  },
+  {
+   "t": 10.48,
+   "kind": "cut",
+   "var": 8,
+   "gain": -9
+  },
+  {
+   "t": 10.74,
+   "kind": "whoosh",
+   "var": 27,
+   "gain": -6,
+   "word": "run"
+  },
+  {
+   "t": 11.24,
+   "kind": "cut",
+   "var": 9,
+   "gain": -9
+  },
+  {
+   "t": 11.6,
+   "kind": "squeak",
+   "var": 28,
+   "gain": -6,
+   "word": "stopped"
+  },
+  {
+   "t": 12.42,
+   "kind": "swish",
+   "var": 29,
+   "gain": -8,
+   "word": "around"
+  },
+  {
+   "t": 13.08,
+   "kind": "cut",
+   "var": 10,
+   "gain": -9
+  },
+  {
+   "t": 13.92,
+   "kind": "cut",
+   "var": 11,
+   "gain": -9
+  },
+  {
+   "t": 14.02,
+   "kind": "tick",
+   "var": 30,
+   "gain": -8,
+   "word": "blinked"
+  },
+  {
+   "t": 14.94,
+   "kind": "cut",
+   "var": 12,
+   "gain": -9
+  },
+  {
+   "t": 16.04,
+   "kind": "cut",
+   "var": 13,
+   "gain": -9
+  },
+  {
+   "t": 16.32,
+   "kind": "thud",
+   "var": 31,
+   "gain": -8,
+   "word": "sat"
+  },
+  {
+   "t": 17.16,
+   "kind": "cut",
+   "var": 14,
+   "gain": -9
+  },
+  {
+   "t": 17.28,
+   "kind": "hit",
+   "var": 32,
+   "gain": -6,
+   "word": "looked"
+  },
+  {
+   "t": 17.98,
+   "kind": "cut",
+   "var": 15,
+   "gain": -9
+  },
+  {
+   "t": 19.28,
+   "kind": "cut",
+   "var": 16,
+   "gain": -9
+  },
+  {
+   "t": 19.54,
+   "kind": "whoosh",
+   "var": 33,
+   "gain": -4,
+   "word": "ran"
+  }
+ ],
+ "beds": [
+  {
+   "t": 0.0,
+   "end": 1.74,
+   "place": "suburb"
+  },
+  {
+   "t": 1.74,
+   "end": 2.68,
+   "place": "suburb"
+  },
+  {
+   "t": 2.68,
+   "end": 3.78,
+   "place": "suburb"
+  },
+  {
+   "t": 3.78,
+   "end": 4.64,
+   "place": "suburb"
+  },
+  {
+   "t": 4.64,
+   "end": 6.0,
+   "place": "suburb"
+  },
+  {
+   "t": 6.0,
+   "end": 7.54,
+   "place": "suburb"
+  },
+  {
+   "t": 7.54,
+   "end": 9.27,
+   "place": "suburb"
+  },
+  {
+   "t": 9.27,
+   "end": 10.52,
+   "place": "suburb"
+  },
+  {
+   "t": 10.52,
+   "end": 11.28,
+   "place": "suburb"
+  },
+  {
+   "t": 11.28,
+   "end": 13.12,
+   "place": "suburb"
+  },
+  {
+   "t": 13.12,
+   "end": 13.96,
+   "place": "suburb"
+  },
+  {
+   "t": 13.96,
+   "end": 14.98,
+   "place": "suburb"
+  },
+  {
+   "t": 14.98,
+   "end": 16.08,
+   "place": "suburb"
+  },
+  {
+   "t": 16.08,
+   "end": 17.2,
+   "place": "suburb"
+  },
+  {
+   "t": 17.2,
+   "end": 18.02,
+   "place": "suburb"
+  },
+  {
+   "t": 18.02,
+   "end": 19.32,
+   "place": "suburb"
+  },
+  {
+   "t": 19.32,
+   "end": 20.34,
+   "place": "suburb"
+  }
+ ]
+}

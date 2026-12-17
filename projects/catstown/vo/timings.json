@@ -1,0 +1,541 @@
+{
+ "source": {
+  "audio": "vo/voice_tight.wav",
+  "script": "plan/script.txt",
+  "model": "small",
+  "duration": 19.976
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "In this town, the cats have taken over.",
+   "words": [
+    {
+     "w": "In",
+     "t": 0.0,
+     "end": 0.08
+    },
+    {
+     "w": "this",
+     "t": 0.08,
+     "end": 0.2
+    },
+    {
+     "w": "town,",
+     "t": 0.2,
+     "end": 0.54
+    },
+    {
+     "w": "the",
+     "t": 0.68,
+     "end": 0.72
+    },
+    {
+     "w": "cats",
+     "t": 0.72,
+     "end": 0.92
+    },
+    {
+     "w": "have",
+     "t": 0.92,
+     "end": 1.04
+    },
+    {
+     "w": "taken",
+     "t": 1.04,
+     "end": 1.2
+    },
+    {
+     "w": "over.",
+     "t": 1.2,
+     "end": 1.44
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "They're on every roof. Every car. Every bench.",
+   "words": [
+    {
+     "w": "They're",
+     "t": 1.74,
+     "end": 1.82
+    },
+    {
+     "w": "on",
+     "t": 1.82,
+     "end": 1.9
+    },
+    {
+     "w": "every",
+     "t": 1.9,
+     "end": 2.06
+    },
+    {
+     "w": "roof.",
+     "t": 2.06,
+     "end": 2.3
+    },
+    {
+     "w": "Every",
+     "t": 2.52,
+     "end": 2.68
+    },
+    {
+     "w": "car.",
+     "t": 2.68,
+     "end": 2.92
+    },
+    {
+     "w": "Every",
+     "t": 3.08,
+     "end": 3.22
+    },
+    {
+     "w": "bench.",
+     "t": 3.22,
+     "end": 3.44
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "And when a cat looks at you, you run.",
+   "words": [
+    {
+     "w": "And",
+     "t": 3.78,
+     "end": 3.84
+    },
+    {
+     "w": "when",
+     "t": 3.84,
+     "end": 3.92
+    },
+    {
+     "w": "a",
+     "t": 3.92,
+     "end": 4.0
+    },
+    {
+     "w": "cat",
+     "t": 4.0,
+     "end": 4.14
+    },
+    {
+     "w": "looks",
+     "t": 4.14,
+     "end": 4.28
+    },
+    {
+     "w": "at",
+     "t": 4.28,
+     "end": 4.44
+    },
+    {
+     "w": "you,",
+     "t": 4.44,
+     "end": 4.56
+    },
+    {
+     "w": "you",
+     "t": 4.64,
+     "end": 4.68
+    },
+    {
+     "w": "run.",
+     "t": 4.68,
+     "end": 4.9
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "Everyone runs.",
+   "words": [
+    {
+     "w": "Everyone",
+     "t": 5.16,
+     "end": 5.34
+    },
+    {
+     "w": "runs.",
+     "t": 5.34,
+     "end": 5.64
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "My dad runs. The mailman runs.",
+   "words": [
+    {
+     "w": "My",
+     "t": 6.0,
+     "end": 6.08
+    },
+    {
+     "w": "dad",
+     "t": 6.08,
+     "end": 6.18
+    },
+    {
+     "w": "runs.",
+     "t": 6.18,
+     "end": 6.44
+    },
+    {
+     "w": "The",
+     "t": 6.68,
+     "end": 6.76
+    },
+    {
+     "w": "mailman",
+     "t": 6.76,
+     "end": 6.98
+    },
+    {
+     "w": "runs.",
+     "t": 6.98,
+     "end": 7.22
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "Grandma runs fastest. She's ninety.",
+   "words": [
+    {
+     "w": "Grandma",
+     "t": 7.54,
+     "end": 7.7
+    },
+    {
+     "w": "runs",
+     "t": 7.7,
+     "end": 7.96
+    },
+    {
+     "w": "fastest.",
+     "t": 7.96,
+     "end": 8.28
+    },
+    {
+     "w": "She's",
+     "t": 8.64,
+     "end": 8.82
+    },
+    {
+     "w": "ninety.",
+     "t": 8.82,
+     "end": 9.27
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "We don't know why we run.",
+   "words": [
+    {
+     "w": "We",
+     "t": 9.27,
+     "end": 9.42
+    },
+    {
+     "w": "don't",
+     "t": 9.42,
+     "end": 9.62
+    },
+    {
+     "w": "know",
+     "t": 9.62,
+     "end": 9.72
+    },
+    {
+     "w": "why",
+     "t": 9.72,
+     "end": 9.94
+    },
+    {
+     "w": "we",
+     "t": 9.94,
+     "end": 10.08
+    },
+    {
+     "w": "run.",
+     "t": 10.08,
+     "end": 10.28
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "But we run.",
+   "words": [
+    {
+     "w": "But",
+     "t": 10.52,
+     "end": 10.62
+    },
+    {
+     "w": "we",
+     "t": 10.62,
+     "end": 10.74
+    },
+    {
+     "w": "run.",
+     "t": 10.74,
+     "end": 10.98
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "Today, I stopped.",
+   "words": [
+    {
+     "w": "Today,",
+     "t": 11.28,
+     "end": 11.42
+    },
+    {
+     "w": "I",
+     "t": 11.42,
+     "end": 11.6
+    },
+    {
+     "w": "stopped.",
+     "t": 11.6,
+     "end": 11.84
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "I turned around.",
+   "words": [
+    {
+     "w": "I",
+     "t": 12.18,
+     "end": 12.26
+    },
+    {
+     "w": "turned",
+     "t": 12.26,
+     "end": 12.42
+    },
+    {
+     "w": "around.",
+     "t": 12.42,
+     "end": 12.66
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "The cat just sat there. It blinked. Slowly.",
+   "words": [
+    {
+     "w": "The",
+     "t": 13.12,
+     "end": 13.14
+    },
+    {
+     "w": "cat",
+     "t": 13.14,
+     "end": 13.24
+    },
+    {
+     "w": "just",
+     "t": 13.24,
+     "end": 13.4
+    },
+    {
+     "w": "sat",
+     "t": 13.4,
+     "end": 13.6
+    },
+    {
+     "w": "there.",
+     "t": 13.6,
+     "end": 13.82
+    },
+    {
+     "w": "It",
+     "t": 13.96,
+     "end": 14.02
+    },
+    {
+     "w": "blinked.",
+     "t": 14.02,
+     "end": 14.34
+    },
+    {
+     "w": "Slowly.",
+     "t": 14.34,
+     "end": 14.62
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "It was never chasing us.",
+   "words": [
+    {
+     "w": "It",
+     "t": 14.98,
+     "end": 15.04
+    },
+    {
+     "w": "was",
+     "t": 15.04,
+     "end": 15.14
+    },
+    {
+     "w": "never",
+     "t": 15.14,
+     "end": 15.34
+    },
+    {
+     "w": "chasing",
+     "t": 15.34,
+     "end": 15.62
+    },
+    {
+     "w": "us.",
+     "t": 15.62,
+     "end": 15.88
+    }
+   ]
+  },
+  {
+   "turn": 13,
+   "text": "So I sat down next to it.",
+   "words": [
+    {
+     "w": "So",
+     "t": 16.08,
+     "end": 16.2
+    },
+    {
+     "w": "I",
+     "t": 16.2,
+     "end": 16.32
+    },
+    {
+     "w": "sat",
+     "t": 16.32,
+     "end": 16.44
+    },
+    {
+     "w": "down",
+     "t": 16.44,
+     "end": 16.62
+    },
+    {
+     "w": "next",
+     "t": 16.62,
+     "end": 16.78
+    },
+    {
+     "w": "to",
+     "t": 16.78,
+     "end": 16.94
+    },
+    {
+     "w": "it.",
+     "t": 16.94,
+     "end": 17.06
+    }
+   ]
+  },
+  {
+   "turn": 14,
+   "text": "It looked at me.",
+   "words": [
+    {
+     "w": "It",
+     "t": 17.2,
+     "end": 17.28
+    },
+    {
+     "w": "looked",
+     "t": 17.28,
+     "end": 17.44
+    },
+    {
+     "w": "at",
+     "t": 17.44,
+     "end": 17.6
+    },
+    {
+     "w": "me.",
+     "t": 17.6,
+     "end": 17.76
+    }
+   ]
+  },
+  {
+   "turn": 15,
+   "text": "I still don't know why we run.",
+   "words": [
+    {
+     "w": "I",
+     "t": 18.02,
+     "end": 18.1
+    },
+    {
+     "w": "still",
+     "t": 18.1,
+     "end": 18.2
+    },
+    {
+     "w": "don't",
+     "t": 18.2,
+     "end": 18.44
+    },
+    {
+     "w": "know",
+     "t": 18.44,
+     "end": 18.56
+    },
+    {
+     "w": "why",
+     "t": 18.56,
+     "end": 18.74
+    },
+    {
+     "w": "we",
+     "t": 18.74,
+     "end": 18.88
+    },
+    {
+     "w": "run.",
+     "t": 18.88,
+     "end": 19.1
+    }
+   ]
+  },
+  {
+   "turn": 16,
+   "text": "But I ran.",
+   "words": [
+    {
+     "w": "But",
+     "t": 19.32,
+     "end": 19.42
+    },
+    {
+     "w": "I",
+     "t": 19.42,
+     "end": 19.54
+    },
+    {
+     "w": "ran.",
+     "t": 19.54,
+     "end": 19.74
+    }
+   ]
+  }
+ ]
+}
