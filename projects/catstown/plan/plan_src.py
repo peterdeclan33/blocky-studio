@@ -19,33 +19,45 @@ LEAD = 2  # captions appear 2 frames before the word
 # the check warns under 1.0 s and over 1.8 s, and fails under 0.6 s. Each shot names its act mood and its PLACE
 # (the ambience bed under it: sound/sfx.py BEDS - park, street_night, hallway, store, room_night, space, suburb).
 SHOTS = [
-    ("S01", (1, "In", 1), "day", "suburb", "HOOK: hero on the sidewalk, cats all around him; crane up to the street full of cats"),
-    ("S02", (2, "They're", 1), "day", "suburb", "low angle: a row of cats on a roof ridge"),
-    ("S03", (2, "car", 1), "day", "suburb", "a car covered in cats, a bench of cats behind"),
-    ("S04", (3, "And", 1), "tense", "suburb", "cat close-up: its eyes slide to the lens, stare"),
-    ("S05", (3, "you", 2), "day", "suburb", "hero: shock, spins and runs; people run behind him"),
-    ("S06", (5, "My", 1), "day", "suburb", "dad and the mailman running side by side, tracking, letters flying"),
-    ("S07", (6, "Grandma", 1), "day", "suburb", "grandma sprints past them both"),
-    ("S08", (7, "We", 1), "day", "suburb", "hero running toward the lens, puzzled"),
-    ("S09", (8, "But", 1), "day", "suburb", "high wide: everyone flees down the road, one cat sits in the middle"),
-    ("S10", (9, "Today", 1), "day", "suburb", "hero skids to a stop, turns around"),
-    ("S11", (11, "The", 1), "day", "suburb", "the cat in the road, content"),
-    ("S12", (11, "It", 1), "day", "suburb", "the slow blink, close"),
-    ("S13", (12, "It", 1), "gold", "suburb", "two-shot: hero walks up, curious; the cat calm"),
-    ("S14", (13, "So", 1), "gold", "suburb", "hero sits on the curb next to the cat"),
-    ("S15", (14, "It", 1), "gold", "suburb", "the cat turns its head to him, stare"),
-    ("S16", (15, "I", 1), "gold", "suburb", "hero close-up: nervous"),
-    ("S17", (16, "But", 1), "gold", "suburb", "ENDING: hero sprints away, the cat alone, content"),
+    ("S01", (1, "In", 1), "tense", "suburb", "HOOK: a cat's face fills the frame, its eyes snap to the lens; behind it the kid freezes"),
+    ("S02", (1, "you", 2), "day", "suburb", "the kid bolts, the whole street sprints past the lens behind him"),
+    ("S03", (2, "Nobody", 1), "day", "suburb", "the kid running at the lens, confused shrug mid-sprint"),
+    ("S04", (3, "The", 1), "day", "suburb", "crane up: the street is full of cats"),
+    ("S05", (3, "Every", 1), "day", "suburb", "low angle: a row of cats on a roof ridge"),
+    ("S06", (3, "car", 1), "day", "suburb", "a car covered in cats, pan to a bench of cats beside it"),
+    ("S07", (4, "My", 1), "day", "suburb", "dad and the mailman sprinting side by side, letters flying"),
+    ("S08", (4, "Grandma", 1), "day", "suburb", "grandma blows past them both, dust trail"),
+    ("S09", (5, "But", 1), "day", "suburb", "Leo leaning on the lamp post, arms crossed, not running"),
+    ("S10", (5, "He", 1), "day", "suburb", "Leo close-up, eye roll, sly"),
+    ("S11", (6, "Yesterday", 1), "tense", "suburb", "a cat turns its head slowly toward Leo"),
+    ("S12", (7, "And", 1), "tense", "suburb", "Leo stands still; the camera pushes in hard"),
+    ("S13", (8, "The", 1), "day", "suburb", "the street: everyone screams, hands on faces"),
+    ("S14", (8, "Grandma", 1), "day", "suburb", "grandma sprinting, looking back, slams into a mailbox"),
+    ("S15", (9, "The", 1), "tense", "suburb", "low behind the cat: it walks toward Leo"),
+    ("S16", (10, "and", 1), "day", "suburb", "the cat sits on Leo's shoe; hearts, purr"),
+    ("S17", (11, "That's", 1), "day", "suburb", "wide: Leo, the cat, the whole street frozen in surprise"),
+    ("S18", (12, "So", 1), "gold", "suburb", "the kid skids to a stop on the sidewalk"),
+    ("S19", (13, "A", 1), "gold", "suburb", "over the shoulder: a cat looks at him; he looks back"),
+    ("S20", (14, "It", 1), "gold", "suburb", "two-shot, close: the cat's slow blink, the kid blinks back"),
+    ("S21", (15, "Then", 1), "tense", "suburb", "high wide: every cat in town stands up at once"),
+    ("S22", (16, "And", 1), "tense", "suburb", "low: a wall of cats walking at the lens, the kids behind"),
+    ("S23", (17, "To", 1), "gold", "suburb", "the cats sit on the kids' shoes, purring"),
+    ("S24", (18, "Now", 1), "gold", "suburb", "the street at peace: dad and the mailman petting cats on the bench"),
+    ("S25", (18, "town", 1), "gold", "suburb", "the kids and Leo lying in the road, cats on their shoes"),
+    ("S26", (19, "Except", 1), "gold", "suburb", "grandma sprinting toward the lens, grinning"),
+    ("S27", (19, "She", 1), "gold", "suburb", "ENDING: wide, grandma jogs off down the street, every cat turns to watch"),
 ]
 ACTIONS = [
-    (1, "cats", 1, "boing", -10), (2, "roof", 1, "pop", -8), (2, "car", 1, "pop", -8), (2, "bench", 1, "pop", -8),
-    (3, "looks", 1, "hit", -6), (3, "run", 1, "whoosh", -6), (4, "runs", 1, "step", -6), (5, "runs", 1, "whoosh", -8),
-    (5, "runs", 2, "swish", -8), (6, "fastest", 1, "whoosh", -6), (6, "ninety", 1, "ding", -10), (8, "run", 1, "whoosh", -6),
-    (9, "stopped", 1, "squeak", -6), (10, "around", 1, "swish", -8), (11, "blinked", 1, "tick", -8), (13, "sat", 1, "thud", -8),
-    (14, "looked", 1, "hit", -6), (16, "ran", 1, "whoosh", -4),
+    (1, "looks", 1, "hit", -6), (1, "run", 1, "whoosh", -4), (2, "run", 1, "step", -8), (3, "cats", 1, "boing", -10),
+    (3, "roof", 1, "pop", -8), (3, "car", 1, "pop", -8), (3, "bench", 1, "pop", -8), (4, "runs", 1, "whoosh", -8),
+    (4, "runs", 2, "swish", -8), (4, "fastest", 1, "whoosh", -6), (4, "ninety", 1, "ding", -10), (5, "rule", 1, "click", -8),
+    (6, "looked", 1, "riser", -8), (7, "run", 1, "hit", -6), (8, "screamed", 1, "zap", -8), (8, "mailbox", 1, "thud", -4),
+    (9, "walked", 1, "step", -8), (10, "sat", 1, "bloop", -8), (10, "purred", 1, "sparkle", -6), (12, "stopped", 1, "squeak", -6),
+    (13, "looked", 2, "swish", -8), (14, "blinked", 1, "tick", -8), (14, "blinked", 2, "tick", -8), (15, "stood", 1, "riser", -6),
+    (16, "walked", 1, "step", -6), (17, "shoes", 1, "sparkle", -6), (18, "cats", 1, "ding", -10), (19, "running", 1, "boing", -6),
 ]
 REACTS = []
-ACCENT = {(1, "cats"), (3, "run"), (8, "run"), (16, "ran")}
+ACCENT = {(1, "run"), (7, "run"), (10, "purred"), (17, "shoes"), (19, "grandma")}
 TAGS = []
 CHUNK_WORDS = 2  # 1-2 lowercase words per caption chunk
 
