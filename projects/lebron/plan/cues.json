@@ -1,0 +1,713 @@
+{
+ "duration": 55.76,
+ "cues": [
+  {
+   "t": 0.78,
+   "kind": "cut",
+   "var": 1,
+   "gain": -9
+  },
+  {
+   "t": 1.84,
+   "kind": "cut",
+   "var": 2,
+   "gain": -9
+  },
+  {
+   "t": 1.88,
+   "kind": "hit",
+   "var": 44,
+   "gain": -8,
+   "word": "Huss"
+  },
+  {
+   "t": 2.5,
+   "kind": "hit",
+   "var": 45,
+   "gain": -8,
+   "word": "Huss"
+  },
+  {
+   "t": 2.86,
+   "kind": "hit",
+   "var": 46,
+   "gain": -6,
+   "word": "Huss"
+  },
+  {
+   "t": 3.18,
+   "kind": "cut",
+   "var": 3,
+   "gain": -9
+  },
+  {
+   "t": 4.2,
+   "kind": "thud",
+   "var": 47,
+   "gain": -10,
+   "word": "like"
+  },
+  {
+   "t": 4.72,
+   "kind": "cut",
+   "var": 4,
+   "gain": -9
+  },
+  {
+   "t": 5.44,
+   "kind": "sparkle",
+   "var": 48,
+   "gain": -6,
+   "word": "Boban"
+  },
+  {
+   "t": 5.76,
+   "kind": "cut",
+   "var": 5,
+   "gain": -9
+  },
+  {
+   "t": 5.8,
+   "kind": "riser",
+   "var": 49,
+   "gain": -14,
+   "word": "Seven"
+  },
+  {
+   "t": 6.6,
+   "kind": "cut",
+   "var": 6,
+   "gain": -9
+  },
+  {
+   "t": 7.32,
+   "kind": "pop",
+   "var": 50,
+   "gain": -8,
+   "word": "pizza"
+  },
+  {
+   "t": 7.84,
+   "kind": "cut",
+   "var": 7,
+   "gain": -9
+  },
+  {
+   "t": 8.7,
+   "kind": "cut",
+   "var": 8,
+   "gain": -9
+  },
+  {
+   "t": 9.98,
+   "kind": "cut",
+   "var": 9,
+   "gain": -9
+  },
+  {
+   "t": 11.24,
+   "kind": "cut",
+   "var": 10,
+   "gain": -9
+  },
+  {
+   "t": 12.8,
+   "kind": "boing",
+   "var": 51,
+   "gain": -6,
+   "word": "Airball"
+  },
+  {
+   "t": 13.28,
+   "kind": "cut",
+   "var": 11,
+   "gain": -9
+  },
+  {
+   "t": 14.06,
+   "kind": "step",
+   "var": 52,
+   "gain": -8,
+   "word": "shoes"
+  },
+  {
+   "t": 14.86,
+   "kind": "cut",
+   "var": 12,
+   "gain": -9
+  },
+  {
+   "t": 14.9,
+   "kind": "thud",
+   "var": 53,
+   "gain": -4,
+   "word": "Faceplant"
+  },
+  {
+   "t": 15.52,
+   "kind": "cut",
+   "var": 13,
+   "gain": -9
+  },
+  {
+   "t": 16.66,
+   "kind": "cut",
+   "var": 14,
+   "gain": -9
+  },
+  {
+   "t": 17.52,
+   "kind": "cut",
+   "var": 15,
+   "gain": -9
+  },
+  {
+   "t": 17.56,
+   "kind": "ding",
+   "var": 54,
+   "gain": -10,
+   "word": "Zero"
+  },
+  {
+   "t": 18.22,
+   "kind": "cut",
+   "var": 16,
+   "gain": -9
+  },
+  {
+   "t": 19.62,
+   "kind": "cut",
+   "var": 17,
+   "gain": -9
+  },
+  {
+   "t": 20.66,
+   "kind": "squeak",
+   "var": 55,
+   "gain": -10,
+   "word": "Baby"
+  },
+  {
+   "t": 21.34,
+   "kind": "cut",
+   "var": 18,
+   "gain": -9
+  },
+  {
+   "t": 22.7,
+   "kind": "click",
+   "var": 56,
+   "gain": -6,
+   "word": "down"
+  },
+  {
+   "t": 22.98,
+   "kind": "cut",
+   "var": 19,
+   "gain": -9
+  },
+  {
+   "t": 24.24,
+   "kind": "cut",
+   "var": 20,
+   "gain": -9
+  },
+  {
+   "t": 24.86,
+   "kind": "zap",
+   "var": 57,
+   "gain": -10,
+   "word": "TV"
+  },
+  {
+   "t": 25.1,
+   "kind": "cut",
+   "var": 21,
+   "gain": -9
+  },
+  {
+   "t": 26.72,
+   "kind": "cut",
+   "var": 22,
+   "gain": -9
+  },
+  {
+   "t": 28.1,
+   "kind": "cut",
+   "var": 23,
+   "gain": -9
+  },
+  {
+   "t": 29.04,
+   "kind": "cut",
+   "var": 24,
+   "gain": -9
+  },
+  {
+   "t": 29.08,
+   "kind": "hit",
+   "var": 58,
+   "gain": -4,
+   "word": "pinned"
+  },
+  {
+   "t": 30.0,
+   "kind": "cut",
+   "var": 25,
+   "gain": -9
+  },
+  {
+   "t": 30.56,
+   "kind": "swish",
+   "var": 59,
+   "gain": -8,
+   "word": "pass"
+  },
+  {
+   "t": 31.48,
+   "kind": "cut",
+   "var": 26,
+   "gain": -9
+  },
+  {
+   "t": 32.34,
+   "kind": "cut",
+   "var": 27,
+   "gain": -9
+  },
+  {
+   "t": 33.44,
+   "kind": "cut",
+   "var": 28,
+   "gain": -9
+  },
+  {
+   "t": 34.06,
+   "kind": "sparkle",
+   "var": 60,
+   "gain": -8,
+   "word": "family"
+  },
+  {
+   "t": 34.28,
+   "kind": "cut",
+   "var": 29,
+   "gain": -9
+  },
+  {
+   "t": 35.34,
+   "kind": "tick",
+   "var": 61,
+   "gain": -8,
+   "word": "twelve"
+  },
+  {
+   "t": 35.62,
+   "kind": "cut",
+   "var": 30,
+   "gain": -9
+  },
+  {
+   "t": 36.94,
+   "kind": "cut",
+   "var": 31,
+   "gain": -9
+  },
+  {
+   "t": 38.26,
+   "kind": "cut",
+   "var": 32,
+   "gain": -9
+  },
+  {
+   "t": 39.2,
+   "kind": "pop",
+   "var": 62,
+   "gain": -6,
+   "word": "jersey"
+  },
+  {
+   "t": 39.78,
+   "kind": "pop",
+   "var": 63,
+   "gain": -6,
+   "word": "headband"
+  },
+  {
+   "t": 40.46,
+   "kind": "cut",
+   "var": 33,
+   "gain": -9
+  },
+  {
+   "t": 40.5,
+   "kind": "pop",
+   "var": 64,
+   "gain": -6,
+   "word": "sweatbands"
+  },
+  {
+   "t": 41.32,
+   "kind": "pop",
+   "var": 65,
+   "gain": -6,
+   "word": "socks"
+  },
+  {
+   "t": 41.48,
+   "kind": "cut",
+   "var": 34,
+   "gain": -9
+  },
+  {
+   "t": 42.64,
+   "kind": "cut",
+   "var": 35,
+   "gain": -9
+  },
+  {
+   "t": 43.58,
+   "kind": "cut",
+   "var": 36,
+   "gain": -9
+  },
+  {
+   "t": 43.62,
+   "kind": "hit",
+   "var": 66,
+   "gain": -8,
+   "word": "Huss"
+  },
+  {
+   "t": 44.22,
+   "kind": "hit",
+   "var": 67,
+   "gain": -8,
+   "word": "Huss"
+  },
+  {
+   "t": 44.64,
+   "kind": "hit",
+   "var": 68,
+   "gain": -6,
+   "word": "Huss"
+  },
+  {
+   "t": 44.9,
+   "kind": "cut",
+   "var": 37,
+   "gain": -9
+  },
+  {
+   "t": 46.56,
+   "kind": "cut",
+   "var": 38,
+   "gain": -9
+  },
+  {
+   "t": 47.16,
+   "kind": "cut",
+   "var": 39,
+   "gain": -9
+  },
+  {
+   "t": 47.2,
+   "kind": "boing",
+   "var": 69,
+   "gain": -6,
+   "word": "airball"
+  },
+  {
+   "t": 47.92,
+   "kind": "cut",
+   "var": 40,
+   "gain": -9
+  },
+  {
+   "t": 48.48,
+   "kind": "thud",
+   "var": 70,
+   "gain": -4,
+   "word": "faceplant"
+  },
+  {
+   "t": 49.6,
+   "kind": "cut",
+   "var": 41,
+   "gain": -9
+  },
+  {
+   "t": 50.94,
+   "kind": "cut",
+   "var": 42,
+   "gain": -9
+  },
+  {
+   "t": 51.96,
+   "kind": "cut",
+   "var": 43,
+   "gain": -9
+  },
+  {
+   "t": 52.0,
+   "kind": "hit",
+   "var": 71,
+   "gain": -8,
+   "word": "Huss"
+  },
+  {
+   "t": 52.52,
+   "kind": "hit",
+   "var": 72,
+   "gain": -8,
+   "word": "Huss"
+  },
+  {
+   "t": 52.9,
+   "kind": "hit",
+   "var": 73,
+   "gain": -6,
+   "word": "Huss"
+  },
+  {
+   "t": 54.02,
+   "kind": "cut",
+   "var": 44,
+   "gain": -9
+  },
+  {
+   "t": 54.94,
+   "kind": "ding",
+   "var": 74,
+   "gain": -8,
+   "word": "Bron"
+  }
+ ],
+ "beds": [
+  {
+   "t": 0.0,
+   "end": 0.82,
+   "place": "park"
+  },
+  {
+   "t": 0.82,
+   "end": 1.88,
+   "place": "park"
+  },
+  {
+   "t": 1.88,
+   "end": 3.22,
+   "place": "park"
+  },
+  {
+   "t": 3.22,
+   "end": 4.76,
+   "place": "park"
+  },
+  {
+   "t": 4.76,
+   "end": 5.8,
+   "place": "quiet"
+  },
+  {
+   "t": 5.8,
+   "end": 6.64,
+   "place": "quiet"
+  },
+  {
+   "t": 6.64,
+   "end": 7.88,
+   "place": "quiet"
+  },
+  {
+   "t": 7.88,
+   "end": 8.74,
+   "place": "hallway"
+  },
+  {
+   "t": 8.74,
+   "end": 10.02,
+   "place": "hallway"
+  },
+  {
+   "t": 10.02,
+   "end": 11.28,
+   "place": "park"
+  },
+  {
+   "t": 11.28,
+   "end": 13.32,
+   "place": "park"
+  },
+  {
+   "t": 13.32,
+   "end": 14.9,
+   "place": "park"
+  },
+  {
+   "t": 14.9,
+   "end": 15.56,
+   "place": "park"
+  },
+  {
+   "t": 15.56,
+   "end": 16.7,
+   "place": "street_night"
+  },
+  {
+   "t": 16.7,
+   "end": 17.56,
+   "place": "street_night"
+  },
+  {
+   "t": 17.56,
+   "end": 18.26,
+   "place": "quiet"
+  },
+  {
+   "t": 18.26,
+   "end": 19.66,
+   "place": "park"
+  },
+  {
+   "t": 19.66,
+   "end": 21.38,
+   "place": "park"
+  },
+  {
+   "t": 21.38,
+   "end": 23.02,
+   "place": "street_night"
+  },
+  {
+   "t": 23.02,
+   "end": 24.28,
+   "place": "room_night"
+  },
+  {
+   "t": 24.28,
+   "end": 25.14,
+   "place": "room_night"
+  },
+  {
+   "t": 25.14,
+   "end": 26.76,
+   "place": "room_night"
+  },
+  {
+   "t": 26.76,
+   "end": 28.14,
+   "place": "room_night"
+  },
+  {
+   "t": 28.14,
+   "end": 29.08,
+   "place": "room_night"
+  },
+  {
+   "t": 29.08,
+   "end": 30.04,
+   "place": "room_night"
+  },
+  {
+   "t": 30.04,
+   "end": 31.52,
+   "place": "room_night"
+  },
+  {
+   "t": 31.52,
+   "end": 32.38,
+   "place": "room_night"
+  },
+  {
+   "t": 32.38,
+   "end": 33.48,
+   "place": "room_night"
+  },
+  {
+   "t": 33.48,
+   "end": 34.32,
+   "place": "room_night"
+  },
+  {
+   "t": 34.32,
+   "end": 35.66,
+   "place": "room_night"
+  },
+  {
+   "t": 35.66,
+   "end": 36.98,
+   "place": "quiet"
+  },
+  {
+   "t": 36.98,
+   "end": 38.3,
+   "place": "quiet"
+  },
+  {
+   "t": 38.3,
+   "end": 40.5,
+   "place": "quiet"
+  },
+  {
+   "t": 40.5,
+   "end": 41.52,
+   "place": "quiet"
+  },
+  {
+   "t": 41.52,
+   "end": 42.68,
+   "place": "park"
+  },
+  {
+   "t": 42.68,
+   "end": 43.62,
+   "place": "park"
+  },
+  {
+   "t": 43.62,
+   "end": 44.94,
+   "place": "park"
+  },
+  {
+   "t": 44.94,
+   "end": 46.6,
+   "place": "park"
+  },
+  {
+   "t": 46.6,
+   "end": 47.2,
+   "place": "park"
+  },
+  {
+   "t": 47.2,
+   "end": 47.96,
+   "place": "park"
+  },
+  {
+   "t": 47.96,
+   "end": 49.64,
+   "place": "park"
+  },
+  {
+   "t": 49.64,
+   "end": 50.98,
+   "place": "park"
+  },
+  {
+   "t": 50.98,
+   "end": 52.0,
+   "place": "park"
+  },
+  {
+   "t": 52.0,
+   "end": 54.06,
+   "place": "park"
+  },
+  {
+   "t": 54.06,
+   "end": 55.76,
+   "place": "park"
+  }
+ ]
+}

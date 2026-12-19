@@ -1,0 +1,1325 @@
+{
+ "source": {
+  "audio": "vo/standin/voice_tight.wav",
+  "script": "plan/script.txt",
+  "model": "small",
+  "duration": 55.329
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "In this town, everyone wants to be like LeBron.",
+   "words": [
+    {
+     "w": "In",
+     "t": 0.0,
+     "end": 0.1
+    },
+    {
+     "w": "this",
+     "t": 0.1,
+     "end": 0.24
+    },
+    {
+     "w": "town,",
+     "t": 0.24,
+     "end": 0.46
+    },
+    {
+     "w": "everyone",
+     "t": 0.58,
+     "end": 0.82
+    },
+    {
+     "w": "wants",
+     "t": 0.82,
+     "end": 1.16
+    },
+    {
+     "w": "to",
+     "t": 1.16,
+     "end": 1.34
+    },
+    {
+     "w": "be",
+     "t": 1.34,
+     "end": 1.4
+    },
+    {
+     "w": "like",
+     "t": 1.4,
+     "end": 1.56
+    },
+    {
+     "w": "LeBron.",
+     "t": 1.56,
+     "end": 1.88
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "Huss! Huss! Huss!",
+   "words": [
+    {
+     "w": "Huss!",
+     "t": 1.88,
+     "end": 2.28
+    },
+    {
+     "w": "Huss!",
+     "t": 2.5,
+     "end": 2.8
+    },
+    {
+     "w": "Huss!",
+     "t": 2.86,
+     "end": 3.18
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "Except me. I don't like LeBron.",
+   "words": [
+    {
+     "w": "Except",
+     "t": 3.22,
+     "end": 3.48
+    },
+    {
+     "w": "me.",
+     "t": 3.48,
+     "end": 3.78
+    },
+    {
+     "w": "I",
+     "t": 3.78,
+     "end": 4.02
+    },
+    {
+     "w": "don't",
+     "t": 4.02,
+     "end": 4.2
+    },
+    {
+     "w": "like",
+     "t": 4.2,
+     "end": 4.38
+    },
+    {
+     "w": "LeBron.",
+     "t": 4.38,
+     "end": 4.76
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "I wanna be like Boban.",
+   "words": [
+    {
+     "w": "I",
+     "t": 4.76,
+     "end": 4.98
+    },
+    {
+     "w": "wanna",
+     "t": 4.98,
+     "end": 5.14
+    },
+    {
+     "w": "be",
+     "t": 5.14,
+     "end": 5.26
+    },
+    {
+     "w": "like",
+     "t": 5.26,
+     "end": 5.44
+    },
+    {
+     "w": "Boban.",
+     "t": 5.44,
+     "end": 5.8
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "Seven foot four. Hands like pizza boxes.",
+   "words": [
+    {
+     "w": "Seven",
+     "t": 5.8,
+     "end": 6.14
+    },
+    {
+     "w": "foot",
+     "t": 6.14,
+     "end": 6.36
+    },
+    {
+     "w": "four.",
+     "t": 6.36,
+     "end": 6.64
+    },
+    {
+     "w": "Hands",
+     "t": 6.64,
+     "end": 7.04
+    },
+    {
+     "w": "like",
+     "t": 7.04,
+     "end": 7.32
+    },
+    {
+     "w": "pizza",
+     "t": 7.32,
+     "end": 7.54
+    },
+    {
+     "w": "boxes.",
+     "t": 7.54,
+     "end": 7.88
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "Small problem. I'm the shortest kid in school.",
+   "words": [
+    {
+     "w": "Small",
+     "t": 7.88,
+     "end": 8.36
+    },
+    {
+     "w": "problem.",
+     "t": 8.36,
+     "end": 8.74
+    },
+    {
+     "w": "I'm",
+     "t": 8.74,
+     "end": 9.1
+    },
+    {
+     "w": "the",
+     "t": 9.1,
+     "end": 9.18
+    },
+    {
+     "w": "shortest",
+     "t": 9.18,
+     "end": 9.36
+    },
+    {
+     "w": "kid",
+     "t": 9.36,
+     "end": 9.66
+    },
+    {
+     "w": "in",
+     "t": 9.66,
+     "end": 9.8
+    },
+    {
+     "w": "school.",
+     "t": 9.8,
+     "end": 10.02
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "So I trained like Boban.",
+   "words": [
+    {
+     "w": "So",
+     "t": 10.02,
+     "end": 10.36
+    },
+    {
+     "w": "I",
+     "t": 10.36,
+     "end": 10.5
+    },
+    {
+     "w": "trained",
+     "t": 10.5,
+     "end": 10.66
+    },
+    {
+     "w": "like",
+     "t": 10.66,
+     "end": 10.86
+    },
+    {
+     "w": "Boban.",
+     "t": 10.86,
+     "end": 11.28
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "I shot free throws standing on a bucket. Airball.",
+   "words": [
+    {
+     "w": "I",
+     "t": 11.28,
+     "end": 11.52
+    },
+    {
+     "w": "shot",
+     "t": 11.52,
+     "end": 11.68
+    },
+    {
+     "w": "free",
+     "t": 11.68,
+     "end": 11.88
+    },
+    {
+     "w": "throws",
+     "t": 11.88,
+     "end": 12.0
+    },
+    {
+     "w": "standing",
+     "t": 12.0,
+     "end": 12.32
+    },
+    {
+     "w": "on",
+     "t": 12.32,
+     "end": 12.54
+    },
+    {
+     "w": "a",
+     "t": 12.54,
+     "end": 12.62
+    },
+    {
+     "w": "bucket.",
+     "t": 12.62,
+     "end": 12.8
+    },
+    {
+     "w": "Airball.",
+     "t": 12.8,
+     "end": 13.32
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "I wore Grandpa's shoes to look taller. Faceplant.",
+   "words": [
+    {
+     "w": "I",
+     "t": 13.32,
+     "end": 13.62
+    },
+    {
+     "w": "wore",
+     "t": 13.62,
+     "end": 13.72
+    },
+    {
+     "w": "Grandpa's",
+     "t": 13.72,
+     "end": 14.06
+    },
+    {
+     "w": "shoes",
+     "t": 14.06,
+     "end": 14.3
+    },
+    {
+     "w": "to",
+     "t": 14.3,
+     "end": 14.5
+    },
+    {
+     "w": "look",
+     "t": 14.5,
+     "end": 14.62
+    },
+    {
+     "w": "taller.",
+     "t": 14.62,
+     "end": 14.9
+    },
+    {
+     "w": "Faceplant.",
+     "t": 14.9,
+     "end": 15.56
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "I hung from the monkey bars every night to stretch. Zero inches.",
+   "words": [
+    {
+     "w": "I",
+     "t": 15.56,
+     "end": 15.86
+    },
+    {
+     "w": "hung",
+     "t": 15.86,
+     "end": 15.98
+    },
+    {
+     "w": "from",
+     "t": 15.98,
+     "end": 16.14
+    },
+    {
+     "w": "the",
+     "t": 16.14,
+     "end": 16.32
+    },
+    {
+     "w": "monkey",
+     "t": 16.32,
+     "end": 16.5
+    },
+    {
+     "w": "bars",
+     "t": 16.5,
+     "end": 16.7
+    },
+    {
+     "w": "every",
+     "t": 16.7,
+     "end": 16.92
+    },
+    {
+     "w": "night",
+     "t": 16.92,
+     "end": 17.12
+    },
+    {
+     "w": "to",
+     "t": 17.12,
+     "end": 17.28
+    },
+    {
+     "w": "stretch.",
+     "t": 17.28,
+     "end": 17.56
+    },
+    {
+     "w": "Zero",
+     "t": 17.56,
+     "end": 17.92
+    },
+    {
+     "w": "inches.",
+     "t": 17.92,
+     "end": 18.26
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "Jax calls me Baby Boban. Now everyone calls me Baby Boban.",
+   "words": [
+    {
+     "w": "Jax",
+     "t": 18.26,
+     "end": 18.68
+    },
+    {
+     "w": "calls",
+     "t": 18.68,
+     "end": 18.88
+    },
+    {
+     "w": "me",
+     "t": 18.88,
+     "end": 19.08
+    },
+    {
+     "w": "Baby",
+     "t": 19.08,
+     "end": 19.22
+    },
+    {
+     "w": "Boban.",
+     "t": 19.22,
+     "end": 19.66
+    },
+    {
+     "w": "Now",
+     "t": 19.66,
+     "end": 19.94
+    },
+    {
+     "w": "everyone",
+     "t": 19.94,
+     "end": 20.18
+    },
+    {
+     "w": "calls",
+     "t": 20.18,
+     "end": 20.44
+    },
+    {
+     "w": "me",
+     "t": 20.44,
+     "end": 20.66
+    },
+    {
+     "w": "Baby",
+     "t": 20.66,
+     "end": 20.82
+    },
+    {
+     "w": "Boban.",
+     "t": 20.82,
+     "end": 21.38
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "Then one night, the internet went down.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 21.38,
+     "end": 21.58
+    },
+    {
+     "w": "one",
+     "t": 21.58,
+     "end": 21.74
+    },
+    {
+     "w": "night,",
+     "t": 21.74,
+     "end": 22.0
+    },
+    {
+     "w": "the",
+     "t": 22.14,
+     "end": 22.24
+    },
+    {
+     "w": "internet",
+     "t": 22.24,
+     "end": 22.46
+    },
+    {
+     "w": "went",
+     "t": 22.46,
+     "end": 22.7
+    },
+    {
+     "w": "down.",
+     "t": 22.7,
+     "end": 23.02
+    }
+   ]
+  },
+  {
+   "turn": 13,
+   "text": "The only thing that worked was Grandpa's old TV.",
+   "words": [
+    {
+     "w": "The",
+     "t": 23.02,
+     "end": 23.3
+    },
+    {
+     "w": "only",
+     "t": 23.3,
+     "end": 23.48
+    },
+    {
+     "w": "thing",
+     "t": 23.48,
+     "end": 23.68
+    },
+    {
+     "w": "that",
+     "t": 23.68,
+     "end": 23.86
+    },
+    {
+     "w": "worked",
+     "t": 23.86,
+     "end": 24.06
+    },
+    {
+     "w": "was",
+     "t": 24.06,
+     "end": 24.28
+    },
+    {
+     "w": "Grandpa's",
+     "t": 24.28,
+     "end": 24.62
+    },
+    {
+     "w": "old",
+     "t": 24.62,
+     "end": 24.86
+    },
+    {
+     "w": "TV.",
+     "t": 24.86,
+     "end": 25.14
+    }
+   ]
+  },
+  {
+   "turn": 14,
+   "text": "And it was playing one LeBron video.",
+   "words": [
+    {
+     "w": "And",
+     "t": 25.14,
+     "end": 25.52
+    },
+    {
+     "w": "it",
+     "t": 25.52,
+     "end": 25.62
+    },
+    {
+     "w": "was",
+     "t": 25.62,
+     "end": 25.78
+    },
+    {
+     "w": "playing",
+     "t": 25.78,
+     "end": 26.0
+    },
+    {
+     "w": "one",
+     "t": 26.0,
+     "end": 26.22
+    },
+    {
+     "w": "LeBron",
+     "t": 26.22,
+     "end": 26.46
+    },
+    {
+     "w": "video.",
+     "t": 26.46,
+     "end": 26.76
+    }
+   ]
+  },
+  {
+   "turn": 15,
+   "text": "Fine. One video.",
+   "words": [
+    {
+     "w": "Fine.",
+     "t": 26.76,
+     "end": 27.24
+    },
+    {
+     "w": "One",
+     "t": 27.44,
+     "end": 27.62
+    },
+    {
+     "w": "video.",
+     "t": 27.62,
+     "end": 27.94
+    }
+   ]
+  },
+  {
+   "turn": 16,
+   "text": "He flew down the court and pinned a shot to the glass.",
+   "words": [
+    {
+     "w": "He",
+     "t": 28.14,
+     "end": 28.26
+    },
+    {
+     "w": "flew",
+     "t": 28.26,
+     "end": 28.4
+    },
+    {
+     "w": "down",
+     "t": 28.4,
+     "end": 28.56
+    },
+    {
+     "w": "the",
+     "t": 28.56,
+     "end": 28.72
+    },
+    {
+     "w": "court",
+     "t": 28.72,
+     "end": 28.88
+    },
+    {
+     "w": "and",
+     "t": 28.88,
+     "end": 29.08
+    },
+    {
+     "w": "pinned",
+     "t": 29.08,
+     "end": 29.28
+    },
+    {
+     "w": "a",
+     "t": 29.28,
+     "end": 29.4
+    },
+    {
+     "w": "shot",
+     "t": 29.4,
+     "end": 29.54
+    },
+    {
+     "w": "to",
+     "t": 29.54,
+     "end": 29.7
+    },
+    {
+     "w": "the",
+     "t": 29.7,
+     "end": 29.8
+    },
+    {
+     "w": "glass.",
+     "t": 29.8,
+     "end": 30.04
+    }
+   ]
+  },
+  {
+   "turn": 17,
+   "text": "He threw a pass behind his back to a guy nobody was guarding.",
+   "words": [
+    {
+     "w": "He",
+     "t": 30.04,
+     "end": 30.32
+    },
+    {
+     "w": "threw",
+     "t": 30.32,
+     "end": 30.46
+    },
+    {
+     "w": "a",
+     "t": 30.46,
+     "end": 30.56
+    },
+    {
+     "w": "pass",
+     "t": 30.56,
+     "end": 30.74
+    },
+    {
+     "w": "behind",
+     "t": 30.74,
+     "end": 30.88
+    },
+    {
+     "w": "his",
+     "t": 30.88,
+     "end": 31.18
+    },
+    {
+     "w": "back",
+     "t": 31.18,
+     "end": 31.4
+    },
+    {
+     "w": "to",
+     "t": 31.4,
+     "end": 31.48
+    },
+    {
+     "w": "a",
+     "t": 31.48,
+     "end": 31.52
+    },
+    {
+     "w": "guy",
+     "t": 31.52,
+     "end": 31.64
+    },
+    {
+     "w": "nobody",
+     "t": 31.64,
+     "end": 31.82
+    },
+    {
+     "w": "was",
+     "t": 31.82,
+     "end": 32.16
+    },
+    {
+     "w": "guarding.",
+     "t": 32.16,
+     "end": 32.38
+    }
+   ]
+  },
+  {
+   "turn": 18,
+   "text": "He picked up his teammates like they were family.",
+   "words": [
+    {
+     "w": "He",
+     "t": 32.38,
+     "end": 32.74
+    },
+    {
+     "w": "picked",
+     "t": 32.74,
+     "end": 32.94
+    },
+    {
+     "w": "up",
+     "t": 32.94,
+     "end": 33.1
+    },
+    {
+     "w": "his",
+     "t": 33.1,
+     "end": 33.28
+    },
+    {
+     "w": "teammates",
+     "t": 33.28,
+     "end": 33.48
+    },
+    {
+     "w": "like",
+     "t": 33.48,
+     "end": 33.8
+    },
+    {
+     "w": "they",
+     "t": 33.8,
+     "end": 33.94
+    },
+    {
+     "w": "were",
+     "t": 33.94,
+     "end": 34.06
+    },
+    {
+     "w": "family.",
+     "t": 34.06,
+     "end": 34.32
+    }
+   ]
+  },
+  {
+   "turn": 19,
+   "text": "One video turned into twelve.",
+   "words": [
+    {
+     "w": "One",
+     "t": 34.32,
+     "end": 34.64
+    },
+    {
+     "w": "video",
+     "t": 34.64,
+     "end": 34.88
+    },
+    {
+     "w": "turned",
+     "t": 34.88,
+     "end": 35.1
+    },
+    {
+     "w": "into",
+     "t": 35.1,
+     "end": 35.34
+    },
+    {
+     "w": "twelve.",
+     "t": 35.34,
+     "end": 35.66
+    }
+   ]
+  },
+  {
+   "turn": 20,
+   "text": "By morning, my Boban poster had a LeBron poster on top of it.",
+   "words": [
+    {
+     "w": "By",
+     "t": 35.66,
+     "end": 35.98
+    },
+    {
+     "w": "morning,",
+     "t": 35.98,
+     "end": 36.22
+    },
+    {
+     "w": "my",
+     "t": 36.4,
+     "end": 36.48
+    },
+    {
+     "w": "Boban",
+     "t": 36.48,
+     "end": 36.76
+    },
+    {
+     "w": "poster",
+     "t": 36.76,
+     "end": 36.98
+    },
+    {
+     "w": "had",
+     "t": 36.98,
+     "end": 37.18
+    },
+    {
+     "w": "a",
+     "t": 37.18,
+     "end": 37.28
+    },
+    {
+     "w": "LeBron",
+     "t": 37.28,
+     "end": 37.48
+    },
+    {
+     "w": "poster",
+     "t": 37.48,
+     "end": 37.72
+    },
+    {
+     "w": "on",
+     "t": 37.72,
+     "end": 37.9
+    },
+    {
+     "w": "top",
+     "t": 37.9,
+     "end": 38.04
+    },
+    {
+     "w": "of",
+     "t": 38.04,
+     "end": 38.18
+    },
+    {
+     "w": "it.",
+     "t": 38.18,
+     "end": 38.3
+    }
+   ]
+  },
+  {
+   "turn": 21,
+   "text": "I got the 23 jersey. The headband. The sweatbands. The socks.",
+   "words": [
+    {
+     "w": "I",
+     "t": 38.3,
+     "end": 38.52
+    },
+    {
+     "w": "got",
+     "t": 38.52,
+     "end": 38.62
+    },
+    {
+     "w": "the",
+     "t": 38.62,
+     "end": 38.78
+    },
+    {
+     "w": "23",
+     "t": 38.78,
+     "end": 39.2
+    },
+    {
+     "w": "jersey.",
+     "t": 39.2,
+     "end": 39.46
+    },
+    {
+     "w": "The",
+     "t": 39.46,
+     "end": 39.78
+    },
+    {
+     "w": "headband.",
+     "t": 39.78,
+     "end": 40.16
+    },
+    {
+     "w": "The",
+     "t": 40.16,
+     "end": 40.5
+    },
+    {
+     "w": "sweatbands.",
+     "t": 40.5,
+     "end": 40.94
+    },
+    {
+     "w": "The",
+     "t": 40.94,
+     "end": 41.32
+    },
+    {
+     "w": "socks.",
+     "t": 41.32,
+     "end": 41.52
+    }
+   ]
+  },
+  {
+   "turn": 22,
+   "text": "At the next game, I chanted louder than anyone.",
+   "words": [
+    {
+     "w": "At",
+     "t": 41.52,
+     "end": 41.88
+    },
+    {
+     "w": "the",
+     "t": 41.88,
+     "end": 42.0
+    },
+    {
+     "w": "next",
+     "t": 42.0,
+     "end": 42.16
+    },
+    {
+     "w": "game,",
+     "t": 42.16,
+     "end": 42.46
+    },
+    {
+     "w": "I",
+     "t": 42.62,
+     "end": 42.68
+    },
+    {
+     "w": "chanted",
+     "t": 42.68,
+     "end": 42.92
+    },
+    {
+     "w": "louder",
+     "t": 42.92,
+     "end": 43.18
+    },
+    {
+     "w": "than",
+     "t": 43.18,
+     "end": 43.36
+    },
+    {
+     "w": "anyone.",
+     "t": 43.36,
+     "end": 43.62
+    }
+   ]
+  },
+  {
+   "turn": 23,
+   "text": "Huss! Huss! Huss!",
+   "words": [
+    {
+     "w": "Huss!",
+     "t": 43.62,
+     "end": 44.02
+    },
+    {
+     "w": "Huss!",
+     "t": 44.22,
+     "end": 44.64
+    },
+    {
+     "w": "Huss!",
+     "t": 44.64,
+     "end": 44.94
+    }
+   ]
+  },
+  {
+   "turn": 24,
+   "text": "Did I get any better at basketball?",
+   "words": [
+    {
+     "w": "Did",
+     "t": 44.94,
+     "end": 45.18
+    },
+    {
+     "w": "I",
+     "t": 45.18,
+     "end": 45.28
+    },
+    {
+     "w": "get",
+     "t": 45.28,
+     "end": 45.42
+    },
+    {
+     "w": "any",
+     "t": 45.42,
+     "end": 45.52
+    },
+    {
+     "w": "better",
+     "t": 45.52,
+     "end": 45.72
+    },
+    {
+     "w": "at",
+     "t": 45.72,
+     "end": 45.86
+    },
+    {
+     "w": "basketball?",
+     "t": 45.86,
+     "end": 46.18
+    }
+   ]
+  },
+  {
+   "turn": 25,
+   "text": "No.",
+   "words": [
+    {
+     "w": "No.",
+     "t": 46.6,
+     "end": 46.76
+    }
+   ]
+  },
+  {
+   "turn": 26,
+   "text": "I still airball from the bucket.",
+   "words": [
+    {
+     "w": "I",
+     "t": 46.94,
+     "end": 47.0
+    },
+    {
+     "w": "still",
+     "t": 47.0,
+     "end": 47.2
+    },
+    {
+     "w": "airball",
+     "t": 47.2,
+     "end": 47.44
+    },
+    {
+     "w": "from",
+     "t": 47.44,
+     "end": 47.6
+    },
+    {
+     "w": "the",
+     "t": 47.6,
+     "end": 47.76
+    },
+    {
+     "w": "bucket.",
+     "t": 47.76,
+     "end": 47.96
+    }
+   ]
+  },
+  {
+   "turn": 27,
+   "text": "I still faceplant in Grandpa's shoes.",
+   "words": [
+    {
+     "w": "I",
+     "t": 47.96,
+     "end": 48.3
+    },
+    {
+     "w": "still",
+     "t": 48.3,
+     "end": 48.48
+    },
+    {
+     "w": "faceplant",
+     "t": 48.48,
+     "end": 48.88
+    },
+    {
+     "w": "in",
+     "t": 48.88,
+     "end": 49.02
+    },
+    {
+     "w": "Grandpa's",
+     "t": 49.02,
+     "end": 49.36
+    },
+    {
+     "w": "shoes.",
+     "t": 49.36,
+     "end": 49.64
+    }
+   ]
+  },
+  {
+   "turn": 28,
+   "text": "But now, when I miss, the whole town chants for me.",
+   "words": [
+    {
+     "w": "But",
+     "t": 49.64,
+     "end": 50.04
+    },
+    {
+     "w": "now,",
+     "t": 50.04,
+     "end": 50.26
+    },
+    {
+     "w": "when",
+     "t": 50.38,
+     "end": 50.48
+    },
+    {
+     "w": "I",
+     "t": 50.48,
+     "end": 50.58
+    },
+    {
+     "w": "miss,",
+     "t": 50.58,
+     "end": 50.76
+    },
+    {
+     "w": "the",
+     "t": 50.9,
+     "end": 50.98
+    },
+    {
+     "w": "whole",
+     "t": 50.98,
+     "end": 51.14
+    },
+    {
+     "w": "town",
+     "t": 51.14,
+     "end": 51.32
+    },
+    {
+     "w": "chants",
+     "t": 51.32,
+     "end": 51.66
+    },
+    {
+     "w": "for",
+     "t": 51.66,
+     "end": 51.86
+    },
+    {
+     "w": "me.",
+     "t": 51.86,
+     "end": 52.0
+    }
+   ]
+  },
+  {
+   "turn": 29,
+   "text": "Huss! Huss! Huss!",
+   "words": [
+    {
+     "w": "Huss!",
+     "t": 52.0,
+     "end": 52.4
+    },
+    {
+     "w": "Huss!",
+     "t": 52.52,
+     "end": 52.76
+    },
+    {
+     "w": "Huss!",
+     "t": 52.9,
+     "end": 53.2
+    }
+   ]
+  },
+  {
+   "turn": 30,
+   "text": "And Baby Boban? Now they call me Baby Bron.",
+   "words": [
+    {
+     "w": "And",
+     "t": 53.2,
+     "end": 53.44
+    },
+    {
+     "w": "Baby",
+     "t": 53.44,
+     "end": 53.64
+    },
+    {
+     "w": "Boban?",
+     "t": 53.64,
+     "end": 54.06
+    },
+    {
+     "w": "Now",
+     "t": 54.06,
+     "end": 54.34
+    },
+    {
+     "w": "they",
+     "t": 54.34,
+     "end": 54.5
+    },
+    {
+     "w": "call",
+     "t": 54.5,
+     "end": 54.62
+    },
+    {
+     "w": "me",
+     "t": 54.62,
+     "end": 54.78
+    },
+    {
+     "w": "Baby",
+     "t": 54.78,
+     "end": 54.94
+    },
+    {
+     "w": "Bron.",
+     "t": 54.94,
+     "end": 55.16
+    }
+   ]
+  }
+ ]
+}

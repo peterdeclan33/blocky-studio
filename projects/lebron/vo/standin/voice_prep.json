@@ -1,0 +1,26 @@
+{
+ "input": "vo/standin/voice.wav",
+ "output": "vo/standin/voice_tight.wav",
+ "words": 227,
+ "seconds_before": 55.44,
+ "seconds_after": 55.33,
+ "cut_seconds": 0.11,
+ "pauses_cut": 2,
+ "pauses_over_max_left": 0,
+ "wpm_before": 245.7,
+ "wpm": 246.2,
+ "wpm_target": 260,
+ "pace": "OK",
+ "cuts": [
+  {
+   "at": 21.24,
+   "was": 0.22,
+   "cut": 0.02
+  },
+  {
+   "at": 55.29,
+   "was": 0.14,
+   "cut": 0.09
+  }
+ ]
+}
