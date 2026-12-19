@@ -38,3 +38,12 @@ export const FANS: Look[] = ([
 
 /** heights (the family is one size; scale sets who is tall) */
 export const SIZE = { me: 0.8, kid: 1.0, jax: 1.1, mo: 1.05, adult: 1.18, baby: 0.42, statue: 1.15 };
+/** the narrator after the video: the full red 23 kit (the backwards cap stays) */
+export const ME_JERSEY: Look = { ...ME, shirt: "#e0302a", print: "num:23", numEdge: "#7a1010" };
+export const ME_BAND: Look = { ...ME_JERSEY, headband: "#ffffff" };
+export const ME_BANDS: Look = { ...ME_BAND, bands: "#ffffff" };
+export const ME23: Look = { ...ME_BANDS, pants: "#e0302a", socks: "#ffffff" };
+/** on the TV: a pro in red 23 (only ever seen from behind or far), his teammate, and the defenders */
+export const PRO: Look = kit({ skin: "#7a4a2e", hairStyle: "none", headband: "#ffffff", bands: "#ffffff", socks: "#ffffff" });
+export const MATE: Look = kit({ skin: "#e6ad7e", hair: "#3a2a1a", print: "num:8" });
+export const DEF: Look = riv({ skin: "#c88a5a", print: "num:5", hairStyle: "shaggy", hair: "#1a0e0a" });

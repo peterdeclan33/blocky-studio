@@ -25,6 +25,10 @@ export type Look = {
   shorts?: boolean;
   /** jersey number outline colour (default: the shirt colour, darkened) */
   numEdge?: string;
+  /** basketball extras: a headband, wristbands (on bare arms), tall socks (with shorts) */
+  headband?: string;
+  bands?: string;
+  socks?: string;
   cheeks: "freckles" | "blush" | "none";
   /** eye size (1 = the family default) */
   eyeScale?: number;
@@ -420,6 +424,7 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
       <group key={side} position={[sx * shoulderXOf(out), SHOULDER_Y, 0]} rotation={[0, 0, sx * out]}>
         <group rotation={[-raise, 0, 0]}>
           <mesh geometry={rbox((S.arm.w + 0.06) * U, sl, (S.arm.d + 0.06) * U, EDGE)} material={look.sleeveless ? skin : shirt} position={[0, top - sl / 2, 0]} castShadow receiveShadow />
+          {look.bands && look.sleeveless ? <mesh geometry={rbox((S.arm.w + 0.1) * U, 0.3 * U, (S.arm.d + 0.1) * U, EDGE)} material={plastic(look.bands, { rough: 0.8 })} position={[0, top - sl + 0.12 * U, 0]} castShadow /> : null}
           {look.cuffs && !look.sleeveless ? <mesh geometry={rbox((S.arm.w + 0.1) * U, 0.14 * U, (S.arm.d + 0.1) * U, EDGE)} material={plastic(look.cuffs, { rough: 0.5 })} position={[0, top - sl + 0.05 * U, 0]} castShadow /> : null}
           <mesh geometry={rbox(S.arm.w * U, (S.arm.h - S.sleeve + 0.02) * U, S.arm.d * U, EDGE)} material={skin} position={[0, top - sl - ((S.arm.h - S.sleeve - 0.02) * U) / 2, 0]} castShadow receiveShadow />
           {/* hand: a lighter end cap, so a raised arm doesn't read as a plain box */}
@@ -461,6 +466,7 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
           <>
             <mesh geometry={rbox((S.leg.w + 0.08) * U, pantsH * 0.5, (S.leg.d + 0.08) * U, EDGE)} material={pants} position={[0, -pantsH * 0.25, 0]} castShadow receiveShadow />
             <mesh geometry={rbox(S.leg.w * 0.94 * U, pantsH * 0.52, S.leg.d * 0.94 * U, EDGE)} material={skin} position={[0, -pantsH * 0.74, 0]} castShadow receiveShadow />
+            {look.socks ? <mesh geometry={rbox(S.leg.w * 1.0 * U, pantsH * 0.34, S.leg.d * 1.0 * U, EDGE)} material={plastic(look.socks, { rough: 0.85 })} position={[0, -pantsH * 0.83, 0]} castShadow receiveShadow /> : null}
           </>
         ) : <mesh geometry={rbox(S.leg.w * U, pantsH, S.leg.d * U, EDGE)} material={pants} position={[0, -pantsH / 2, 0]} castShadow receiveShadow />}
         <mesh geometry={rbox(S.shoe.w * U, shoeH * 0.78, S.shoe.d * U, EDGE)} material={shoes} position={[0, -S.leg.h * U + shoeH * 0.22 + (shoeH * 0.78) / 2, 0]} castShadow receiveShadow />
@@ -505,8 +511,7 @@ export const SCOOPS_A = ["#7fe3b8", "#ff8db2"]; // mint, strawberry
 /** on the head: the dad's hat (brim, crown, band), the seller's tiny round glasses */
 const HeadAcc: React.FC<{ look: Look }> = ({ look }) => {
   const H = SPEC.head;
-  const a = look.acc;
-  if (!a) return null;
+  const a = look.acc ?? {};
   return (
     <>
       {a.hat ? (
@@ -593,6 +598,7 @@ const HeadAcc: React.FC<{ look: Look }> = ({ look }) => {
           <mesh geometry={rbox((H.w + 0.3) * U, 0.12 * U, 0.12 * U, 0.05 * U)} material={plastic(mix(a.hood, "#000000", 0.25), { rough: 0.7 })} position={[0, (H.h / 2 + 0.08) * U, (H.d / 2 + 0.1) * U]} />
         </group>
       ) : null}
+      {look.headband ? <mesh geometry={rbox((H.w + 0.1) * U, 0.2 * U, (H.d + 0.1) * U, 0.05 * U)} material={plastic(look.headband, { rough: 0.8 })} position={[0, (H.h / 2 - 0.34) * U, 0]} castShadow /> : null}
       {a.beanie ? (
         <group position={[0, (H.h / 2 - 0.12) * U, 0]}>
           <mesh geometry={rbox((H.w + 0.08) * U, 0.46 * U, (H.d + 0.08) * U, 0.2 * U)} material={plastic(a.beanie[0], { rough: 0.9 })} position={[0, 0.28 * U, 0]} castShadow receiveShadow />
