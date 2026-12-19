@@ -15,7 +15,9 @@ const popScale = (u: number) => {
   return 0.5 + 0.5 * (1 + (k + 1) * x * x * x + k * x * x);
 };
 
-export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; width?: number; height?: number }> = ({ chunks, t, until, width = 1080, height = 1920 }) => {
+/** the caption block's width as a fraction of the frame (for placement checks): ~0.53 em per character, 2 lines max */
+export const capWidth = (words: string[]) => Math.min(0.76, (words.join(" ").length * 0.53 * 100) / 1080 + 0.04);
+export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; width?: number; height?: number; y?: number; accent?: Set<string> }> = ({ chunks, t, until, width = 1080, height = 1920, y = 0.68, accent }) => {
   const c = chunks.find((x) => t >= x.a && t < x.b);
   if (!c || t > until) return null;
   const k = width / 1080;
@@ -23,7 +25,7 @@ export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; 
   const s = popScale(u);
   const op = Math.min(1, Math.max(0, u * 3));
   return (
-    <div style={{ position: "absolute", left: width * 0.12, right: width * 0.12, top: height * 0.68 - 130 * k, height: 260 * k, display: "flex", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ position: "absolute", left: width * 0.12, right: width * 0.12, top: height * y - 130 * k, height: 260 * k, display: "flex", alignItems: "center", justifyContent: "center" }}>
       <div
         style={{
           transform: `scale(${s})`,
@@ -34,7 +36,7 @@ export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; 
           fontSize: 100 * k,
           lineHeight: 1.06,
           color: "#ffffff",
-          WebkitTextStroke: `${7 * k}px #140c1c`,
+          WebkitTextStroke: `${10 * k}px #140c1c`,
           paintOrder: "stroke fill",
           textShadow: `0 ${6 * k}px ${18 * k}px rgba(8,4,16,0.6), 0 0 ${4 * k}px rgba(8,4,16,0.5)`,
           maxWidth: width * 0.76,
@@ -44,7 +46,7 @@ export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; 
           overflow: "visible",
         }}
       >
-        {c.words.join(" ")}
+        {c.words.map((w, i) => <span key={i} style={{ color: accent?.has(w.toLowerCase().replace(/[^a-z0-9']/g, "")) ? "#ffd23a" : "#ffffff" }}>{(i ? " " : "") + w}</span>)}
       </div>
     </div>
   );

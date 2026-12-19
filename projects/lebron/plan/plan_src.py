@@ -28,7 +28,7 @@ SHOTS = [
     ("S06", (5, 'Seven', 1), "day", "quiet", 'tilt up the poster: it runs floor to ceiling and keeps going'),
     ("S07", (5, 'Hands', 1), "day", "quiet", 'insert: the narrator holds up a pizza box next to their tiny hand'),
     ("S08", (6, 'Small', 1), "day", "hallway", "the school hallway: a height chart on the wall, the narrator's mark at the very bottom"),
-    ("S09", (6, "I'm", 1), "day", "hallway", 'class line-up by height, the narrator at the end, a head shorter than everyone'),
+    ("S09", (6, "I'm", 1), "day", "park", 'PE on the court: the class lines up by height, the narrator at the end, a head shorter than everyone'),
     ("S10", (7, 'So', 1), "day", "park", 'the court: the narrator drags a bucket to the free-throw line, determined; whoosh'),
     ("S11", (8, 'I', 1), "day", "park", "on the bucket at the line, wobbling; on 'Airball' the shot falls way short of the rim and the bucket tips"),
     ("S12", (9, 'I', 1), "day", "park", "Grandpa's giant shoes: the narrator clomps across the court"),

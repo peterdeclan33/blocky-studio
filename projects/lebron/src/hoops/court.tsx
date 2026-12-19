@@ -14,8 +14,8 @@ export const COURT = {
   rim: [0, 2.45, -4.55] as V3, rimR: 0.23,
   board: { z: -4.95, y: 2.85, w: 1.3, h: 0.85 },
   ft: [0, 0, -2.1] as V3, // the free-throw line, centre
-  bleach: { x: 5.2, rows: 3, step: 0.55, rise: 0.32 }, // tiers start at |x| = 5.2, going out
-  banner: { z: -7.6, y: 4.1, w: 6.4, h: 3.4 },
+  bleach: { x: 5.2, rows: 3, step: 0.8, rise: 0.36 }, // tiers start at |x| = 5.2, going out
+  banner: { z: -7.6, y: 6.0, w: 6.0, h: 3.2 }, // its bottom (4.4 m) clears the backboard (top 3.28 m) from every lens
 };
 /** where a fan stands on tier r (0 = front) at z, on the left (-1) or right (+1) bleachers: feet height y */
 export const seat = (side: -1 | 1, r: number, z: number): V3 => [side * (COURT.bleach.x + 0.25 + r * COURT.bleach.step), (r + 1) * COURT.bleach.rise, z];

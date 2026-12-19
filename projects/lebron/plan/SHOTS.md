@@ -8,7 +8,7 @@
 | S06 | 6.47 | 1.07 | quiet | day | tilt up the poster: it runs floor to ceiling and keeps going |
 | S07 | 7.54 | 1.30 | quiet | day | insert: the narrator holds up a pizza box next to their tiny hand |
 | S08 | 8.84 | 0.90 | hallway | day | the school hallway: a height chart on the wall, the narrator's mark at the very bottom |
-| S09 | 9.74 | 1.30 | hallway | day | class line-up by height, the narrator at the end, a head shorter than everyone |
+| S09 | 9.74 | 1.30 | park | day | PE on the court: the class lines up by height, the narrator at the end, a head shorter than everyone |
 | S10 | 11.04 | 1.26 | park | day | the court: the narrator drags a bucket to the free-throw line, determined; whoosh |
 | S11 | 12.30 | 2.60 | park | day | on the bucket at the line, wobbling; on 'Airball' the shot falls way short of the rim and the bucket tips |
 | S12 | 14.90 | 1.48 | park | day | Grandpa's giant shoes: the narrator clomps across the court |
