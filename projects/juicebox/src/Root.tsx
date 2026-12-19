@@ -4,7 +4,7 @@ import { BLOCKY_FRAMES, BlockyTest } from "./blocky/BlockyTest";
 import { SUB } from "./engine/core/frame";
 import { Showcase, SHOWCASE_FRAMES } from "./library/Showcase";
 import { HoopsCast, CAST_FRAMES } from "./hoops/Lineup";
-import { BOARD_FRAMES, Film, FILM_FRAMES } from "./hoops/Film";
+import { BOARD_FRAMES, Film, FILM_FRAMES } from "./juice/Film";
 
 // BlockyTest: the 10 s example Short at 30 fps (sharp, for stills and look-dev).
 // BlockyTestSub: the same at SUB x fps for motion blur; render.sh averages every SUB sub-frames with ffmpeg tmix.

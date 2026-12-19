@@ -9,14 +9,15 @@
 // Build + run: bash tools/hoops_check.sh [shot regex]
 import * as THREE from "three";
 import { SHOTS } from "../src/plan.gen";
-import { camFor, capWidthAt, capYOf, stageAt, subjOf } from "../src/hoops/Film";
-import type { Stage } from "../src/hoops/Film";
+import { camFor, capWidthAt, capYOf, stageAt, subjOf } from "../src/juice/Film";
+import type { Stage } from "../src/juice/Film";
 import { aabbObb, face, inBox, overlap, parts, segHit } from "../src/hoops/body";
 import type { OBB } from "../src/hoops/body";
 import { area, capRect, projector, rectOf } from "../src/hoops/screen";
 import { COURT } from "../src/hoops/court";
 import { BED, HOME } from "../src/hoops/home";
 import { HALL, PARK } from "../src/library/places";
+import { DECK, LBH } from "../src/juice/party";
 
 type V = [number, number, number];
 const only = process.argv[2];
@@ -50,7 +51,12 @@ const setOf = (st: Stage): OBB[] => {
     return [B([bp[0], top / 2, bp[2]], [w, top, l], "bed"), B([BED.stand[0], 0.275, BED.stand[2]], [0.5, 0.55, 0.42], "nightstand"), B([BED.o[0], 1.45, -4.05], [7, 2.9, 0.1], "backWall")];
   }
   if (p === "hall") return [B([HALL.lockersL - 0.25, 0.95, -6], [0.5, 1.9, 18], "lockersL"), B([HALL.lockersR + 0.25, 0.95, -6], [0.5, 1.9, 18], "lockersR")];
-  if (p === "park") return [B([0, PARK.barY, PARK.swing[2]], [2.6, 0.08, 0.08], "bar")];
+  if (p === "house") {
+    const z = LBH.z - 0.05, dx0 = LBH.x - LBH.door.w / 2, dx1 = LBH.x + LBH.door.w / 2, H = LBH.h;
+    const w = (a: number, b: number, lo: number, hi: number, n: string) => B([(a + b) / 2, DECK + (lo + hi) / 2, z], [b - a, hi - lo, 0.1], n);
+    return [w(LBH.x0, dx0, 0, H, "wallL"), w(dx0, dx1, LBH.door.h, H, "lintel"), w(dx1, LBH.win.x - LBH.win.w / 2, 0, H, "wallM"), w(LBH.win.x + LBH.win.w / 2, LBH.x1, 0, H, "wallR"), w(LBH.win.x - LBH.win.w / 2, LBH.win.x + LBH.win.w / 2, 0, LBH.win.y0, "sill")];
+  }
+  if (p === "park" || p === "parkDay" || p === "flash") return [B([0, PARK.barY, PARK.swing[2]], [2.6, 0.08, 0.08], "bar")];
   return [];
 };
 const softHit = (soft: string[], a: string, b: string) =>

@@ -20,3 +20,6 @@ vo/standin/*.wav
 vo/voice.wav
 vo/voice_fast.wav
 vo/voice_tight_1x.wav
+
+vo/voice_fast.wav
+build/
