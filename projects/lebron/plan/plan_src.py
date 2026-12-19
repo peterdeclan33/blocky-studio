@@ -30,11 +30,11 @@ SHOTS = [
     ("S08", (6, 'Small', 1), "day", "hallway", "the school hallway: a height chart on the wall, the narrator's mark at the very bottom"),
     ("S09", (6, "I'm", 1), "day", "hallway", 'class line-up by height, the narrator at the end, a head shorter than everyone'),
     ("S10", (7, 'So', 1), "day", "park", 'the court: the narrator drags a bucket to the free-throw line, determined; whoosh'),
-    ("S11", (8, 'I', 1), "day", "park", "on the bucket at the line, wobbling; the shot falls way short of the rim on 'Airball', the bucket tips"),
+    ("S11", (8, 'I', 1), "day", "park", "on the bucket at the line, wobbling; on 'Airball' the shot falls way short of the rim and the bucket tips"),
     ("S12", (9, 'I', 1), "day", "park", "Grandpa's giant shoes: the narrator clomps across the court"),
     ("S13", (9, 'Faceplant', 1), "day", "park", 'faceplant flat on the court, shoes in the air'),
     ("S14", (10, 'I', 1), "night", "street_night", 'night: the narrator hangs from the monkey bars under the stars, legs dangling'),
-    ("S15", (10, "every", 1), "night", "street_night", "close: the narrator's face straining, arms at full stretch"),
+    ("S15", (10, 'every', 1), "night", "street_night", "close: the narrator's face straining, arms at full stretch"),
     ("S16", (10, 'Zero', 1), "day", "quiet", 'the doorframe height marks: the new pencil line exactly on the old one'),
     ("S17", (11, 'Jax', 1), "day", "park", 'Jax (blond, tall, red 23) spins a ball on one finger, smirking'),
     ("S18", (11, 'Now', 1), "day", "park", 'the kids laugh and point; the narrator deadpan in front'),
@@ -62,9 +62,12 @@ SHOTS = [
     ("S40", (26, 'airball', 1), "day", "park", 'the bucket again: airball again, in the 23 kit'),
     ("S41", (27, 'I', 1), "day", "park", "Grandpa's shoes again: faceplant again"),
     ("S42", (28, 'But', 1), "day", "park", 'low angle from the floor: the narrator face-down on the court, a missed ball rolling away'),
-    ("S43", (28, 'whole', 1), "day", "park", 'the whole town in the stands rises to its feet'),
-    ("S44", (29, 'Huss', 1), "day", "park", 'the crowd chants for the narrator; Jax pulls them up off the floor'),
-    ("S45", (30, 'Now', 1), "day", "park", 'ENDING: Jax and the team lift the narrator onto their shoulders; joy; slow push-in'),
+    ("S43", (28, 'whole', 1), "day", "park", "the stands: the whole town cups their hands and chants 'give up', laughing"),
+    ("S44", (29, 'But', 1), "day", "park", 'the narrator pushes up off the floor, determined, and turns to the giant 23 banner'),
+    ("S45", (29, 'like', 1), "day", "park", 'low hero angle: the narrator in full 23 kit in front of the glowing 23 banner'),
+    ("S46", (30, 'Huss', 1), "day", "park", 'the narrator chants alone, fists pumping on each Huss; the stands go quiet'),
+    ("S47", (31, 'And', 1), "day", "park", 'Jax in the stands: the smirk slowly turns into a grin'),
+    ("S48", (31, 'Now', 1), "day", "park", 'ENDING: the kids point and grin, the narrator strikes the proudest 23 pose with the ball; slow push-in'),
 ]
 ACTIONS = [
     (2, "Huss", 1, "hit", -8), (2, "Huss", 2, "hit", -8), (2, "Huss", 3, "hit", -6),
@@ -75,10 +78,11 @@ ACTIONS = [
     (21, "jersey", 1, "pop", -6), (21, "headband", 1, "pop", -6), (21, "sweatbands", 1, "pop", -6), (21, "socks", 1, "pop", -6),
     (23, "Huss", 1, "hit", -8), (23, "Huss", 2, "hit", -8), (23, "Huss", 3, "hit", -6),
     (26, "airball", 1, "boing", -6), (27, "faceplant", 1, "thud", -4),
-    (29, "Huss", 1, "hit", -8), (29, "Huss", 2, "hit", -8), (29, "Huss", 3, "hit", -6), (30, "Bron", 1, "ding", -8),
+    (28, "up", 1, "boing", -10), (29, "king", 1, "sparkle", -6),
+    (30, "Huss", 1, "hit", -8), (30, "Huss", 2, "hit", -8), (30, "Huss", 3, "hit", -6), (31, "Bron", 1, "ding", -8),
 ]
 REACTS = []
-ACCENT = {(1, "lebron"), (4, "boban"), (8, "airball"), (9, "faceplant"), (14, "video"), (19, "twelve"), (25, "no"), (30, "bron")}
+ACCENT = {(1, "lebron"), (4, "boban"), (8, "airball"), (9, "faceplant"), (14, "video"), (19, "twelve"), (25, "no"), (29, "king"), (31, "bron")}
 TAGS = []
 CHUNK_WORDS = 2  # 1-2 lowercase words per caption chunk
 

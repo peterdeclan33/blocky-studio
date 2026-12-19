@@ -1,0 +1,15 @@
+{
+ "input": "vo/voice_fast.wav",
+ "output": "vo/voice_tight.wav",
+ "words": 240,
+ "seconds_before": 56.89,
+ "seconds_after": 56.89,
+ "cut_seconds": 0.0,
+ "pauses_cut": 0,
+ "pauses_over_max_left": 0,
+ "wpm_before": 253.1,
+ "wpm": 253.1,
+ "wpm_target": 260,
+ "pace": "OK",
+ "cuts": []
+}
