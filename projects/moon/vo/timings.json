@@ -1,0 +1,1288 @@
+{
+ "source": {
+  "audio": "vo/voice_tight.wav",
+  "script": "plan/script.txt",
+  "model": "small",
+  "duration": 49.383
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "In this town, when you turn twelve, a claw machine picks your pet.",
+   "words": [
+    {
+     "w": "In",
+     "t": 0.0,
+     "end": 0.08
+    },
+    {
+     "w": "this",
+     "t": 0.08,
+     "end": 0.2
+    },
+    {
+     "w": "town,",
+     "t": 0.2,
+     "end": 0.46
+    },
+    {
+     "w": "when",
+     "t": 0.56,
+     "end": 0.62
+    },
+    {
+     "w": "you",
+     "t": 0.62,
+     "end": 0.74
+    },
+    {
+     "w": "turn",
+     "t": 0.74,
+     "end": 0.94
+    },
+    {
+     "w": "twelve,",
+     "t": 0.94,
+     "end": 1.2
+    },
+    {
+     "w": "a",
+     "t": 1.46,
+     "end": 1.58
+    },
+    {
+     "w": "claw",
+     "t": 1.58,
+     "end": 1.68
+    },
+    {
+     "w": "machine",
+     "t": 1.68,
+     "end": 1.94
+    },
+    {
+     "w": "picks",
+     "t": 1.94,
+     "end": 2.18
+    },
+    {
+     "w": "your",
+     "t": 2.18,
+     "end": 2.36
+    },
+    {
+     "w": "pet.",
+     "t": 2.36,
+     "end": 2.54
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "Mine picked the moon.",
+   "words": [
+    {
+     "w": "Mine",
+     "t": 2.7,
+     "end": 2.88
+    },
+    {
+     "w": "picked",
+     "t": 2.88,
+     "end": 3.06
+    },
+    {
+     "w": "the",
+     "t": 3.06,
+     "end": 3.22
+    },
+    {
+     "w": "moon.",
+     "t": 3.22,
+     "end": 3.36
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "My dad got a shark. It lives in the bathtub. We shower at the neighbors'.",
+   "words": [
+    {
+     "w": "My",
+     "t": 3.66,
+     "end": 3.74
+    },
+    {
+     "w": "dad",
+     "t": 3.74,
+     "end": 3.92
+    },
+    {
+     "w": "got",
+     "t": 3.92,
+     "end": 4.12
+    },
+    {
+     "w": "a",
+     "t": 4.12,
+     "end": 4.22
+    },
+    {
+     "w": "shark.",
+     "t": 4.22,
+     "end": 4.42
+    },
+    {
+     "w": "It",
+     "t": 4.64,
+     "end": 4.66
+    },
+    {
+     "w": "lives",
+     "t": 4.66,
+     "end": 4.86
+    },
+    {
+     "w": "in",
+     "t": 4.86,
+     "end": 5.0
+    },
+    {
+     "w": "the",
+     "t": 5.0,
+     "end": 5.06
+    },
+    {
+     "w": "bathtub.",
+     "t": 5.06,
+     "end": 5.36
+    },
+    {
+     "w": "We",
+     "t": 5.64,
+     "end": 5.68
+    },
+    {
+     "w": "shower",
+     "t": 5.68,
+     "end": 5.92
+    },
+    {
+     "w": "at",
+     "t": 5.92,
+     "end": 6.1
+    },
+    {
+     "w": "the",
+     "t": 6.1,
+     "end": 6.18
+    },
+    {
+     "w": "neighbors'.",
+     "t": 6.18,
+     "end": 6.4
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "My sister got a tornado. On a leash. Never walk it indoors. We learned that the hard way.",
+   "words": [
+    {
+     "w": "My",
+     "t": 6.8,
+     "end": 6.9
+    },
+    {
+     "w": "sister",
+     "t": 6.9,
+     "end": 7.14
+    },
+    {
+     "w": "got",
+     "t": 7.14,
+     "end": 7.4
+    },
+    {
+     "w": "a",
+     "t": 7.4,
+     "end": 7.5
+    },
+    {
+     "w": "tornado.",
+     "t": 7.5,
+     "end": 7.8
+    },
+    {
+     "w": "On",
+     "t": 7.8,
+     "end": 8.26
+    },
+    {
+     "w": "a",
+     "t": 8.26,
+     "end": 8.38
+    },
+    {
+     "w": "leash.",
+     "t": 8.38,
+     "end": 8.52
+    },
+    {
+     "w": "Never",
+     "t": 8.78,
+     "end": 8.96
+    },
+    {
+     "w": "walk",
+     "t": 8.96,
+     "end": 9.22
+    },
+    {
+     "w": "it",
+     "t": 9.22,
+     "end": 9.34
+    },
+    {
+     "w": "indoors.",
+     "t": 9.34,
+     "end": 9.62
+    },
+    {
+     "w": "We",
+     "t": 9.82,
+     "end": 9.9
+    },
+    {
+     "w": "learned",
+     "t": 9.9,
+     "end": 10.12
+    },
+    {
+     "w": "that",
+     "t": 10.12,
+     "end": 10.28
+    },
+    {
+     "w": "the",
+     "t": 10.28,
+     "end": 10.38
+    },
+    {
+     "w": "hard",
+     "t": 10.38,
+     "end": 10.6
+    },
+    {
+     "w": "way.",
+     "t": 10.6,
+     "end": 10.82
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "Grandma got a T-rex. It's vegan. Still terrifying.",
+   "words": [
+    {
+     "w": "Grandma",
+     "t": 11.1,
+     "end": 11.22
+    },
+    {
+     "w": "got",
+     "t": 11.22,
+     "end": 11.46
+    },
+    {
+     "w": "a",
+     "t": 11.46,
+     "end": 11.58
+    },
+    {
+     "w": "T-rex.",
+     "t": 11.58,
+     "end": 11.88
+    },
+    {
+     "w": "It's",
+     "t": 12.08,
+     "end": 12.18
+    },
+    {
+     "w": "vegan.",
+     "t": 12.18,
+     "end": 12.38
+    },
+    {
+     "w": "Still",
+     "t": 12.56,
+     "end": 12.68
+    },
+    {
+     "w": "terrifying.",
+     "t": 12.68,
+     "end": 13.08
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "On my birthday, I put in one coin.",
+   "words": [
+    {
+     "w": "On",
+     "t": 13.08,
+     "end": 13.38
+    },
+    {
+     "w": "my",
+     "t": 13.5,
+     "end": 13.64
+    },
+    {
+     "w": "birthday,",
+     "t": 13.64,
+     "end": 13.92
+    },
+    {
+     "w": "I",
+     "t": 14.04,
+     "end": 14.1
+    },
+    {
+     "w": "put",
+     "t": 14.1,
+     "end": 14.24
+    },
+    {
+     "w": "in",
+     "t": 14.24,
+     "end": 14.34
+    },
+    {
+     "w": "one",
+     "t": 14.34,
+     "end": 14.5
+    },
+    {
+     "w": "coin.",
+     "t": 14.5,
+     "end": 14.78
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "The claw dropped. Then it kept going. Up.",
+   "words": [
+    {
+     "w": "The",
+     "t": 15.16,
+     "end": 15.16
+    },
+    {
+     "w": "claw",
+     "t": 15.16,
+     "end": 15.22
+    },
+    {
+     "w": "dropped.",
+     "t": 15.22,
+     "end": 15.513
+    },
+    {
+     "w": "Then",
+     "t": 15.513,
+     "end": 15.68
+    },
+    {
+     "w": "it",
+     "t": 15.68,
+     "end": 15.78
+    },
+    {
+     "w": "kept",
+     "t": 15.78,
+     "end": 15.86
+    },
+    {
+     "w": "going.",
+     "t": 15.86,
+     "end": 16.1
+    },
+    {
+     "w": "Up.",
+     "t": 16.1,
+     "end": 16.54
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "Through the roof. Through the clouds.",
+   "words": [
+    {
+     "w": "Through",
+     "t": 16.78,
+     "end": 16.84
+    },
+    {
+     "w": "the",
+     "t": 16.84,
+     "end": 16.98
+    },
+    {
+     "w": "roof.",
+     "t": 16.98,
+     "end": 17.14
+    },
+    {
+     "w": "Through",
+     "t": 17.28,
+     "end": 17.36
+    },
+    {
+     "w": "the",
+     "t": 17.36,
+     "end": 17.5
+    },
+    {
+     "w": "clouds.",
+     "t": 17.5,
+     "end": 17.76
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "It came back down holding the moon.",
+   "words": [
+    {
+     "w": "It",
+     "t": 17.76,
+     "end": 18.02
+    },
+    {
+     "w": "came",
+     "t": 18.02,
+     "end": 18.22
+    },
+    {
+     "w": "back",
+     "t": 18.22,
+     "end": 18.38
+    },
+    {
+     "w": "down",
+     "t": 18.38,
+     "end": 18.58
+    },
+    {
+     "w": "holding",
+     "t": 18.6,
+     "end": 18.8
+    },
+    {
+     "w": "the",
+     "t": 18.8,
+     "end": 18.98
+    },
+    {
+     "w": "moon.",
+     "t": 18.98,
+     "end": 19.18
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "The whole town went silent. Then it went dark.",
+   "words": [
+    {
+     "w": "The",
+     "t": 19.18,
+     "end": 19.46
+    },
+    {
+     "w": "whole",
+     "t": 19.46,
+     "end": 19.6
+    },
+    {
+     "w": "town",
+     "t": 19.6,
+     "end": 19.82
+    },
+    {
+     "w": "went",
+     "t": 19.82,
+     "end": 20.02
+    },
+    {
+     "w": "silent.",
+     "t": 20.02,
+     "end": 20.34
+    },
+    {
+     "w": "Then",
+     "t": 20.54,
+     "end": 20.7
+    },
+    {
+     "w": "it",
+     "t": 20.7,
+     "end": 20.8
+    },
+    {
+     "w": "went",
+     "t": 20.8,
+     "end": 20.9
+    },
+    {
+     "w": "dark.",
+     "t": 20.9,
+     "end": 21.22
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "Because the moon was in my backyard.",
+   "words": [
+    {
+     "w": "Because",
+     "t": 21.22,
+     "end": 21.58
+    },
+    {
+     "w": "the",
+     "t": 21.58,
+     "end": 21.7
+    },
+    {
+     "w": "moon",
+     "t": 21.7,
+     "end": 21.9
+    },
+    {
+     "w": "was",
+     "t": 21.9,
+     "end": 22.04
+    },
+    {
+     "w": "in",
+     "t": 22.04,
+     "end": 22.14
+    },
+    {
+     "w": "my",
+     "t": 22.14,
+     "end": 22.24
+    },
+    {
+     "w": "backyard.",
+     "t": 22.24,
+     "end": 22.56
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "Having the moon as a pet is a lot.",
+   "words": [
+    {
+     "w": "Having",
+     "t": 22.88,
+     "end": 23.0
+    },
+    {
+     "w": "the",
+     "t": 23.0,
+     "end": 23.14
+    },
+    {
+     "w": "moon",
+     "t": 23.14,
+     "end": 23.28
+    },
+    {
+     "w": "as",
+     "t": 23.28,
+     "end": 23.4
+    },
+    {
+     "w": "a",
+     "t": 23.4,
+     "end": 23.44
+    },
+    {
+     "w": "pet",
+     "t": 23.44,
+     "end": 23.58
+    },
+    {
+     "w": "is",
+     "t": 23.58,
+     "end": 23.76
+    },
+    {
+     "w": "a",
+     "t": 23.76,
+     "end": 23.86
+    },
+    {
+     "w": "lot.",
+     "t": 23.86,
+     "end": 24.04
+    }
+   ]
+  },
+  {
+   "turn": 13,
+   "text": "It glows all night. I haven't slept in a week.",
+   "words": [
+    {
+     "w": "It",
+     "t": 24.04,
+     "end": 24.34
+    },
+    {
+     "w": "glows",
+     "t": 24.38,
+     "end": 24.5
+    },
+    {
+     "w": "all",
+     "t": 24.5,
+     "end": 24.68
+    },
+    {
+     "w": "night.",
+     "t": 24.68,
+     "end": 24.84
+    },
+    {
+     "w": "I",
+     "t": 24.98,
+     "end": 25.02
+    },
+    {
+     "w": "haven't",
+     "t": 25.02,
+     "end": 25.22
+    },
+    {
+     "w": "slept",
+     "t": 25.22,
+     "end": 25.38
+    },
+    {
+     "w": "in",
+     "t": 25.38,
+     "end": 25.56
+    },
+    {
+     "w": "a",
+     "t": 25.56,
+     "end": 25.64
+    },
+    {
+     "w": "week.",
+     "t": 25.64,
+     "end": 25.8
+    }
+   ]
+  },
+  {
+   "turn": 14,
+   "text": "It pulls the ocean. The beach followed me to school.",
+   "words": [
+    {
+     "w": "It",
+     "t": 25.8,
+     "end": 26.1
+    },
+    {
+     "w": "pulls",
+     "t": 26.2,
+     "end": 26.32
+    },
+    {
+     "w": "the",
+     "t": 26.32,
+     "end": 26.4
+    },
+    {
+     "w": "ocean.",
+     "t": 26.4,
+     "end": 26.64
+    },
+    {
+     "w": "The",
+     "t": 26.86,
+     "end": 26.9
+    },
+    {
+     "w": "beach",
+     "t": 26.9,
+     "end": 27.08
+    },
+    {
+     "w": "followed",
+     "t": 27.08,
+     "end": 27.34
+    },
+    {
+     "w": "me",
+     "t": 27.34,
+     "end": 27.54
+    },
+    {
+     "w": "to",
+     "t": 27.54,
+     "end": 27.66
+    },
+    {
+     "w": "school.",
+     "t": 27.66,
+     "end": 27.9
+    }
+   ]
+  },
+  {
+   "turn": 15,
+   "text": "Every dog in town howls at my window.",
+   "words": [
+    {
+     "w": "Every",
+     "t": 27.9,
+     "end": 28.3
+    },
+    {
+     "w": "dog",
+     "t": 28.3,
+     "end": 28.58
+    },
+    {
+     "w": "in",
+     "t": 28.58,
+     "end": 28.72
+    },
+    {
+     "w": "town",
+     "t": 28.72,
+     "end": 28.9
+    },
+    {
+     "w": "howls",
+     "t": 28.9,
+     "end": 29.24
+    },
+    {
+     "w": "at",
+     "t": 29.24,
+     "end": 29.34
+    },
+    {
+     "w": "my",
+     "t": 29.34,
+     "end": 29.44
+    },
+    {
+     "w": "window.",
+     "t": 29.44,
+     "end": 29.72
+    }
+   ]
+  },
+  {
+   "turn": 16,
+   "text": "The mayor said,",
+   "words": [
+    {
+     "w": "The",
+     "t": 29.72,
+     "end": 30.02
+    },
+    {
+     "w": "mayor",
+     "t": 30.02,
+     "end": 30.16
+    },
+    {
+     "w": "said,",
+     "t": 30.16,
+     "end": 30.44
+    }
+   ]
+  },
+  {
+   "turn": 17,
+   "text": "Put it back.",
+   "words": [
+    {
+     "w": "Put",
+     "t": 30.68,
+     "end": 30.82
+    },
+    {
+     "w": "it",
+     "t": 30.82,
+     "end": 30.96
+    },
+    {
+     "w": "back.",
+     "t": 30.96,
+     "end": 31.2
+    }
+   ]
+  },
+  {
+   "turn": 18,
+   "text": "The machine said,",
+   "words": [
+    {
+     "w": "The",
+     "t": 31.2,
+     "end": 31.48
+    },
+    {
+     "w": "machine",
+     "t": 31.48,
+     "end": 31.68
+    },
+    {
+     "w": "said,",
+     "t": 31.68,
+     "end": 32.08
+    }
+   ]
+  },
+  {
+   "turn": 19,
+   "text": "No returns.",
+   "words": [
+    {
+     "w": "No",
+     "t": 32.38,
+     "end": 32.54
+    },
+    {
+     "w": "returns.",
+     "t": 32.54,
+     "end": 32.94
+    }
+   ]
+  },
+  {
+   "turn": 20,
+   "text": "So I took care of it. I polished its craters. I fed it cheese. It only eats cheese.",
+   "words": [
+    {
+     "w": "So",
+     "t": 33.4,
+     "end": 33.5
+    },
+    {
+     "w": "I",
+     "t": 33.5,
+     "end": 33.6
+    },
+    {
+     "w": "took",
+     "t": 33.6,
+     "end": 33.74
+    },
+    {
+     "w": "care",
+     "t": 33.74,
+     "end": 33.96
+    },
+    {
+     "w": "of",
+     "t": 33.96,
+     "end": 34.12
+    },
+    {
+     "w": "it.",
+     "t": 34.12,
+     "end": 34.24
+    },
+    {
+     "w": "I",
+     "t": 34.3,
+     "end": 34.38
+    },
+    {
+     "w": "polished",
+     "t": 34.38,
+     "end": 34.66
+    },
+    {
+     "w": "its",
+     "t": 34.66,
+     "end": 34.86
+    },
+    {
+     "w": "craters.",
+     "t": 34.86,
+     "end": 35.22
+    },
+    {
+     "w": "I",
+     "t": 35.36,
+     "end": 35.46
+    },
+    {
+     "w": "fed",
+     "t": 35.46,
+     "end": 35.64
+    },
+    {
+     "w": "it",
+     "t": 35.64,
+     "end": 35.76
+    },
+    {
+     "w": "cheese.",
+     "t": 35.76,
+     "end": 35.98
+    },
+    {
+     "w": "It",
+     "t": 36.28,
+     "end": 36.36
+    },
+    {
+     "w": "only",
+     "t": 36.36,
+     "end": 36.54
+    },
+    {
+     "w": "eats",
+     "t": 36.54,
+     "end": 36.76
+    },
+    {
+     "w": "cheese.",
+     "t": 36.76,
+     "end": 37.06
+    }
+   ]
+  },
+  {
+   "turn": 21,
+   "text": "And slowly, it started to like me.",
+   "words": [
+    {
+     "w": "And",
+     "t": 37.38,
+     "end": 37.46
+    },
+    {
+     "w": "slowly,",
+     "t": 37.46,
+     "end": 37.7
+    },
+    {
+     "w": "it",
+     "t": 37.88,
+     "end": 37.92
+    },
+    {
+     "w": "started",
+     "t": 37.92,
+     "end": 38.14
+    },
+    {
+     "w": "to",
+     "t": 38.14,
+     "end": 38.3
+    },
+    {
+     "w": "like",
+     "t": 38.3,
+     "end": 38.42
+    },
+    {
+     "w": "me.",
+     "t": 38.42,
+     "end": 38.64
+    }
+   ]
+  },
+  {
+   "turn": 22,
+   "text": "Then last night, the sky cracked open.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 38.88,
+     "end": 38.94
+    },
+    {
+     "w": "last",
+     "t": 38.94,
+     "end": 39.08
+    },
+    {
+     "w": "night,",
+     "t": 39.08,
+     "end": 39.26
+    },
+    {
+     "w": "the",
+     "t": 39.36,
+     "end": 39.4
+    },
+    {
+     "w": "sky",
+     "t": 39.4,
+     "end": 39.6
+    },
+    {
+     "w": "cracked",
+     "t": 39.6,
+     "end": 39.82
+    },
+    {
+     "w": "open.",
+     "t": 39.82,
+     "end": 40.16
+    }
+   ]
+  },
+  {
+   "turn": 23,
+   "text": "A claw came down. Bigger than the whole town.",
+   "words": [
+    {
+     "w": "A",
+     "t": 40.16,
+     "end": 40.46
+    },
+    {
+     "w": "claw",
+     "t": 40.48,
+     "end": 40.64
+    },
+    {
+     "w": "came",
+     "t": 40.64,
+     "end": 40.8
+    },
+    {
+     "w": "down.",
+     "t": 40.8,
+     "end": 41.06
+    },
+    {
+     "w": "Bigger",
+     "t": 41.06,
+     "end": 41.32
+    },
+    {
+     "w": "than",
+     "t": 41.32,
+     "end": 41.5
+    },
+    {
+     "w": "the",
+     "t": 41.5,
+     "end": 41.6
+    },
+    {
+     "w": "whole",
+     "t": 41.6,
+     "end": 41.72
+    },
+    {
+     "w": "town.",
+     "t": 41.72,
+     "end": 42.0
+    }
+   ]
+  },
+  {
+   "turn": 24,
+   "text": "It went past the mayor. Past the T-rex. Past my sister's tornado.",
+   "words": [
+    {
+     "w": "It",
+     "t": 42.32,
+     "end": 42.32
+    },
+    {
+     "w": "went",
+     "t": 42.32,
+     "end": 42.42
+    },
+    {
+     "w": "past",
+     "t": 42.42,
+     "end": 42.66
+    },
+    {
+     "w": "the",
+     "t": 42.66,
+     "end": 42.84
+    },
+    {
+     "w": "mayor.",
+     "t": 42.84,
+     "end": 43.04
+    },
+    {
+     "w": "Past",
+     "t": 43.16,
+     "end": 43.34
+    },
+    {
+     "w": "the",
+     "t": 43.34,
+     "end": 43.5
+    },
+    {
+     "w": "T-rex.",
+     "t": 43.5,
+     "end": 43.9
+    },
+    {
+     "w": "Past",
+     "t": 44.08,
+     "end": 44.24
+    },
+    {
+     "w": "my",
+     "t": 44.24,
+     "end": 44.44
+    },
+    {
+     "w": "sister's",
+     "t": 44.44,
+     "end": 44.84
+    },
+    {
+     "w": "tornado.",
+     "t": 44.84,
+     "end": 45.14
+    }
+   ]
+  },
+  {
+   "turn": 25,
+   "text": "And picked me up.",
+   "words": [
+    {
+     "w": "And",
+     "t": 45.56,
+     "end": 45.66
+    },
+    {
+     "w": "picked",
+     "t": 45.66,
+     "end": 45.76
+    },
+    {
+     "w": "me",
+     "t": 45.76,
+     "end": 45.9
+    },
+    {
+     "w": "up.",
+     "t": 45.9,
+     "end": 46.1
+    }
+   ]
+  },
+  {
+   "turn": 26,
+   "text": "Somebody up there just turned twelve.",
+   "words": [
+    {
+     "w": "Somebody",
+     "t": 46.34,
+     "end": 46.56
+    },
+    {
+     "w": "up",
+     "t": 46.56,
+     "end": 46.72
+    },
+    {
+     "w": "there",
+     "t": 46.72,
+     "end": 46.82
+    },
+    {
+     "w": "just",
+     "t": 46.82,
+     "end": 46.98
+    },
+    {
+     "w": "turned",
+     "t": 46.98,
+     "end": 47.16
+    },
+    {
+     "w": "twelve.",
+     "t": 47.16,
+     "end": 47.38
+    }
+   ]
+  },
+  {
+   "turn": 27,
+   "text": "Now I'm the pet.",
+   "words": [
+    {
+     "w": "Now",
+     "t": 47.74,
+     "end": 47.9
+    },
+    {
+     "w": "I'm",
+     "t": 47.9,
+     "end": 48.04
+    },
+    {
+     "w": "the",
+     "t": 48.04,
+     "end": 48.12
+    },
+    {
+     "w": "pet.",
+     "t": 48.12,
+     "end": 48.32
+    }
+   ]
+  },
+  {
+   "turn": 28,
+   "text": "She calls me Moon.",
+   "words": [
+    {
+     "w": "She",
+     "t": 48.6,
+     "end": 48.68
+    },
+    {
+     "w": "calls",
+     "t": 48.68,
+     "end": 48.8
+    },
+    {
+     "w": "me",
+     "t": 48.8,
+     "end": 48.96
+    },
+    {
+     "w": "Moon.",
+     "t": 48.96,
+     "end": 49.14
+    }
+   ]
+  }
+ ]
+}

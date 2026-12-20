@@ -1,0 +1,1120 @@
+{
+ "source": {
+  "audio": "vo/voice_tight.wav",
+  "script": "plan/script.txt",
+  "model": "small",
+  "duration": 45.819
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "In this town, LeBron's cat picks his best friend.",
+   "words": [
+    {
+     "w": "In",
+     "t": 0.0,
+     "end": 0.0
+    },
+    {
+     "w": "this",
+     "t": 0.0,
+     "end": 0.2
+    },
+    {
+     "w": "town,",
+     "t": 0.2,
+     "end": 0.46
+    },
+    {
+     "w": "LeBron's",
+     "t": 0.62,
+     "end": 0.9
+    },
+    {
+     "w": "cat",
+     "t": 0.9,
+     "end": 1.08
+    },
+    {
+     "w": "picks",
+     "t": 1.08,
+     "end": 1.26
+    },
+    {
+     "w": "his",
+     "t": 1.26,
+     "end": 1.44
+    },
+    {
+     "w": "best",
+     "t": 1.44,
+     "end": 1.58
+    },
+    {
+     "w": "friend.",
+     "t": 1.58,
+     "end": 1.88
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "It has never picked anyone. Until today.",
+   "words": [
+    {
+     "w": "It",
+     "t": 2.24,
+     "end": 2.24
+    },
+    {
+     "w": "has",
+     "t": 2.24,
+     "end": 2.34
+    },
+    {
+     "w": "never",
+     "t": 2.34,
+     "end": 2.52
+    },
+    {
+     "w": "picked",
+     "t": 2.52,
+     "end": 2.72
+    },
+    {
+     "w": "anyone.",
+     "t": 2.72,
+     "end": 3.02
+    },
+    {
+     "w": "Until",
+     "t": 3.02,
+     "end": 3.42
+    },
+    {
+     "w": "today.",
+     "t": 3.42,
+     "end": 3.72
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "It picked me. Worst day of my life.",
+   "words": [
+    {
+     "w": "It",
+     "t": 4.02,
+     "end": 4.05
+    },
+    {
+     "w": "picked",
+     "t": 4.05,
+     "end": 4.14
+    },
+    {
+     "w": "me.",
+     "t": 4.14,
+     "end": 4.32
+    },
+    {
+     "w": "Worst",
+     "t": 4.32,
+     "end": 4.58
+    },
+    {
+     "w": "day",
+     "t": 4.58,
+     "end": 4.74
+    },
+    {
+     "w": "of",
+     "t": 4.74,
+     "end": 4.84
+    },
+    {
+     "w": "my",
+     "t": 4.84,
+     "end": 4.94
+    },
+    {
+     "w": "life.",
+     "t": 4.94,
+     "end": 5.32
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "For years, everybody tried.",
+   "words": [
+    {
+     "w": "For",
+     "t": 5.58,
+     "end": 5.68
+    },
+    {
+     "w": "years,",
+     "t": 5.68,
+     "end": 5.82
+    },
+    {
+     "w": "everybody",
+     "t": 5.98,
+     "end": 6.14
+    },
+    {
+     "w": "tried.",
+     "t": 6.14,
+     "end": 6.56
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "The mailman brought tuna. The mayor wore a fish hat.",
+   "words": [
+    {
+     "w": "The",
+     "t": 6.98,
+     "end": 7.04
+    },
+    {
+     "w": "mailman",
+     "t": 7.04,
+     "end": 7.28
+    },
+    {
+     "w": "brought",
+     "t": 7.28,
+     "end": 7.5
+    },
+    {
+     "w": "tuna.",
+     "t": 7.5,
+     "end": 7.76
+    },
+    {
+     "w": "The",
+     "t": 8.06,
+     "end": 8.18
+    },
+    {
+     "w": "mayor",
+     "t": 8.18,
+     "end": 8.32
+    },
+    {
+     "w": "wore",
+     "t": 8.32,
+     "end": 8.54
+    },
+    {
+     "w": "a",
+     "t": 8.54,
+     "end": 8.66
+    },
+    {
+     "w": "fish",
+     "t": 8.66,
+     "end": 8.8
+    },
+    {
+     "w": "hat.",
+     "t": 8.8,
+     "end": 9.06
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "Grandma Rose rubbed catnip on her face.",
+   "words": [
+    {
+     "w": "Grandma",
+     "t": 9.34,
+     "end": 9.52
+    },
+    {
+     "w": "Rose",
+     "t": 9.52,
+     "end": 9.8
+    },
+    {
+     "w": "rubbed",
+     "t": 9.8,
+     "end": 10.12
+    },
+    {
+     "w": "catnip",
+     "t": 10.12,
+     "end": 10.38
+    },
+    {
+     "w": "on",
+     "t": 10.38,
+     "end": 10.54
+    },
+    {
+     "w": "her",
+     "t": 10.54,
+     "end": 10.64
+    },
+    {
+     "w": "face.",
+     "t": 10.64,
+     "end": 10.84
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "The cat hissed at all of them.",
+   "words": [
+    {
+     "w": "The",
+     "t": 10.84,
+     "end": 11.14
+    },
+    {
+     "w": "cat",
+     "t": 11.22,
+     "end": 11.4
+    },
+    {
+     "w": "hissed",
+     "t": 11.4,
+     "end": 11.64
+    },
+    {
+     "w": "at",
+     "t": 11.64,
+     "end": 11.74
+    },
+    {
+     "w": "all",
+     "t": 11.74,
+     "end": 11.88
+    },
+    {
+     "w": "of",
+     "t": 11.88,
+     "end": 11.98
+    },
+    {
+     "w": "them.",
+     "t": 11.98,
+     "end": 12.1
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "Today, the whole town lined up on the court.",
+   "words": [
+    {
+     "w": "Today,",
+     "t": 12.42,
+     "end": 12.54
+    },
+    {
+     "w": "the",
+     "t": 12.7,
+     "end": 12.76
+    },
+    {
+     "w": "whole",
+     "t": 12.76,
+     "end": 12.92
+    },
+    {
+     "w": "town",
+     "t": 12.92,
+     "end": 13.14
+    },
+    {
+     "w": "lined",
+     "t": 13.14,
+     "end": 13.4
+    },
+    {
+     "w": "up",
+     "t": 13.4,
+     "end": 13.56
+    },
+    {
+     "w": "on",
+     "t": 13.56,
+     "end": 13.66
+    },
+    {
+     "w": "the",
+     "t": 13.66,
+     "end": 13.74
+    },
+    {
+     "w": "court.",
+     "t": 13.74,
+     "end": 13.94
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "I didn't even want to be there. I brought nothing.",
+   "words": [
+    {
+     "w": "I",
+     "t": 14.28,
+     "end": 14.38
+    },
+    {
+     "w": "didn't",
+     "t": 14.38,
+     "end": 14.48
+    },
+    {
+     "w": "even",
+     "t": 14.48,
+     "end": 14.68
+    },
+    {
+     "w": "want",
+     "t": 14.68,
+     "end": 14.84
+    },
+    {
+     "w": "to",
+     "t": 14.84,
+     "end": 14.98
+    },
+    {
+     "w": "be",
+     "t": 14.98,
+     "end": 15.08
+    },
+    {
+     "w": "there.",
+     "t": 15.08,
+     "end": 15.28
+    },
+    {
+     "w": "I",
+     "t": 15.4,
+     "end": 15.46
+    },
+    {
+     "w": "brought",
+     "t": 15.46,
+     "end": 15.62
+    },
+    {
+     "w": "nothing.",
+     "t": 15.62,
+     "end": 15.88
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "The cat walked past the tuna. Past Grandma. Past the dog.",
+   "words": [
+    {
+     "w": "The",
+     "t": 15.88,
+     "end": 16.18
+    },
+    {
+     "w": "cat",
+     "t": 16.26,
+     "end": 16.48
+    },
+    {
+     "w": "walked",
+     "t": 16.48,
+     "end": 16.66
+    },
+    {
+     "w": "past",
+     "t": 16.66,
+     "end": 16.92
+    },
+    {
+     "w": "the",
+     "t": 16.92,
+     "end": 17.08
+    },
+    {
+     "w": "tuna.",
+     "t": 17.08,
+     "end": 17.3
+    },
+    {
+     "w": "Past",
+     "t": 17.54,
+     "end": 17.68
+    },
+    {
+     "w": "Grandma.",
+     "t": 17.68,
+     "end": 17.92
+    },
+    {
+     "w": "Past",
+     "t": 18.1,
+     "end": 18.28
+    },
+    {
+     "w": "the",
+     "t": 18.28,
+     "end": 18.46
+    },
+    {
+     "w": "dog.",
+     "t": 18.46,
+     "end": 18.72
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "And sat on my shoe.",
+   "words": [
+    {
+     "w": "And",
+     "t": 19.02,
+     "end": 19.14
+    },
+    {
+     "w": "sat",
+     "t": 19.14,
+     "end": 19.3
+    },
+    {
+     "w": "on",
+     "t": 19.3,
+     "end": 19.44
+    },
+    {
+     "w": "my",
+     "t": 19.44,
+     "end": 19.58
+    },
+    {
+     "w": "shoe.",
+     "t": 19.58,
+     "end": 19.78
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "The whole town gasped.",
+   "words": [
+    {
+     "w": "The",
+     "t": 20.16,
+     "end": 20.22
+    },
+    {
+     "w": "whole",
+     "t": 20.22,
+     "end": 20.34
+    },
+    {
+     "w": "town",
+     "t": 20.34,
+     "end": 20.56
+    },
+    {
+     "w": "gasped.",
+     "t": 20.56,
+     "end": 20.98
+    }
+   ]
+  },
+  {
+   "turn": 13,
+   "text": "LeBron picked me up and spun me around.",
+   "words": [
+    {
+     "w": "LeBron",
+     "t": 21.26,
+     "end": 21.42
+    },
+    {
+     "w": "picked",
+     "t": 21.42,
+     "end": 21.66
+    },
+    {
+     "w": "me",
+     "t": 21.66,
+     "end": 21.84
+    },
+    {
+     "w": "up",
+     "t": 21.84,
+     "end": 21.98
+    },
+    {
+     "w": "and",
+     "t": 21.98,
+     "end": 22.08
+    },
+    {
+     "w": "spun",
+     "t": 22.08,
+     "end": 22.28
+    },
+    {
+     "w": "me",
+     "t": 22.28,
+     "end": 22.44
+    },
+    {
+     "w": "around.",
+     "t": 22.44,
+     "end": 22.72
+    }
+   ]
+  },
+  {
+   "turn": 14,
+   "text": "Best friend!",
+   "words": [
+    {
+     "w": "Best",
+     "t": 23.1,
+     "end": 23.22
+    },
+    {
+     "w": "friend!",
+     "t": 23.22,
+     "end": 23.6
+    }
+   ]
+  },
+  {
+   "turn": 15,
+   "text": "For one week, it was perfect. Front row. Free juice boxes. Our own handshake.",
+   "words": [
+    {
+     "w": "For",
+     "t": 23.94,
+     "end": 24.06
+    },
+    {
+     "w": "one",
+     "t": 24.06,
+     "end": 24.24
+    },
+    {
+     "w": "week,",
+     "t": 24.24,
+     "end": 24.4
+    },
+    {
+     "w": "it",
+     "t": 24.52,
+     "end": 24.54
+    },
+    {
+     "w": "was",
+     "t": 24.54,
+     "end": 24.66
+    },
+    {
+     "w": "perfect.",
+     "t": 24.66,
+     "end": 25.02
+    },
+    {
+     "w": "Front",
+     "t": 25.26,
+     "end": 25.4
+    },
+    {
+     "w": "row.",
+     "t": 25.4,
+     "end": 25.64
+    },
+    {
+     "w": "Free",
+     "t": 25.82,
+     "end": 25.96
+    },
+    {
+     "w": "juice",
+     "t": 25.96,
+     "end": 26.18
+    },
+    {
+     "w": "boxes.",
+     "t": 26.18,
+     "end": 26.58
+    },
+    {
+     "w": "Our",
+     "t": 26.74,
+     "end": 26.86
+    },
+    {
+     "w": "own",
+     "t": 26.86,
+     "end": 27.02
+    },
+    {
+     "w": "handshake.",
+     "t": 27.02,
+     "end": 27.4
+    }
+   ]
+  },
+  {
+   "turn": 16,
+   "text": "Then one night, LeBron knocked on my door.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 27.84,
+     "end": 27.96
+    },
+    {
+     "w": "one",
+     "t": 27.96,
+     "end": 28.06
+    },
+    {
+     "w": "night,",
+     "t": 28.06,
+     "end": 28.22
+    },
+    {
+     "w": "LeBron",
+     "t": 28.38,
+     "end": 28.6
+    },
+    {
+     "w": "knocked",
+     "t": 28.6,
+     "end": 28.84
+    },
+    {
+     "w": "on",
+     "t": 28.84,
+     "end": 29.02
+    },
+    {
+     "w": "my",
+     "t": 29.02,
+     "end": 29.16
+    },
+    {
+     "w": "door.",
+     "t": 29.16,
+     "end": 29.38
+    }
+   ]
+  },
+  {
+   "turn": 17,
+   "text": "He had a suitcase. And the cat.",
+   "words": [
+    {
+     "w": "He",
+     "t": 29.38,
+     "end": 29.82
+    },
+    {
+     "w": "had",
+     "t": 29.82,
+     "end": 29.92
+    },
+    {
+     "w": "a",
+     "t": 29.92,
+     "end": 29.98
+    },
+    {
+     "w": "suitcase.",
+     "t": 29.98,
+     "end": 30.2
+    },
+    {
+     "w": "And",
+     "t": 30.2,
+     "end": 30.54
+    },
+    {
+     "w": "the",
+     "t": 30.54,
+     "end": 30.64
+    },
+    {
+     "w": "cat.",
+     "t": 30.64,
+     "end": 30.84
+    }
+   ]
+  },
+  {
+   "turn": 18,
+   "text": "She picked you. She's yours now.",
+   "words": [
+    {
+     "w": "She",
+     "t": 31.2,
+     "end": 31.26
+    },
+    {
+     "w": "picked",
+     "t": 31.26,
+     "end": 31.48
+    },
+    {
+     "w": "you.",
+     "t": 31.48,
+     "end": 31.7
+    },
+    {
+     "w": "She's",
+     "t": 31.78,
+     "end": 32.04
+    },
+    {
+     "w": "yours",
+     "t": 32.04,
+     "end": 32.28
+    },
+    {
+     "w": "now.",
+     "t": 32.28,
+     "end": 32.62
+    }
+   ]
+  },
+  {
+   "turn": 19,
+   "text": "Twenty years, man. Twenty years.",
+   "words": [
+    {
+     "w": "Twenty",
+     "t": 33.2,
+     "end": 33.42
+    },
+    {
+     "w": "years,",
+     "t": 33.42,
+     "end": 33.68
+    },
+    {
+     "w": "man.",
+     "t": 33.82,
+     "end": 33.98
+    },
+    {
+     "w": "Twenty",
+     "t": 34.18,
+     "end": 34.36
+    },
+    {
+     "w": "years.",
+     "t": 34.36,
+     "end": 34.72
+    }
+   ]
+  },
+  {
+   "turn": 20,
+   "text": "Then he ran. I've never seen LeBron run that fast.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 35.26,
+     "end": 35.36
+    },
+    {
+     "w": "he",
+     "t": 35.36,
+     "end": 35.44
+    },
+    {
+     "w": "ran.",
+     "t": 35.44,
+     "end": 35.66
+    },
+    {
+     "w": "I've",
+     "t": 35.82,
+     "end": 35.9
+    },
+    {
+     "w": "never",
+     "t": 35.9,
+     "end": 36.02
+    },
+    {
+     "w": "seen",
+     "t": 36.02,
+     "end": 36.24
+    },
+    {
+     "w": "LeBron",
+     "t": 36.24,
+     "end": 36.52
+    },
+    {
+     "w": "run",
+     "t": 36.52,
+     "end": 36.72
+    },
+    {
+     "w": "that",
+     "t": 36.72,
+     "end": 36.86
+    },
+    {
+     "w": "fast.",
+     "t": 36.86,
+     "end": 37.14
+    }
+   ]
+  },
+  {
+   "turn": 21,
+   "text": "The cat looked at me. Then it knocked my juice box off the table.",
+   "words": [
+    {
+     "w": "The",
+     "t": 37.5,
+     "end": 37.58
+    },
+    {
+     "w": "cat",
+     "t": 37.58,
+     "end": 37.74
+    },
+    {
+     "w": "looked",
+     "t": 37.74,
+     "end": 37.92
+    },
+    {
+     "w": "at",
+     "t": 37.92,
+     "end": 38.1
+    },
+    {
+     "w": "me.",
+     "t": 38.1,
+     "end": 38.24
+    },
+    {
+     "w": "Then",
+     "t": 38.36,
+     "end": 38.46
+    },
+    {
+     "w": "it",
+     "t": 38.46,
+     "end": 38.54
+    },
+    {
+     "w": "knocked",
+     "t": 38.54,
+     "end": 38.74
+    },
+    {
+     "w": "my",
+     "t": 38.74,
+     "end": 38.96
+    },
+    {
+     "w": "juice",
+     "t": 38.96,
+     "end": 39.18
+    },
+    {
+     "w": "box",
+     "t": 39.18,
+     "end": 39.46
+    },
+    {
+     "w": "off",
+     "t": 39.46,
+     "end": 39.7
+    },
+    {
+     "w": "the",
+     "t": 39.7,
+     "end": 39.86
+    },
+    {
+     "w": "table.",
+     "t": 39.86,
+     "end": 40.16
+    }
+   ]
+  },
+  {
+   "turn": 22,
+   "text": "So now I'm the one with the tuna.",
+   "words": [
+    {
+     "w": "So",
+     "t": 40.46,
+     "end": 40.54
+    },
+    {
+     "w": "now",
+     "t": 40.54,
+     "end": 40.66
+    },
+    {
+     "w": "I'm",
+     "t": 40.66,
+     "end": 40.86
+    },
+    {
+     "w": "the",
+     "t": 40.86,
+     "end": 40.94
+    },
+    {
+     "w": "one",
+     "t": 40.94,
+     "end": 41.02
+    },
+    {
+     "w": "with",
+     "t": 41.02,
+     "end": 41.16
+    },
+    {
+     "w": "the",
+     "t": 41.16,
+     "end": 41.26
+    },
+    {
+     "w": "tuna.",
+     "t": 41.26,
+     "end": 41.42
+    }
+   ]
+  },
+  {
+   "turn": 23,
+   "text": "I put it on the mailman's shoes.",
+   "words": [
+    {
+     "w": "I",
+     "t": 41.88,
+     "end": 41.96
+    },
+    {
+     "w": "put",
+     "t": 41.96,
+     "end": 42.1
+    },
+    {
+     "w": "it",
+     "t": 42.1,
+     "end": 42.2
+    },
+    {
+     "w": "on",
+     "t": 42.2,
+     "end": 42.28
+    },
+    {
+     "w": "the",
+     "t": 42.28,
+     "end": 42.36
+    },
+    {
+     "w": "mailman's",
+     "t": 42.36,
+     "end": 42.68
+    },
+    {
+     "w": "shoes.",
+     "t": 42.68,
+     "end": 42.88
+    }
+   ]
+  },
+  {
+   "turn": 24,
+   "text": "The cat walked past the tuna.",
+   "words": [
+    {
+     "w": "The",
+     "t": 42.88,
+     "end": 43.18
+    },
+    {
+     "w": "cat",
+     "t": 43.24,
+     "end": 43.4
+    },
+    {
+     "w": "walked",
+     "t": 43.4,
+     "end": 43.56
+    },
+    {
+     "w": "past",
+     "t": 43.56,
+     "end": 43.8
+    },
+    {
+     "w": "the",
+     "t": 43.8,
+     "end": 43.94
+    },
+    {
+     "w": "tuna.",
+     "t": 43.94,
+     "end": 44.18
+    }
+   ]
+  },
+  {
+   "turn": 25,
+   "text": "And sat on my shoe. Again.",
+   "words": [
+    {
+     "w": "And",
+     "t": 44.18,
+     "end": 44.54
+    },
+    {
+     "w": "sat",
+     "t": 44.54,
+     "end": 44.7
+    },
+    {
+     "w": "on",
+     "t": 44.7,
+     "end": 44.86
+    },
+    {
+     "w": "my",
+     "t": 44.86,
+     "end": 45.0
+    },
+    {
+     "w": "shoe.",
+     "t": 45.0,
+     "end": 45.24
+    },
+    {
+     "w": "Again.",
+     "t": 45.24,
+     "end": 45.56
+    }
+   ]
+  }
+ ]
+}
