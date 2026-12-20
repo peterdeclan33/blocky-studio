@@ -148,7 +148,7 @@ const SPECS: Record<string, Shot> = {
   S01: {
     stage: (c) => ({
       place: "plaza", subj: ["kid"], marks: [{ who: "kid", kind: "!", at: 0.2, dur: 1.0 }],
-      people: [P("kid", KID, S.kid, KID_P[0], KID_P[1], 0.15, c.t, "shock", { headPitch: -0.55, armL: 0.4, armR: 0.4, outL: -0.3, outR: -0.3 }), ...town(c.t, "shock", 1, { still: true })],
+      people: [P("kid", KID, S.kid, KID_P[0], KID_P[1], 0.15, c.t, "shock", { headPitch: -0.55, armL: 0.4, armR: 0.4, outL: -0.3, outR: -0.3 }), ...town(c.t, "shock", 1)],
       props: <><ClawMachine p={M} t={c.t} showClaw={false} roof={1} />{moonClaw(SKY_MOON, 2.2)}<Moon p={SKY_MOON} r={2.2} face="wow" t={c.t} /></>,
     }),
     lens: (c, s) => ({ fit: [-6, -8, 50], pts: [...headOf(who(s, "kid")), ...moonBox(SKY_MOON, 1.6)], o: { pad: 0.8, face: 0.5, push: 0.05, follow: false } }),
@@ -172,11 +172,11 @@ const SPECS: Record<string, Shot> = {
       const back = ss(0.1, 0.35, c.tau);
       return {
         place: "bath", subj: ["dad"], marks: [{ who: "dad", kind: "!", at: 0.15, dur: 0.8 }],
-        people: [P("dad", DAD, S.adult, BATH.tub[0] + 1.25 + 0.35 * back, BATH.tub[2] + 1.0 + 0.3 * back, -0.9, c.t, "shock", { armL: 2.4, armR: 2.4, outL: 0.5, outR: 0.5, pitch: -0.12 * back, still: true })],
+        people: [P("dad", DAD, S.adult, BATH.tub[0] + 1.25 + 0.35 * back, BATH.tub[2] + 1.0 + 0.3 * back, -0.9, c.t, "shock", { armL: 2.4, armR: 2.4, outL: 0.5, outR: 0.5, pitch: -0.12 * back })],
         props: <Shark p={[BATH.tub[0] + 0.05, 0.55, BATH.tub[2]]} yaw={1.0} s={0.85} bite={0.5 + 0.5 * Math.sin(c.t * 10)} t={c.t} />,
       };
     },
-    lens: (c, s) => ({ fit: [-10, 10, 46], pts: [...headOf(who(s, "dad")), [BATH.tub[0] - 0.5, 0.4, BATH.tub[2]], [BATH.tub[0] + 0.5, 0.95, BATH.tub[2]]], o: { pad: 0.82, face: 0.5, push: 0.08, follow: false } }),
+    lens: (c, s) => ({ fit: [-10, 10, 46], pts: [...headOf(who(s, "dad")), [BATH.tub[0] - 0.5, 0.4, BATH.tub[2]], [BATH.tub[0] + 0.5, 0.95, BATH.tub[2]]], o: { pad: 0.82, face: 0.5, push: 0.045, follow: false } }),
   },
   S05: {
     stage: (c) => ({ place: "bath", subj: [], people: [], props: <Shark p={[BATH.tub[0] + 0.05, 0.6, BATH.tub[2]]} yaw={0.35} s={0.85} bite={0.3 + 0.3 * Math.sin(c.t * 4)} t={c.t} /> }),
@@ -195,7 +195,7 @@ const SPECS: Record<string, Shot> = {
   S07: {
     stage: (c) => {
       const pull = Math.sin(c.t * 7) * 0.1;
-      const a = P("sis", SIS, S.sis, TOR_IN[0] + 1.3, TOR_IN[2] - 0.9, faceTo(TOR_IN[0] + 1.3, TOR_IN[2] - 0.9, TOR_IN[0], TOR_IN[2]), c.t, "shock", { pitch: -0.25 + pull, armR: 1.45, outR: 0.0, armL: 1.3, outL: -0.2, still: true });
+      const a = P("sis", SIS, S.sis, TOR_IN[0] + 1.3, TOR_IN[2] - 0.9, faceTo(TOR_IN[0] + 1.3, TOR_IN[2] - 0.9, TOR_IN[0], TOR_IN[2]), c.t, "shock", { pitch: -0.25 + pull, armR: 1.45, outR: 0.0, armL: 1.3, outL: -0.2 });
       return {
         place: "homeDay", subj: ["sis"], marks: [{ who: "sis", kind: "sweat", at: 0.3, dur: 0.9 }],
         people: [a],
@@ -270,11 +270,11 @@ const SPECS: Record<string, Shot> = {
     lens: () => ({ pos: [1.5, 0.6, 8.5], look: [0, 4.2, -1.5], fov: 58, face: 0.5, push: 0.05 }),
   },
   S15: {
-    stage: (c) => ({ place: "plaza", subj: ["town0", "town2"], people: [...town(c.t, "shock", 0.7, { armL: 2.25, armR: 2.25, outL: 0.35, outR: 0.35, still: true })], props: <Moon p={SKY_MOON} r={2.2} face="calm" t={c.t} light={false} /> }),
+    stage: (c) => ({ place: "plaza", subj: ["town0", "town2"], people: [...town(c.t, "shock", 0.7, { armL: 2.0, armR: 2.0, outL: 0.35, outR: 0.35 })], props: <Moon p={SKY_MOON} r={2.2} face="calm" t={c.t} light={false} /> }),
     lens: (c, s) => ({ fit: [4, 6, 50], pts: [...headOf(who(s, "town0")), ...headOf(who(s, "town1")), ...headOf(who(s, "town2"))], o: { pad: 0.82, face: 0.5, push: 0.06, follow: false } }),
   },
   S16: {
-    stage: (c) => ({ place: "plazaNight", subj: [], people: [...town(c.t, "shock", 0.7, { still: true })], props: <ClawMachine p={M} t={c.t} showClaw={false} roof={1} /> }),
+    stage: (c) => ({ place: "plazaNight", subj: [], people: [...town(c.t, "shock", 0.7)], props: <ClawMachine p={M} t={c.t} showClaw={false} roof={1} /> }),
     lens: () => ({ pos: [0.5, 1.3, 9.0], look: [0, 2.6, -1.5], fov: 58, face: 0.5, push: 0.08 }),
   },
   // ---------------------------------------------------------------- the moon in my backyard
@@ -291,11 +291,11 @@ const SPECS: Record<string, Shot> = {
       const { p, top } = BED.bed;
       return {
         place: "bedNight", subj: ["kid"], marks: [{ who: "kid", kind: "sweat", at: 0.4, dur: 1.0 }],
-        people: [P("kid", KID, S.kid, p[0], p[2] - 0.2, 0, c.t, "shock", { y: sitY(top, S.kid), ...SITLEGS, armL: 0.3, armR: 0.3, still: true, blink: false, noShadow: true })],
+        people: [P("kid", KID, S.kid, p[0], p[2] - 0.2, 0, c.t, "shock", { y: sitY(top, S.kid), ...SITLEGS, armL: 0.3, armR: 0.3, blink: false, noShadow: true })],
         props: <><Moon p={[BED.o[0] - 1.85, 1.7, -6.6]} r={1.7} face="happy" t={c.t} glow={1.6} /><pointLight color="#fff2c8" intensity={30} distance={14} decay={1.4} position={[BED.o[0] - 1.85, 1.7, -4.4]} /></>,
       };
     },
-    lens: (c, s) => ({ fit: [-18, 6, 48], pts: [...headOf(who(s, "kid")), [BED.o[0] - 1.85, 2.2, -4.05], [BED.o[0] - 1.85, 1.0, -4.05]], o: { pad: 0.82, face: 0.5, push: 0.08, follow: false } }),
+    lens: (c, s) => ({ fit: [-18, 6, 48], pts: [...headOf(who(s, "kid")), [BED.o[0] - 1.85, 2.2, -4.05], [BED.o[0] - 1.85, 1.0, -4.05]], o: { pad: 0.82, face: 0.5, push: 0.045, follow: false } }),
   },
   S20: {
     stage: (c) => {
@@ -420,7 +420,7 @@ const SPECS: Record<string, Shot> = {
   S34: {
     stage: (c) => {
       const duck = ss(0.0, 0.3, c.tau);
-      return { place: "yard", subj: ["mayor"], people: [P("mayor", MAYOR, S.adult, 2.6, 1.3, 0.1, c.t, "shock", { pitch: 0.55 * duck, armL: 2.6, armR: 2.6, outL: -0.2, outR: -0.2, still: true })], props: <Claw p={[2.6 + lerp(-9, 9, c.u), 4.2, 0.6]} s={7} open={0.9} cable={3} spin={c.t} /> };
+      return { place: "yard", subj: ["mayor"], people: [P("mayor", MAYOR, S.adult, 2.6, 1.3, 0.1, c.t, "shock", { pitch: 0.55 * duck, armL: 2.6, armR: 2.6, outL: -0.2, outR: -0.2 })], props: <Claw p={[2.6 + lerp(-9, 9, c.u), 4.2, 0.6]} s={7} open={0.9} cable={3} spin={c.t} /> };
     },
     lens: (c, s) => ({ fit: [6, -6, 50], pts: [...headOf(who(s, "mayor")), [2.6, 4.2, 0.6]], o: { pad: 0.82, face: 0.5, push: 0.06, follow: false } }),
   },
@@ -430,7 +430,7 @@ const SPECS: Record<string, Shot> = {
   },
   S36: {
     stage: (c) => {
-      const a = P("sis", SIS, S.sis, 1.9, 1.4, 0.4, c.t, "shock", { pitch: 0.4 * ss(0.1, 0.4, c.tau), armR: 1.3, outR: 0.1, armL: 2.6, outL: 0.0, still: true });
+      const a = P("sis", SIS, S.sis, 1.9, 1.4, 0.4, c.t, "shock", { pitch: 0.4 * ss(0.1, 0.4, c.tau), armR: 1.3, outR: 0.1, armL: 2.6, outL: 0.0 });
       const tor: V3 = [3.2, 0, 1.0];
       return { place: "yard", subj: ["sis"], people: [a], props: <><Tornado p={tor} s={0.75} t={c.t} wild={0.6} /><Leash a={heldWorld(a.pose, "R", S.sis, [0, 0.02, 0.05])} b={[tor[0], 0.2, tor[2]]} /><Claw p={[2.6 + lerp(-9, 9, c.u), 4.4, 0.8]} s={7} open={0.9} cable={3} spin={c.t} /></> };
     },
