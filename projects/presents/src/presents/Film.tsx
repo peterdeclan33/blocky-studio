@@ -664,7 +664,7 @@ export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = fa
   const tc = n0 / FPS;
   return (
     <AbsoluteFill style={{ background: "#0a0c14" }}>
-      <View mood={mood} cam={cam} t={t} blur={spec.dof ?? 1.2}>
+      <View mood={mood} cam={cam} t={lt(t)} blur={spec.dof ?? 1.2}>
         <World stg={stg} t={lt(t)} />
         {stg.props}
         {stg.actors.map((a) => (

@@ -14,3 +14,4 @@ vo/voice_tight.wav
 vo/voice_fast.wav
 out/drafts/*.log
 out/drafts/_silent.mp4
+out/drafts/*.mp4
