@@ -19,7 +19,7 @@ import { alivePose } from "../library/acting";
 import { Hallway, NightStreet, STREET } from "../library/places";
 import { Fit } from "../library/fit";
 import type { FitOpts } from "../library/fit";
-import { DURATION, SHOTS, WORDS } from "../plan.gen";
+import { DURATION, FX, SHOTS, WORDS } from "../plan.gen";
 import { BABY, BROWN, DAD, DOCTOR, GREY, grandpaAt, GRANDPA_80, KIDS, MOM, MRS_PELL, NEIGHBOUR, RUBY, SCALE, WHITE, WREN } from "./cast";
 import { moodOf } from "./moods";
 import { moodFor } from "../library/mood";
@@ -646,6 +646,21 @@ const World: React.FC<{ stg: Stage; t: number }> = ({ stg, t }) => {
   );
 };
 
+/** the editing hits at time t (plan FX, anchored to words): punch = fast zoom-in that eases back, shake = impact,
+ *  flash = a white flash for the magic (years given or taken). Pure functions of t. */
+export const fxAt = (t: number) => {
+  let zoom = 0, shake = 0, flash = 0;
+  for (const f of FX) {
+    const d = t - f.t;
+    if (d < 0 || d > 0.7) continue;
+    if (f.kind === "punch") zoom = Math.max(zoom, d < 0.06 ? d / 0.06 : Math.exp(-(d - 0.06) * 5.5));
+    if (f.kind === "shake") { shake = Math.max(shake, Math.exp(-d * 8)); zoom = Math.max(zoom, 0.7 * (d < 0.04 ? d / 0.04 : Math.exp(-(d - 0.04) * 7))); }
+    if (f.kind === "flash") { flash = Math.max(flash, d < 0.03 ? d / 0.03 : Math.exp(-(d - 0.03) * 6)); zoom = Math.max(zoom, 0.5 * Math.exp(-d * 5)); }
+  }
+  return { zoom, shake, flash };
+};
+const BIG = FX.map((f) => f.t);
+
 export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = false, captions = true }) => {
   const ready = useFonts();
   const g = useCurrentFrame();
@@ -661,7 +676,15 @@ export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = fa
   // S01 and S84 share the loop frame: no roll there, so the cut back to the start is invisible
   const loop = shot.id === "S01" || shot.id === "S84";
   const roll = loop ? 0 : (i % 2 ? 1 : -1) * (0.6 + 0.9 * Math.min(1, tau / Math.max(0.5, shot.end - shot.t)));
-  const cam: Cam = { ...c0, roll };
+  const fx = fxAt(t);
+  const sh = fx.shake;
+  const D = Math.hypot(c0.look[0] - c0.pos[0], c0.look[1] - c0.pos[1], c0.look[2] - c0.pos[2]);
+  const cam: Cam = {
+    ...c0,
+    fov: c0.fov / (1 + 0.12 * fx.zoom),
+    look: [c0.look[0] + sh * 0.035 * D * Math.sin(t * 57), c0.look[1] + sh * 0.03 * D * Math.cos(t * 49), c0.look[2]],
+    roll: roll + sh * 2.4 * Math.sin(t * 71),
+  };
   const c1 = camFor(shot.id, i, shot.t);
   const mood = stg.place === "street" || stg.place === "hall" ? moodFor(stg.place, shot.id, c1, stg.place === "street") : moodOf(PLACE_MOOD[stg.place], shot.id, c1);
   const tc = n0 / FPS;
@@ -674,7 +697,8 @@ export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = fa
           <Blocky key={a.key} pose={a.pose} look={a.look} emotion={a.emo} blink={a.closed || blinkAt(lt(t), a.seed)} scale={a.s} held={a.held} />
         ))}
       </View>
-      {captions && ready ? <PopCaptions chunks={CHUNKS} t={tc} until={CAP_UNTIL} /> : null}
+      {fx.flash > 0.01 ? <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(255,250,235,1) 0%, rgba(255,240,200,0.75) 55%, rgba(255,230,180,0.5) 100%)", opacity: 0.8 * fx.flash }} /> : null}
+      {captions && ready ? <PopCaptions chunks={CHUNKS} t={tc} until={CAP_UNTIL} big={BIG} /> : null}
     </AbsoluteFill>
   );
 };

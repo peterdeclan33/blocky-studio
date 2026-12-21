@@ -15,12 +15,14 @@ const popScale = (u: number) => {
   return 0.5 + 0.5 * (1 + (k + 1) * x * x * x + k * x * x);
 };
 
-export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; width?: number; height?: number }> = ({ chunks, t, until, width = 1080, height = 1920 }) => {
+/** big: times of the punch words; the chunk that holds one pops in larger (still white) */
+export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; width?: number; height?: number; big?: readonly number[] }> = ({ chunks, t, until, width = 1080, height = 1920, big = [] }) => {
   const c = chunks.find((x) => t >= x.a && t < x.b);
   if (!c || t > until) return null;
   const k = width / 1080;
   const u = (t - c.a) / POP;
-  const s = popScale(u);
+  const hit = big.some((b) => b >= c.a - 0.1 && b < c.b);
+  const s = popScale(u) * (hit ? 1.2 : 1);
   const op = Math.min(1, Math.max(0, u * 3));
   return (
     <div style={{ position: "absolute", left: width * 0.12, right: width * 0.12, top: height * 0.68 - 130 * k, height: 260 * k, display: "flex", alignItems: "center", justifyContent: "center" }}>

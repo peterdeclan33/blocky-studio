@@ -116,6 +116,14 @@ ACTIONS = [
     (20, "opened", 1, "ding", -6), (21, "years", 1, "sparkle", -6), (22, "80", 1, "bloop", -6),
 ]
 REACTS = []
+# editing hits, on the word: punch (a fast 10 % zoom-in that eases back), shake (impact), flash (white flash: magic)
+FX = [
+    (1, "older", 1, "punch"), (3, "rule", 1, "punch"), (4, "backwards", 1, "flash"), (7, "Lumpy", 1, "punch"),
+    (8, "150", 1, "punch"), (10, "Rip", 1, "shake"), (10, "Rip", 2, "shake"), (10, "Rip", 3, "shake"),
+    (10, "knees", 1, "punch"), (11, "fell", 1, "shake"), (12, "years", 1, "punch"), (15, "understood", 1, "punch"),
+    (19, "straighter", 1, "flash"), (19, "grey", 1, "flash"), (19, "Crack", 1, "shake"), (20, "brown", 1, "flash"),
+    (20, "opened", 1, "punch"), (21, "Lumpy", 1, "punch"),
+]  # nothing in the last 0.6 s: the loop seam must match the first frame exactly
 ACCENT = {(1, "older"), (3, "rule"), (4, "backwards"), (7, "lumpy"), (10, "rip"), (19, "crack"), (21, "lumpy")}
 TAGS = []
 CHUNK_WORDS = 2  # 1-2 lowercase words per caption chunk
@@ -194,6 +202,7 @@ def main(p):
         f"export const TAGS = {json.dumps(tags)} as const;\n"
         f"export const CUES = {json.dumps(cues)} as const;\n"
         f"export const REACTS = {json.dumps(reacts)} as const;\n"
+        f"export const FX = {json.dumps([{'t': round(find(words, tn, wd, nth)['t'], 3), 'kind': k, 'word': wd} for tn, wd, nth, k in FX])} as const;\n"
         f"export const WORDS = {json.dumps([[w['w'], round(w['t'], 3), round(w['end'], 3)] for w in words])};\n", encoding="utf8")
     here = Path(__file__).resolve().parent
     (here / "cues.json").write_text(json.dumps({"duration": round(total, 3), "cues": cues, "beds": beds}, indent=1), encoding="utf8")
