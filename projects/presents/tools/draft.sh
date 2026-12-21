@@ -29,7 +29,7 @@ npx --no-install remotion bundle src/index.ts --out-dir=build >/dev/null
 RANGE=(); OFF=0
 if [ -n "$FRAMES" ]; then RANGE=(--frames="$FRAMES"); OFF=$("${PY[@]}" -c "print(${FRAMES%-*}/30)"); fi
 t0=$(date +%s)
-"${PY[@]}" -I "$SCR/gpu_lock.py" -- npx --no-install remotion render build "$COMP" "$OUTD/_silent.mp4" "${RANGE[@]}" --scale=0.5 --gl=angle \
+"${PY[@]}" -I "$SCR/gpu_lock.py" -- npx --no-install remotion render build "$COMP" "$OUTD/_silent.mp4" "${RANGE[@]}" --scale=0.5 --gl="${GL:-angle}" \
   --timeout=240000 --concurrency="${CONC:-3}" --codec=h264 --crf=20 --pixel-format=yuv420p --muted --log=error
 CUES="${CUES:-plan/cues.json}"
 if [ -f "$CUES" ]; then
