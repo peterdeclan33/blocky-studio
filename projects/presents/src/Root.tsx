@@ -4,6 +4,7 @@ import { BLOCKY_FRAMES, BlockyTest } from "./blocky/BlockyTest";
 import { SUB } from "./engine/core/frame";
 import { Showcase, SHOWCASE_FRAMES } from "./library/Showcase";
 import { CastSheet, CAST_SHEET_FRAMES } from "./presents/CastSheet";
+import { LOOK_FRAMES as PLOOK_FRAMES, PresentsLook } from "./presents/Look";
 import { Film, FILM_FRAMES } from "./float/Film";
 import { Mids, MIDS_FRAMES } from "./float/Mids";
 
@@ -12,6 +13,7 @@ import { Mids, MIDS_FRAMES } from "./float/Mids";
 export const Root: React.FC = () => (
   <>
     <Composition id="BlockyTest" component={BlockyTest} durationInFrames={BLOCKY_FRAMES} fps={30} width={1080} height={1920} defaultProps={{ sub: false }} />
+    <Composition id="PresentsLook" component={PresentsLook} durationInFrames={PLOOK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PresentsCast" component={CastSheet} durationInFrames={CAST_SHEET_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Showcase" component={Showcase} durationInFrames={SHOWCASE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BlockyTestSub" component={BlockyTest} durationInFrames={BLOCKY_FRAMES * SUB} fps={30 * SUB} width={1080} height={1920} defaultProps={{ sub: true }} />

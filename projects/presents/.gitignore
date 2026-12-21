@@ -9,3 +9,5 @@ out/board/b3*
 out/board/b4*
 __pycache__/
 vo/voice.wav
+vo/voice_fast12_test.wav
+vo/voice_tight.wav

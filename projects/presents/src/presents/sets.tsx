@@ -242,7 +242,7 @@ const Living: React.FC<{ phone?: boolean }> = ({ phone = true }) => {
   );
 };
 
-export const Home: React.FC<{ t: number; phone?: boolean; children?: React.ReactNode }> = ({ phone = true, children }) => {
+export const Home: React.FC<{ t: number; phone?: boolean; night?: boolean; children?: React.ReactNode }> = ({ phone = true, night = false, children }) => {
   const H = HOME.h, W = HOME.w;
   const wp = wallpaper("home", "#f2dcb8", "#e8c89a");
   return (
@@ -259,7 +259,7 @@ export const Home: React.FC<{ t: number; phone?: boolean; children?: React.React
             <Bx s={[xr - (x + w / 2), H, 0.1]} p={[(xr + x + w / 2) / 2, H / 2, z]} c="#ffffff" map={wp} round={0} />
             <Bx s={[w, y - h / 2, 0.1]} p={[x, (y - h / 2) / 2, z]} c="#ffffff" map={wp} round={0} />
             <Bx s={[w, H - (y + h / 2), 0.1]} p={[x, (H + y + h / 2) / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Window x={x} y={y} z={z - 0.06} w={w} h={h} />
+            <Window x={x} y={y} z={z - 0.06} w={w} h={h} night={night} />
           </group>
         );
       })()}
@@ -276,7 +276,7 @@ export const Home: React.FC<{ t: number; phone?: boolean; children?: React.React
         {[0, 1, 2, 3, 4, 5].map((i) => <Bx key={i} s={[0.1, 0.3, 0.22]} p={[-0.6 + i * 0.12, 1.25, 0]} c={["#e8402a", "#2a7de1", "#ffd23a", "#3fae4a", "#8a4fd8", "#ff7a1a"][i]} cast={false} />)}
         <Cyl r={0.12} r2={0.09} h={0.22} p={[0.45, 1.21, 0]} c="#3a8a8a" />
       </group>
-      <group position={[-0.4, 0, HOME.front - 0.02]} rotation={[0, Math.PI, 0]}><Window x={0} y={1.65} z={0} w={1.4} h={1.2} /></group>
+      <group position={[-0.4, 0, HOME.front - 0.02]} rotation={[0, Math.PI, 0]}><Window x={0} y={1.65} z={0} w={1.4} h={1.2} night={night} /></group>
       {/* ceiling: no shadow, so the key light still reaches the room */}
       <mesh geometry={geoOf("homeCeil", () => new THREE.PlaneGeometry(W + 0.4, 10))} material={plastic("#f4ecdc", { rough: 0.9, emissive: "#f4ecdc", ei: 0.35 })} position={[0, H, 0.5]} rotation={[Math.PI / 2, 0, 0]} />
       <Kitchen />
