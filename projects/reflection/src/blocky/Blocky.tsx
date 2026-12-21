@@ -9,7 +9,7 @@ import type { Emotion, Pose, V3 } from "./motion";
 import { canvasTexture, geoOf, plastic, rbox } from "./mat";
 import { mix } from "../engine/util";
 
-export type HairStyle = "shaggy" | "puffs" | "antennae" | "antenna1" | "none";
+export type HairStyle = "shaggy" | "puffs" | "sidetail" | "antennae" | "antenna1" | "none";
 export type Look = {
   skin: string;
   shirt: string;
@@ -331,6 +331,17 @@ const Hair: React.FC<{ look: Look; ant?: number; wob?: number }> = ({ look, ant 
     // side tufts and the back
     for (const s of [-1, 1]) parts.push({ g: rbox(0.18 * U, 0.55 * U, 0.62 * U, 0.05 * U), p: [s * (0.62 / kx) * (H.w / 1.1) * U, 0.22 * U, -0.08 * U], r: [0, 0, s * 0.08] });
     parts.push({ g: rbox(1.22 * U, 0.8 * U, 0.2 * U, 0.06 * U), p: [0, 0.12 * U, -0.54 * U] });
+  } else if (look.hairStyle === "sidetail") {
+    // (reflection) a soft side-swept fringe, short sides, a full back and ONE ponytail on the right (+x is her left
+    // at yaw 0, so -x): one-sided on purpose, so a mirrored copy is visibly flipped
+    parts.push({ g: rbox(0.62 * U, 0.26 * U, 0.15 * U, 0.08 * U), p: [0.2 * U, 0.5 * U, 0.49 * U], r: [-0.22, 0, 0.16] });
+    parts.push({ g: rbox(0.42 * U, 0.2 * U, 0.14 * U, 0.07 * U), p: [-0.3 * U, 0.55 * U, 0.48 * U], r: [-0.22, 0, -0.08] });
+    for (const sd of [-1, 1]) parts.push({ g: rbox(0.14 * U, 0.5 * U, 0.6 * U, 0.06 * U), p: [sd * 0.6 * U, 0.26 * U, -0.1 * U] });
+    parts.push({ g: rbox(1.16 * U, 0.7 * U, 0.2 * U, 0.08 * U), p: [0, 0.18 * U, -0.54 * U] });
+    const tie = plastic(look.accent, { rough: 0.35 });
+    parts.push({ g: geoOf("tailTie", () => new THREE.CylinderGeometry(0.1 * U, 0.1 * U, 0.1 * U, 12)), p: [-0.62 * U, 0.42 * U, -0.32 * U], r: [0, 0, 1.1], mat: tie });
+    parts.push({ g: rbox(0.3 * U, 0.62 * U, 0.3 * U, 0.12 * U), p: [-0.82 * U, 0.16 * U, -0.36 * U], r: [0.1, 0, -0.35] });
+    parts.push({ g: rbox(0.22 * U, 0.3 * U, 0.22 * U, 0.09 * U), p: [-0.98 * U, -0.18 * U, -0.38 * U], r: [0.1, 0, -0.15] });
   } else {
     // bangs: one slanted slab; two round puffs with hair ties
     parts.push({ g: rbox(0.86 * U, 0.24 * U, 0.15 * U, 0.06 * U), p: [0.04 * U, 0.48 * U, 0.49 * U], r: [-0.25, 0, -0.1] });

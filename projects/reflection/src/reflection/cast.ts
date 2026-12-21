@@ -1,17 +1,17 @@
 // The cast of "The Reflection" (our own designs, in the blocky family of the skill's library).
-// Mira (the narrator, 10): teal top, a mustard hood, a red school bag on one shoulder, a white lightning bolt on her chest. The
+// Mira (the narrator, 10): teal top, a side ponytail (one-sided, like the bolt), a red school bag on one shoulder, a white lightning bolt on her chest. The
 // bolt and the bag are deliberately one-sided, so her reflection is visibly FLIPPED: the bolt points the other
 // way and the bag hangs from the other shoulder. That is how you tell which one is which.
 import type { Look } from "../blocky/Blocky";
 import { CAST } from "../library/characters";
 
 export const MIRA: Look = {
-  skin: "#f1c393", shirt: "#1fb5a0", pants: "#2a3050", shoes: "#ffffff", sole: "#ffb020", hair: "#3a2416", hairStyle: "none",
-  accent: "#ffffff", print: "bolt", cheeks: "freckles", eyeScale: 1.24, belt: "#2a2a3a", cuffs: "#ffb020",
-  acc: { hood: "#ffb020", bag: "#e0303a" },
+  skin: "#f1c393", shirt: "#1fb5a0", pants: "#2a3050", shoes: "#ffffff", sole: "#ffb020", hair: "#5a3018", hairStyle: "sidetail",
+  accent: "#ffb020", print: "bolt", cheeks: "freckles", eyeScale: 1.24, belt: "#2a2a3a", cuffs: "#ffb020",
+  acc: { bag: "#e0303a" },
 };
 /** the reflection: the same girl, a shade colder and paler (you only notice when they stand side by side) */
-export const REFLECTION: Look = { ...MIRA, skin: "#e8c0a0", shirt: "#1aa8a8", cuffs: "#e8a828", sole: "#e8a828", acc: { hood: "#e8a828", bag: "#c82838" } };
+export const REFLECTION: Look = { ...MIRA, skin: "#e8c0a0", shirt: "#1aa8a8", cuffs: "#e8a828", sole: "#e8a828", acc: { bag: "#c82838" } };
 
 const adult = (skin: string, shirt: string, pants: string, hair: string, hs: Look["hairStyle"], print: Look["print"], extra: Partial<Look> = {}): Look => ({
   skin, shirt, pants, shoes: "#2a2a30", sole: "#f4f0e8", hair, hairStyle: hs, accent: "#ffffff", print, cheeks: "none", eyeScale: 1.05, belt: "#2a2a3a", ...extra,
