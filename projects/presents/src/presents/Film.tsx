@@ -3,12 +3,13 @@
 // and frames them with a lens (placed, or Fit around what must be seen), the Tree Town pattern.
 // LOOP: S84 ends on the exact first frame of S01 (same place, same people, same lens), so the film loops.
 import React from "react";
+import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { SUB, subFrame, useFonts } from "../engine/core/frame";
 import { View } from "../engine/core/View";
 import type { Cam } from "../engine/core/View";
 import { aim } from "../engine/core/rig";
-import { makeChunks } from "../engine/core/captions";
+import type { Chunk } from "../engine/core/captions";
 import { PopCaptions } from "../library/PopCaptions";
 import { Blocky } from "../blocky/Blocky";
 import type { Held, Look } from "../blocky/Blocky";
@@ -219,8 +220,8 @@ const SPECS: Record<string, Shot> = {
     lens: fitUpper(["mom"], 10, 6, 38, 0.08, 0.66),
   },
   S19: {
-    stage: (c) => ({ place: "home", pile: "none", actors: [wren(c, -2.6, -1.9, -0.6, {}, "sly")] }),
-    lens: () => ({ pos: [-2.7, 0.75, -1.85], look: [-2.68, 0.08, -3.0], fov: 44, push: 0.1 }),
+    stage: (c) => ({ place: "home", pile: "none", actors: [] }),
+    lens: () => ({ pos: [-2.7, 0.8, -1.95], look: [-2.72, 0.08, -3.0], fov: 46, push: 0.1 }),
     dof: 1.6,
   },
   // ================================================================ Wren
@@ -578,7 +579,8 @@ const shotIndexAt = (n: number) => {
   for (let k = 0; k < SHOTS.length; k++) if (n >= Math.round(SHOTS[k].t * FPS)) i = k;
   return i;
 };
-const CHUNKS = makeChunks(WORDS as unknown as [string, number, number][], DURATION / FPS);
+// one word on screen at a time (the reference style), shown 2 frames early, held until the next word
+const CHUNKS: Chunk[] = (WORDS as unknown as [string, number, number][]).map((w, k, all) => ({ words: [w[0].toLowerCase()], a: w[1] - 2 / FPS, b: k + 1 < all.length ? all[k + 1][1] - 2 / FPS : DURATION / FPS }));
 const CAP_UNTIL = (WORDS[WORDS.length - 1] as unknown as [string, number, number])[2] + 0.3;
 const fitMemo = new Map<string, ReturnType<typeof Fit>>();
 /** keep every lens inside its room (the cat video's lesson: a lens behind a wall shows black) */
@@ -601,7 +603,8 @@ export const camFor = (id: string, i: number, t: number) => {
   if ("fit" in L) {
     let f = fitMemo.get(id);
     if (!f) {
-      f = Fit(L.fit[0], L.fit[1], L.fit[2], (tt) => { const cc = ctx(tt); const l = spec.lens(cc, spec.stage(cc)); return "fit" in l ? l.pts : []; }, L.o);
+      // the house style (from the reference Shorts): 5 deg lower, an 8 deg wider lens, subjects 12 % bigger in frame
+      f = Fit(L.fit[0], Math.max(-6, L.fit[1] - 5), L.fit[2] + 8, (tt) => { const cc = ctx(tt); const l = spec.lens(cc, spec.stage(cc)); return "fit" in l ? l.pts : []; }, { ...L.o, pad: Math.min(0.94, (L.o?.pad ?? 0.78) * 1.12) });
       fitMemo.set(id, f);
     }
     return clampCam(f(t, c.tau, shot.t, shot.end), stg.place);
@@ -613,7 +616,144 @@ export const camFor = (id: string, i: number, t: number) => {
 export const stageAt = (id: string, i: number, t: number) => {
   const shot = SHOTS[i];
   const d = shot.end - shot.t;
-  return SPECS[id].stage({ t, tau: t - shot.t, d, u: Math.min(1, Math.max(0, (t - shot.t) / d)) });
+  const stg = SPECS[id].stage({ t, tau: t - shot.t, d, u: Math.min(1, Math.max(0, (t - shot.t) / d)) });
+  const gs = GEST[id];
+  if (!gs) return stg;
+  return { ...stg, actors: stg.actors.map((a) => { const g = gs.find((x) => x[0] === a.key); return g ? { ...a, pose: gesture(a.pose, g[1], t - shot.t, d, g[2] ?? 0.12, a.seed) } : a; }) };
+};
+
+// ------------------------------------------------------------------ gestures (pose-to-pose acting, the reference style)
+type G = "shock" | "cover" | "facepalm" | "cheer" | "shrug" | "point" | "present" | "sob" | "hug" | "stop" | "laugh";
+const GPOSE: Record<G, Partial<Record<"armL" | "armR" | "outL" | "outR" | "headPitch" | "headYaw" | "pitch" | "sway", number>>> = {
+  shock: { armL: 2.55, armR: 2.55, outL: -0.42, outR: -0.42, headPitch: -0.15, pitch: -0.1 }, // hands to the cheeks
+  cover: { armL: 2.3, armR: 2.3, outL: -0.55, outR: -0.55, headPitch: 0.05 }, // hands over the mouth
+  facepalm: { armR: 2.6, outR: -0.55, headPitch: 0.32, pitch: 0.08 },
+  cheer: { armL: 2.95, armR: 2.95, outL: 0.45, outR: 0.45, headPitch: -0.22 },
+  shrug: { armL: 0.45, armR: 0.45, outL: 0.8, outR: 0.8, headPitch: 0.05, sway: 0.14 },
+  point: { armR: 1.55, outR: 0.12 },
+  present: { armL: 1.35, armR: 1.35, outL: -0.12, outR: -0.12, pitch: 0.08 },
+  sob: { armL: 2.25, armR: 2.25, outL: -0.5, outR: -0.5, headPitch: 0.42, pitch: 0.16 },
+  hug: { armL: 1.3, armR: 1.3, outL: -0.38, outR: -0.38, pitch: 0.12 },
+  stop: { armL: 1.75, outL: 0.1 },
+  laugh: { armL: 0.6, armR: 0.6, outL: -0.25, outR: -0.25, headPitch: -0.3, pitch: -0.12 },
+};
+/** blend a pose to a gesture: a small dip the other way (anticipation), a fast move that overshoots, then a lively hold
+ * (shock trembles, cheer pumps, sob shakes, laugh bounces). at = where in the shot it hits (0..1 of the shot). */
+const gesture = (p: Pose, g: G, tau: number, d: number, at: number, seed: number): Pose => {
+  const t0 = Math.max(0.08, at * d);
+  const u = (tau - t0) / 0.32;
+  let w = u < -0.3 ? 0 : u < 0 ? -0.12 * Math.sin((Math.PI * (u + 0.3)) / 0.3) : u < 1 ? 1 + 0.18 * Math.sin(Math.PI * u) * (1 - u) + (Math.min(1, u * 1.6) - 1) : 1;
+  w = Math.max(-0.15, Math.min(1.12, w));
+  const q = GPOSE[g];
+  const out: Pose = { ...p };
+  for (const k of Object.keys(q) as (keyof typeof q)[]) {
+    const cur = (p[k] as number | undefined) ?? 0;
+    (out as any)[k] = cur + (q[k]! - cur) * w;
+  }
+  const live = u > 1 ? 1 : 0;
+  const e = tau * 1 + seed;
+  if (live && g === "shock") { out.armL += 0.04 * Math.sin(e * 31); out.armR += 0.04 * Math.sin(e * 29); }
+  if (live && g === "cheer") { const k2 = 0.22 * Math.max(0, Math.sin(e * 9)); out.armL -= k2; out.armR -= k2; out.bob = (out.bob ?? 0) - 0.02 * k2; }
+  if (live && g === "sob") { out.bob = (out.bob ?? 0) - 0.012 * Math.abs(Math.sin(e * 11)); out.headPitch += 0.03 * Math.sin(e * 11); }
+  if (live && g === "laugh") { out.bob = (out.bob ?? 0) - 0.02 * Math.abs(Math.sin(e * 12)); out.pitch -= 0.03 * Math.sin(e * 12); }
+  if (live && g === "shrug") out.headYaw += 0.12 * Math.sin(e * 3);
+  if (live && g === "facepalm") out.headYaw += 0.1 * Math.sin(e * 6);
+  return out;
+};
+/** shot -> [actor, gesture, where it hits (0..1)]; S01 and S84 have none (the loop frame must not move) */
+const GEST: Record<string, [string, G, number?][]> = {
+  S02: [["man", "facepalm"]], S03: [["baby", "cheer"]], S06: [["mom", "shrug"], ["dad", "facepalm", 0.3]],
+  S07: [["dad", "shock", 0.35]], S10: [["dad", "shock", 0.4], ["wren", "cover", 0.55]], S12: [["man", "cheer", 0.5]],
+  S14: [["wren", "shrug"]], S15: [["wren", "point"]], S18: [["mom", "shrug"]], S22: [["wren", "cheer"]],
+  S24: [["k1", "laugh"], ["k3", "laugh", 0.25]], S29: [["gp", "stop", 0.35]], S38: [["gp", "shock", 0.4]],
+  S41: [["gp", "shock"]], S43: [["wren", "shock"]], S44: [["mom", "facepalm"]], S46: [["doc", "shrug"]],
+  S48: [["dad", "present", 0.3]], S50: [["pell", "present"], ["ruby", "present", 0.3]], S51: [["pell", "present"]],
+  S53: [["ruby", "present"]], S54: [["ruby", "sob", 0.4]], S55: [["wren", "shock", 0.3]], S58: [["wren", "sob"]],
+  S59: [["wren", "point", 0.6]], S69: [["wren", "sob"], ["mom", "facepalm", 0.3], ["dad", "shrug", 0.2]],
+  S71: [["gp", "shock", 0.45]], S72: [["wren", "present"]], S73: [["wren", "sob"]], S74: [["gp", "shock", 0.3]],
+  S76: [["gp", "shock", 0.5]], S78: [["wren", "cover", 0.3]], S79: [["wren", "cover"]], S81: [["wren", "hug"], ["gp", "hug"]],
+  S82: [["wren", "cheer", 0.4], ["gp", "cheer", 0.55]],
+};
+
+// ------------------------------------------------------------------ 2D icons over the 3D scene (the reference style)
+type Icon = "?" | "!" | "sweat" | "sparkle" | "heart" | "tear";
+const ICONS: Record<string, [string, Icon, number?][]> = {
+  S06: [["mom", "sweat", 0.3]], S07: [["dad", "!", 0.35]], S10: [["dad", "!", 0.4]], S12: [["man", "sparkle", 0.4]],
+  S14: [["wren", "?", 0.15]], S15: [["wren", "?", 0.2]], S38: [["gp", "sweat", 0.45]],
+  S43: [["wren", "!"]], S44: [["mom", "sweat"]], S54: [["ruby", "tear", 0.45]], S55: [["wren", "!", 0.3]],
+  S58: [["wren", "tear", 0.2]], S68: [["gp", "sparkle", 0.3]], S71: [["gp", "sweat", 0.5]], S73: [["wren", "tear", 0.25]],
+  S74: [["gp", "!", 0.3]], S76: [["gp", "sparkle", 0.4]], S77: [["gp", "sparkle", 0.1]], S81: [["wren", "heart", 0.3]],
+  S82: [["gp", "heart", 0.4]],
+};
+const pcam = new THREE.PerspectiveCamera(45, 1080 / 1920, 0.05, 500);
+const pv = new THREE.Vector3();
+/** a world point -> [x px, y px, metres-to-pixels at that depth] in the 1080x1920 frame, or null behind the lens */
+const project = (c: Cam, p: V3): [number, number, number] | null => {
+  pcam.fov = c.fov;
+  pcam.position.set(...c.pos);
+  const dir = new THREE.Vector3(c.look[0] - c.pos[0], c.look[1] - c.pos[1], c.look[2] - c.pos[2]).normalize();
+  pcam.up.copy(new THREE.Vector3(0, 1, 0).applyAxisAngle(dir, ((c.roll ?? 0) * Math.PI) / 180));
+  pcam.lookAt(...c.look);
+  pcam.updateProjectionMatrix();
+  pcam.updateMatrixWorld();
+  pv.set(...p).applyMatrix4(pcam.matrixWorldInverse);
+  const depth = -pv.z;
+  if (depth < 0.15) return null;
+  pv.set(...p).project(pcam);
+  const k = 960 / (depth * Math.tan((c.fov * Math.PI) / 360));
+  return [(pv.x + 1) * 540, (1 - pv.y) * 960, k];
+};
+const Drop: React.FC<{ c: string; w: number }> = ({ c, w }) => (
+  <svg width={w} height={w * 1.4} viewBox="0 0 20 28"><path d="M10 1 C10 1 2 13 2 18 A8 8 0 0 0 18 18 C18 13 10 1 10 1 Z" fill={c} stroke="#14202e" strokeWidth="1.6" /><ellipse cx="7" cy="17" rx="2" ry="3.5" fill="#ffffff" opacity="0.7" /></svg>
+);
+const Star: React.FC<{ w: number; c?: string }> = ({ w, c = "#fff6c8" }) => (
+  <svg width={w} height={w} viewBox="0 0 20 20"><path d="M10 0 L12.2 7.8 L20 10 L12.2 12.2 L10 20 L7.8 12.2 L0 10 L7.8 7.8 Z" fill={c} stroke="#5a4210" strokeWidth="0.8" /></svg>
+);
+const Heart: React.FC<{ w: number }> = ({ w }) => (
+  <svg width={w} height={w} viewBox="0 0 24 22"><path d="M12 21 C5 15 1 11 1 6.5 A5.5 5.5 0 0 1 12 4.5 A5.5 5.5 0 0 1 23 6.5 C23 11 19 15 12 21 Z" fill="#ff3a5a" stroke="#3a0812" strokeWidth="1.6" /><ellipse cx="7" cy="7" rx="2.2" ry="1.6" fill="#ffffff" opacity="0.6" /></svg>
+);
+const IconLayer: React.FC<{ id: string; stg: Stage; cam: Cam; tau: number; d: number; t: number }> = ({ id, stg, cam, tau, d, t }) => {
+  const list = ICONS[id];
+  if (!list) return null;
+  return (
+    <>
+      {list.map(([key, kind, at], n) => {
+        const a = stg.actors.find((x) => x.key === key);
+        if (!a) return null;
+        const t0 = (at ?? 0) * d;
+        const u = (tau - t0) / 0.22;
+        if (u < 0) return null;
+        const pop = u >= 1 ? 1 : Math.max(0, 1 + 2.4 * Math.pow(u - 1, 3) + 1.4 * Math.pow(u - 1, 2));
+        const f = facePoint(a.pose, a.s);
+        const s = a.s;
+        const side = kind === "sweat" ? 0.24 : kind === "tear" ? 0.07 : 0.16;
+        const lift = kind === "sweat" ? 0.12 : kind === "tear" ? -0.02 - 0.12 * Math.min(1, (tau - t0) / 0.9) : 0.36;
+        const P = project(cam, [f[0] + side * s * Math.cos(a.pose.yaw), f[1] + lift * s, f[2] - side * s * Math.sin(a.pose.yaw)]);
+        if (!P) return null;
+        const [x, y, k] = P;
+        const size = Math.min(320, Math.max(40, 0.24 * s * k)) * pop;
+        const bob = Math.sin(t * 5 + n) * size * 0.05;
+        const box = (child: React.ReactNode, w = size) => (
+          <div key={n} style={{ position: "absolute", left: x - w / 2, top: y - w / 2 + bob, width: w, height: w, display: "flex", alignItems: "center", justifyContent: "center" }}>{child}</div>
+        );
+        if (kind === "?" || kind === "!")
+          return box(<span style={{ fontFamily: "Poppins", fontWeight: 800, fontSize: size, lineHeight: 1, color: kind === "!" ? "#ff3a3a" : "#ffd23a", WebkitTextStroke: `${size * 0.07}px #140c1c`, paintOrder: "stroke fill", transform: `rotate(${kind === "!" ? 8 : -8}deg)` }}>{kind}</span>);
+        if (kind === "sweat") return box(<Drop c="#7ad0ff" w={size * 0.45} />);
+        if (kind === "tear") return box(<Drop c="#5ab8ff" w={size * 0.28} />);
+        if (kind === "heart") return box(<div style={{ transform: `translateY(${-size * 0.4 * Math.min(1, (tau - t0) / 1.2)}px)` }}><Heart w={size * 0.6} /></div>);
+        // sparkles: three stars twinkling round the head
+        return (
+          <div key={n} style={{ position: "absolute", left: x, top: y + size * 0.2, width: 0, height: 0 }}>
+            {[[-0.9, -0.3, 0.5], [0.7, -0.6, 0.38], [0.2, 0.55, 0.3]].map(([dx, dy, sc], m) => {
+              const tw = 0.6 + 0.4 * Math.abs(Math.sin(t * 7 + m * 2.1));
+              const w2 = size * sc * tw;
+              return <div key={m} style={{ position: "absolute", left: dx * size - w2 / 2, top: dy * size - w2 / 2, transform: `rotate(${t * 90 + m * 40}deg)` }}><Star w={w2} /></div>;
+            })}
+          </div>
+        );
+      })}
+    </>
+  );
 };
 
 const PLACE_MOOD: Record<Place, string> = { home: "home", eve: "tree", bed: "night", street: "street", hall: "hall" };
@@ -697,6 +837,7 @@ export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = fa
           <Blocky key={a.key} pose={a.pose} look={a.look} emotion={a.emo} blink={a.closed || blinkAt(lt(t), a.seed)} scale={a.s} held={a.held} />
         ))}
       </View>
+      <IconLayer id={shot.id} stg={stg} cam={cam} tau={tau} d={shot.end - shot.t} t={t} />
       {fx.flash > 0.01 ? <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(255,250,235,1) 0%, rgba(255,240,200,0.75) 55%, rgba(255,230,180,0.5) 100%)", opacity: 0.8 * fx.flash }} /> : null}
       {captions && ready ? <PopCaptions chunks={CHUNKS} t={tc} until={CAP_UNTIL} big={BIG} /> : null}
     </AbsoluteFill>
