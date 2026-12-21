@@ -73,6 +73,13 @@ export const Present: React.FC<{ p: V3; look: PresentLook; yaw?: number; open?: 
 };
 
 /** a pile of presents around a centre (deterministic per seed); open: how many of them are open (0..n) */
+/** where PresentPile puts each box (pile-local x, z, the box size, yaw): shared with the overlap check */
+export const pileLayout = (n: number, seed = 1, spread = 0.7) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = hash(seed * 31 + i) * Math.PI * 2;
+    const r = spread * (0.35 + 0.65 * hash(seed * 17 + i * 3));
+    return { x: Math.cos(a) * r, z: Math.sin(a) * r * 0.7, s: PRESENT_LOOKS[(i + seed) % PRESENT_LOOKS.length].s, yaw: a * 0.7 };
+  });
 export const PresentPile: React.FC<{ p: V3; n: number; seed?: number; spread?: number; open?: number; tape?: number }> = ({ p, n, seed = 1, spread = 0.7, open = 0, tape = 0 }) => (
   <group position={p}>
     {Array.from({ length: n }, (_, i) => {

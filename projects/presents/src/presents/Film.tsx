@@ -36,8 +36,11 @@ const A = SCALE.adult, K = SCALE.kid;
 // ------------------------------------------------------------------ places
 const TREE_P: V3 = [0.35, 0, -3.2];
 const PILE: V3 = [0.35, 0, -2.45];
-const GP_FLOOR: V3 = [0.65, 0, -1.85]; // where Grandpa sits on Christmas Eve
+const GP_FLOOR: V3 = [1.35, 0, -1.55]; // where Grandpa sits on Christmas Eve
 const NEAR = STREET.walkNear;
+/** the two piles under the tree (the overlap check reads these too) */
+export const PILES = { taped: { p: PILE, n: 7, seed: 3, spread: 0.7 }, open: { p: [PILE[0] - 0.4, 0, PILE[2]] as V3, n: 6, seed: 5, spread: 0.55 } };
+export { TREE_P, GP_FLOOR };
 const BX = BED.o[0];
 
 // ------------------------------------------------------------------ actors
@@ -59,15 +62,15 @@ const by = (s: Stage, k: string) => s.actors.find((a) => a.key === k)!;
 
 // held props
 const H = {
-  box: (i: number, open = 0, tape = 0): Held => ({ side: "R", node: <Present p={[0, -0.14, 0.06]} look={PRESENT_LOOKS[i]} open={open} tape={tape} /> }),
-  boxL: (i: number, open = 0): Held => ({ side: "L", node: <Present p={[0, -0.14, 0.06]} look={PRESENT_LOOKS[i]} open={open} /> }),
+  box: (i: number, open = 0, tape = 0): Held => ({ side: "R", node: <group position={[0, -0.04, 0.17]} scale={0.78}><Present p={[0, -0.1, 0]} look={PRESENT_LOOKS[i]} open={open} tape={tape} /></group> }),
+  boxL: (i: number, open = 0): Held => ({ side: "L", node: <group position={[0, -0.04, 0.17]} scale={0.78}><Present p={[0, -0.1, 0]} look={PRESENT_LOOKS[i]} open={open} /></group> }),
   scarf: (): Held => ({ side: "R", node: <LumpyScarf p={[0, -0.05, 0.1]} s={0.6} yaw={1.4} /> }),
-  mug: (): Held => ({ side: "R", node: <LumpyMug p={[0, -0.06, 0.06]} s={1.2} /> }),
-  bird: (broken = 0): Held => ({ side: "R", node: <Birdhouse p={[0, -0.12, 0.08]} s={1.1} broken={broken} /> }),
+  mug: (): Held => ({ side: "R", node: <LumpyMug p={[0, -0.02, 0.12]} s={1.1} /> }),
+  bird: (broken = 0): Held => ({ side: "R", node: <Birdhouse p={[0, -0.06, 0.16]} s={1.0} broken={broken} /> }),
   socks: (): Held => ({ side: "R", node: <Socks p={[0, -0.04, 0.08]} /> }),
   cookies: (): Held => ({ side: "R", node: <Cookies p={[0, -0.04, 0.1]} /> }),
   phone: (): Held => ({ side: "R", node: <Bx s={[0.07, 0.14, 0.02]} p={[0, 0.02, 0.0]} c="#1a1a22" /> }),
-  medicine: (): Held => ({ side: "R", node: <Present p={[0, -0.12, 0.06]} look={{ s: [0.2, 0.14, 0.14], c: "#f4f4f2", ribbon: "#e0303a" }} /> }),
+  medicine: (): Held => ({ side: "R", node: <Present p={[0, -0.06, 0.14]} look={{ s: [0.2, 0.14, 0.14], c: "#f4f4f2", ribbon: "#e0303a" }} /> }),
 };
 const TAPED: PresentLook = { s: [0.36, 0.28, 0.32], c: "#e0303a", ribbon: "#ffd23a" };
 const HOMEMADE: PresentLook = { s: [0.3, 0.24, 0.26], c: "#c8a878", ribbon: "#2f9a4a" };
@@ -185,12 +188,12 @@ const SPECS: Record<string, Shot> = {
   S12: {
     stage: (c) => {
       const young = ss(0.3, 0.7, c.u);
-      return { place: "street", actors: [stand("man", NEIGHBOUR(0.9 * (1 - young), young > 0.5 ? BROWN : GREY), 0.3, NEAR - 0.4, -0.1, A, c.t, { armR: 0.9 }, young > 0.5 ? "joy" : "curious", 9, { side: "R", node: <Present p={[0, -0.14, 0.06]} look={HOMEMADE} lumpy={1} open={ss(0, 0.35, c.u)} /> })] };
+      return { place: "street", actors: [stand("man", NEIGHBOUR(0.9 * (1 - young), young > 0.5 ? BROWN : GREY), 0.3, NEAR - 0.4, -0.1, A, c.t, { armR: 0.9 }, young > 0.5 ? "joy" : "curious", 9, { side: "R", node: <Present p={[0, -0.08, 0.17]} look={HOMEMADE} lumpy={1} open={ss(0, 0.35, c.u)} /> })] };
     },
     lens: fitUpper(["man"], 0, 6, 36, 0.08, 0.66),
   },
   S13: {
-    stage: (c) => ({ place: "home", pile: "taped", actors: [seated("pell", MRS_PELL, -0.6, -2.9, 0.15, A, c.t, { armL: 1.1 + 0.25 * Math.sin(c.t * 22), armR: 1.1 - 0.25 * Math.sin(c.t * 22), outL: -0.15, outR: -0.15, headPitch: 0.3 }, "happy", 11)], props: <Socks p={[-0.45, 0.55, -2.55]} /> }),
+    stage: (c) => ({ place: "home", pile: "taped", actors: [seated("pell", MRS_PELL, -1.2, -2.55, 0.25, A, c.t, { armL: 1.1 + 0.25 * Math.sin(c.t * 22), armR: 1.1 - 0.25 * Math.sin(c.t * 22), outL: -0.15, outR: -0.15, headPitch: 0.3 }, "happy", 11)], props: <Socks p={[-1.05, 0.55, -2.2]} /> }),
     lens: fitUpper(["pell"], 15, 8, 38, 0.08, 0.68),
   },
   // ================================================================ the odd detail
@@ -308,7 +311,7 @@ const SPECS: Record<string, Shot> = {
     stage: (c) => ({ place: "eve", pile: "open", actors: [
       seated("gp", gp(WHITE, 1.3), GP_FLOOR[0], GP_FLOOR[2], -0.15, A, c.t, { armL: 0.9, armR: 1.0, headPitch: 0.15 }, "sad", 4, 0, H.box(3)),
     ] }),
-    lens: () => ({ pos: [-1.3, 1.25, 1.1], look: [0.55, 0.6, -1.9], fov: 48, push: 0.07 }),
+    lens: () => ({ pos: [GP_FLOOR[0] - 1.9, 1.25, GP_FLOOR[2] + 2.7], look: [GP_FLOOR[0] - 0.1, 0.6, GP_FLOOR[2] - 0.05], fov: 48, push: 0.07 }),
   },
   S36: {
     stage: (c) => ({ place: "eve", pile: "open", actors: [seated("gp", gp(WHITE, 1.3), GP_FLOOR[0], GP_FLOOR[2], -0.15, A, c.t, { armL: 0.9, armR: 1.0, headPitch: 0.25 }, "sad", 4, 0, H.box(3))] }),
@@ -344,7 +347,7 @@ const SPECS: Record<string, Shot> = {
       const p = base(GP_FLOOR[0], GP_FLOOR[2], -0.15, A, { pitch: 0.3 - f * (Math.PI / 2 + 0.3), headPitch: 0.2, armL: 0.3 + f, armR: 0.3 + f });
       return { place: "eve", pile: "open", actors: [{ key: "gp", look: gp(WHITE, 3.0), pose: { ...p, y: p.y * (1 - f) + 0.15 * A * f }, emo: "shock", s: A, seed: 4, closed: c.u > 0.6 }] };
     },
-    lens: () => ({ pos: [1.7, 2.3, 0.4], look: [0.6, 0.3, -1.6], fov: 46, push: 0.05 }),
+    lens: () => ({ pos: [GP_FLOOR[0] + 1.0, 2.3, GP_FLOOR[2] + 2.2], look: [GP_FLOOR[0] - 0.05, 0.3, GP_FLOOR[2] + 0.25], fov: 46, push: 0.05 }),
   },
   S44: {
     stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [stand("mom", MOM, -3.4, -2.2, 0.4, A, c.t, { armR: 2.6, outR: 0.1 }, "shock", 7, H.phone())] }),
@@ -353,13 +356,13 @@ const SPECS: Record<string, Shot> = {
   S45: {
     stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [
       lying("gp", gp(WHITE, 3.0), GP_FLOOR[0], GP_FLOOR[2] + 0.2, 0, A, c.t),
-      seated("doc", DOCTOR, GP_FLOOR[0] + 0.8, GP_FLOOR[2] - 0.2, -1.3, A, c.t, { pitch: 0.35, headYaw: 0.4 * Math.sin(c.t * 6) }, "sad", 12),
+      seated("doc", DOCTOR, GP_FLOOR[0] - 1.3, GP_FLOOR[2] - 0.1, Math.PI / 2, A, c.t, { pitch: 0.35, headYaw: 0.4 * Math.sin(c.t * 6) }, "sad", 12),
     ] }),
-    lens: (c, s) => ({ fit: [-40, 18, 42], pts: [...flat(by(s, "gp")), ...upper(by(s, "doc"))], o: { pad: 0.78, face: 0.45, push: 0.06 } }),
+    lens: (c, s) => ({ fit: [40, 18, 42], pts: [...flat(by(s, "gp")), ...upper(by(s, "doc"))], o: { pad: 0.78, face: 0.45, push: 0.06 } }),
   },
   S46: {
-    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [seated("doc", DOCTOR, GP_FLOOR[0] + 0.8, GP_FLOOR[2] - 0.2, -1.3, A, c.t, { pitch: 0.2 }, "sad", 12)] }),
-    lens: fitHead("doc", -60, 4, 30, 0.1, 0.52),
+    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [seated("doc", DOCTOR, GP_FLOOR[0] - 1.3, GP_FLOOR[2] - 0.1, Math.PI / 2, A, c.t, { pitch: 0.2 }, "sad", 12)] }),
+    lens: fitHead("doc", 60, 4, 30, 0.1, 0.52),
   },
   S47: {
     stage: (c) => ({ place: "street", actors: [walker("dad", DAD, -3.0, NEAR - 0.2, Math.PI / 2, c.t, c.t - c.tau, 3.2, A, { pitch: 0.15 }, "shock", 8)] }),
@@ -370,13 +373,13 @@ const SPECS: Record<string, Shot> = {
     lens: fitUpper(["dad"], 50, 6, 38, 0.08, 0.68),
   },
   S49: {
-    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [seated("gp", gp(WHITE, 3.0 + 0.35 * ss(0.4, 0.8, c.u)), GP_FLOOR[0], GP_FLOOR[2], -0.15, A, c.t, { armL: 0.8, armR: 0.9, headPitch: 0.4, pitch: -0.25 }, "sad", 4, 0, { side: "R", node: <Present p={[0, -0.12, 0.06]} look={{ s: [0.2, 0.14, 0.14], c: "#f4f4f2", ribbon: "#e0303a" }} open={ss(0, 0.4, c.u)} /> })] }),
+    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [seated("gp", gp(WHITE, 3.0 + 0.35 * ss(0.4, 0.8, c.u)), GP_FLOOR[0], GP_FLOOR[2], -0.15, A, c.t, { armL: 0.8, armR: 0.9, headPitch: 0.4, pitch: -0.25 }, "sad", 4, 0, { side: "R", node: <Present p={[0, -0.06, 0.14]} look={{ s: [0.2, 0.14, 0.14], c: "#f4f4f2", ribbon: "#e0303a" }} open={ss(0, 0.4, c.u)} /> })] }),
     lens: fitUpper(["gp"], -30, 20, 36, 0.1, 0.66),
   },
   S50: {
     stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [
-      stand("pell", MRS_PELL, -3.6, 3.2, Math.PI - 0.2, A, c.t, { armR: 0.9 }, "happy", 11, H.socks()),
-      stand("ruby", RUBY, -2.8, 3.1, Math.PI + 0.2, K, c.t, { armR: 0.9 }, "happy", 13, H.cookies()),
+      stand("pell", MRS_PELL, -3.85, 3.2, Math.PI - 0.2, A, c.t, { armR: 0.9 }, "happy", 11, H.socks()),
+      stand("ruby", RUBY, -2.55, 3.1, Math.PI + 0.2, K, c.t, { armR: 0.9 }, "happy", 13, H.cookies()),
     ] }),
     lens: fitBody(["pell", "ruby"], 180, 6, 42, 0.06, 0.8),
   },
@@ -405,14 +408,14 @@ const SPECS: Record<string, Shot> = {
     lens: fitHead("wren", 15, 2, 28, 0.16, 0.5),
   },
   S56: {
-    stage: (c) => ({ place: "eve", pile: "taped", actors: [seated("gp", gp(WHITE, 0.9, { hairStyle: "shaggy" }), 0.9, -1.9, -0.3, A, c.t, { armL: 1.0, armR: 1.1, headPitch: 0.35, pitch: 0.15 }, "love", 4, 0, H.box(0, 0, 1.5))], props: <TapeRoll p={[1.25, 0, -1.55]} /> }),
+    stage: (c) => ({ place: "eve", pile: "taped", actors: [seated("gp", gp(WHITE, 0.9, { hairStyle: "shaggy" }), GP_FLOOR[0], GP_FLOOR[2], -0.3, A, c.t, { armL: 1.0, armR: 1.1, headPitch: 0.35, pitch: 0.15 }, "love", 4, 0, H.box(0, 0, 1.5))], props: <TapeRoll p={[GP_FLOOR[0] + 0.55, 0, GP_FLOOR[2] + 0.25]} /> }),
     lens: fitUpper(["gp"], -30, 20, 36, 0.08, 0.66),
   },
   S57: {
     stage: (c) => {
       const k = Math.min(2, Math.floor(c.u * 3));
       const look = [gp(GREY, 0.4, { hairStyle: "shaggy" }), gp(GREY, 0.8), gp(WHITE, 1.2)][k];
-      return { place: "eve", pile: "taped", actors: [seated("gp", look, 0.9, -1.9, -0.3, A, c.t, { armL: 1.0, armR: 1.1, headPitch: 0.3, pitch: 0.1 + k * 0.05 }, "love", 4, 0, H.box(k + 1, 0, 1.5))] };
+      return { place: "eve", pile: "taped", actors: [seated("gp", look, GP_FLOOR[0], GP_FLOOR[2], -0.3, A, c.t, { armL: 1.0, armR: 1.1, headPitch: 0.3, pitch: 0.1 + k * 0.05 }, "love", 4, 0, H.box(k + 1, 0, 1.5))] };
     },
     lens: fitUpper(["gp"], -30, 20, 36, 0.06, 0.66),
   },
@@ -480,12 +483,12 @@ const SPECS: Record<string, Shot> = {
   S72: {
     stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [
       gpItem(c, GREY, 1.8, -0.05, "curious"),
-      wren(c, GP_FLOOR[0] - 0.85, GP_FLOOR[2] + 0.55, 0.9, { armR: 1.3 * (1 - ss(0.5, 0.9, c.u)), pitch: 0.2 }, "curious", c.u < 0.6 ? H.box(2) : undefined),
+      wren(c, GP_FLOOR[0] - 1.25, GP_FLOOR[2] + 0.35, 1.0, { armR: 1.3 * (1 - ss(0.5, 0.9, c.u)), pitch: 0.2 }, "curious", c.u < 0.6 ? H.box(2) : undefined),
     ] }),
     lens: (c, s) => ({ fit: [10, 14, 42], pts: [...upper(by(s, "gp")), ...upper(by(s, "wren"))], o: { pad: 0.76, face: 0.45, push: 0.06 } }),
   },
   S73: {
-    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [wren(c, GP_FLOOR[0] - 0.85, GP_FLOOR[2] + 0.55, 0.9, { pitch: 0.2, headPitch: 0.2 }, "sad")] }),
+    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [wren(c, GP_FLOOR[0] - 1.25, GP_FLOOR[2] + 0.35, 1.0, { pitch: 0.2, headPitch: 0.2 }, "sad")] }),
     lens: fitHead("wren", 35, 2, 28, 0.12, 0.48),
   },
   S74: { stage: (c) => gpStage(c, GREY, 1.8, -0.05, "shock", H.bird(ss(0.05, 0.45, c.u))), lens: fitUpper(["gp"], -30, 20, 36, 0.06, 0.66) },
@@ -499,12 +502,12 @@ const SPECS: Record<string, Shot> = {
   S78: {
     stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [
       { ...seated("gp", GRANDPA_80, GP_FLOOR[0], GP_FLOOR[2], -0.6, A, c.t, { armL: 0.5, armR: 0.5, headYaw: -0.4 }, "happy", 4) },
-      wren(c, GP_FLOOR[0] - 0.85, GP_FLOOR[2] + 0.55, 0.9, { pitch: 0.2 }, "curious"),
+      wren(c, GP_FLOOR[0] - 1.25, GP_FLOOR[2] + 0.35, 1.0, { pitch: 0.2 }, "curious"),
     ] }),
     lens: (c, s) => ({ fit: [10, 14, 40], pts: [...upper(by(s, "gp")), ...upper(by(s, "wren"))], o: { pad: 0.74, face: 0.45, push: 0.07 } }),
   },
   S79: {
-    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [wren(c, GP_FLOOR[0] - 0.85, GP_FLOOR[2] + 0.55, 0.9, { pitch: 0.2, headPitch: 0.15 }, "sad")] }),
+    stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [wren(c, GP_FLOOR[0] - 1.25, GP_FLOOR[2] + 0.35, 1.0, { pitch: 0.2, headPitch: 0.15 }, "sad")] }),
     lens: fitHead("wren", 35, 2, 28, 0.1, 0.48),
   },
   S80: {
@@ -514,7 +517,7 @@ const SPECS: Record<string, Shot> = {
   S81: {
     stage: (c) => ({ place: "eve", pile: "open", light: true, actors: [
       seated("gp", GRANDPA_80, GP_FLOOR[0], GP_FLOOR[2], -0.6, A, c.t, { armL: 1.2, armR: 1.4, outL: -0.3, outR: -0.2, headYaw: -0.3 }, "joy", 4),
-      wren(c, GP_FLOOR[0] - 0.6, GP_FLOOR[2] + 0.4, 1.2, { pitch: 0.25, armL: 1.0, armR: 1.0 }, "love"),
+      wren(c, GP_FLOOR[0] - 1.05, GP_FLOOR[2] + 0.05, 1.3, { pitch: 0.25, armL: 1.0, armR: 1.0 }, "love"),
     ] }),
     lens: (c, s) => ({ fit: [10, 14, 38], pts: [...upper(by(s, "gp")), ...upper(by(s, "wren"))], o: { pad: 0.72, face: 0.45, push: 0.08 } }),
   },
@@ -636,8 +639,8 @@ const World: React.FC<{ stg: Stage; t: number }> = ({ stg, t }) => {
   return (
     <Home t={t} phone={false} night={night}>
       <Tree p={TREE_P} t={t} />
-      {stg.pile === "taped" ? <PresentPile p={PILE} n={7} seed={3} spread={0.7} tape={1} /> : null}
-      {stg.pile === "open" ? <PresentPile p={[PILE[0] - 0.4, 0, PILE[2]]} n={6} seed={5} spread={0.55} open={6} /> : null}
+      {stg.pile === "taped" ? <PresentPile {...PILES.taped} tape={1} /> : null}
+      {stg.pile === "open" ? <PresentPile {...PILES.open} open={6} /> : null}
       {night && stg.light ? <pointLight position={[-3.4, 2.4, -2.0]} intensity={2.2} distance={5} color="#ffe0b0" /> : null}
     </Home>
   );
