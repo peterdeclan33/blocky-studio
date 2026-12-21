@@ -11,3 +11,4 @@ __pycache__/
 vo/voice.wav
 vo/voice_fast12_test.wav
 vo/voice_tight.wav
+vo/voice_fast.wav
