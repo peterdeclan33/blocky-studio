@@ -18,6 +18,13 @@ Object.assign(O, {
   bath: { hemi: ["#e8f4f0", "#4a5a58", 0.9], key: ["#ffe2b8", 3.0, 40], fill: ["#8ad0d0", 0.55], rim: ["#d0f0ff", 3.8], exposure: 0.52, sat: 1.06, vignette: [0.32, "#0a1414"], bloom: [0.8, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.26 },
   // the bathroom once it goes wrong: dimmer, greener, heavier vignette
   bathWrong: { hemi: ["#a8c8c0", "#1a2422", 0.7], key: ["#ffd8a0", 2.4, 30], fill: ["#5ab0a8", 0.6], rim: ["#a0f0e0", 4.6], exposure: 0.48, sat: 0.92, vignette: [0.5, "#020806"], bloom: [0.7, 0.55, 44], sky: { ...blockyDay.sky }, camFill: 0.22 },
+  // dinner: evening, the pendant lamp is the key, a blue window fill, warm rim
+  dinner: { hemi: ["#ffd8b0", "#3a2a2a", 0.8], key: ["#ffc888", 3.0, 34], fill: ["#7a8ad8", 0.55], rim: ["#ffe0b0", 3.8], exposure: 0.5, sat: 1.08, vignette: [0.38, "#100806"], bloom: [0.72, 0.55, 42], sky: { ...blockyDay.sky }, camFill: 0.26 },
+  // inside the mirror: cold, dark, the warm room glowing through the glass
+  void: { hemi: ["#4a6a7a", "#06090c", 0.55], key: ["#ffc888", 2.4, 22], fill: ["#3a6a8a", 0.6], rim: ["#8ad0f0", 4.2], exposure: 0.46, sat: 0.9, vignette: [0.55, "#000204"], bloom: [0.66, 0.6, 46], sky: { ...blockyDay.sky }, camFill: 0.2 },
+  // school: bright window daylight; the gym: overhead lights, a touch cooler
+  school: { hemi: ["#f4f8ff", "#7a6a5a", 1.05], key: ["#fff4e0", 3.4, 46], fill: ["#b8d0ff", 0.55], rim: ["#ffffff", 3.2], exposure: 0.53, sat: 1.1, hi: "#fff8ec", vignette: [0.22, "#1a1410"], bloom: [0.84, 0.42, 40], sky: { ...blockyDay.sky }, camFill: 0.25 },
+  gym: { hemi: ["#f0f4ff", "#6a5a4a", 1.0], key: ["#fff0d8", 3.4, 60], fill: ["#a8c0ff", 0.55], rim: ["#ffffff", 3.4], exposure: 0.52, sat: 1.08, vignette: [0.26, "#100c08"], bloom: [0.8, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.25 },
 });
 const cache = new Map<string, MoodPreset>();
 export const moodOf = (scene: string, id: string, cam: Cam): MoodPreset => {

@@ -242,7 +242,7 @@ const Living: React.FC<{ phone?: boolean }> = ({ phone = true }) => {
   );
 };
 
-export const Home: React.FC<{ t: number; phone?: boolean; night?: boolean; children?: React.ReactNode }> = ({ phone = true, night = false, children }) => {
+export const Home: React.FC<{ t: number; phone?: boolean; night?: boolean; mirror?: boolean; children?: React.ReactNode }> = ({ phone = true, night = false, mirror = false, children }) => {
   const H = HOME.h, W = HOME.w;
   const wp = wallpaper("home", "#f2dcb8", "#e8c89a");
   return (
@@ -264,7 +264,7 @@ export const Home: React.FC<{ t: number; phone?: boolean; night?: boolean; child
         );
       })()}
       <Bx s={[0.1, H, 9]} p={[-W / 2 - 0.05, H / 2, 0.5]} c="#ffffff" map={wp} round={0} />
-      <Bx s={[0.1, H, 9]} p={[W / 2 + 0.05, H / 2, 0.5]} c="#ffffff" map={wp} round={0} />
+      {mirror ? <HallMirrorWall wp={wp} /> : <Bx s={[0.1, H, 9]} p={[W / 2 + 0.05, H / 2, 0.5]} c="#ffffff" map={wp} round={0} />}
       {/* skirting */}
       <Bx s={[W, 0.1, 0.03]} p={[0, 0.05, HOME.back + 0.01]} c="#f4f0e6" />
       {/* front wall (seen only in reverse angles; casts no shadow so the key light still comes in): a door, a shelf */}
@@ -282,6 +282,82 @@ export const Home: React.FC<{ t: number; phone?: boolean; night?: boolean; child
       <Kitchen />
       <Living phone={phone} />
       {children}
+    </group>
+  );
+};
+
+// ================================================================== the hall mirror (The Reflection)
+/** a tall mirror in the right wall (x = HOME.w/2). It is a real hole: behind it is "the other side", a cold, dim,
+ *  empty box where the swapped kid is stuck. Stand in it at HALLMIRROR.inside to be "in the mirror". */
+export const HALLMIRROR = { z: 1.7, y: 1.2, w: 0.95, h: 1.9, depth: 1.3, inside: [6.55, 0, 1.7] as V3 };
+const HallMirrorWall: React.FC<{ wp: THREE.Texture }> = ({ wp }) => {
+  const H = HOME.h, x = HOME.w / 2 + 0.05, { z, y, w, h, depth } = HALLMIRROR;
+  const z0 = -4, z1 = 5, zl = z - w / 2, zr = z + w / 2, B = y - h / 2, T = y + h / 2;
+  const fr = "#c8a040";
+  return (
+    <group>
+      <Bx s={[0.1, H, zl - z0]} p={[x, H / 2, (z0 + zl) / 2]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[0.1, H, z1 - zr]} p={[x, H / 2, (zr + z1) / 2]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[0.1, B, w]} p={[x, B / 2, z]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[0.1, H - T, w]} p={[x, (H + T) / 2, z]} c="#ffffff" map={wp} round={0} />
+      {/* gold frame */}
+      {[T + 0.04, B - 0.04].map((yy) => <Bx key={yy} s={[0.06, 0.08, w + 0.16]} p={[x - 0.07, yy, z]} c={fr} rough={0.3} />)}
+      {[zl - 0.04, zr + 0.04].map((zz) => <Bx key={zz} s={[0.06, h, 0.08]} p={[x - 0.07, y, zz]} c={fr} rough={0.3} />)}
+      {/* the glass: a cold sheen */}
+      <mesh geometry={geoOf(`hglass|${w}|${h}`, () => new THREE.PlaneGeometry(w, h))} material={plastic("#cfe4ff", { rough: 0.05, transparent: true, opacity: 0.16 })} position={[x - 0.055, y, z]} rotation={[0, -Math.PI / 2, 0]} />
+      {/* the other side: a deep, dark, empty box with one cold light */}
+      <group position={[x + 0.05, 0, z]}>
+        <Bx s={[depth, 0.05, w + 0.6]} p={[depth / 2, -0.02, 0]} c="#1a2228" round={0} />
+        <Bx s={[depth, 0.05, w + 0.6]} p={[depth / 2, H, 0]} c="#0e1418" round={0} />
+        <Bx s={[0.05, H, w + 0.6]} p={[depth, H / 2, 0]} c="#1e2a30" round={0} />
+        {[-1, 1].map((k) => <Bx key={k} s={[depth, H, 0.05]} p={[depth / 2, H / 2, k * (w / 2 + 0.3)]} c="#18222a" round={0} />)}
+        <pointLight position={[depth * 0.6, 2.2, 0]} intensity={0.9} distance={3} color="#7ab8d0" />
+      </group>
+    </group>
+  );
+};
+
+/** the dinner table in front of the hall mirror: plates, a roast, a pendant lamp; chairs at DINNER.seats */
+export const DINNER = {
+  p: [3.7, 0, 1.7] as V3, s: [1.7, 0.74, 0.9] as V3,
+  /** seats: [x, z, yaw] (yaw so they face the table). The head seat (x small) looks straight down the table at the mirror */
+  seats: { head: [2.55, 1.7, Math.PI / 2], left: [3.4, 0.95, 0], right: [3.4, 2.45, Math.PI], far: [4.0, 2.45, Math.PI] } as Record<string, [number, number, number]>,
+};
+const Chair: React.FC<{ p: V3; yaw: number; c?: string }> = ({ p, yaw, c = "#8a5a32" }) => (
+  <group position={p} rotation={[0, yaw, 0]}>
+    <Bx s={[0.44, 0.05, 0.42]} p={[0, 0.46, 0]} c={c} />
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.04, 0.44, 0.04]} p={[a * 0.19, 0.22, b * 0.18]} c="#6a4224" />)}
+    <Bx s={[0.44, 0.5, 0.04]} p={[0, 0.74, -0.2]} c={c} />
+  </group>
+);
+export const DinnerTable: React.FC<{ chairs?: string[]; lamp?: number }> = ({ chairs = ["head", "left", "right", "far"], lamp = 1 }) => {
+  const { p, s } = DINNER;
+  const top = s[1];
+  return (
+    <group>
+      <group position={p}>
+        <Bx s={[s[0], 0.05, s[2]]} p={[0, top - 0.025, 0]} c="#8a5a32" />
+        <Bx s={[s[0] - 0.2, 0.005, 0.3]} p={[0, top + 0.003, 0]} c="#e8402a" cast={false} />
+        {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.06, top - 0.05, 0.06]} p={[a * (s[0] / 2 - 0.08), (top - 0.05) / 2, b * (s[2] / 2 - 0.08)]} c="#6a4224" />)}
+        {/* plates + cups */}
+        {[[-0.72, 0], [-0.3, -0.28], [-0.3, 0.28], [0.3, 0.28]].map(([x, z], i) => (
+          <group key={i}>
+            <Cyl r={0.12} r2={0.1} h={0.02} p={[x, top + 0.01, z]} c="#f4f0e6" />
+            <Ball r={0.04} p={[x + 0.02, top + 0.035, z]} s={[1.3, 0.5, 1]} c={["#3fae4a", "#ff9a3a", "#3fae4a", "#ff9a3a"][i]} />
+            <Cyl r={0.035} h={0.1} p={[x + 0.15, top + 0.05, z + (z >= 0 ? -0.1 : 0.1)]} c="#bfe4ff" />
+          </group>
+        ))}
+        {/* the roast + a candle pair */}
+        <Cyl r={0.18} r2={0.16} h={0.03} p={[0.35, top + 0.015, -0.05]} c="#f4f0e6" />
+        <Ball r={0.11} p={[0.35, top + 0.09, -0.05]} s={[1.3, 0.75, 1]} c="#a8582a" />
+        {[0.6, 0.72].map((x) => <group key={x}><Cyl r={0.02} h={0.18} p={[x, top + 0.09, 0.15]} c="#f4f0e6" /><Ball r={0.018} p={[x, top + 0.2, 0.15]} c="#ffd080" e={1.2 * lamp} /></group>)}
+      </group>
+      {chairs.map((k) => { const [x, z, yaw] = DINNER.seats[k]; return <Chair key={k} p={[x, 0, z]} yaw={yaw} />; })}
+      {/* the pendant lamp over the table */}
+      <Cyl r={0.008} h={0.9} p={[p[0], HOME.h - 0.45, p[2]]} c="#2a2a30" />
+      <Cyl r={0.08} r2={0.26} h={0.2} p={[p[0], HOME.h - 0.98, p[2]]} c="#2a4a3a" />
+      <Ball r={0.07} p={[p[0], HOME.h - 1.06, p[2]]} c="#fff0c8" e={1.5 * lamp} />
+      <pointLight position={[p[0], HOME.h - 1.2, p[2]]} intensity={3.2 * lamp} distance={4.5} color="#ffd8a0" />
     </group>
   );
 };

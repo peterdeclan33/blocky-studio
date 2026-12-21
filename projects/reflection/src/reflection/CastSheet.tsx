@@ -12,15 +12,16 @@ import { Blocky } from "../blocky/Blocky";
 import type { Look } from "../blocky/Blocky";
 import type { Emotion, Pose, V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
-import { base, faceH } from "../library/characters";
+import { base, faceH, sit } from "../library/characters";
 import { alivePose } from "../library/acting";
 import { moodOf } from "./moods";
-import { Home } from "./sets";
+import { DINNER, DinnerTable, HALLMIRROR, Home } from "./sets";
+import { CLASS, Classroom, GYM, Gym, TestPaper } from "./school";
 import { BATH, Bathroom, mirrorZ } from "./bathroom";
 import { Dog } from "./dog";
 import { DAD, KIDS, MIRA, MOM, PHOTOGRAPHER, REFLECTION, SCALE, TEACHER } from "./cast";
 
-export const CAST_SHEET_FRAMES = 6;
+export const CAST_SHEET_FRAMES = 12;
 const A = SCALE.adult, K = SCALE.kid;
 const cam = (pos: V3, look: V3, fov: number): Cam => ({ pos, look, fov }) as Cam;
 
@@ -68,6 +69,7 @@ export const CastSheet: React.FC = () => {
         <Lineup t={t} c={cam([1.2, 1.2, 3.6], [1.2, 0.8, -1], 56)} items={[{ look: TEACHER, s: A, e: "happy", x: 0.55, z: -1.0, yaw: 0.2 }, { look: KIDS[0], s: K, e: "joy", x: 1.2, z: -0.5 }, { look: PHOTOGRAPHER, s: A, e: "curious", x: 1.85, z: -1.0, yaw: -0.2 }]} />
       </AbsoluteFill>
     );
+  if (f >= 6) return <AbsoluteFill><Sets f={f} t={t} /></AbsoluteFill>;
   // the bathroom
   const [sx, , sz] = BATH.stand;
   const wrong = f >= 4;
@@ -86,5 +88,83 @@ export const CastSheet: React.FC = () => {
         </Bathroom>
       </View>
     </AbsoluteFill>
+  );
+};
+
+const seat = (k: string, sc: number, o: Partial<Pose> = {}) => {
+  const [x, z, yaw] = DINNER.seats[k];
+  return { ...sit(x - 0.05 * Math.sin(yaw), z - 0.05 * Math.cos(yaw), yaw, o), y: 0.04 * sc } as Pose;
+};
+/** 6 dinner + Mira stuck in the hall mirror, 7 from inside the mirror, 8 the dog growls at Mira,
+ *  9 the classroom, 10 picture day in the gym, 11 the A+ */
+const Sets: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const [mx, , mz] = HALLMIRROR.inside;
+  const family = (
+    <>
+      <Blocky pose={alivePose(seat("left", A, { armL: 0.9, armR: 0.9 }), t, 1)} look={MOM} emotion="joy" scale={A} />
+      <Blocky pose={alivePose(seat("right", A, { armL: 0.9, armR: 0.9 }), t, 2)} look={DAD} emotion="happy" scale={A} />
+      <Flipped pose={alivePose(seat("head", K, { armL: 0.9, armR: 0.9, headYaw: f === 6 ? 0 : 0 }), t, 3)} look={REFLECTION} emotion="sly" scale={K} />
+      <DinnerTable />
+    </>
+  );
+  // Mira inside the mirror: hands up on the glass, facing the room (-x)
+  const stuck = <Blocky pose={alivePose(base(mx - 0.22, mz + 0.34, -Math.PI / 2, K, { armL: 1.5, armR: 1.5, outL: 0.25, outR: 0.25 }), t, 4)} look={MIRA} emotion="sad" scale={K} />;
+  if (f === 6) {
+    const c = cam([1.25, 1.65, 1.5], [6.0, 1.1, 1.75], 60);
+    return (
+      <View mood={moodOf("dinner", "cast6", c)} cam={c} t={t} blur={0}>
+        <Home t={t} phone={false} night mirror>{family}{stuck}</Home>
+      </View>
+    );
+  }
+  if (f === 7) {
+    const c = cam([mx + 0.62, 1.62, mz + 0.18], [3.2, 0.8, 1.7], 46);
+    return (
+      <View mood={moodOf("void", "cast7", c)} cam={c} t={t} blur={0}>
+        <Home t={t} phone={false} night mirror>{family}{stuck}</Home>
+      </View>
+    );
+  }
+  if (f === 8) {
+    const c = cam([-2.3, 0.75, 0.6], [0.1, 0.62, 0.55], 50);
+    return (
+      <View mood={moodOf("home", "cast8", c)} cam={c} t={t} blur={0}>
+        <Home t={t} phone={false}>
+          <Blocky pose={alivePose(base(0.1, 1.05, Math.PI, K, { headPitch: 0.3, armL: 0.3, armR: 0.3 }), t, 5)} look={MIRA} emotion="shock" scale={K} />
+          <Dog p={[0.1, 0, 0.0]} yaw={0} t={t} growl={1} />
+          <Flipped pose={alivePose(base(-0.9, -0.6, 0.5, K), t, 6)} look={REFLECTION} emotion="sly" scale={K} />
+        </Home>
+      </View>
+    );
+  }
+  if (f === 9 || f === 11) {
+    // the reflection in the front row centre (desk 4 = x 0, z 0.4? desks run x -2,0,2 by z -1.2,0.4,2.0: index 3 = x 0, z -1.2)
+    const kids = CLASS.desks.map(([x, z], i) => {
+      if (i === 3) return <Flipped key={i} pose={alivePose(sit(x, z + 0.52, Math.PI, { armL: 0.9, armR: 0.9 }), t, 7)} look={REFLECTION} emotion="sly" scale={K} />;
+      if (i % 2 === 1 && i !== 3) return null;
+      return <Blocky key={i} pose={alivePose(sit(x, z + 0.52, Math.PI, { armL: 0.9, armR: 0.9, headPitch: 0.3 }), t, 8 + i)} look={KIDS[i % KIDS.length]} emotion="sad" scale={K} />;
+    });
+    const [dx, dz] = CLASS.desks[3];
+    const c = f === 9 ? cam([CLASS.o + 0.4, 1.9, CLASS.back + 0.6], [CLASS.o, 0.6, 1.2], 56) : cam([dx + 0.3, 1.25, dz - 0.75], [dx, 0.85, dz + 0.35], 40);
+    return (
+      <View mood={moodOf("school", `cast${f}`, c)} cam={c} t={t} blur={0}>
+        <Classroom t={t} papers={{ 0: "C", 3: "A+", 6: "B-", 2: "C+", 8: "B" }}>
+          {kids}
+          <Blocky pose={alivePose(base(CLASS.teacher[0] - 0.9, CLASS.teacher[2] + 0.2, Math.PI * 0.85, A, { armR: 1.2 }), t, 20)} look={TEACHER} emotion="joy" scale={A} />
+          {f === 11 ? <TestPaper p={[dx - 0.2, 1.0, dz + 0.1]} r={[-0.3, 0.2, 0]} grade="A+" s={1.4} /> : null}
+        </Classroom>
+      </View>
+    );
+  }
+  // 10: picture day
+  const c = cam([GYM.o + 1.6, 1.3, GYM.stool[2] + 2.6], [GYM.o - 0.1, 0.95, GYM.stool[2]], 50);
+  return (
+    <View mood={moodOf("gym", "cast10", c)} cam={c} t={t} blur={0}>
+      <Gym t={t} flash={0.6}>
+        <Flipped pose={alivePose({ ...sit(GYM.stool[0], GYM.stool[2] + 0.05, 0, { armL: 0.5, armR: 0.5 }), y: 0.1 }, t, 9)} look={REFLECTION} emotion="joy" scale={K} />
+        <Blocky pose={alivePose(base(GYM.camera[0] + 0.05, GYM.camera[2] + 0.45, Math.PI, A, { armL: 1.3, armR: 1.3 }), t, 10)} look={PHOTOGRAPHER} emotion="happy" scale={A} />
+        {[[-3.6, -1.5], [-3.0, -0.3], [3.0, -1.0]].map(([x, z], i) => <Blocky key={i} pose={alivePose(base(GYM.o + x, z, x < 0 ? 0.9 : -0.9, K), t, 30 + i)} look={KIDS[(i + 1) % KIDS.length]} emotion="curious" scale={K} />)}
+      </Gym>
+    </View>
   );
 };
