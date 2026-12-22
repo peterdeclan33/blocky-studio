@@ -1,0 +1,3 @@
+#!/bin/bash
+# bundle tools/refl_overlap.ts with esbuild and run it in node
+cd "$(dirname "$0")/.." && node_modules/.bin/esbuild tools/refl_overlap.ts --bundle --platform=node --format=cjs --jsx=automatic --loader:.ttf=empty --loader:.woff2=empty --loader:.png=empty --loader:.jpg=empty --log-level=error "--banner:js=const __ctx=new Proxy(function(){},{get:(t,k)=>k===\"measureText\"?()=>({width:10}):__ctx,apply:()=>__ctx,set:()=>true});globalThis.document={createElement:()=>({getContext:()=>__ctx,width:0,height:0,style:{}})};" --outfile=/tmp/claude-0/s/277320810084/scratchpad/refl_overlap.cjs && node /tmp/claude-0/s/277320810084/scratchpad/refl_overlap.cjs "$@"

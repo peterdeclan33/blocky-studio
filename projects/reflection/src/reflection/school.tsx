@@ -70,13 +70,13 @@ export const TestPaper: React.FC<{ p: V3; r?: V3; grade: string; good?: boolean;
 
 const Desk: React.FC<{ p: V3; paper?: string }> = ({ p, paper }) => (
   <group position={p}>
-    <Bx s={[0.7, 0.04, 0.5]} p={[0, 0.66, 0]} c="#d8b080" />
-    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.035, 0.64, 0.035]} p={[a * 0.31, 0.32, b * 0.21]} c="#4a5a6a" />)}
+    <Bx s={[0.7, 0.04, 0.5]} p={[0, 0.8, 0]} c="#d8b080" />
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.035, 0.78, 0.035]} p={[a * 0.31, 0.39, b * 0.21]} c="#4a5a6a" />)}
     {/* the chair, on the kid's side (+z) */}
     <Bx s={[0.4, 0.04, 0.38]} p={[0, 0.42, 0.5]} c="#2a7de1" />
     {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={`c${i}`} s={[0.03, 0.42, 0.03]} p={[a * 0.17, 0.21, 0.5 + b * 0.16]} c="#4a5a6a" />)}
     <Bx s={[0.4, 0.36, 0.04]} p={[0, 0.66, 0.7]} c="#2a7de1" />
-    {paper ? <TestPaper p={[0.05, 0.685, 0.02]} r={[-Math.PI / 2, 0, 0.15]} grade={paper} /> : null}
+    {paper ? <TestPaper p={[0.05, 0.825, 0.02]} r={[-Math.PI / 2, 0, 0.15]} grade={paper} /> : null}
   </group>
 );
 

@@ -319,15 +319,15 @@ const HallMirrorWall: React.FC<{ wp: THREE.Texture }> = ({ wp }) => {
 
 /** the dinner table in front of the hall mirror: plates, a roast, a pendant lamp; chairs at DINNER.seats */
 export const DINNER = {
-  p: [3.7, 0, 1.7] as V3, s: [1.7, 0.74, 0.9] as V3,
+  p: [3.7, 0, 1.7] as V3, s: [1.7, 0.8, 0.9] as V3,
   /** seats: [x, z, yaw] (yaw so they face the table). The head seat (x small) looks straight down the table at the mirror */
-  seats: { head: [2.55, 1.7, Math.PI / 2], left: [3.4, 0.95, 0], right: [3.4, 2.45, Math.PI], far: [4.0, 2.45, Math.PI] } as Record<string, [number, number, number]>,
+  seats: { head: [2.55, 1.7, Math.PI / 2], left: [3.55, 0.95, 0], right: [3.5, 2.45, Math.PI], far: [4.1, 2.45, Math.PI] } as Record<string, [number, number, number]>,
 };
 const Chair: React.FC<{ p: V3; yaw: number; c?: string }> = ({ p, yaw, c = "#8a5a32" }) => (
   <group position={p} rotation={[0, yaw, 0]}>
-    <Bx s={[0.44, 0.05, 0.42]} p={[0, 0.46, 0]} c={c} />
-    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.04, 0.44, 0.04]} p={[a * 0.19, 0.22, b * 0.18]} c="#6a4224" />)}
-    <Bx s={[0.44, 0.5, 0.04]} p={[0, 0.74, -0.2]} c={c} />
+    <Bx s={[0.44, 0.05, 0.42]} p={[0, 0.375, 0]} c={c} />
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.04, 0.355, 0.04]} p={[a * 0.19, 0.1775, b * 0.18]} c="#6a4224" />)}
+    <Bx s={[0.44, 0.5, 0.04]} p={[0, 0.655, -0.2]} c={c} />
   </group>
 );
 export const DinnerTable: React.FC<{ chairs?: string[]; lamp?: number }> = ({ chairs = ["head", "left", "right", "far"], lamp = 1 }) => {

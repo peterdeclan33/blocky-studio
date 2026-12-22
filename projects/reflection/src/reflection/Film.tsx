@@ -56,8 +56,8 @@ const keysAt = (k: [number, number][], u: number) => {
 /** climbing through the bathroom mirror toward the room (+z), u: -1 walks up to the mirror-side sink, 0 crouched on
  *  it (the loop frame), 0.45 on the real sink, 1 down on the bath mat. Mirror-handed: draw it with flip. */
 const climb = (u: number, t: number, s = K): Pose => {
-  const z = keysAt([[-1, -2.75], [-0.35, -2.4], [-0.12, -2.05], [0, -1.9], [0.45, -1.3], [0.7, -0.92], [0.85, -0.62], [1, -0.45]], u);
-  const feet = keysAt([[-0.35, 0], [-0.15, 0.95], [0, 0.9], [0.45, 0.9], [0.62, 0.98], [0.82, 0], [1, 0]], u);
+  const z = keysAt([[-1, -2.75], [-0.35, -2.42], [-0.15, -2.36], [0, -1.9], [0.45, -1.3], [0.72, -0.86], [0.85, -0.62], [1, -0.45]], u);
+  const feet = keysAt([[-0.35, 0], [-0.15, 0.95], [0, 0.9], [0.45, 0.9], [0.62, 0.98], [0.72, 0.92], [0.86, 0], [1, 0]], u);
   const pitch = keysAt([[-0.35, 0], [-0.15, 0.45], [0, 0.5], [0.45, 0.45], [0.7, 0.25], [0.85, 0.12], [1, 0]], u);
   const reach = keysAt([[-0.4, 0.1], [-0.15, 1.3], [0.45, 1.2], [0.75, 0.6], [1, 0.15]], u);
   const stride = u < -0.35 ? Math.sin(t * 9) * 0.35 : 0;
@@ -66,6 +66,7 @@ const climb = (u: number, t: number, s = K): Pose => {
 };
 // the bathroom spots: at the sink (facing the glass) and beside it (watching the climb)
 const [SX, , SZ] = BATH.stand;
+const SEAT = 0.43; // seated() y: the classroom chair top (0.44) + the leg half-thickness (0.135) - the sit pose's own hip height (0.15)
 const WATCH: [number, number, number] = [39.22, -0.32, 2.45];
 
 // ------------------------------------------------------------------ props
@@ -117,7 +118,7 @@ const loopStage = (c: Ctx, u: number): Stage => {
 // at the dinner table
 const seatAt = (k: string, s: number, t: number, o: Partial<Pose> = {}, seed = 1): Pose => {
   const [x, z, yaw] = DINNER.seats[k];
-  return alivePose({ ...sit(x - 0.05 * Math.sin(yaw), z - 0.05 * Math.cos(yaw), yaw, o), y: 0.04 * s }, t, seed, 0.6);
+  return alivePose({ ...sit(x + 0.04 * Math.sin(yaw), z + 0.04 * Math.cos(yaw), yaw, o), y: 0.405 + 0.135 * s }, t, seed, 0.6);
 };
 const dinnerStage = (c: Ctx, reflEmo: Emotion = "sly"): Stage => {
   const [mx, , mz] = HALLMIRROR.inside;
@@ -151,7 +152,7 @@ const SPECS: Record<string, Shot> = {
   },
   S03: {
     stage: (c) => {
-      const m = stand("mira", MIRA_PJ, SX - 0.1, SZ - 0.4, Math.PI, K, c.t, { pitch: 0.12 }, "curious", 4);
+      const m = stand("mira", MIRA_PJ, SX - 0.1, SZ - 0.28, Math.PI, K, c.t, { pitch: 0.12 }, "curious", 4);
       return { place: "bath", actors: [m], mirror: [{ ...m, key: "mirM", look: REFLECTION, emo: "happy" }] };
     },
     lens: at([SX + 0.55, 1.36, SZ + 0.05], [SX - 0.05, 1.3, BATH.glassZ], 44, 0.1),
@@ -182,20 +183,20 @@ const SPECS: Record<string, Shot> = {
       place: "class",
       papers: {},
       actors: CLASS.desks.map(([x, z], i) =>
-        seated(i === 3 ? "refl" : `k${i}`, i === 3 ? REFLECTION : REFL_KIDS[i % REFL_KIDS.length], x, z + 0.52, Math.PI, K, c.t, { armL: 1.0, armR: 1.0, outL: -0.28, outR: -0.28 }, "happy", 10 + i, 0, true)),
+        seated(i === 3 ? "refl" : `k${i}`, i === 3 ? REFLECTION : REFL_KIDS[i % REFL_KIDS.length], x, z + 0.52, Math.PI, K, c.t, { armL: 1.0, armR: 1.0, outL: -0.28, outR: -0.28 }, "happy", 10 + i, SEAT, true)),
     }),
-    lens: at([80.6, 1.7, -3.0], [80, 0.85, 0.9], 58, 0.05),
+    lens: at([80.6, 2.05, -3.0], [80, 1.25, 0.9], 58, 0.05),
   },
   S07: {
     stage: (c) => ({
       place: "class",
       actors: [
-        seated("refl", REFLECTION, CLASS.desks[3][0], CLASS.desks[3][1] + 0.52, Math.PI, K, c.t, { armL: 1.0, armR: 1.0, outL: -0.28, outR: -0.28 }, "happy", 3, 0, true),
-        seated("k4", REFL_KIDS[1], CLASS.desks[6][0], CLASS.desks[6][1] + 0.52, Math.PI, K, c.t, { armL: 1.0, armR: 1.0, outL: -0.28, outR: -0.28 }, "happy", 12, 0, true),
+        seated("refl", REFLECTION, CLASS.desks[3][0], CLASS.desks[3][1] + 0.52, Math.PI, K, c.t, { armL: 1.0, armR: 1.0, outL: -0.28, outR: -0.28 }, "happy", 3, SEAT, true),
+        seated("k4", REFL_KIDS[1], CLASS.desks[6][0], CLASS.desks[6][1] + 0.52, Math.PI, K, c.t, { armL: 1.0, armR: 1.0, outL: -0.28, outR: -0.28 }, "happy", 12, SEAT, true),
         stand("teacher", TEACHER, CLASS.desks[3][0] + 0.85, CLASS.desks[3][1] - 0.75, -0.55, A, c.t, {}, "shock", 20),
       ],
     }),
-    lens: at([79.55, 1.25, -2.5], [80.15, 0.95, -0.7], 52, 0.07),
+    lens: at([79.55, 1.6, -2.5], [80.15, 1.3, -0.7], 52, 0.07),
   },
   S08: {
     stage: (c) => ({
@@ -206,16 +207,16 @@ const SPECS: Record<string, Shot> = {
     lens: at(nb(-15.5, -1.2, 1.5), nb(-4, -4.6, 1.15), 48, 0.05),
   },
   S09: {
-    stage: (c) => ({ place: "home", actors: [seated("mira", MIRA_PJ, HOME.couch.p[0] - 0.3, HOME.couch.p[2] + 0.12, 0.2, K, c.t, { armR: 1.3, armL: 0.6, headPitch: 0.3, pitch: -0.2 }, "joy", 4, HOME.seat, false, phone())] }),
+    stage: (c) => ({ place: "home", actors: [seated("mira", MIRA_PJ, HOME.couch.p[0] - 0.3, HOME.couch.p[2] + 0.12, 0.2, K, c.t, { armR: 1.3, armL: 0.6, headPitch: 0.3, pitch: -0.2 }, "joy", 4, HOME.seat + 0.04, false, phone())] }),
     lens: fitBody(["mira"], 20, 10, 44, 0.07, 0.75),
   },
   S11: {
     stage: (c) => ({
       place: "class",
       papers: { 3: " " },
-      actors: [seated("refl", REFLECTION, CLASS.desks[3][0], CLASS.desks[3][1] + 0.52, Math.PI, K, c.t, { armR: 1.05 + 0.07 * Math.sin(c.t * 31), outR: 0.05 + 0.08 * Math.sin(c.t * 23), armL: 0.9, headPitch: 0.45 }, "sly", 3, 0, true)],
+      actors: [seated("refl", REFLECTION, CLASS.desks[3][0], CLASS.desks[3][1] + 0.52, Math.PI, K, c.t, { armR: 1.05 + 0.07 * Math.sin(c.t * 31), outR: 0.05 + 0.08 * Math.sin(c.t * 23), armL: 0.9, headPitch: 0.45 }, "sly", 3, SEAT, true)],
     }),
-    lens: fitAt([CLASS.desks[3][0], 0.95, CLASS.desks[3][1] + 0.25], 0.45, 200, 25, 38, 0.12),
+    lens: fitAt([CLASS.desks[3][0], 1.3, CLASS.desks[3][1] + 0.25], 0.45, 200, 25, 38, 0.12),
   },
   S12: {
     stage: (c) => {
@@ -230,11 +231,11 @@ const SPECS: Record<string, Shot> = {
       place: "gym",
       flash: c.tau < 0.04 ? 0 : Math.exp(-(c.tau - 0.04) * 6),
       actors: [
-        seated("refl", REFLECTION, GYM.stool[0], GYM.stool[2] + 0.05, 0, K, c.t, { armL: 0.5, armR: 0.5 }, "joy", 3, 0.1, true),
+        seated("refl", REFLECTION, GYM.stool[0], GYM.stool[2] + 0.05, 0, K, c.t, { armL: 0.5, armR: 0.5 }, "joy", 3, 0.525, true),
         stand("photo", PHOTOGRAPHER, GYM.camera[0] + 0.05, GYM.camera[2] + 0.45, Math.PI, A, c.t, { armL: 1.3, armR: 1.3 }, "happy", 10),
       ],
     }),
-    lens: at([101.45, 1.25, -2.4], [100, 0.95, -5.7], 42, 0.08),
+    lens: at([101.45, 1.6, -2.4], [100, 1.35, -5.7], 42, 0.08),
   },
   // ================================================================ the weird part
   S14: {
@@ -271,7 +272,7 @@ const SPECS: Record<string, Shot> = {
     lens: fitHead("mom", 55, 4, 32, 0.1, 0.52),
   },
   S19: {
-    stage: (c) => ({ place: "home", dog: { p: [0.95, 0, -0.45], yaw: -Math.PI / 2, growl: 0 }, actors: [stand("refl", REFLECTION, 0.4, -0.6, 0.35, K, c.t, { headPitch: 0.35, armR: 0.5 }, "happy", 3, undefined, true)] }),
+    stage: (c) => ({ place: "home", dog: { p: [1.12, 0, -0.45], yaw: -Math.PI / 2, growl: 0 }, actors: [stand("refl", REFLECTION, 0.4, -0.6, 0.35, K, c.t, { headPitch: 0.35, armR: 0.5 }, "happy", 3, undefined, true)] }),
     lens: at([1.55, 0.95, 1.95], [0.65, 0.55, -0.5], 46, 0.07),
   },
   S20: {
@@ -313,17 +314,17 @@ const SPECS: Record<string, Shot> = {
   },
   S25: {
     stage: (c) => {
-      const m = stand("mira", MIRA_PJ, SX - 0.05, SZ - 0.4, Math.PI, K, c.t, { pitch: 0.12 }, "shock", 4);
-      return { place: "bath", light: 0.6, actors: [m, stand("refl", REFLECTION, SX + 0.45, SZ - 0.2, -2.6, K, c.t, { armL: 1.2 }, "sly", 3, undefined, true)], mirror: [{ ...m, key: "mM" }] };
+      const m = stand("mira", MIRA_PJ, SX - 0.05, SZ - 0.28, Math.PI, K, c.t, { pitch: 0.12 }, "shock", 4);
+      return { place: "bath", light: 0.6, actors: [m, stand("refl", REFLECTION, SX + 0.58, SZ - 0.2, -2.6, K, c.t, { armL: 1.2 }, "sly", 3, undefined, true)], mirror: [{ ...m, key: "mM" }] };
     },
     lens: at([40.2, 1.95, 0.6], [40.0, 1.3, -1.6], 46, 0.08),
   },
   S26: {
     stage: (c) => {
       const u = Math.min(1, Math.max(0, c.tau / 0.6));
-      const z = keysAt([[0, -0.95], [0.3, -1.3], [0.6, -1.95], [1, -2.5]], u), feet = keysAt([[0, 0], [0.25, 0.9], [0.6, 0.9], [0.85, 0], [1, 0]], u), pitch = keysAt([[0, 0.1], [0.3, 0.5], [0.7, 0.4], [1, 0]], u);
+      const z = keysAt([[0, -0.83], [0.12, -0.86], [0.3, -1.3], [0.55, -1.95], [0.75, -2.4], [1, -2.55]], u), feet = keysAt([[0, 0], [0.12, 0.92], [0.7, 0.95], [0.9, 0], [1, 0]], u), pitch = keysAt([[0, 0.1], [0.3, 0.5], [0.7, 0.4], [1, 0]], u);
       const p = base(SX - 0.05, z, Math.PI, K, { pitch, legL: pitch, legR: pitch, armL: 1.5, armR: 1.5 });
-      return { place: "bath", light: 0.6, actors: [{ key: "mira", look: MIRA_PJ, pose: { ...p, y: p.y + feet - 0.1 * pitch }, emo: "shock", s: K, seed: 4 }, stand("refl", REFLECTION, SX + 0.5, SZ - 0.15, -2.7, K, c.t, {}, "sly", 3, undefined, true)] };
+      return { place: "bath", light: 0.6, actors: [{ key: "mira", look: MIRA_PJ, pose: { ...p, y: p.y + feet - 0.1 * pitch }, emo: "shock", s: K, seed: 4 }, stand("refl", REFLECTION, SX + 0.62, SZ - 0.15, -2.7, K, c.t, {}, "sly", 3, undefined, true)] };
     },
     lens: at([39.3, 1.5, 1.2], [40.0, 1.45, -1.9], 50, 0.06),
   },
@@ -342,7 +343,7 @@ const SPECS: Record<string, Shot> = {
     stage: (c) => ({
       place: "bath", light: 0.6,
       actors: [
-        stand("mira", MIRA_PJ, SX - 0.05, -1.95, 0, K, c.t, { armL: 1.55, armR: 1.55, outL: 0.22, outR: 0.22, pitch: 0.06 }, "sad", 4, undefined, true),
+        stand("mira", MIRA_PJ, SX - 0.05, -2.37, 0, K, c.t, { armL: 1.55, armR: 1.55, outL: 0.22, outR: 0.22, pitch: 0.06 }, "sad", 4, undefined, true),
         stand("refl", REFLECTION, SX + 0.35, SZ + 0.1, Math.PI, K, c.t, {}, "happy", 3, undefined, true),
       ],
     }),
@@ -351,21 +352,21 @@ const SPECS: Record<string, Shot> = {
   S29: {
     stage: (c) => ({
       place: "bath", light: 0.6,
-      actors: [stand("mira", MIRA_PJ, SX, -2.0, 0, K, c.t, { armL: 1.6 + 0.3 * Math.max(0, Math.sin(c.t * 13)), armR: 1.6 + 0.3 * Math.max(0, Math.sin(c.t * 13 + 1.6)), outL: 0.2, outR: 0.2 }, "shock", 4, undefined, true)],
+      actors: [stand("mira", MIRA_PJ, SX, -2.37, 0, K, c.t, { armL: 1.6 + 0.3 * Math.max(0, Math.sin(c.t * 13)), armR: 1.6 + 0.3 * Math.max(0, Math.sin(c.t * 13 + 1.6)), outL: 0.2, outR: 0.2 }, "shock", 4, undefined, true)],
     }),
     lens: at([SX + 0.15, 1.33, -0.75], [SX, 1.3, -2.2], 40, 0.1),
   },
   // ================================================================ dinner
-  S30: { stage: (c) => dinnerStage(c), lens: at([1.25, 1.65, 1.5], [6.0, 1.1, 1.75], 60, 0.05) },
-  S31: { stage: (c) => dinnerStage(c), lens: at([HALLMIRROR.inside[0] + 0.55, 1.72, HALLMIRROR.inside[2] - 0.3], [3.2, 0.8, 1.75], 46, 0.06) },
-  S32: { stage: (c) => dinnerStage(c), lens: at([4.0, 1.15, 1.95], [2.5, 0.9, 1.7], 36, 0.1) },
+  S30: { stage: (c) => dinnerStage(c), lens: at([1.25, 2.0, 0.9], [6.0, 1.2, 1.75], 58, 0.05) },
+  S31: { stage: (c) => dinnerStage(c), lens: at([HALLMIRROR.inside[0] + 0.55, 1.72, HALLMIRROR.inside[2] - 0.3], [3.2, 1.15, 1.75], 46, 0.06) },
+  S32: { stage: (c) => dinnerStage(c), lens: at([4.0, 1.55, 1.95], [2.5, 1.3, 1.7], 36, 0.1) },
   // ================================================================ tomorrow (and the loop)
   S33: {
     stage: (c) => ({
       place: "bath", light: 0.7,
       actors: [
-        stand("refl", REFLECTION, SX + 0.05, SZ - 0.4, Math.PI, K, c.t, { pitch: 0.12 }, "sly", 3, undefined, true),
-        stand("mira", MIRA, SX + 0.05, -2.25, 0, K, c.t, { armL: 1.45, armR: 1.45, outL: 0.25, outR: 0.25 }, "sad", 4, undefined, true),
+        stand("refl", REFLECTION, SX + 0.05, SZ - 0.28, Math.PI, K, c.t, { pitch: 0.12 }, "sly", 3, undefined, true),
+        stand("mira", MIRA, SX + 0.05, -2.37, 0, K, c.t, { armL: 1.45, armR: 1.45, outL: 0.25, outR: 0.25 }, "sad", 4, undefined, true),
       ],
     }),
     lens: at([39.45, 1.45, -0.3], [40.1, 1.3, -2.0], 46, 0.08),
