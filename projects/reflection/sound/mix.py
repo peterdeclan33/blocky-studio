@@ -154,7 +154,7 @@ def main():
             if not a.video:
                 sys.exit("--out .mp4 needs --video")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.video, "-i", str(wav), "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
+                            "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)], check=True)
     I, TP = float(m["input_i"]), float(m["input_tp"])
     n_c = len(cues.get("cues", []))
     print(f"mix {dur:.2f} s: {n_c} sfx cues, beds {sorted({b['place'] for b in cues.get('beds', [])})}, voice={'yes' if a.voice else 'no'}, music={'yes' if a.music else 'no'}")
