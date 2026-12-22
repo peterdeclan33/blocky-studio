@@ -51,7 +51,7 @@ const lino = () => {
 const boardTex = (lines: string[]) =>
   canvasTexture(`board|${lines.join("/")}`, 1024, 360, (g, W, H) => {
     g.fillStyle = "#24483a"; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#f4f4ea"; g.font = "bold 96px Poppins, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = "#f4f4ea"; g.font = "800 96px Poppins"; g.textAlign = "center"; g.textBaseline = "middle";
     lines.forEach((l, i) => g.fillText(l, W / 2, H * ((i + 1) / (lines.length + 1))));
   });
 /** a test paper with a big hand-written grade in a circle */
@@ -62,7 +62,7 @@ export const gradeTex = (grade: string, good: boolean) =>
     g.fillStyle = "#6a6a7a"; for (let y = 128; y < H - 30; y += 26) g.fillRect(24, y - 12, 60 + ((y * 37) % 120), 8);
     const col = good ? "#e02a2a" : "#e02a2a";
     g.strokeStyle = col; g.lineWidth = 8; g.beginPath(); g.arc(W * 0.7, 64, 50, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = col; g.font = "bold 62px Poppins, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(grade, W * 0.7, 66);
+    g.fillStyle = col; g.font = "800 62px Poppins"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(grade, W * 0.7, 66);
   });
 export const TestPaper: React.FC<{ p: V3; r?: V3; grade: string; good?: boolean; s?: number }> = ({ p, r, grade, good = true, s = 1 }) => (
   <Card tex={gradeTex(grade, good)} w={0.21 * s} h={0.28 * s} p={p} r={r ?? [-Math.PI / 2, 0, 0]} />

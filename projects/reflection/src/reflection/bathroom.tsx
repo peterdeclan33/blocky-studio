@@ -12,7 +12,7 @@ import { Ball, Bx, Cyl } from "./sets";
 export const BATH = {
   o: 40, // centre x
   x0: 38.4, x1: 41.6, glassZ: -1.6, front: 2.6, h: 2.6,
-  mirror: { x: 40, y: 1.62, w: 1.5, h: 1.15 }, // the hole in the back wall, above the sink
+  mirror: { x: 40, y: 1.55, w: 1.5, h: 1.3 }, // the hole in the back wall, from the sink top (0.9) up: a kid can climb through
   sink: { x: 40, z: -1.31, top: 0.88, w: 1.3, d: 0.58 },
   stand: [40, 0, -0.55] as V3, // where you stand at the sink, facing the glass (yaw = PI)
 };

@@ -9,7 +9,7 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { View } from "../engine/core/View";
 import type { Cam } from "../engine/core/View";
 import { Blocky } from "../blocky/Blocky";
-import type { Look } from "../blocky/Blocky";
+import type { Held, Look } from "../blocky/Blocky";
 import type { Emotion, Pose, V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
 import { base, faceH, sit } from "../library/characters";
@@ -27,9 +27,9 @@ const A = SCALE.adult, K = SCALE.kid;
 const cam = (pos: V3, look: V3, fov: number): Cam => ({ pos, look, fov }) as Cam;
 
 /** a character flipped left-right in place (a reflection that has climbed out of the mirror) */
-export const Flipped: React.FC<{ pose: Pose; look: Look; emotion: Emotion; scale: number; blink?: boolean }> = ({ pose, look, emotion, scale, blink }) => (
+export const Flipped: React.FC<{ pose: Pose; look: Look; emotion: Emotion; scale: number; blink?: boolean; held?: Held }> = ({ pose, look, emotion, scale, blink, held }) => (
   <group position={[pose.x, 0, pose.z]} scale={[-1, 1, 1]}>
-    <Blocky pose={{ ...pose, x: 0, z: 0, yaw: -pose.yaw }} look={look} emotion={emotion} scale={scale} blink={blink} />
+    <Blocky pose={{ ...pose, x: 0, z: 0, yaw: -pose.yaw }} look={look} emotion={emotion} scale={scale} blink={blink} held={held} />
   </group>
 );
 

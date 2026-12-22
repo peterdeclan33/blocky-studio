@@ -26,3 +26,14 @@ export const PHOTOGRAPHER: Look = adult("#c88a5a", "#3a3a44", "#2a2a30", "#1a0e0
 /** classmates */
 export const KIDS: Look[] = [CAST.NOVA, CAST.COCO, CAST.BLOSSOM, CAST.FLINT, CAST.SUNNY].map((l) => ({ ...l, eyeScale: 1.15 }));
 export const SCALE = { kid: 1.0, adult: 1.18 };
+
+/** Mira at home in pyjamas (sky-blue, stars, no bag): the lazy half of the deal */
+export const MIRA_PJ: Look = { ...MIRA, shirt: "#9ac8f0", pants: "#7ab0e0", print: "star", accent: "#ffffff", shoes: "#f4f0e6", sole: "#e8d8c8", cuffs: "#ffffff", belt: "#7ab0e0", acc: {} };
+const mixHex = (a: string, b: string, k: number) => {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join("");
+};
+/** a kid's reflection out in the world: paler, a little colder */
+export const paler = (l: Look): Look => ({ ...l, skin: mixHex(l.skin, "#e8e4ec", 0.35), shirt: mixHex(l.shirt, "#c8d8e0", 0.18) });
+export const REFL_KIDS: Look[] = KIDS.map(paler);
