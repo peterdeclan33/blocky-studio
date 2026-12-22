@@ -253,10 +253,58 @@ def sfx(kind, var=0):
         f = 1500 * j * (1 + 0.3 * np.sin(np.pi * t / d))
         x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 2
         return norm(stereo(x, pan), -12)
+    if kind == "knock":  # a knuckle tapping on glass: a hard click with a bright, short ring
+        d = 0.35
+        n = int(d * SR)
+        t = tt(d)
+        tick = hp_fast(r.standard_normal(n), 1500) * env(n, 0.0003, curve=60)
+        ring = sum(np.sin(2 * np.pi * f * j * t) * a for f, a in ((2350, 1), (3710, 0.5), (5480, 0.25))) * env(n, 0.0005, curve=22)
+        body = np.sin(2 * np.pi * 180 * j * t) * env(n, 0.001, curve=30)
+        return norm(room(stereo(tick * 0.6 + ring * 0.35 + body * 0.5, pan), 0.3, 0.16, var), -7)
+    if kind == "flash":  # camera: shutter clack then the flash whine
+        d = 0.6
+        n = int(d * SR)
+        t = tt(d)
+        c1 = hp_fast(r.standard_normal(n), 900) * env(n, 0.0003, curve=80)
+        c2 = np.roll(c1, int(0.045 * SR)) * 0.7
+        whine = np.sin(2 * np.pi * np.cumsum(2200 + 3800 * t / d) / SR) * np.exp(-4 * t) * 0.12
+        return norm(room(stereo(c1 + c2 + whine, pan), 0.25, 0.12, var), -8)
+    if kind == "laugh":  # a short warm "ha-ha-ha": voiced pulses with a formant
+        d = 0.9
+        n = int(d * SR)
+        t = tt(d)
+        f0 = 230 * j * (1 - 0.15 * t / d)
+        src = np.sign(np.sin(2 * np.pi * np.cumsum(f0) / SR)) + 0.3 * r.standard_normal(n)
+        x = bp_sweep(src, 800, 700, q=3) + 0.5 * bp_sweep(src, 1300, 1150, q=4)
+        gate = np.clip(np.sin(2 * np.pi * 5.2 * t) * 1.5, 0, 1) ** 1.5 * env(n, 0.01, curve=1.8)
+        return norm(room(stereo(x * gate, pan), 0.4, 0.2, var), -11)
+    if kind == "growl":  # a low dog growl: rough low saw, rumbling
+        d = 1.3
+        n = int(d * SR)
+        t = tt(d)
+        f0 = 92 * j * (1 + 0.06 * np.sin(2 * np.pi * 3.1 * t))
+        saw = 2 * ((np.cumsum(f0) / SR) % 1) - 1
+        am = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 11 * t + r.random()))
+        x = bp_sweep(saw * am + 0.25 * r.standard_normal(n), 420, 520, q=1.6)
+        e = np.minimum(1, t / 0.18) * np.minimum(1, (d - t) / 0.25)
+        return norm(room(stereo(lp_fast(x * e, 1800), pan), 0.35, 0.15, var), -6)
+    if kind == "grab":  # a sudden grab: a cloth snap and a low hit
+        d = 0.3
+        n = int(d * SR)
+        snap = bp_sweep(r.standard_normal(n), 2500, 700, q=1.2) * env(n, 0.0008, curve=16)
+        th = sfx("thud", var)[:n, 0] * 0.6
+        return norm(room(stereo(snap + th, pan), 0.25, 0.12, var), -5)
+    if kind == "clink":  # fork on a plate
+        d = 0.5
+        n = int(d * SR)
+        t = tt(d)
+        x = sum(np.sin(2 * np.pi * f * j * t) * a for f, a in ((3120, 1), (4890, 0.6), (6710, 0.3))) * env(n, 0.0004, curve=14)
+        x += hp_fast(r.standard_normal(n), 3000) * env(n, 0.0003, curve=70) * 0.4
+        return norm(room(stereo(x, pan), 0.35, 0.2, var), -12)
     raise ValueError(f"unknown sfx {kind!r}")
 
 
-SFX = ["cut", "pop", "thud", "step", "whoosh", "swish", "boing", "ding", "sparkle", "click", "creak", "door", "riser", "hit", "bloop", "zap", "tick", "squeak", "swing"]
+SFX = ["cut", "pop", "thud", "step", "whoosh", "swish", "boing", "ding", "sparkle", "click", "creak", "door", "riser", "hit", "bloop", "zap", "tick", "squeak", "swing", "knock", "flash", "laugh", "growl", "grab", "clink"]
 # where the hit of each sound is (s from its start): the mixer lines that point up with the cue time
 HIT = {"cut": 0.07, "riser": 1.2, "door": 0.65}
 
