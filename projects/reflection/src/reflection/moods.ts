@@ -25,7 +25,9 @@ Object.assign(O, {
   // school: bright window daylight; the gym: overhead lights, a touch cooler
   school: { hemi: ["#f4f8ff", "#7a6a5a", 1.05], key: ["#fff4e0", 3.4, 46], fill: ["#b8d0ff", 0.55], rim: ["#ffffff", 3.2], exposure: 0.53, sat: 1.1, hi: "#fff8ec", vignette: [0.22, "#1a1410"], bloom: [0.84, 0.42, 40], sky: { ...blockyDay.sky }, camFill: 0.25 },
   // the neighbourhood: a low golden autumn sun, warm haze, cool sky fill
-  autumn: { hemi: ["#ffe8c8", "#5a4a2a", 1.0], key: ["#ffc888", 3.6, 24], fill: ["#a8c0f0", 0.55], rim: ["#ffd8a0", 3.8], exposure: 0.52, sat: 1.14, hi: "#fff0d8", vignette: [0.26, "#2a1408"], bloom: [0.8, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.24 },
+  autumn: { hemi: ["#ffe8c8", "#5a4a2a", 1.0], key: ["#ffc888", 3.6, 24], fill: ["#a8c0f0", 0.55], rim: ["#ffd8a0", 3.8], exposure: 0.52, sat: 1.14, hi: "#fff0d8", vignette: [0.26, "#2a1408"], bloom: [0.8, 0.45, 40], camFill: 0.24,
+    // a golden late afternoon: deep blue overhead, peach at the horizon, big warm sunlit clouds, the low sun with rays
+    sky: { ...blockyDay.sky, top: "#2f58b0", mid: "#e8a070", bottom: "#ffd8a8", cloudColor: "#b88aa0", cloudLit: "#ffc888", clouds: 0.75, rays: 0.35, horizon: 0.14, brush: 0.06, sun: { dir: [-0.55, 0.16, -1], color: "#ffd890", size: 7 }, sunOn: 0.95 } },
   gym: { hemi: ["#f0f4ff", "#6a5a4a", 1.0], key: ["#fff0d8", 3.4, 60], fill: ["#a8c0ff", 0.55], rim: ["#ffffff", 3.4], exposure: 0.52, sat: 1.08, vignette: [0.26, "#100c08"], bloom: [0.8, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.25 },
 });
 const cache = new Map<string, MoodPreset>();

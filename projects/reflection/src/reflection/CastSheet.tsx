@@ -180,14 +180,14 @@ const Hood: React.FC<{ f: number; t: number }> = ({ f, t }) => {
   });
   const c =
     f === 12 ? cam(nb(18, 26, 30), nb(0, -16, 0), 50)
-    : f === 13 ? cam(nb(5.5, 6.5, 1.15), nb(-1, -6, 1.6), 58)
+    : f === 13 ? cam(nb(-40, -23.2, 1.7), nb(-4, -27.5, 3.2), 50)
     : f === 14 ? cam([dx - 1.7, 1.15, dz + 4.3], [dx + 0.1, 1.2, dz + 0.8], 50)
     : cam(nb(1.6, -4, 1.5), nb(0, -40, 3.4), 44);
   return (
     <View mood={moodOf("autumn", `hood${f}`, c)} cam={c} t={t} blur={0}>
       <Neighbourhood t={t} leaves={f === 12 ? undefined : (c.pos as V3)}>
         {f === 14 ? <Flipped pose={alivePose(base(dx, dz + 1.3, 0.1, K, { armR: 0.6 }), t, 3)} look={REFLECTION} emotion="happy" scale={K} /> : null}
-        {f === 13 || f === 15 ? kids(f === 15 ? 8 : 5, f === 15 ? -8 : -5) : null}
+        {f === 15 ? kids(8, -8) : null}
       </Neighbourhood>
     </View>
   );

@@ -152,7 +152,8 @@ const Fence: React.FC<{ p: V3; len: number; yaw?: number; c?: string }> = ({ p, 
     <Bx s={[len, 0.06, 0.05]} p={[0, 0.55, -0.03]} c={c} cast={false} />
   </group>
 );
-const StopSign: React.FC<{ p: V3; yaw?: number }> = ({ p, yaw = 0 }) => (
+// (no stop signs: the corners read as a town, not a test track)
+export const StopSign: React.FC<{ p: V3; yaw?: number }> = ({ p, yaw = 0 }) => (
   <group position={p} rotation={[0, yaw, 0]}>
     <Cyl r={0.04} h={2.3} p={[0, 1.15, 0]} c="#9aa0a8" />
     <Cyl r={0.34} h={0.04} p={[0, 2.25, 0.03]} rot={[Math.PI / 2, 0, 0]} seg={8} c="#d8282a" rough={0.4} />
@@ -175,6 +176,177 @@ const Car: React.FC<{ p: V3; c: string; yaw?: number }> = ({ p, c, yaw = 0 }) =>
     <Blob p={[0, 0, 0]} sx={1.6} sz={3.0} op={0.55} />
   </group>
 );
+
+/** a traffic light on a corner: pole, an arm over the road, a three-lamp head (green) */
+const TrafficLight: React.FC<{ p: V3; yaw?: number; t: number }> = ({ p, yaw = 0 }) => (
+  <group position={p} rotation={[0, yaw, 0]}>
+    <Cyl r={0.07} h={4.6} p={[0, 2.3, 0]} c="#3a4048" />
+    <Bx s={[0.08, 0.08, 2.6]} p={[0, 4.5, -1.25]} c="#3a4048" />
+    <Bx s={[0.34, 0.95, 0.3]} p={[0, 4.0, -2.4]} c="#2a2e34" round={0.04} />
+    {[["#ff3a2a", 0.3, 0.15], ["#ffc020", 0.0, 0.15], ["#3aff7a", -0.3, 1.6]].map(([c, y, e], i) => (
+      <Ball key={i} r={0.09} p={[0, 4.0 + (y as number), -2.24]} c={c as string} e={e as number} seg={10} />
+    ))}
+  </group>
+);
+
+// ------------------------------------------------------------------ downtown
+const awningTex = (a: string, b: string) => {
+  const t = canvasTexture(`awn|${a}|${b}`, 128, 32, (g, W, H) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? a : b; g.fillRect((i * W) / 8, 0, W / 8, H); } });
+  return t;
+};
+const shopWinTex = (k: number) =>
+  canvasTexture(`shopWin|${k}`, 128, 96, (g, W, H) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#ffe8b8"); gr.addColorStop(1, "#e8a868");
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // shelves and things on them
+    g.fillStyle = "#8a5a3a"; [H * 0.38, H * 0.7].forEach((y) => g.fillRect(6, y, W - 12, 4));
+    const cols = ["#e8402a", "#2a7de1", "#3fae4a", "#ffd23a", "#ff6ab4", "#8a4fd8"];
+    for (let i = 0; i < 14; i++) { g.fillStyle = cols[(i + k) % 6]; const x = 10 + (i % 7) * 16, y = i < 7 ? H * 0.38 : H * 0.7; g.fillRect(x, y - 10 - ((i * 7 + k) % 6), 11, 10 + ((i * 7 + k) % 6)); }
+    g.fillStyle = "rgba(255,255,255,0.35)"; g.beginPath(); g.moveTo(14, 0); g.lineTo(34, 0); g.lineTo(6, H); g.lineTo(0, H); g.fill();
+  });
+const brickTex = (c: string) => {
+  const t = canvasTexture(`brick|${c}`, 128, 128, (g, W, H) => {
+    g.fillStyle = c; g.fillRect(0, 0, W, H);
+    g.fillStyle = "rgba(0,0,0,0.14)";
+    for (let r = 0; r < 16; r++) { g.fillRect(0, r * 8, W, 1.5); for (let k = 0; k < 8; k++) g.fillRect(k * 16 + (r % 2) * 8, r * 8, 1.5, 8); }
+  });
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3);
+  return t;
+};
+export type ShopLook = { name: string; wall: string; awning: [string, string]; trim: string; brick?: boolean; tall?: boolean };
+const SHOPS: ShopLook[] = [
+  { name: "BAKERY", wall: "#e8c8a0", awning: ["#e0303a", "#f4f0e6"], trim: "#f4f0e6" },
+  { name: "DINER", wall: "#a8d8d0", awning: ["#2a8a8a", "#f4f0e6"], trim: "#e0303a" },
+  { name: "BARBER", wall: "#b8583a", awning: ["#2a4a9a", "#f4f0e6"], trim: "#f4f0e6", brick: true },
+  { name: "BOOKS", wall: "#5a7a5a", awning: ["#3a5a3a", "#e8d8a8"], trim: "#e8d8a8" },
+  { name: "TOYS", wall: "#f0d060", awning: ["#e8402a", "#ffd23a"], trim: "#2a5ae0" },
+  { name: "CINEMA", wall: "#8a3a3a", awning: ["#1a1a22", "#ffd23a"], trim: "#ffd23a", brick: true, tall: true },
+  { name: "ICE CREAM", wall: "#ffb8d0", awning: ["#ff6ab4", "#f4f0e6"], trim: "#f4f0e6" },
+  { name: "HARDWARE", wall: "#a86a3a", awning: ["#3a7a3a", "#f4f0e6"], trim: "#f4f0e6", brick: true },
+  { name: "FLOWERS", wall: "#d8c0e0", awning: ["#8a4fd8", "#f4f0e6"], trim: "#f4f0e6" },
+  { name: "PIZZA", wall: "#c84a2a", awning: ["#3fae4a", "#f4f0e6"], trim: "#f4f0e6", brick: true },
+  { name: "POST OFFICE", wall: "#d8d4c8", awning: ["#2a4a8a", "#f4f0e6"], trim: "#2a4a8a" },
+  { name: "PHOTO", wall: "#4a5a7a", awning: ["#e8b030", "#1a1a22"], trim: "#e8b030" },
+];
+/** a two-storey shopfront facing +z, its front at local z = 0, 8 m wide */
+export const Shop: React.FC<{ p: V3; yaw?: number; look: ShopLook; k: number }> = ({ p, yaw = 0, look, k }) => {
+  const W = 7.9, H = look.tall ? 7.4 : 6.2, D = 7;
+  const map = look.brick ? brickTex(look.wall) : undefined;
+  return (
+    <group position={p} rotation={[0, yaw, 0]}>
+      <Bx s={[W, H, D]} p={[0, H / 2, -D / 2]} c={look.brick ? "#ffffff" : look.wall} map={map} rough={0.9} round={0.02} />
+      <Bx s={[W + 0.2, 0.35, 0.3]} p={[0, H + 0.05, 0.05]} c={look.trim} />
+      {/* the shop: a big lit window either side of the door */}
+      {[-1, 1].map((sd) => (
+        <group key={sd}>
+          <Bx s={[2.9, 2.2, 0.06]} p={[sd * 2.05, 1.55, 0.02]} c={look.trim} />
+          <mesh geometry={geoOf("shopWin", () => new THREE.PlaneGeometry(2.7, 2.0))} material={plastic("#ffffff", { rough: 0.2, map: shopWinTex(k * 2 + (sd > 0 ? 1 : 0)), emissive: "#ffd8a0", ei: 0.35 })} position={[sd * 2.05, 1.55, 0.06]} />
+        </group>
+      ))}
+      <Bx s={[1.1, 2.3, 0.08]} p={[0, 1.15, 0.03]} c="#3a2a24" />
+      <Bx s={[0.8, 1.2, 0.02]} p={[0, 1.45, 0.08]} c="#ffd8a0" e={0.4} />
+      <Bx s={[W - 0.4, 0.2, 0.25]} p={[0, 0.1, 0.12]} c="#8a8478" />
+      {/* the awning (striped, sloping out over the sidewalk) and the sign */}
+      <mesh geometry={geoOf("awning", () => new THREE.PlaneGeometry(W - 0.4, 1.3))} material={plastic("#ffffff", { map: awningTex(look.awning[0], look.awning[1]), rough: 0.7, side: THREE.DoubleSide })} position={[0, 2.95, 0.55]} rotation={[-1.05, 0, 0]} castShadow />
+      <Card tex={textTex(`shop|${look.name}`, [look.name], { w: 512, h: 128, bg: look.awning[0], fg: "#ffffff" })} w={4.2} h={1.05} p={[0, 3.95, 0.04]} />
+      {/* upstairs: three windows with sills, one with a plant */}
+      {[-2.6, 0, 2.6].map((x) => <Win key={x} p={[x, H - 1.55, 0.03]} w={1.0} h={1.25} />)}
+      <Bx s={[0.8, 0.22, 0.25]} p={[2.6, H - 2.2, 0.18]} c="#8a4a2a" />
+      <Ball r={0.22} p={[2.6, H - 1.98, 0.18]} s={[1.6, 0.8, 0.8]} c="#e8742a" />
+    </group>
+  );
+};
+const Bench: React.FC<{ p: V3; yaw?: number }> = ({ p, yaw = 0 }) => (
+  <group position={p} rotation={[0, yaw, 0]}>
+    <Bx s={[1.6, 0.06, 0.45]} p={[0, 0.45, 0]} c="#8a5a32" />
+    <Bx s={[1.6, 0.4, 0.06]} p={[0, 0.72, -0.2]} c="#8a5a32" />
+    {[-0.7, 0.7].map((x) => <Bx key={x} s={[0.06, 0.45, 0.45]} p={[x, 0.22, 0]} c="#2a2e34" />)}
+  </group>
+);
+const Planter: React.FC<{ p: V3 }> = ({ p }) => (
+  <group position={p}>
+    <Bx s={[0.8, 0.5, 0.8]} p={[0, 0.25, 0]} c="#8a7a6a" />
+    {[[0, 0, "#e8742a"], [0.2, 0.15, "#f0b030"], [-0.18, -0.12, "#d8442a"]].map(([x, z, c], i) => <Ball key={i} r={0.22} p={[x as number, 0.62, z as number]} c={c as string} seg={10} />)}
+  </group>
+);
+export const Pumpkin: React.FC<{ p: V3; s?: number }> = ({ p, s = 1 }) => (
+  <group position={p} scale={s}>
+    <Ball r={0.2} p={[0, 0.16, 0]} s={[1.2, 0.8, 1.2]} c="#f07a1a" rough={0.6} seg={12} />
+    <Bx s={[0.04, 0.1, 0.04]} p={[0, 0.34, 0]} c="#4a6a2a" />
+  </group>
+);
+/** the town square in front of the school: lawn, paths, a gazebo, the clock tower (3:00), benches, a big tree */
+const Square: React.FC = () => {
+  const z0 = NB.ew[1] - (R / 2 + SW), z1 = NB.school[2] - NB.o[2] + 3.5, cz = (z0 + z1) / 2, L = z0 - z1;
+  return (
+    <group>
+      <Bx s={[20, 0.04, L]} p={[0, 0.02, cz]} c="#8aa848" round={0} cast={false} />
+      <Bx s={[2.4, 0.06, L]} p={[0, 0.03, cz]} c="#d8ccb0" round={0} cast={false} />
+      <Bx s={[20, 0.06, 2.0]} p={[0, 0.031, cz]} c="#d8ccb0" round={0} cast={false} />
+      {/* the gazebo */}
+      <group position={[-6, 0, cz]}>
+        <Cyl r={2.1} h={0.3} p={[0, 0.15, 0]} seg={8} c="#f4f0e6" />
+        {Array.from({ length: 8 }, (_, i) => <Bx key={i} s={[0.14, 2.4, 0.14]} p={[Math.cos((i * Math.PI) / 4) * 1.85, 1.5, Math.sin((i * Math.PI) / 4) * 1.85]} c="#f4f0e6" />)}
+        <mesh geometry={geoOf("gazRoof", () => new THREE.ConeGeometry(2.5, 1.3, 8))} material={plastic("#3a6a5a", { rough: 0.6, flat: true })} position={[0, 3.35, 0]} castShadow />
+        <Ball r={0.14} p={[0, 4.05, 0]} c="#e8c040" rough={0.2} />
+      </group>
+      {/* the clock tower */}
+      <group position={[6, 0, cz]}>
+        <Bx s={[2.0, 9, 2.0]} p={[0, 4.5, 0]} c="#ffffff" map={brickTex("#a85a3a")} />
+        <Bx s={[2.4, 0.3, 2.4]} p={[0, 9.1, 0]} c="#e8dcc8" />
+        <mesh geometry={geoOf("towerRoof", () => new THREE.ConeGeometry(1.7, 2.4, 4))} material={plastic("#2a4a4a", { rough: 0.6, flat: true })} position={[0, 10.45, 0]} rotation={[0, Math.PI / 4, 0]} castShadow />
+        {[0, 1, 2, 3].map((i) => (
+          <group key={i} rotation={[0, (i * Math.PI) / 2, 0]}>
+            <group position={[0, 7.6, 1.02]}>
+              <Cyl r={0.7} h={0.06} p={[0, 0, 0]} rot={[Math.PI / 2, 0, 0]} c="#f4f0e0" />
+              <Bx s={[0.07, 0.5, 0.02]} p={[0, 0.22, 0.05]} c="#1a1a22" />
+              <Bx s={[0.38, 0.07, 0.02]} p={[0.18, 0, 0.05]} c="#1a1a22" />
+            </group>
+          </group>
+        ))}
+      </group>
+      {[-1, 1].map((sd) => <Bench key={sd} p={[sd * 2.6, 0, z0 - 3]} yaw={sd * Math.PI / 2} />)}
+      {[-1, 1].map((sd) => <Planter key={`pl${sd}`} p={[sd * 1.8, 0, z0 - 0.8]} />)}
+      <AutumnTree p={[-8.5, 0, z0 - 2.5]} s={1.5} c={1} seed={77} />
+      <AutumnTree p={[9, 0, z1 + 2.5]} s={1.4} c={2} seed={78} />
+    </group>
+  );
+};
+/** skyline beyond the woods: a water tower and a church steeple */
+const Skyline: React.FC = () => (
+  <group>
+    <group position={[-58, 0, -66]}>
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], i) => <Bx key={i} s={[0.3, 14, 0.3]} p={[a * 2.2, 7, b * 2.2]} r={[b * 0.06, 0, -a * 0.06]} c="#7a8a9a" />)}
+      <Cyl r={4.2} h={5} p={[0, 16.4, 0]} c="#c8d8e0" rough={0.4} seg={24} />
+      <mesh geometry={geoOf("wtRoof", () => new THREE.ConeGeometry(4.4, 1.8, 24))} material={plastic("#9ab0c0", { rough: 0.4 })} position={[0, 19.8, 0]} />
+      <Card tex={textTex("wtName", ["MAPLE ROW"], { w: 512, h: 128, fg: "#2a4a6a" })} w={6} h={1.5} p={[0, 16.5, 4.25]} />
+    </group>
+    <group position={[52, 0, -70]}>
+      <Bx s={[7, 6, 12]} p={[0, 3, 0]} c="#f4f0e6" />
+      <mesh geometry={gable(7, 12, 3)} material={plastic("#5a3a3a", { rough: 0.7, flat: true })} position={[0, 6, 0]} />
+      <Bx s={[2.4, 11, 2.4]} p={[0, 5.5, 6.5]} c="#f4f0e6" />
+      <mesh geometry={geoOf("steeple", () => new THREE.ConeGeometry(1.7, 7, 4))} material={plastic("#5a3a3a", { rough: 0.7, flat: true })} position={[0, 14.5, 6.5]} rotation={[0, Math.PI / 4, 0]} />
+    </group>
+  </group>
+);
+/** power poles with sagging wires along the south side of the first road */
+const PowerLine: React.FC = () => {
+  const z = NB.ew[0] + R / 2 + SW + 0.4, xs = Array.from({ length: 9 }, (_, i) => -44 + i * 11);
+  return (
+    <group>
+      {xs.map((x) => (
+        <group key={x} position={[x, 0, z]}>
+          <Cyl r={0.12} h={7.5} p={[0, 3.75, 0]} c="#6a4a32" />
+          <Bx s={[1.8, 0.12, 0.12]} p={[0, 7.0, 0]} c="#6a4a32" />
+        </group>
+      ))}
+      {xs.slice(0, -1).flatMap((x, i) => [-0.7, 0.7].map((dx) => {
+        const len = 11, g = new THREE.CatmullRomCurve3([new THREE.Vector3(x + dx, 7.05, z), new THREE.Vector3(x + dx + len / 2, 6.6, z), new THREE.Vector3(x + dx + len, 7.05, z)]);
+        return <mesh key={`${i}${dx}`} geometry={geoOf(`wire|${x}|${dx}`, () => new THREE.TubeGeometry(g, 12, 0.015, 4))} material={plastic("#1a1a22")} />;
+      }))}
+    </group>
+  );
+};
 
 /** the school: a brick block with a clock (it reads 3:00), steps, a flag, a yellow bus */
 const School: React.FC = () => {
@@ -227,7 +399,7 @@ const LOTS: Lot[] = (() => {
   const lots: Lot[] = [];
   let k = 0;
   // along the east-west roads: north side faces +z (yaw 0), south side faces -z (yaw PI)
-  for (const rz of NB.ew)
+  for (const rz of [NB.ew[0]])
     for (let x = -42; x <= 42; x += 8.5) {
       if (near(x, NB.ns, 7.5)) continue;
       for (const side of [-1, 1]) {
@@ -237,13 +409,6 @@ const LOTS: Lot[] = (() => {
         lots.push({ x, z, yaw: side === -1 ? 0 : Math.PI, look: mira ? MIRA_HOUSE : PAL[k++ % PAL.length], flip: mira ? false : (k % 3) === 0, mira });
       }
     }
-  // along the north-south roads, between the east-west roads: houses face the road (yaw +-PI/2)
-  for (const rx of NB.ns)
-    for (let z = -19; z <= -7; z += 8.5)
-      for (const side of [-1, 1]) {
-        if (rx === 0) continue; // the main road keeps its trees open toward the school
-        lots.push({ x: rx + side * (R / 2 + SW + 3.3), z, yaw: side === -1 ? Math.PI / 2 : -Math.PI / 2, look: PAL[k++ % PAL.length], flip: k % 2 === 0 });
-      }
   return lots;
 })();
 
@@ -300,8 +465,12 @@ export const Neighbourhood: React.FC<{ t: number; leaves?: V3; children?: React.
                 <Bx s={[1.3, 0.01, 0.45]} p={[x + s * (R / 2 + 0.9), 0.133, z - R / 2 + 0.5 + i * 1.0]} c="#f4f4ee" round={0} cast={false} />
               </group>
             )))}
-            <StopSign p={[x + R / 2 + 0.6, 0.12, z + R / 2 + 0.6]} yaw={0} />
-            <StopSign p={[x - R / 2 - 0.6, 0.12, z - R / 2 - 0.6]} yaw={Math.PI} />
+            {z === NB.ew[1] ? (
+              <>
+                <TrafficLight p={[x + R / 2 + 0.5, 0.12, z + R / 2 + 0.5]} yaw={Math.PI / 4} t={0} />
+                <TrafficLight p={[x - R / 2 - 0.5, 0.12, z - R / 2 - 0.5]} yaw={(-3 * Math.PI) / 4} t={0} />
+              </>
+            ) : null}
           </group>
         )))}
         {/* houses with a path, a mailbox, sometimes a fence, a car in the drive */}
@@ -318,16 +487,41 @@ export const Neighbourhood: React.FC<{ t: number; leaves?: V3; children?: React.
               {i % 3 === 1 ? <Fence p={at(2.5, -d * 2.2)} len={2.6} yaw={l.yaw} c={i % 2 ? "#f4f0e6" : "#8a5a3a"} /> : null}
               {i % 4 === 2 ? <Car p={at(1.6, -d * 3.3)} yaw={l.yaw} c={["#3a7ad8", "#d84a3a", "#e8e4dc", "#3a8a5a"][i % 4]} /> : null}
               {i % 2 === 0 ? <LeafPile p={at(1.8, -d * 1.6)} s={0.8 + (i % 3) * 0.2} /> : null}
+              <Pumpkin p={at(0.45, d + 0.55)} s={0.9 + (i % 3) * 0.15} />
+              {i % 2 === 1 ? <Pumpkin p={at(0.5, d - 0.6)} s={0.7} /> : null}
+              {i % 3 === 0 ? <Bx s={[3.2, 0.7, 0.6]} p={at(2.6, -d * 2.4)} r={[0, l.yaw, 0]} c="#4a6a2a" round={0.25} rough={0.95} /> : null}
             </group>
           );
         })}
         {/* street trees between the lots and along the main road */}
-        {NB.ew.flatMap((z) => Array.from({ length: 12 }, (_, i) => -45 + i * 8.5 + 4.25).filter((x) => !near(x, NB.ns, 6.5)).flatMap((x, i) =>
+        {[NB.ew[0]].flatMap((z) => Array.from({ length: 12 }, (_, i) => -45 + i * 8.5 + 4.25).filter((x) => !near(x, NB.ns, 6.5)).flatMap((x, i) =>
           [-1, 1].map((s) => <AutumnTree key={`t${z}${x}${s}`} p={[x, 0, z + s * (R / 2 + SW + 0.9)]} s={0.95 + ((i + s) % 3) * 0.12} c={(i * 2 + s + 4) % 5} seed={i * 7 + s} />)))}
-        {[-22, -14, -6].flatMap((z, i) => [-1, 1].map((s) => <AutumnTree key={`m${z}${s}`} p={[s * (R / 2 + SW + 0.9), 0, z]} s={1.1} c={(i + (s > 0 ? 1 : 3)) % 4} seed={20 + i * 3 + s} />))}
+        {NB.ns.flatMap((x) => [-19, -12, -6].flatMap((z, i) => [-1, 1].map((sd) => <AutumnTree key={`m${x}${z}${sd}`} p={[x + sd * (R / 2 + SW + 0.9), 0, z]} s={1.1} c={(i + (sd > 0 ? 1 : 3) + x) % 5} seed={20 + i * 3 + sd + x} />)))}
+        {NB.ns.flatMap((x) => [-19, -12, -6].flatMap((z, i) => [-1, 1].map((sd) => <Fence key={`f${x}${z}${sd}`} p={[x + sd * (R / 2 + SW + 2.6), 0, z + 3.2]} len={5} yaw={Math.PI / 2} c={(i + sd) % 2 ? "#f4f0e6" : "#8a5a3a"} />)))}
         {/* lamps on every corner */}
         {NB.ns.flatMap((x) => NB.ew.map((z) => <Lamp key={`l${x}${z}`} p={[x - R / 2 - 0.5, 0.12, z + R / 2 + 0.5]} yaw={Math.PI / 4} />))}
         <School />
+        <Square />
+        <Skyline />
+        <PowerLine />
+        {/* Main Street (the second east-west road): shopfronts both sides, parked cars and benches at the kerb */}
+        {(() => {
+          const z = NB.ew[1], out: React.ReactNode[] = [];
+          let k = 0;
+          for (let x = -44; x <= 44; x += 8.5) {
+            if (near(x, NB.ns, 6)) continue;
+            for (const sd of [-1, 1]) {
+              if (sd === -1 && Math.abs(x) < 11) continue; // the square
+              const zf = z + sd * (R / 2 + SW);
+              out.push(<Shop key={`s${x}${sd}`} p={[x, 0, zf]} yaw={sd === -1 ? 0 : Math.PI} look={SHOPS[k % SHOPS.length]} k={k} />);
+              if (k % 2 === 0) out.push(<Car key={`c${x}${sd}`} p={[x + 2.2, 0, z + sd * (R / 2 - 0.8)]} yaw={Math.PI / 2} c={["#3a7ad8", "#d84a3a", "#e8e4dc", "#3a8a5a", "#ffc020"][k % 5]} />);
+              if (k % 3 === 1) out.push(<Bench key={`b${x}${sd}`} p={[x - 1.5, 0.12, z + sd * (R / 2 + 0.6)]} yaw={sd === -1 ? Math.PI : 0} />);
+              if (k % 3 === 2) out.push(<Planter key={`p${x}${sd}`} p={[x - 3.6, 0.12, z + sd * (R / 2 + 0.5)]} />);
+              k++;
+            }
+          }
+          return out;
+        })()}
         {/* hills and far trees close the edges */}
         {[[-95, -95, 26, "#7a8a4a"], [-20, -120, 30, "#8a8448"], [60, -110, 28, "#7a8a4a"], [110, -40, 24, "#8a8448"], [-110, -10, 22, "#7a8a4a"]].map(([x, z, r, c], i) => (
           <Ball key={i} r={r as number} p={[x as number, -(r as number) * 0.7, z as number]} s={[1.8, 1, 1]} c={c as string} rough={1} seg={20} />
