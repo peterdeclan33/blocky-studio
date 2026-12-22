@@ -299,10 +299,10 @@ const SPECS: Record<string, Shot> = {
   },
   S23: {
     stage: (c) => {
-      const m = stand("mira", MIRA_PJ, 39.5, -0.35, 1.3, K, c.t, {}, "sad", 4);
-      return { place: "bath", light: 0.65, actors: [stand("refl", REFLECTION, 40.15, -0.55, -1.75, K, c.t, { armL: 0.05, armR: 0.05 }, "sly", 3, undefined, true), m], mirror: [{ ...m, key: "mM" }] };
+      const m = stand("mira", MIRA_PJ, 39.5, -0.35, 0.55, K, c.t, {}, "sad", 4);
+      return { place: "bath", light: 0.65, actors: [stand("refl", REFLECTION, 40.15, -0.55, -0.6, K, c.t, { armL: 0.05, armR: 0.05 }, "sly", 3, undefined, true), m], mirror: [{ ...m, key: "mM" }] };
     },
-    lens: at([39.8, 1.45, 2.3], [39.75, 1.1, -0.45], 50, 0.08),
+    lens: at([39.85, 1.3, 1.9], [39.8, 1.1, -0.45], 46, 0.08),
   },
   S24: {
     stage: (c) => ({
@@ -316,7 +316,7 @@ const SPECS: Record<string, Shot> = {
       const m = stand("mira", MIRA_PJ, SX - 0.05, SZ - 0.4, Math.PI, K, c.t, { pitch: 0.12 }, "shock", 4);
       return { place: "bath", light: 0.6, actors: [m, stand("refl", REFLECTION, SX + 0.45, SZ - 0.2, -2.6, K, c.t, { armL: 1.2 }, "sly", 3, undefined, true)], mirror: [{ ...m, key: "mM" }] };
     },
-    lens: at([38.95, 1.38, -1.15], [40.35, 1.25, -1.15], 52, 0.08),
+    lens: at([40.2, 1.95, 0.6], [40.0, 1.3, -1.6], 46, 0.08),
   },
   S26: {
     stage: (c) => {
@@ -325,7 +325,7 @@ const SPECS: Record<string, Shot> = {
       const p = base(SX - 0.05, z, Math.PI, K, { pitch, legL: pitch, legR: pitch, armL: 1.5, armR: 1.5 });
       return { place: "bath", light: 0.6, actors: [{ key: "mira", look: MIRA_PJ, pose: { ...p, y: p.y + feet - 0.1 * pitch }, emo: "shock", s: K, seed: 4 }, stand("refl", REFLECTION, SX + 0.5, SZ - 0.15, -2.7, K, c.t, {}, "sly", 3, undefined, true)] };
     },
-    lens: at([39.1, 1.45, 0.2], [40.0, 1.2, -1.6], 54, 0.06),
+    lens: at([39.3, 1.5, 1.2], [40.0, 1.45, -1.9], 50, 0.06),
   },
   // ================================================================ the other side
   S27: {
