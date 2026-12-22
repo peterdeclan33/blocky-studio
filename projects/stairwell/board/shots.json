@@ -1,0 +1,662 @@
+[
+{
+"part": "The rule",
+"say": "In this school, you never take the back stairs.",
+"cap": "never",
+"note": "HOOK and loop point. Straight down an endless stairwell, every floor the same. One tiny kid looks up at us.",
+"move": "slow drop toward him",
+"mood": "well",
+"t": 0.0,
+"d": 2.08
+},
+{
+"part": "The rule",
+"say": "You see, there are two ways to get to class.",
+"cap": "two",
+"note": "Busy school hallway in the morning. Kids walk to class and keep well clear of one green door.",
+"move": "push in down the hall",
+"mood": "hall",
+"t": 2.08,
+"d": 2.31
+},
+{
+"part": "The rule",
+"say": "The front stairs are loud,",
+"cap": "loud,",
+"note": "The front stairs: sunny, packed, everyone shouting.",
+"move": "quick push in",
+"mood": "hall",
+"t": 4.39,
+"d": 1.15
+},
+{
+"part": "The rule",
+"say": "and they smell like tuna.",
+"cap": "tuna.",
+"note": "Benji happily waves a tuna sandwich. The kid beside him holds it together, barely.",
+"move": "snap zoom on the sandwich",
+"mood": "hall",
+"t": 5.54,
+"d": 1.15
+},
+{
+"part": "The rule",
+"say": "The back stairs are empty. They're always empty.",
+"cap": "empty.",
+"note": "The green door, dead centre. Nobody near it. Warning posters all around.",
+"move": "very slow push in",
+"mood": "hallLate",
+"t": 6.69,
+"d": 1.85
+},
+{
+"part": "The rule",
+"say": "Because if you go in, you don't come out.",
+"cap": "don't",
+"note": "Low angle: the door towers over us, its little window pitch black.",
+"move": "tilt up",
+"mood": "hallLate",
+"t": 8.54,
+"d": 2.08
+},
+{
+"part": "The rule",
+"say": "And there's only one rule. The stairwell keeps one person.",
+"cap": "one",
+"note": "Inside: someone is sitting on the landing below, head down. We meet her later.",
+"move": "slow orbit looking down",
+"mood": "well",
+"t": 10.62,
+"d": 2.31
+},
+{
+"part": "The rule",
+"say": "It only lets you go when somebody else walks in.",
+"cap": "else",
+"note": "Two silhouettes, one each side of the same open door: one kid in, one kid out.",
+"move": "locked off",
+"mood": "wellWarm",
+"t": 12.93,
+"d": 2.31
+},
+{
+"part": "Captain Hallway",
+"say": "Nobody has walked in for years. That's because of me.",
+"cap": "me.",
+"note": "Theo guards the door with his arms out. Very proud.",
+"move": "push in to a hero pose",
+"mood": "hall",
+"t": 15.24,
+"d": 2.31
+},
+{
+"part": "Captain Hallway",
+"say": "My name is Theo, and I'm the hall monitor.",
+"cap": "Theo",
+"note": "Close on Theo, talking to us.",
+"move": "push in",
+"mood": "hall",
+"t": 17.55,
+"d": 2.08
+},
+{
+"part": "Captain Hallway",
+"say": "I have a sash. I have a whistle.",
+"cap": "whistle.",
+"note": "Insert: the orange sash and the red whistle on its cord.",
+"move": "tilt down, cut on 'whistle'",
+"mood": "hall",
+"t": 19.63,
+"d": 1.85
+},
+{
+"part": "Captain Hallway",
+"say": "I made 200 posters that say \"Don't Open That Door.\"",
+"cap": "200",
+"note": "Theo holds up a poster as tall as he is wide. The wall behind is covered.",
+"move": "crash zoom out",
+"mood": "hall",
+"t": 21.48,
+"d": 2.31
+},
+{
+"part": "Captain Hallway",
+"say": "I even wrote a song about it. It's not good, but you can't forget it.",
+"cap": "song",
+"note": "Theo performs his song in the hallway. The kids can't look away.",
+"move": "sway with the song",
+"mood": "hall",
+"t": 23.79,
+"d": 3.46
+},
+{
+"part": "Captain Hallway",
+"say": "Kids call me Captain Hallway. Now everyone calls me Captain Hallway.",
+"cap": "Captain",
+"note": "Two kids do a mocking salute. Theo salutes back for real.",
+"move": "pan from the kids to Theo",
+"mood": "hall",
+"t": 27.25,
+"d": 2.54
+},
+{
+"part": "Captain Hallway",
+"say": "Only Benji thinks it's cool. Benji is my best friend.",
+"cap": "Benji",
+"note": "Benji slides in beside Theo, thrilled.",
+"move": "push in on both",
+"mood": "hall",
+"t": 29.79,
+"d": 2.31
+},
+{
+"part": "Captain Hallway",
+"say": "He's also the only kid who never listens to me.",
+"cap": "never",
+"note": "Benji sprints down the hall. Behind him, Theo blows the whistle and gets nothing.",
+"move": "track back with Benji",
+"mood": "hall",
+"t": 32.1,
+"d": 2.31
+},
+{
+"part": "The knock",
+"say": "Then last Tuesday, I was taping up poster 201.",
+"cap": "Tuesday,",
+"note": "After school. Empty hall, orange light. Theo smooths poster 201 onto the door.",
+"move": "drift in from behind",
+"mood": "hallLate",
+"t": 34.41,
+"d": 2.08
+},
+{
+"part": "The knock",
+"say": "And I heard a knock.",
+"cap": "knock.",
+"note": "Theo freezes, eyes wide.",
+"move": "snap in on 'knock'",
+"mood": "hallLate",
+"t": 36.49,
+"d": 1.15
+},
+{
+"part": "The knock",
+"say": "From the inside.",
+"cap": "inside.",
+"note": "The black window in the door. Two eyes open behind the glass.",
+"move": "slow creep in",
+"mood": "hallLate",
+"t": 37.64,
+"d": 0.7
+},
+{
+"part": "The knock",
+"say": "A girl's voice said, \"Hello? Is somebody there?\"",
+"cap": "hello?",
+"note": "Theo presses his ear against the door.",
+"move": "push along the door",
+"mood": "hallLate",
+"t": 38.34,
+"d": 1.85
+},
+{
+"part": "The knock",
+"say": "I know the rule. I wrote the song.",
+"cap": "rule.",
+"note": "Theo turns from the door to his own poster. He wrote every word of it.",
+"move": "rack from poster to face",
+"mood": "hallLate",
+"t": 40.19,
+"d": 1.85
+},
+{
+"part": "The knock",
+"say": "But she was crying.",
+"cap": "crying.",
+"note": "Close on Theo as he gives in.",
+"move": "slow push in",
+"mood": "hallLate",
+"t": 42.04,
+"d": 0.92
+},
+{
+"part": "The knock",
+"say": "So I opened the door, and took one step in.",
+"cap": "one",
+"note": "From inside the stairwell: the door swings open, warm light spills in, one shoe crosses the line.",
+"move": "low, still",
+"mood": "wellWarm",
+"t": 42.96,
+"d": 2.31
+},
+{
+"part": "The knock",
+"say": "She ran right past me.",
+"cap": "past",
+"note": "A pink blur on wheels shoots out past him.",
+"move": "whip pan",
+"mood": "wellWarm",
+"t": 45.27,
+"d": 1.15
+},
+{
+"part": "The knock",
+"say": "She had roller skates, and a lunchbox from 1985.",
+"cap": "1985.",
+"note": "Roxy in full: skates, lunchbox, headphones, free for the first time since 1985.",
+"move": "tilt up from the wheels",
+"mood": "hallLate",
+"t": 46.42,
+"d": 2.08
+},
+{
+"part": "The knock",
+"say": "\"I'm so sorry,\" she said.",
+"cap": "sorry,",
+"note": "Roxy looks back over the closing door. She means it.",
+"move": "push in",
+"mood": "hallLate",
+"t": 48.5,
+"d": 1.15
+},
+{
+"part": "The knock",
+"say": "Click.",
+"cap": "click.",
+"note": "The door shuts. The warm light is gone.",
+"move": "hard cut, dead still",
+"mood": "well",
+"t": 49.65,
+"d": 0.7
+},
+{
+"part": "The loop",
+"say": "I pulled the handle. Nothing.",
+"cap": "nothing.",
+"note": "Theo hauls on the handle with his whole body.",
+"move": "shake with each pull",
+"mood": "well",
+"t": 50.35,
+"d": 1.15
+},
+{
+"part": "The loop",
+"say": "So I went up.",
+"cap": "up.",
+"note": "Theo climbs. The rail and yellow steps spiral away above him.",
+"move": "rise with him",
+"mood": "well",
+"t": 51.5,
+"d": 0.92
+},
+{
+"part": "The loop",
+"say": "One floor. A green door.",
+"cap": "green",
+"note": "THE REPEAT ANGLE. Next floor: same door, same lamp, same big number 1.",
+"move": "short push in",
+"mood": "well",
+"t": 52.42,
+"d": 1.15
+},
+{
+"part": "The loop",
+"say": "I opened it, and walked into the stairwell.",
+"cap": "stairwell.",
+"note": "He opens the door, and there is the same stairwell on the other side.",
+"move": "push through the door",
+"mood": "well",
+"t": 53.57,
+"d": 1.85
+},
+{
+"part": "The loop",
+"say": "I went up again. Green door. Stairwell.",
+"cap": "again.",
+"note": "THE REPEAT ANGLE, cut faster.",
+"move": "same push, half the time",
+"mood": "well",
+"t": 55.42,
+"d": 1.62
+},
+{
+"part": "The loop",
+"say": "I went down. Green door. Stairwell.",
+"cap": "down.",
+"note": "THE REPEAT ANGLE, now tilted. He's running.",
+"move": "same push, camera rolling",
+"mood": "well",
+"t": 57.04,
+"d": 1.38
+},
+{
+"part": "The loop",
+"say": "I slid down the railing for ten minutes.",
+"cap": "slid",
+"note": "Theo rides the red railing, bored already.",
+"move": "track beside him",
+"mood": "well",
+"t": 58.42,
+"d": 1.85
+},
+{
+"part": "The loop",
+"say": "I never hit the bottom.",
+"cap": "never",
+"note": "Looking down past Theo: floors and floors, fading to black.",
+"move": "fall",
+"mood": "well",
+"t": 60.27,
+"d": 1.15
+},
+{
+"part": "The loop",
+"say": "I dropped my whistle over the edge.",
+"cap": "whistle",
+"note": "From below: the red whistle drops toward us. Theo leans over the rail.",
+"move": "fall with the whistle",
+"mood": "well",
+"t": 61.42,
+"d": 1.62
+},
+{
+"part": "The loop",
+"say": "It fell past me. Then it fell past me again.",
+"cap": "again.",
+"note": "Theo watches the whistle fall. From above. Again.",
+"move": "locked off, whistle drops twice",
+"mood": "well",
+"t": 63.04,
+"d": 2.31
+},
+{
+"part": "The loop",
+"say": "The third time, I caught it.",
+"cap": "caught",
+"note": "His hand snaps shut round the whistle. Finally.",
+"move": "stop on the catch",
+"mood": "well",
+"t": 65.35,
+"d": 1.38
+},
+{
+"part": "The marks",
+"say": "But here's the weird part. There were marks all over the wall.",
+"cap": "marks",
+"note": "Halfway up, Theo stops. The wall opposite the door is covered from edge to edge.",
+"move": "pull back over his shoulder",
+"mood": "well",
+"t": 66.73,
+"d": 2.77
+},
+{
+"part": "The marks",
+"say": "Thousands of them. She'd been counting the days.",
+"cap": "thousands",
+"note": "Theo stands small against the tally marks, touching one.",
+"move": "pan along the marks",
+"mood": "well",
+"t": 69.5,
+"d": 1.85
+},
+{
+"part": "The marks",
+"say": "And under the last one, she wrote, \"Somebody will come.\"",
+"cap": "come.",
+"note": "Insert: her sentence, scratched into the paint.",
+"move": "slow push in",
+"mood": "well",
+"t": 71.35,
+"d": 2.31
+},
+{
+"part": "The marks",
+"say": "So I waited.",
+"cap": "waited.",
+"note": "Theo sits against the door, knees out, hopeful.",
+"move": "slow pull back",
+"mood": "well",
+"t": 73.66,
+"d": 0.7
+},
+{
+"part": "Nobody comes",
+"say": "I heard the bell. I heard sneakers, right outside.",
+"cap": "sneakers,",
+"note": "Hallway floor: sneakers rush past the foot of the green door.",
+"move": "low, still",
+"mood": "hall",
+"t": 74.36,
+"d": 2.08
+},
+{
+"part": "Nobody comes",
+"say": "I knocked. The sneakers ran away.",
+"cap": "ran",
+"note": "Every kid bolts away from the door at once.",
+"move": "whip after them",
+"mood": "hall",
+"t": 76.44,
+"d": 1.38
+},
+{
+"part": "Nobody comes",
+"say": "I yelled, \"It's me! It's Theo!\"",
+"cap": "me!",
+"note": "Theo shouts at the door with both fists up.",
+"move": "shake",
+"mood": "well",
+"t": 77.82,
+"d": 1.38
+},
+{
+"part": "Nobody comes",
+"say": "And somebody started singing my song.",
+"cap": "singing",
+"note": "One kid stops at a poster and starts to sing.",
+"move": "push in",
+"mood": "hall",
+"t": 79.2,
+"d": 1.38
+},
+{
+"part": "Nobody comes",
+"say": "The whole hallway joined in. They knew every word.",
+"cap": "every",
+"note": "The whole hallway sings at the door like a choir, arms in the air.",
+"move": "crane up",
+"mood": "hall",
+"t": 80.58,
+"d": 2.08
+},
+{
+"part": "Nobody comes",
+"say": "That's when I understood. I was the best hall monitor this school ever had.",
+"cap": "best",
+"note": "Theo's face as it sinks in. The sash has never looked heavier.",
+"move": "very slow push in",
+"mood": "well",
+"t": 82.66,
+"d": 3.23
+},
+{
+"part": "Nobody comes",
+"say": "And nobody was ever going to open that door.",
+"cap": "nobody",
+"note": "Wide and far away: Theo alone on one landing of hundreds.",
+"move": "pull up and away",
+"mood": "well",
+"t": 85.89,
+"d": 2.08
+},
+{
+"part": "Nobody comes",
+"say": "One day. Ten days. A hundred days.",
+"cap": "hundred",
+"note": "Theo adds his own marks next to hers.",
+"move": "three quick jump cuts",
+"mood": "well",
+"t": 87.97,
+"d": 1.62
+},
+{
+"part": "Benji",
+"say": "Then the handle moved.",
+"cap": "handle",
+"note": "Insert: the gold handle dips.",
+"move": "snap in",
+"mood": "well",
+"t": 89.59,
+"d": 0.92
+},
+{
+"part": "Benji",
+"say": "The door opened, just a crack. And there was one eye, and half of a sandwich.",
+"cap": "eye",
+"note": "Warm light through the crack. Half of Benji's face, half of a sandwich.",
+"move": "slow push in",
+"mood": "wellWarm",
+"t": 90.51,
+"d": 3.69
+},
+{
+"part": "Benji",
+"say": "\"Theo?\" said Benji. \"Are you in there?\"",
+"cap": "Theo?",
+"note": "Benji peers in, worried.",
+"move": "push in",
+"mood": "wellWarm",
+"t": 94.2,
+"d": 1.62
+},
+{
+"part": "Benji",
+"say": "I could see the hallway behind him. I could smell the tuna.",
+"cap": "tuna.",
+"note": "Over Theo's shoulder: the bright, warm hallway, so close.",
+"move": "drift past Theo's shoulder",
+"mood": "wellWarm",
+"t": 95.82,
+"d": 2.77
+},
+{
+"part": "Benji",
+"say": "All he had to do was take one step. He picked up his foot.",
+"cap": "foot.",
+"note": "Insert: Benji's yellow shoe hangs over the threshold.",
+"move": "very slow push in, no music",
+"mood": "wellWarm",
+"t": 98.59,
+"d": 3.23
+},
+{
+"part": "Benji",
+"say": "I wanted to go home so bad.",
+"cap": "home",
+"note": "Theo, lit by the hallway. One tear.",
+"move": "slow push in",
+"mood": "wellWarm",
+"t": 101.82,
+"d": 1.62
+},
+{
+"part": "Benji",
+"say": "And I blew the whistle as loud as I could.",
+"cap": "whistle",
+"note": "Theo blows the whistle, straight at us.",
+"move": "crash zoom, full shake",
+"mood": "wellWarm",
+"t": 103.44,
+"d": 2.31
+},
+{
+"part": "Benji",
+"say": "\"No running, no entering, no exceptions!\"",
+"cap": "no",
+"note": "Theo plants himself in the doorway, one hand out. Stop.",
+"move": "low hero angle",
+"mood": "wellWarm",
+"t": 105.75,
+"d": 1.38
+},
+{
+"part": "Benji",
+"say": "Benji froze. He put his foot back down. It was the first time he ever listened to me.",
+"cap": "listened",
+"note": "Benji, frozen. Then his face falls as he gets it.",
+"move": "hold",
+"mood": "wellWarm",
+"t": 107.13,
+"d": 4.15
+},
+{
+"part": "Benji",
+"say": "Click.",
+"cap": "click.",
+"note": "The same frame as the first click. Now one hand rests on the door.",
+"move": "hard cut, dead still",
+"mood": "well",
+"t": 111.28,
+"d": 0.7
+},
+{
+"part": "Now",
+"say": "Now he eats lunch on the other side of the door, every day.",
+"cap": "lunch",
+"note": "Hallway: Benji sits with his back against the green door, talking to it.",
+"move": "slow push in",
+"mood": "hall",
+"t": 111.98,
+"d": 3.0
+},
+{
+"part": "Now",
+"say": "He slides me half of his sandwich. It's always tuna.",
+"cap": "always",
+"note": "Inside: Theo sits against the same door with his half. He's smiling.",
+"move": "mirror of the last shot",
+"mood": "well",
+"t": 114.98,
+"d": 2.31
+},
+{
+"part": "Now",
+"say": "But next year, Benji goes to a new school.",
+"cap": "new",
+"note": "Benji, small at the far end of the empty hall, waves goodbye.",
+"move": "hold as he gets smaller",
+"mood": "hallLate",
+"t": 117.29,
+"d": 2.08
+},
+{
+"part": "Now",
+"say": "And there will be new kids, who don't know the song.",
+"cap": "new",
+"note": "Two very small new kids stare up at the door. Most of the posters have fallen off.",
+"move": "push in behind them",
+"mood": "hall",
+"t": 119.37,
+"d": 2.54
+},
+{
+"part": "Now",
+"say": "So every morning, I hear sneakers. I put my mouth up to the crack.",
+"cap": "crack.",
+"note": "Theo leans into the edge of the door, one line of light on the frame.",
+"move": "push in to extreme close",
+"mood": "well",
+"t": 121.91,
+"d": 3.23
+},
+{
+"part": "Now",
+"say": "And I tell them the only thing I know.",
+"cap": "only",
+"note": "LOOP. Pull straight up the shaft to the first frame. The first line starts again.",
+"move": "rise until it matches shot 1",
+"mood": "well",
+"t": 125.14,
+"d": 2.08
+}
+]

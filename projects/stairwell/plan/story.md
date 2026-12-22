@@ -27,3 +27,8 @@ whistle -> saves Benji · tuna -> the smell of outside · only one step lets you
 
 **To build:** the stairwell (one landing, repeated up and down), green door, posters, tally wall, roller skates, looks for Theo, Benji and the girl.
 **Can reuse:** the school hallway with lockers (`Hallway` in src/library/places.tsx).
+
+## Storyboard (v1)
+66 shots, about 2:07 at the estimated voice speed. `storyboard_v1.jpg` is the sheet, `board/` the viewer page, `src/stairs/shots.tsx` the shot list (words, picture, camera).
+Rebuild: `npm ci`, `bash tools/board.sh b1 0-65`, `python3 tools/make_board.py out/b1` (it stops if the shots and `script.txt` differ).
+Sets, cast and props are built in `src/stairs/`. The engine is copied from projects/reflection (branch claude/nifty-newton-oubeea).
