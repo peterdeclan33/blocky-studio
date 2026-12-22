@@ -18,3 +18,10 @@ out/drafts/*.mp4
 music/*.wav
 out/cast/v*/
 out/cast/*.log
+out/board/*.jpg
+out/board/*.log
+out/*.mjs
+out/*.txt
+out/critics/
+out/cues.json
+out/drafts/
