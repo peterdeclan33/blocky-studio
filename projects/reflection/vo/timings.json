@@ -1,0 +1,801 @@
+{
+ "source": {
+  "audio": "vo/voice_tight.wav",
+  "script": "plan/script.txt",
+  "model": "small",
+  "duration": 39.795,
+  "beat": {
+   "at": 30.66,
+   "len": 0.45
+  }
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "In this town, your reflection can go to school for you.",
+   "words": [
+    {
+     "w": "In",
+     "t": 0.0,
+     "end": 0.14
+    },
+    {
+     "w": "this",
+     "t": 0.14,
+     "end": 0.34
+    },
+    {
+     "w": "town,",
+     "t": 0.34,
+     "end": 0.6
+    },
+    {
+     "w": "your",
+     "t": 0.9,
+     "end": 1.04
+    },
+    {
+     "w": "reflection",
+     "t": 1.04,
+     "end": 1.42
+    },
+    {
+     "w": "can",
+     "t": 1.42,
+     "end": 1.64
+    },
+    {
+     "w": "go",
+     "t": 1.64,
+     "end": 1.76
+    },
+    {
+     "w": "to",
+     "t": 1.76,
+     "end": 1.84
+    },
+    {
+     "w": "school",
+     "t": 1.84,
+     "end": 2.1
+    },
+    {
+     "w": "for",
+     "t": 2.1,
+     "end": 2.3
+    },
+    {
+     "w": "you.",
+     "t": 2.3,
+     "end": 2.5
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "You tap the mirror twice, and it climbs out.",
+   "words": [
+    {
+     "w": "You",
+     "t": 2.78,
+     "end": 2.88
+    },
+    {
+     "w": "tap",
+     "t": 2.88,
+     "end": 3.06
+    },
+    {
+     "w": "the",
+     "t": 3.06,
+     "end": 3.18
+    },
+    {
+     "w": "mirror",
+     "t": 3.18,
+     "end": 3.3
+    },
+    {
+     "w": "twice,",
+     "t": 3.3,
+     "end": 3.54
+    },
+    {
+     "w": "and",
+     "t": 3.54,
+     "end": 3.96
+    },
+    {
+     "w": "it",
+     "t": 3.96,
+     "end": 4.04
+    },
+    {
+     "w": "climbs",
+     "t": 4.04,
+     "end": 4.18
+    },
+    {
+     "w": "out.",
+     "t": 4.18,
+     "end": 4.44
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "Everyone does it. Reflections are polite. They never talk back. They always come home at three.",
+   "words": [
+    {
+     "w": "Everyone",
+     "t": 4.74,
+     "end": 4.94
+    },
+    {
+     "w": "does",
+     "t": 4.94,
+     "end": 5.18
+    },
+    {
+     "w": "it.",
+     "t": 5.18,
+     "end": 5.32
+    },
+    {
+     "w": "Reflections",
+     "t": 5.58,
+     "end": 5.94
+    },
+    {
+     "w": "are",
+     "t": 5.94,
+     "end": 6.06
+    },
+    {
+     "w": "polite.",
+     "t": 6.06,
+     "end": 6.28
+    },
+    {
+     "w": "They",
+     "t": 6.72,
+     "end": 6.82
+    },
+    {
+     "w": "never",
+     "t": 6.82,
+     "end": 7.08
+    },
+    {
+     "w": "talk",
+     "t": 7.08,
+     "end": 7.28
+    },
+    {
+     "w": "back.",
+     "t": 7.28,
+     "end": 7.5
+    },
+    {
+     "w": "They",
+     "t": 7.82,
+     "end": 7.92
+    },
+    {
+     "w": "always",
+     "t": 7.92,
+     "end": 8.28
+    },
+    {
+     "w": "come",
+     "t": 8.28,
+     "end": 8.46
+    },
+    {
+     "w": "home",
+     "t": 8.46,
+     "end": 8.64
+    },
+    {
+     "w": "at",
+     "t": 8.64,
+     "end": 8.74
+    },
+    {
+     "w": "three.",
+     "t": 8.74,
+     "end": 8.96
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "So I sent mine every day. Tests. Gym. Picture day.",
+   "words": [
+    {
+     "w": "So",
+     "t": 9.32,
+     "end": 9.48
+    },
+    {
+     "w": "I",
+     "t": 9.48,
+     "end": 9.8
+    },
+    {
+     "w": "sent",
+     "t": 9.8,
+     "end": 9.96
+    },
+    {
+     "w": "mine",
+     "t": 9.96,
+     "end": 10.14
+    },
+    {
+     "w": "every",
+     "t": 10.14,
+     "end": 10.48
+    },
+    {
+     "w": "day.",
+     "t": 10.48,
+     "end": 10.74
+    },
+    {
+     "w": "Tests.",
+     "t": 11.1,
+     "end": 11.38
+    },
+    {
+     "w": "Gym.",
+     "t": 11.74,
+     "end": 11.92
+    },
+    {
+     "w": "Picture",
+     "t": 12.3,
+     "end": 12.44
+    },
+    {
+     "w": "day.",
+     "t": 12.44,
+     "end": 12.7
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "But here's the weird part. My reflection started getting better grades than me.",
+   "words": [
+    {
+     "w": "But",
+     "t": 13.08,
+     "end": 13.4
+    },
+    {
+     "w": "here's",
+     "t": 13.4,
+     "end": 13.64
+    },
+    {
+     "w": "the",
+     "t": 13.64,
+     "end": 13.72
+    },
+    {
+     "w": "weird",
+     "t": 13.72,
+     "end": 13.94
+    },
+    {
+     "w": "part.",
+     "t": 13.94,
+     "end": 14.18
+    },
+    {
+     "w": "My",
+     "t": 14.58,
+     "end": 14.7
+    },
+    {
+     "w": "reflection",
+     "t": 14.7,
+     "end": 15.1
+    },
+    {
+     "w": "started",
+     "t": 15.1,
+     "end": 15.42
+    },
+    {
+     "w": "getting",
+     "t": 15.42,
+     "end": 15.66
+    },
+    {
+     "w": "better",
+     "t": 15.66,
+     "end": 15.94
+    },
+    {
+     "w": "grades",
+     "t": 15.94,
+     "end": 16.3
+    },
+    {
+     "w": "than",
+     "t": 16.3,
+     "end": 16.48
+    },
+    {
+     "w": "me.",
+     "t": 16.48,
+     "end": 16.68
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "Then my mom started laughing at its jokes.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 16.96,
+     "end": 17.1
+    },
+    {
+     "w": "my",
+     "t": 17.1,
+     "end": 17.24
+    },
+    {
+     "w": "mom",
+     "t": 17.24,
+     "end": 17.52
+    },
+    {
+     "w": "started",
+     "t": 17.52,
+     "end": 17.8
+    },
+    {
+     "w": "laughing",
+     "t": 17.8,
+     "end": 18.08
+    },
+    {
+     "w": "at",
+     "t": 18.08,
+     "end": 18.24
+    },
+    {
+     "w": "its",
+     "t": 18.24,
+     "end": 18.36
+    },
+    {
+     "w": "jokes.",
+     "t": 18.36,
+     "end": 18.66
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "Then my dog stopped growling at it, and started growling at me.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 19.04,
+     "end": 19.2
+    },
+    {
+     "w": "my",
+     "t": 19.2,
+     "end": 19.34
+    },
+    {
+     "w": "dog",
+     "t": 19.34,
+     "end": 19.6
+    },
+    {
+     "w": "stopped",
+     "t": 19.6,
+     "end": 19.86
+    },
+    {
+     "w": "growling",
+     "t": 19.86,
+     "end": 20.26
+    },
+    {
+     "w": "at",
+     "t": 20.26,
+     "end": 20.42
+    },
+    {
+     "w": "it,",
+     "t": 20.42,
+     "end": 20.54
+    },
+    {
+     "w": "and",
+     "t": 20.54,
+     "end": 20.66
+    },
+    {
+     "w": "started",
+     "t": 20.66,
+     "end": 20.9
+    },
+    {
+     "w": "growling",
+     "t": 20.9,
+     "end": 21.26
+    },
+    {
+     "w": "at",
+     "t": 21.26,
+     "end": 21.34
+    },
+    {
+     "w": "me.",
+     "t": 21.34,
+     "end": 21.56
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "Last Friday, it came home at three, like always. But it didn't climb back in. It took my hand, and tapped the mirror twice.",
+   "words": [
+    {
+     "w": "Last",
+     "t": 22.4,
+     "end": 22.8
+    },
+    {
+     "w": "Friday,",
+     "t": 22.8,
+     "end": 23.1
+    },
+    {
+     "w": "it",
+     "t": 23.38,
+     "end": 23.56
+    },
+    {
+     "w": "came",
+     "t": 23.56,
+     "end": 23.7
+    },
+    {
+     "w": "home",
+     "t": 23.7,
+     "end": 23.86
+    },
+    {
+     "w": "at",
+     "t": 23.86,
+     "end": 23.96
+    },
+    {
+     "w": "three,",
+     "t": 23.96,
+     "end": 24.24
+    },
+    {
+     "w": "like",
+     "t": 24.44,
+     "end": 24.56
+    },
+    {
+     "w": "always.",
+     "t": 24.56,
+     "end": 24.86
+    },
+    {
+     "w": "But",
+     "t": 25.1,
+     "end": 25.32
+    },
+    {
+     "w": "it",
+     "t": 25.32,
+     "end": 25.44
+    },
+    {
+     "w": "didn't",
+     "t": 25.44,
+     "end": 25.66
+    },
+    {
+     "w": "climb",
+     "t": 25.66,
+     "end": 25.86
+    },
+    {
+     "w": "back",
+     "t": 25.86,
+     "end": 26.08
+    },
+    {
+     "w": "in.",
+     "t": 26.08,
+     "end": 26.3
+    },
+    {
+     "w": "It",
+     "t": 26.64,
+     "end": 26.78
+    },
+    {
+     "w": "took",
+     "t": 26.78,
+     "end": 26.92
+    },
+    {
+     "w": "my",
+     "t": 26.92,
+     "end": 27.1
+    },
+    {
+     "w": "hand,",
+     "t": 27.1,
+     "end": 27.46
+    },
+    {
+     "w": "and",
+     "t": 27.46,
+     "end": 27.72
+    },
+    {
+     "w": "tapped",
+     "t": 27.72,
+     "end": 27.96
+    },
+    {
+     "w": "the",
+     "t": 27.96,
+     "end": 28.14
+    },
+    {
+     "w": "mirror",
+     "t": 28.14,
+     "end": 28.3
+    },
+    {
+     "w": "twice.",
+     "t": 28.3,
+     "end": 28.62
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "Then I was on the other side.",
+   "words": [
+    {
+     "w": "Then",
+     "t": 29.04,
+     "end": 29.26
+    },
+    {
+     "w": "I",
+     "t": 29.26,
+     "end": 29.76
+    },
+    {
+     "w": "was",
+     "t": 29.76,
+     "end": 29.88
+    },
+    {
+     "w": "on",
+     "t": 29.88,
+     "end": 29.98
+    },
+    {
+     "w": "the",
+     "t": 29.98,
+     "end": 30.08
+    },
+    {
+     "w": "other",
+     "t": 30.08,
+     "end": 30.18
+    },
+    {
+     "w": "side.",
+     "t": 30.18,
+     "end": 30.52
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "I pushed on the glass. It was hard.",
+   "words": [
+    {
+     "w": "I",
+     "t": 31.25,
+     "end": 31.41
+    },
+    {
+     "w": "pushed",
+     "t": 31.41,
+     "end": 31.63
+    },
+    {
+     "w": "on",
+     "t": 31.63,
+     "end": 31.81
+    },
+    {
+     "w": "the",
+     "t": 31.81,
+     "end": 31.87
+    },
+    {
+     "w": "glass.",
+     "t": 31.87,
+     "end": 32.13
+    },
+    {
+     "w": "It",
+     "t": 32.49,
+     "end": 32.59
+    },
+    {
+     "w": "was",
+     "t": 32.59,
+     "end": 32.71
+    },
+    {
+     "w": "hard.",
+     "t": 32.71,
+     "end": 33.01
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "Now I watch it eat dinner with my family. It's better at being me than I ever was.",
+   "words": [
+    {
+     "w": "Now",
+     "t": 33.39,
+     "end": 33.61
+    },
+    {
+     "w": "I",
+     "t": 33.61,
+     "end": 33.73
+    },
+    {
+     "w": "watch",
+     "t": 33.73,
+     "end": 33.95
+    },
+    {
+     "w": "it",
+     "t": 33.95,
+     "end": 34.05
+    },
+    {
+     "w": "eat",
+     "t": 34.05,
+     "end": 34.13
+    },
+    {
+     "w": "dinner",
+     "t": 34.13,
+     "end": 34.35
+    },
+    {
+     "w": "with",
+     "t": 34.35,
+     "end": 34.49
+    },
+    {
+     "w": "my",
+     "t": 34.49,
+     "end": 34.63
+    },
+    {
+     "w": "family.",
+     "t": 34.63,
+     "end": 35.01
+    },
+    {
+     "w": "It's",
+     "t": 35.25,
+     "end": 35.53
+    },
+    {
+     "w": "better",
+     "t": 35.53,
+     "end": 35.71
+    },
+    {
+     "w": "at",
+     "t": 35.71,
+     "end": 35.83
+    },
+    {
+     "w": "being",
+     "t": 35.83,
+     "end": 35.99
+    },
+    {
+     "w": "me",
+     "t": 35.99,
+     "end": 36.23
+    },
+    {
+     "w": "than",
+     "t": 36.23,
+     "end": 36.39
+    },
+    {
+     "w": "I",
+     "t": 36.39,
+     "end": 36.49
+    },
+    {
+     "w": "ever",
+     "t": 36.49,
+     "end": 36.73
+    },
+    {
+     "w": "was.",
+     "t": 36.73,
+     "end": 37.07
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "And tomorrow, it's sending me to school.",
+   "words": [
+    {
+     "w": "And",
+     "t": 37.43,
+     "end": 37.49
+    },
+    {
+     "w": "tomorrow,",
+     "t": 37.49,
+     "end": 37.81
+    },
+    {
+     "w": "it's",
+     "t": 38.25,
+     "end": 38.49
+    },
+    {
+     "w": "sending",
+     "t": 38.49,
+     "end": 38.73
+    },
+    {
+     "w": "me",
+     "t": 38.73,
+     "end": 39.09
+    },
+    {
+     "w": "to",
+     "t": 39.09,
+     "end": 39.31
+    },
+    {
+     "w": "school.",
+     "t": 39.31,
+     "end": 39.55
+    }
+   ]
+  }
+ ]
+}

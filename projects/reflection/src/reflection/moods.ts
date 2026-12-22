@@ -24,6 +24,8 @@ Object.assign(O, {
   void: { hemi: ["#4a6a7a", "#06090c", 0.55], key: ["#ffc888", 2.4, 22], fill: ["#3a6a8a", 0.6], rim: ["#8ad0f0", 4.2], exposure: 0.46, sat: 0.9, vignette: [0.55, "#000204"], bloom: [0.66, 0.6, 46], sky: { ...blockyDay.sky }, camFill: 0.2 },
   // school: bright window daylight; the gym: overhead lights, a touch cooler
   school: { hemi: ["#f4f8ff", "#7a6a5a", 1.05], key: ["#fff4e0", 3.4, 46], fill: ["#b8d0ff", 0.55], rim: ["#ffffff", 3.2], exposure: 0.53, sat: 1.1, hi: "#fff8ec", vignette: [0.22, "#1a1410"], bloom: [0.84, 0.42, 40], sky: { ...blockyDay.sky }, camFill: 0.25 },
+  // the neighbourhood: a low golden autumn sun, warm haze, cool sky fill
+  autumn: { hemi: ["#ffe8c8", "#5a4a2a", 1.0], key: ["#ffc888", 3.6, 24], fill: ["#a8c0f0", 0.55], rim: ["#ffd8a0", 3.8], exposure: 0.52, sat: 1.14, hi: "#fff0d8", vignette: [0.26, "#2a1408"], bloom: [0.8, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.24 },
   gym: { hemi: ["#f0f4ff", "#6a5a4a", 1.0], key: ["#fff0d8", 3.4, 60], fill: ["#a8c0ff", 0.55], rim: ["#ffffff", 3.4], exposure: 0.52, sat: 1.08, vignette: [0.26, "#100c08"], bloom: [0.8, 0.45, 40], sky: { ...blockyDay.sky }, camFill: 0.25 },
 });
 const cache = new Map<string, MoodPreset>();

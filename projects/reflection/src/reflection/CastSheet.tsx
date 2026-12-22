@@ -17,11 +17,12 @@ import { alivePose } from "../library/acting";
 import { moodOf } from "./moods";
 import { DINNER, DinnerTable, HALLMIRROR, Home } from "./sets";
 import { CLASS, Classroom, GYM, Gym, TestPaper } from "./school";
+import { NB, nb, Neighbourhood } from "./neighbourhood";
 import { BATH, Bathroom, mirrorZ } from "./bathroom";
 import { Dog } from "./dog";
 import { DAD, KIDS, MIRA, MOM, PHOTOGRAPHER, REFLECTION, SCALE, TEACHER } from "./cast";
 
-export const CAST_SHEET_FRAMES = 12;
+export const CAST_SHEET_FRAMES = 16;
 const A = SCALE.adult, K = SCALE.kid;
 const cam = (pos: V3, look: V3, fov: number): Cam => ({ pos, look, fov }) as Cam;
 
@@ -69,6 +70,7 @@ export const CastSheet: React.FC = () => {
         <Lineup t={t} c={cam([1.2, 1.2, 3.6], [1.2, 0.8, -1], 56)} items={[{ look: TEACHER, s: A, e: "happy", x: 0.55, z: -1.0, yaw: 0.2 }, { look: KIDS[0], s: K, e: "joy", x: 1.2, z: -0.5 }, { look: PHOTOGRAPHER, s: A, e: "curious", x: 1.85, z: -1.0, yaw: -0.2 }]} />
       </AbsoluteFill>
     );
+  if (f >= 12) return <AbsoluteFill><Hood f={f} t={t} /></AbsoluteFill>;
   if (f >= 6) return <AbsoluteFill><Sets f={f} t={t} /></AbsoluteFill>;
   // the bathroom
   const [sx, , sz] = BATH.stand;
@@ -165,6 +167,28 @@ const Sets: React.FC<{ f: number; t: number }> = ({ f, t }) => {
         <Blocky pose={alivePose(base(GYM.camera[0] + 0.05, GYM.camera[2] + 0.45, Math.PI, A, { armL: 1.3, armR: 1.3 }), t, 10)} look={PHOTOGRAPHER} emotion="happy" scale={A} />
         {[[-3.6, -1.5], [-3.0, -0.3], [3.0, -1.0]].map(([x, z], i) => <Blocky key={i} pose={alivePose(base(GYM.o + x, z, x < 0 ? 0.9 : -0.9, K), t, 30 + i)} look={KIDS[(i + 1) % KIDS.length]} emotion="curious" scale={K} />)}
       </Gym>
+    </View>
+  );
+};
+
+/** 12 the grid from above, 13 the crossroads at kid height, 14 Mira's house: the reflection walks out, 15 reflections walk up the main road to school */
+const Hood: React.FC<{ f: number; t: number }> = ({ f, t }) => {
+  const [dx, , dz] = NB.mira.door;
+  const kids = (n: number, z0: number) => Array.from({ length: n }, (_, i) => {
+    const x = 200 + (i % 2 ? 1 : -1) * (3 + 0.9) + (i % 3 - 1) * 0.25, z = z0 - i * 1.6;
+    return <Flipped key={i} pose={alivePose(base(x, z, Math.PI, K, { legL: 0.3 * Math.sin(t * 9 + i), legR: -0.3 * Math.sin(t * 9 + i), armL: -0.25 * Math.sin(t * 9 + i), armR: 0.25 * Math.sin(t * 9 + i) }), t, 40 + i)} look={{ ...KIDS[i % KIDS.length], skin: "#e8c8b0" }} emotion="happy" scale={K} />;
+  });
+  const c =
+    f === 12 ? cam(nb(18, 26, 30), nb(0, -16, 0), 50)
+    : f === 13 ? cam(nb(5.5, 6.5, 1.15), nb(-1, -6, 1.6), 58)
+    : f === 14 ? cam([dx - 1.7, 1.15, dz + 4.3], [dx + 0.1, 1.2, dz + 0.8], 50)
+    : cam(nb(1.6, -4, 1.5), nb(0, -40, 3.4), 44);
+  return (
+    <View mood={moodOf("autumn", `hood${f}`, c)} cam={c} t={t} blur={0}>
+      <Neighbourhood t={t} leaves={f === 12 ? undefined : (c.pos as V3)}>
+        {f === 14 ? <Flipped pose={alivePose(base(dx, dz + 1.3, 0.1, K, { armR: 0.6 }), t, 3)} look={REFLECTION} emotion="happy" scale={K} /> : null}
+        {f === 13 || f === 15 ? kids(f === 15 ? 8 : 5, f === 15 ? -8 : -5) : null}
+      </Neighbourhood>
     </View>
   );
 };
