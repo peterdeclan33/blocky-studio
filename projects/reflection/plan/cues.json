@@ -2,6 +2,27 @@
  "duration": 39.8,
  "cues": [
   {
+   "t": 0.12,
+   "kind": "whoosh",
+   "var": 56,
+   "gain": -3,
+   "word": "(hook)"
+  },
+  {
+   "t": 0.2,
+   "kind": "hit",
+   "var": 57,
+   "gain": -2,
+   "word": "(hook)"
+  },
+  {
+   "t": 0.2,
+   "kind": "knock",
+   "var": 58,
+   "gain": -6,
+   "word": "(hook)"
+  },
+  {
    "t": 1.6,
    "kind": "cut",
    "var": 1,
@@ -346,6 +367,20 @@
    "var": 53,
    "gain": -6,
    "word": "sending"
+  },
+  {
+   "t": 39.33,
+   "kind": "thud",
+   "var": 54,
+   "gain": -14,
+   "word": "(hook)"
+  },
+  {
+   "t": 39.5,
+   "kind": "thud",
+   "var": 55,
+   "gain": -12,
+   "word": "(hook)"
   }
  ],
  "beds": [

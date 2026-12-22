@@ -59,9 +59,10 @@ const climb = (u: number, t: number, s = K): Pose => {
   const z = keysAt([[-1, -2.75], [-0.35, -2.42], [-0.15, -2.36], [0, -1.9], [0.45, -1.3], [0.72, -0.86], [0.85, -0.62], [1, -0.45]], u);
   const feet = keysAt([[-0.35, 0], [-0.15, 0.95], [0, 0.9], [0.45, 0.9], [0.62, 0.98], [0.72, 0.92], [0.86, 0], [1, 0]], u);
   const pitch = keysAt([[-0.35, 0], [-0.15, 0.45], [0, 0.5], [0.45, 0.45], [0.7, 0.25], [0.85, 0.12], [1, 0]], u);
-  const reach = keysAt([[-0.4, 0.1], [-0.15, 1.3], [0.45, 1.2], [0.75, 0.6], [1, 0.15]], u);
+  const reach = keysAt([[-0.4, 0.1], [-0.15, 1.6], [0, 2.15], [0.18, 1.5], [0.45, 1.2], [0.75, 0.6], [1, 0.15]], u); // palms up beside her face on the glass at u = 0
   const stride = u < -0.35 ? Math.sin(t * 9) * 0.35 : 0;
-  const p = base(BATH.mirror.x, z, 0, s, { pitch, legL: pitch + stride, legR: pitch - stride, armL: reach, armR: reach, outL: 0.15, outR: 0.15, headPitch: -0.7 * pitch });
+  const spread = keysAt([[-0.3, 0.15], [0, 0.42], [0.2, 0.15]], u);
+  const p = base(BATH.mirror.x, z, 0, s, { pitch, legL: pitch + stride, legR: pitch - stride, armL: reach, armR: reach, outL: spread, outR: spread, headPitch: -0.7 * pitch });
   return { ...p, y: p.y + feet - 0.1 * pitch };
 };
 // the bathroom spots: at the sink (facing the glass) and beside it (watching the climb)
@@ -91,7 +92,7 @@ export const flat = (a: Item): V3[] => { const p = a.pose, s = a.s; return box([
 // ------------------------------------------------------------------ the shots
 type Ctx = { t: number; tau: number; d: number; u: number };
 type Place = "bath" | "home" | "dinner" | "hood" | "class" | "gym";
-type Stage = { place: Place; actors: Item[]; mirror?: Item[]; light?: number; dog?: { p: V3; yaw: number; growl: number }; ball?: V3; flash?: number; papers?: Record<number, string>; leaves?: V3 };
+type Stage = { place: Place; actors: Item[]; mirror?: Item[]; ripples?: [number, number, number][]; light?: number; dog?: { p: V3; yaw: number; growl: number }; ball?: V3; flash?: number; papers?: Record<number, string>; leaves?: V3 };
 type Lens = { cam: Cam } | { pos: V3; look: V3; fov: number; face?: number; push?: number } | { fit: [number, number, number]; pts: V3[]; o?: FitOpts };
 type Shot = { stage: (c: Ctx) => Stage; lens: (c: Ctx, s: Stage) => Lens; dof?: number };
 
@@ -106,13 +107,56 @@ const lt = (t: number) => (t > DURATION / FPS - 4 ? t - DURATION / FPS : t);
 const END = DURATION / FPS;
 // the loop frame (S01 start = S34 end): the reflection-as-Mira watches; the swapped Mira crouches on the mirror-side sink
 const LOOP_LENS: { pos: V3; look: V3; fov: number } = { pos: [41.3, 1.55, 1.95], look: [39.85, 1.2, -1.3], fov: 50 };
+// THE HOOK. Frame 0: an extreme close-up of the glass, the swapped Mira pressed against it from inside, palms flat,
+// ripples running out from her hands. At HOOK.breach she bursts through toward the lens (punch + shake + hit) and the
+// camera crashes back to the bathroom. S34 pushes in along the same path, so its last frame is frame 0.
+// s = loop time from S01's start (negative inside S34).
+const HOOK = { hold: 0.16, breach: 0.2, lunge: 0.34, out: 1.5 };
+const easeOut3 = (x: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const hookU = (s: number, d34: number) => {
+  if (s < 0) return Math.max(-1, Math.min(0, s / Math.max(0.5, d34)));
+  if (s < HOOK.hold) return 0;
+  const a = (s - HOOK.hold) / HOOK.lunge;
+  if (a < 1) return 0.42 * easeOut3(a);
+  return Math.min(0.88, 0.42 + 0.36 * ((s - HOOK.hold - HOOK.lunge) / 1.1));
+};
+const HOOK_CLOSE = { pos: [40.0, 1.97, -0.78] as V3, look: [40.0, 1.95, -1.6] as V3, fov: 46 }; // eye level with her face at the glass
+const hookCam = (s: number): { pos: V3; look: V3; fov: number; push: number } => {
+  const C = HOOK_CLOSE;
+  if (s < HOOK.breach) {
+    // the push-in: fast from the middle of the room, slowing onto the glass, still creeping at frame 0
+    const x = Math.min(1, (HOOK.breach - s) / 1.55);
+    const d = 1.9 * x * x; // one curve across the seam: no jump between S34's last frame and frame 0
+    return { pos: [C.pos[0] + 0.25 * x * x, C.pos[1] - 0.05 * x * x, C.pos[2] + d], look: C.look, fov: C.fov + 8 * x * x, push: 0 };
+  }
+  // the crash back: out to the bathroom, the watcher with the bag entering frame left
+  const w = easeOut3((s - HOOK.breach) / HOOK.out);
+  const L = LOOP_LENS;
+  const mix = (a: V3, b: V3): V3 => [a[0] + (b[0] - a[0]) * w, a[1] + (b[1] - a[1]) * w, a[2] + (b[2] - a[2]) * w];
+  return { pos: mix(C.pos, L.pos), look: mix(C.look, L.look), fov: C.fov + (L.fov - C.fov) * w, push: 0 };
+};
+/** glass ripples: rings on the mirror, [x, y, age 0..1] */
+const hookRipples = (s: number): [number, number, number][] => {
+  const out: [number, number, number][] = [];
+  const palms: [number, number][] = [[39.74, 2.0], [40.26, 2.0]];
+  // small rings from the palms while she presses (the last 0.5 s of S34 and the hold), one big ring at the breach
+  for (let k = 0; k < 4; k++) {
+    const t0 = -0.5 + k * 0.17;
+    const a = (s - t0) / 0.5;
+    if (a > 0 && a < 1) palms.forEach(([x, y]) => out.push([x, y, a * 0.45]));
+  }
+  const b = (s - HOOK.breach) / 0.45;
+  if (b > 0 && b < 1) out.push([40.0, 1.95, b]);
+  return out;
+};
 const loopStage = (c: Ctx, u: number): Stage => {
   const t = lt(c.t);
   const w = stand("watch", REFLECTION, WATCH[0], WATCH[1], WATCH[2], K, t, { armL: 0.25, armR: 0.25 }, "happy", 3, undefined, true);
   return {
     place: "bath",
-    actors: [w, { key: "mira", look: MIRA, pose: climb(u, t), emo: "curious", s: K, seed: 4, flip: true }],
+    actors: [w, { key: "mira", look: MIRA, pose: climb(u, t), emo: (c.t > END - 4 ? c.t - END : c.t) < HOOK.breach ? "shock" : "curious", s: K, seed: 4, flip: true }],
     mirror: [{ ...w, key: "watchM", flip: false }],
+    ripples: hookRipples(c.t > END - 4 ? c.t - END : c.t),
   };
 };
 // at the dinner table
@@ -138,7 +182,7 @@ const reflWalkers = (t: number, t0: number, list: [number, number, number][], sk
 
 const SPECS: Record<string, Shot> = {
   // ================================================================ the rule
-  S01: { stage: (c) => loopStage(c, Math.min(0.9, c.tau / 1.75)), lens: () => ({ ...LOOP_LENS, push: 0.05 }) },
+  S01: { stage: (c) => loopStage(c, hookU(c.tau, SHOTS[SHOTS.length - 1].end - SHOTS[SHOTS.length - 1].t)), lens: (c) => hookCam(c.tau) },
   S02: {
     stage: (c) => ({
       place: "hood",
@@ -372,12 +416,8 @@ const SPECS: Record<string, Shot> = {
     lens: at([39.45, 1.45, -0.3], [40.1, 1.3, -2.0], 46, 0.08),
   },
   S34: {
-    stage: (c) => loopStage(c, Math.max(-1, Math.min(0, (c.t - END) / Math.max(0.5, c.d)))),
-    lens: (c) => {
-      // push OUT, landing exactly on S01's first frame
-      const k = 1 + 0.05 * (END - c.t), P = LOOP_LENS.pos, L = LOOP_LENS.look;
-      return { pos: [L[0] + (P[0] - L[0]) * k, L[1] + (P[1] - L[1]) * k, L[2] + (P[2] - L[2]) * k], look: L, fov: LOOP_LENS.fov, push: 0 };
-    },
+    stage: (c) => loopStage(c, hookU(c.t - END, c.d)),
+    lens: (c) => hookCam(c.t - END), // the push-in onto the glass: its last frame is the hook's first
   },
 };
 // ------------------------------------------------------------------ gestures (pose-to-pose acting, the reference style)
@@ -574,6 +614,9 @@ export const fxAt = (t: number) => {
     if (f.kind === "shake") { shake = Math.max(shake, Math.exp(-d * 8)); zoom = Math.max(zoom, 0.7 * (d < 0.04 ? d / 0.04 : Math.exp(-(d - 0.04) * 7))); }
     if (f.kind === "flash") { flash = Math.max(flash, d < 0.03 ? d / 0.03 : Math.exp(-(d - 0.03) * 6)); zoom = Math.max(zoom, 0.5 * Math.exp(-d * 5)); }
   }
+  // the hook's breach (frame 6): a punch and a short shake, not in the plan because it is not on a word
+  const d = t - HOOK.breach;
+  if (d >= 0 && d < 0.7) { zoom = Math.max(zoom, d < 0.05 ? d / 0.05 : Math.exp(-(d - 0.05) * 6)); shake = Math.max(shake, 0.8 * Math.exp(-d * 9)); }
   return { zoom, shake, flash };
 };
 const BIG = FX.map((f) => f.t);
@@ -585,7 +628,12 @@ const World: React.FC<{ stg: Stage; t: number }> = ({ stg, t }) => {
   if (stg.place === "gym") return <Gym t={t} flash={stg.flash ?? 0} ball={stg.ball} />;
   if (stg.place === "bath")
     return (
-      <Bathroom t={t} light={stg.light ?? 1} mirror={<>{(stg.mirror ?? []).map((a) => <Blocky key={a.key} pose={a.pose} look={a.look} emotion={a.emo} blink={blinkAt(t, a.seed)} scale={a.s} held={a.held} />)}</>} />
+      <Bathroom t={t} light={stg.light ?? 1} children={(stg.ripples ?? []).map(([x, y, a], k) => (
+        <mesh key={k} position={[x, y, BATH.glassZ + 0.004]}>
+          <ringGeometry args={[0.03 + 0.42 * a, 0.038 + 0.42 * a + 0.012 * (1 - a), 48]} />
+          <meshBasicMaterial color="#e8fbff" transparent opacity={0.38 * (1 - a) * (1 - a)} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} />
+        </mesh>
+      ))} mirror={<>{(stg.mirror ?? []).map((a) => <Blocky key={a.key} pose={a.pose} look={a.look} emotion={a.emo} blink={blinkAt(t, a.seed)} scale={a.s} held={a.held} />)}</>} />
     );
   if (stg.place === "dinner") return <Home t={t} phone={false} night mirror><DinnerTable /></Home>;
   return (

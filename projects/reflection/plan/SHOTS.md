@@ -34,4 +34,4 @@
 | S33 | 37.43 | 1.06 | quiet | bathWrong | next morning: the reflection at the bathroom mirror, Mira inside; it taps twice |
 | S34 | 38.49 | 1.31 | quiet | bath | LOOP: Mira climbs out of the mirror, bag held out for her; this is the first frame of S01 |
 
-54 sound cues, 0 reactions
+59 sound cues, 0 reactions

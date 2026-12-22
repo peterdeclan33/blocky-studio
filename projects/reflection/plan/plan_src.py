@@ -56,6 +56,8 @@ ACTIONS = [
     (10, "hard.", 1, "thud", -4), (11, "dinner", 1, "clink", -10), (12, "sending", 1, "swish", -6),
 ]
 REACTS = []
+# (time s, kind, gain): negative = from the end. The breach is at 0.2 s (Film.tsx HOOK.breach)
+HOOK_CUES = [(-0.47, "thud", -14), (-0.30, "thud", -12), (0.12, "whoosh", -3), (0.2, "hit", -2), (0.2, "knock", -6)]
 FX = [
     (1, "reflection", 1, "punch"), (2, "climbs", 1, "punch"), (4, "Picture", 1, "flash"), (5, "weird", 1, "punch"),
     (7, "growling", 2, "shake"), (8, "didn't", 1, "punch"), (8, "tapped", 1, "shake"), (9, "Then", 1, "flash"),
@@ -108,6 +110,9 @@ def main(p):
     for tn, wd, nth, kind, gain in ACTIONS:
         w = find(words, tn, wd, nth)
         cues.append({"t": round(w["t"], 3), "kind": kind, "var": len(cues), "gain": gain, "word": wd})
+    # the hook, not on a word: palms thump the glass from inside at the end of S34, then she bursts out at 0.2 s
+    for t, kind, gain in HOOK_CUES:
+        cues.append({"t": round(t if t >= 0 else total + t, 3), "kind": kind, "var": len(cues), "gain": gain, "word": "(hook)"})
     cues.sort(key=lambda c: c["t"])
     beds = [{"t": a["t"], "end": a["end"], "place": a["place"]} for a in shots]
     reacts = [{"t": round(find(words, tn, wd, nth)["t"], 3), "actor": ak, "emotion": em, "word": wd} for tn, wd, nth, ak, em in REACTS]
