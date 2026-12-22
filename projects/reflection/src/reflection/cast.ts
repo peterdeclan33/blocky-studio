@@ -6,7 +6,7 @@ import type { Look } from "../blocky/Blocky";
 import { CAST } from "../library/characters";
 
 export const MIRA: Look = {
-  skin: "#f1c393", shirt: "#1fb5a0", pants: "#2a3050", shoes: "#ffffff", sole: "#ffb020", hair: "#5a3018", hairStyle: "sidetail",
+  skin: "#f1c393", shirt: "#1fb5a0", pants: "#2a3050", shoes: "#ffffff", sole: "#ffb020", hair: "#5a3018", hairStyle: "shaggy",
   accent: "#ffb020", print: "bolt", cheeks: "freckles", eyeScale: 1.24, belt: "#2a2a3a", cuffs: "#ffb020",
   acc: { bag: "#e0303a" },
 };
