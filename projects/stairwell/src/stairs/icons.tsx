@@ -53,8 +53,9 @@ export const IconLayer: React.FC<{ icons?: IconOn[]; stg: { actors: Item[] }; ca
         const lift = kind === "sweat" ? 0.12 : kind === "tear" ? -0.02 - 0.12 * Math.min(1, (tau - t0) / 0.9) : 0.36;
         const P = project(cam, [f[0] + side * s * Math.cos(a.pose.yaw), f[1] + lift * s, f[2] - side * s * Math.sin(a.pose.yaw)]);
         if (!P) return null;
-        const [x, y, k] = P;
-        const size = Math.min(320, Math.max(40, 0.24 * s * k)) * pop;
+        const k = P[2], full = Math.min(320, Math.max(40, 0.24 * s * k)), size = full * pop;
+        // an icon never leaves the frame
+        const free = kind === "tear" || kind === "sweat", x = free ? P[0] : Math.min(1080 - full * 0.6 - 24, Math.max(full * 0.6 + 24, P[0])), y = free ? P[1] : Math.max(full * 0.5 + 40, P[1]);
         const bob = Math.sin(t * 5 + n) * size * 0.05;
         const box = (child: React.ReactNode, w = size) => (
           <div key={n} style={{ position: "absolute", left: x - w / 2, top: y - w / 2 + bob, width: w, height: w, display: "flex", alignItems: "center", justifyContent: "center" }}>{child}</div>

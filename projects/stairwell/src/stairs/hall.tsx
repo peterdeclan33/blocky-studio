@@ -18,7 +18,7 @@ export const School: React.FC<{ t: number; open?: number; posters?: number; low?
     <>
       <Hallway t={t} gapL={[BACK.z - 1.75, BACK.z + 1.75]} />
       <group position={[BACK.x + 0.02, 0, BACK.z]} rotation={[0, Math.PI / 2, 0]}>
-        <Bx s={[1.05, 2.05, 0.01]} p={[0, 1.02, 0]} c="#061413" rough={0.95} />
+        <Bx s={[1.3, 2.05, 0.01]} p={[0, 1.02, 0]} c="#061413" rough={0.95} />
         {open > 0 ? [0, 1, 2, 3].map((k) => <Bx key={k} s={[0.8 - k * 0.08, 0.06, 0.01]} p={[0.05, 0.2 + k * 0.2, 0.008]} c="#1f4a48" />) : null}
         <group position={[0, 0, 0.05]}>
           <GreenDoor open={open} toward plate="BACK STAIRS">
@@ -26,7 +26,7 @@ export const School: React.FC<{ t: number; open?: number; posters?: number; low?
             {low ? <Poster p={[0.06, 0.62, 0.055]} r={[0, 0, -0.07]} k={1} /> : null}
           </GreenDoor>
         </group>
-        {spots.slice(0, posters).map(([x, y], i) => <Poster key={i} p={[x, y, 0.015]} r={[0, 0, 0.09 * Math.sin(i * 2.7)]} k={i} />)}
+        {spots.slice(0, posters).map(([x, y], i) => <Poster key={i} p={[x + 0.13 * Math.sign(x) * (y > 2.5 ? 0 : 1), y, 0.015]} r={[0, 0, 0.09 * Math.sin(i * 2.7)]} k={i} />)}
         {extra}
       </group>
     </>

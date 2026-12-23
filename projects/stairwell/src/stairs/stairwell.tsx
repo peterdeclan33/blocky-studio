@@ -9,7 +9,7 @@ import type { V3 } from "../blocky/motion";
 import { Bx, Dark, Decal, words } from "./parts";
 
 export const W = 2.2, FL = 2.6, N = 8, RISE = FL / 2 / N, RUN = 2 / N;
-export const DOOR = { w: 1.05, h: 2.05, z: -W };
+export const DOOR = { w: 1.3, h: 2.05, z: -W };
 const WALL = "#5f9088", BAND = "#23524f", STEP = "#8fa098", NOSE = "#ffd23a", RAIL = "#d8483a", GREEN = "#2fa35a", GREEN2 = "#1f7a42";
 
 /** standing spot on flight A (or B), step k = 0..7, of a floor: [x, y, z] */
@@ -32,8 +32,8 @@ export const GreenDoor: React.FC<{ open?: number; toward?: boolean; plate?: stri
             <Bx s={[DOOR.w - 0.24, 0.62, 0.012]} p={[0, 0.5, 0.038]} c={GREEN2} />
             <Bx s={[0.34, 0.5, 0.012]} p={[0.12, 1.5, 0.038]} c="#e8e4d4" />
             <Bx s={[0.27, 0.43, 0.012]} p={[0.12, 1.5, 0.044]} c="#0a1c1c" rough={0.15} />
-            <Bx s={[0.05, 0.2, 0.02]} p={[0.41, 1.0, 0.045]} c="#c8a840" rough={0.25} />
-            <group position={[0.425, 1.03, 0.085]} rotation={[0, 0, handle]}><Bx s={[0.17, 0.035, 0.035]} p={[-0.065, 0, 0]} c="#ffd23a" rough={0.2} cast /></group>
+            <Bx s={[0.05, 0.2, 0.02]} p={[0.535, 1.0, 0.045]} c="#c8a840" rough={0.25} />
+            <group position={[0.55, 1.03, 0.085]} rotation={[0, 0, handle]}><Bx s={[0.17, 0.035, 0.035]} p={[-0.065, 0, 0]} c="#ffd23a" rough={0.2} cast /></group>
           </group>
         ))}
         {children}
@@ -101,7 +101,7 @@ const Floor: React.FC<{ i: number; open: number; tally: boolean; lamp: number }>
         ))}
         <Bx s={[DOOR.w + 0.2, FL - DOOR.h - 0.1, 0.12]} p={[0, (FL + DOOR.h + 0.1) / 2, -W - 0.06]} c={WALL} rough={0.85} />
         <group position={[0, 0, -W - 0.04]}><GreenDoor open={open} /></group>
-        <Decal tex={words("floor1", ["1"], { w: 256, h: 256, fg: "#f4f0dc", px: 230 })} w={0.56} h={0.56} p={[1.0, 1.5, -W + 0.012]} />
+        <Decal tex={words("floor1", ["1"], { w: 256, h: 256, fg: "#f4f0dc", px: 230 })} w={0.56} h={0.56} p={[1.14, 1.5, -W + 0.012]} />
         {/* a caged lamp over the door */}
         <Bx s={[0.5, 0.09, 0.14]} p={[0, DOOR.h + 0.25, -W + 0.08]} c="#fff0c0" e={2.4 * lamp} />
         <Bx s={[2 * W, 0.14, 1.2]} p={[0, -0.07, -1.6]} c={STEP} rough={0.8} />
@@ -124,7 +124,7 @@ const Floor: React.FC<{ i: number; open: number; tally: boolean; lamp: number }>
 export const Stairwell: React.FC<{ from?: number; to?: number; open?: Record<number, number>; tally?: boolean; beyond?: "hall" | "well"; lamp?: number }> = ({ from = -1, to = 1, open = {}, tally = false, beyond, lamp = 1 }) => (
   <>
     {Array.from({ length: to - from + 1 }, (_, k) => from + k).map((i) => <Dark.Provider key={i} value={i === 0 ? 0 : Math.min(1, 1 - Math.pow(0.66, Math.abs(i)))}><Floor i={i} open={open[i] ?? 0} tally={tally} lamp={lamp} /></Dark.Provider>)}
-    {beyond === "well" ? <group position={[0, 0, -2 * W - 0.12]} rotation={[0, Math.PI, 0]}><Stairwell from={0} to={0} open={{ 0: -1.5 }} /></group> : null}
+    {beyond === "well" ? <group position={[0, 0, -2 * W - 0.12]} rotation={[0, Math.PI, 0]}><Stairwell from={0} to={0} open={{ 0: -1.72 }} /></group> : null}
     {beyond === "hall" ? <Beyond /> : null}
   </>
 );
