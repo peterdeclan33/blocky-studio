@@ -17,7 +17,10 @@ export const stepA = (k: number, floor = 0, x = 1.6): V3 => [x, floor * FL + (k 
 export const stepB = (k: number, floor = 0, x = -1.6): V3 => [x, floor * FL + FL / 2 + (k + 1) * RISE, 1 - (k + 0.5) * RUN];
 
 /** the green door in its frame, facing +z, its hinge on the left. open: radians, swinging away (-z) or toward (+z) */
-export const GreenDoor: React.FC<{ open?: number; toward?: boolean; plate?: string; children?: React.ReactNode }> = ({ open = 0, toward = false, plate, children }) => (
+export const Handle = React.createContext(0); // how far the gold handle is pressed down (rad)
+export const GreenDoor: React.FC<{ open?: number; toward?: boolean; plate?: string; children?: React.ReactNode }> = ({ open = 0, toward = false, plate, children }) => {
+  const handle = React.useContext(Handle);
+  return (
   <group>
     {[-1, 1].map((s) => <Bx key={s} s={[0.1, DOOR.h + 0.1, 0.18]} p={[s * (DOOR.w / 2 + 0.05), DOOR.h / 2 + 0.05, 0]} c="#e8e4d4" />)}
     <Bx s={[DOOR.w + 0.2, 0.1, 0.18]} p={[0, DOOR.h + 0.05, 0]} c="#e8e4d4" />
@@ -30,7 +33,7 @@ export const GreenDoor: React.FC<{ open?: number; toward?: boolean; plate?: stri
             <Bx s={[0.34, 0.5, 0.012]} p={[0.12, 1.5, 0.038]} c="#e8e4d4" />
             <Bx s={[0.27, 0.43, 0.012]} p={[0.12, 1.5, 0.044]} c="#0a1c1c" rough={0.15} />
             <Bx s={[0.05, 0.2, 0.02]} p={[0.41, 1.0, 0.045]} c="#c8a840" rough={0.25} />
-            <Bx s={[0.17, 0.035, 0.035]} p={[0.36, 1.03, 0.085]} c="#ffd23a" rough={0.2} cast />
+            <group position={[0.425, 1.03, 0.085]} rotation={[0, 0, handle]}><Bx s={[0.17, 0.035, 0.035]} p={[-0.065, 0, 0]} c="#ffd23a" rough={0.2} cast /></group>
           </group>
         ))}
         {children}
@@ -38,7 +41,8 @@ export const GreenDoor: React.FC<{ open?: number; toward?: boolean; plate?: stri
     </group>
     {plate ? <group position={[0, DOOR.h + 0.24, 0.02]}><Bx s={[0.96, 0.22, 0.03]} p={[0, 0, 0]} c="#1f3a3a" /><Decal tex={words(`pl${plate}`, [plate], { w: 512, h: 118, fg: "#f4f0dc", px: 74 })} w={0.92} h={0.21} p={[0, 0, 0.02]} /></group> : null}
   </group>
-);
+  );
+};
 
 /** rows of tally marks; the last row stops short, and her sentence is under it (above the rail, so it is never hidden) */
 const tallyTex = (sentence: boolean) =>

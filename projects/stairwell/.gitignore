@@ -3,3 +3,5 @@ build/
 out/
 __pycache__/
 vo/voice_tight.wav
+vo/voice_final.wav
+music/*.wav

@@ -9,35 +9,35 @@ import { Bx, HalfSandwich, Lunchbox, MouthWhistle, Poster, Skates, Whistle } fro
 import { FL, SENTENCE, Stairwell, stepA, W } from "./stairwell";
 
 const PI = Math.PI;
-const L0: V3 = [0, 0, -1.6]; // the door landing
-const kid = (i: number, p: V3, yaw: number, o: Partial<Pose> = {}, emo: Item["emo"] = "happy", s = 1) => st(`k${i}`, KIDS[i % KIDS.length], p, yaw, o, emo, { s });
+export const L0: V3 = [0, 0, -1.6]; // the door landing
+export const kid = (i: number, p: V3, yaw: number, o: Partial<Pose> = {}, emo: Item["emo"] = "happy", s = 1) => st(`k${i}`, KIDS[i % KIDS.length], p, yaw, o, emo, { s });
 const T = 1.3;
-const door = (extra: Omit<React.ComponentProps<typeof School>, "t"> = {}) => <School t={T} {...extra} />;
-const well = (p: React.ComponentProps<typeof Stairwell> = {}) => <Stairwell {...p} />;
-const sandwich = (side: "L" | "R" = "R") => ({ side, node: <group position={[0, 0.03, 0.05]} rotation={[0.9, 0, 0]}><HalfSandwich s={1.25} /></group> });
+export const door = (extra: Omit<React.ComponentProps<typeof School>, "t"> = {}) => <School t={T} {...extra} />;
+export const well = (p: React.ComponentProps<typeof Stairwell> = {}) => <Stairwell {...p} />;
+export const sandwich = (side: "L" | "R" = "R") => ({ side, node: <group position={[0, 0.11, 0.06]} rotation={[1.25, 0, 0]}><HalfSandwich s={1.2} /></group> });
 /** 2D burst lines / notes drawn over the frame */
-const Burst: React.FC<{ x: number; y: number; r?: number; c?: string }> = ({ x, y, r = 1, c = "#ffffff" }) => (
+export const Burst: React.FC<{ x: number; y: number; r?: number; c?: string }> = ({ x, y, r = 1, c = "#ffffff" }) => (
   <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
     {Array.from({ length: 14 }, (_, i) => { const a = (i / 14) * 2 * PI + 0.2, q = 250 * r, w = (i % 2 ? 150 : 90) * r; return <line key={i} x1={x + Math.cos(a) * q} y1={y + Math.sin(a) * q} x2={x + Math.cos(a) * (q + w)} y2={y + Math.sin(a) * (q + w)} stroke={c} strokeWidth={14 * r} strokeLinecap="round" />; })}
   </svg>
 );
-const Notes: React.FC<{ at: [number, number, number, string][] }> = ({ at: list }) => (
+export const Notes: React.FC<{ at: [number, number, number, string][] }> = ({ at: list }) => (
   <>{list.map(([x, y, s, c], i) => <div key={i} style={{ position: "absolute", left: x, top: y, fontSize: s, lineHeight: 1, color: c, fontFamily: "DejaVu Sans, sans-serif", fontWeight: 800, WebkitTextStroke: `${s * 0.05}px #140c1c`, paintOrder: "stroke fill", transform: `rotate(${i % 2 ? 12 : -12}deg)` }}>{i % 2 ? "♫" : "♪"}</div>)}</>
 );
-const Sfx: React.FC<{ x: number; y: number; s?: number; r?: number; c?: string; children: string }> = ({ x, y, s = 150, r = -8, c = "#ffd23a", children }) => (
+export const Sfx: React.FC<{ x: number; y: number; s?: number; r?: number; c?: string; children: string }> = ({ x, y, s = 150, r = -8, c = "#ffd23a", children }) => (
   <div style={{ position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(${r}deg)`, fontFamily: "Poppins", fontWeight: 800, fontSize: s, color: c, WebkitTextStroke: `${s * 0.09}px #140c1c`, paintOrder: "stroke fill", whiteSpace: "nowrap" }}>{children}</div>
 );
-const Streaks: React.FC = () => (
+export const Streaks: React.FC = () => (
   <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
     {Array.from({ length: 16 }, (_, i) => <line key={i} x1={(i * 173) % 1080} x2={(i * 173) % 1080} y1={(i * 311) % 1300} y2={((i * 311) % 1300) + 260 + ((i * 97) % 240)} stroke="#e8fff8" strokeOpacity={0.28} strokeWidth={6} />)}
   </svg>
 );
 // in front of the green door, hallway side: lx along the wall, d out from it
-const F = (lx: number, d: number, y = 0): V3 => hb(lx, y, d);
-const TO_DOOR = -PI / 2, FROM_DOOR = PI / 2;
-const doorLens = (lx: number, y: number, d: number, lookLx: number, lookY: number, fov: number, roll = 0) => at(F(lx, d, y), F(lookLx, 0, lookY), fov, roll);
-const DOWN = at([0.25, 4.6, 0.6], [0, -2, -0.55], 66); // the loop frame: shot 66 ends exactly here
-const LOOP = at([0.75, 1.75, 0.9], [-0.1, 0.95, -1.9], 62); // the repeated angle: every "green door" beat uses exactly this
+export const F = (lx: number, d: number, y = 0): V3 => hb(lx, y, d);
+export const TO_DOOR = -PI / 2, FROM_DOOR = PI / 2;
+export const doorLens = (lx: number, y: number, d: number, lookLx: number, lookY: number, fov: number, roll = 0) => at(F(lx, d, y), F(lookLx, 0, lookY), fov, roll);
+export const DOWN = at([0.25, 4.6, 0.6], [0, -2, -0.55], 66); // the loop frame: shot 66 ends exactly here
+export const LOOP = at([0.75, 1.75, 0.9], [-0.1, 0.95, -1.9], 62); // the repeated angle: every "green door" beat uses exactly this
 
 export const SHOTS: Shot[] = [
   // ------------------------------------------------ the rule
@@ -85,7 +85,7 @@ export const SHOTS: Shot[] = [
   // ------------------------------------------------ the marks
   { say: "But here's the weird part. There were marks all over the wall.", cap: "marks", note: "Halfway up, Theo stops. The wall opposite the door is covered from edge to edge.", move: "pull back over his shoulder", mood: "well", world: well({ tally: true }), actors: [theo(stepA(3), -0.15, { headPitch: -0.3 }, "shock")], lens: at([1.35, 2.15, -2.1], [0.45, 1.95, 2.2], 70) },
   { say: "Thousands of them. She'd been counting the days.", cap: "thousands", note: "Theo stands small against the tally marks, touching one.", move: "pan along the marks", mood: "well", world: well({ tally: true }), actors: [theo([-0.95, FL / 2, 1.72], 0.1, { armR: 1.6, headPitch: -0.2 }, "sad")], lens: at([0.45, 2.45, -0.95], [-0.6, 2.5, 2.2], 62) },
-  { say: "And under the last one, she wrote, \"Somebody will come.\"", cap: "come.", note: "Insert: her sentence, scratched into the paint.", move: "slow push in", mood: "well", world: well({ tally: true }), lens: at([0.12, SENTENCE[1] + 0.1, 0.05], [0, SENTENCE[1] + 0.12, W], 58) },
+  { say: "And under the last one, she wrote, \"Somebody will come.\"", cap: "come.", capY: 0.86, note: "Insert: her sentence, scratched into the paint.", move: "slow push in", mood: "well", world: well({ tally: true }), lens: at([0.12, SENTENCE[1] + 0.1, 0.05], [0, SENTENCE[1] + 0.12, W], 58) },
   { say: "So I waited.", cap: "waited.", note: "Theo sits against the door, knees out, hopeful.", move: "slow pull back", mood: "well", world: well({ tally: true }), actors: [seat(theo(L0, 0, {}, "happy"), [0, 0, -2.0], 0, { armL: 0.6, armR: 0.6, headPitch: -0.05 })], lens: at([0.2, 1.75, 0.3], [0, 0.6, -1.95], 46) },
   // ------------------------------------------------ nobody comes
   { say: "I heard the bell. I heard sneakers, right outside.", cap: "sneakers,", note: "Hallway floor: sneakers rush past the foot of the green door.", move: "low, still", mood: "hall", world: door({ posters: 6, low: true }), actors: [kid(0, F(-0.55, 0.95), 0, stride(0.6)), kid(5, F(0.5, 1.15), 0, stride(-0.5)), kid(2, F(1.45, 0.9), 0, stride(0.45))], lens: at(F(0.4, 3.6, 0.35), F(0, 0.8, 0.5), 42), over: <Sfx x={540} y={250} s={150} r={-5}>RIIING!</Sfx> },
