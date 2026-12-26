@@ -79,6 +79,7 @@ before using it (https://www.remotion.dev/docs/license/pricing). The other npm d
    template's (motion, framing, stillness: nobody still > 1 s, sound cues: a sound on every cut); for your own story write the same kind of checks on the pattern of
    `tools/framing_check.ts` (lens inside things, blocked views, overlaps, heads out of frame, faces turned away).
    A hard lens: search positions numerically.
+   Overlaps: adapt `projects/stairwell/tools/overlap.ts` (every mesh, plus on-screen text) and reach 0 before the first draft.
 8. **Look-dev stills** in batches of 3: `bash tools/stills.sh <new-tag> <frames>` (0.4 scale), `tools/compare.sh` for
    before/after, `scripts/measure.py` against `style.md` §3. Check every set: hero colours, darkest scene, signs readable.
 9. **Draft + critics** (`references/critics.md`): `bash tools/draft.sh <N> <Comp>` (half size, no blur, full sound),
