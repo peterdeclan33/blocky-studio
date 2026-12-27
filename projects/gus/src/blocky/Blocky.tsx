@@ -23,6 +23,9 @@ export type Look = {
   /** missing front teeth (the open smile shows a gap) */
   gap?: boolean;
   cheeks: "freckles" | "blush" | "none";
+  /** monsters: where the eyes sit on the face [x, y, size] in U (default: a pair); a snaggle tooth or two */
+  eyes?: [number, number, number][];
+  fangs?: 1 | 2;
   /** eye size (1 = the family default) */
   eyeScale?: number;
   /** clothing details: a belt and sleeve cuffs (colours) */
@@ -42,6 +45,8 @@ export type Look = {
     leaves?: [string, number];
     /** (gus) curved horns [colour]; a party hat with a 10 [cone, pompom]; a school satchel on the back; a belly patch; a row of back spikes; a chest panel (robot) */
     horns?: string; party?: [string, string]; satchel?: string; belly?: string; spikes?: string; panel?: string; hornS?: number;
+    /** (monsters) one long bent horn and one stump [colour]; a second mouth on the belly; two tiny useless arms [colour]; a tail [colour, tip]; a second head on its own neck; small wings; a goldfish bowl in the chest; toast popping out of the head */
+    oddHorns?: string; bellyMouth?: boolean; tinyArms?: string; tail?: [string, string]; head2?: Look; wings?: string; fishbowl?: string; toast?: boolean;
   };
 };
 /** something held in one hand (kept upright in the world, like the cone) or hugged against the chest */
@@ -54,8 +59,8 @@ const DECAL_OFF = 0.0045; // m, decal planes stand this far off their surface
 // ------------------------------------------------------------------ face decal
 const FW = SPEC.head.w - 2 * SPEC.head.r; // flat front of the head (U)
 const FH = SPEC.head.h - 2 * SPEC.head.r;
-const faceTex = (emotion0: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, gap = false) =>
-  canvasTexture(`face|${emotion0}|${blink ? 1 : 0}|${cheeks}|${es}|${gap ? 1 : 0}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
+const faceTex = (emotion0: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, gap = false, eyes?: Look["eyes"], fangs = 0) =>
+  canvasTexture(`face|${emotion0}|${blink ? 1 : 0}|${cheeks}|${es}|${gap ? 1 : 0}|${JSON.stringify(eyes ?? 0)}|${fangs}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
     const crying = emotion0 === "cry";
     const emotion: Emotion = crying ? "sad" : emotion0;
     // face coordinates in U, origin = head centre, y up
@@ -89,8 +94,10 @@ const faceTex = (emotion0: Emotion, blink: boolean, cheeks: Look["cheeks"], es =
     const ex = 0.21, ey = 0.05;
     g.fillStyle = ink;
     g.strokeStyle = ink;
-    for (const s of [-1, 1]) {
-      const cx = X(s * ex), cy = Y(ey);
+    const es0 = es, pair: [number, number, number][] = eyes ?? [[-ex, ey, 1], [ex, ey, 1]];
+    for (const [px, py, pk] of pair) {
+      const s = Math.sign(px), es = es0 * pk;
+      const cx = X(px), cy = Y(py);
       if (emotion === "love" && !blink) {
         // heart eyes
         g.fillStyle = "#e8234a";
@@ -171,6 +178,10 @@ const faceTex = (emotion0: Emotion, blink: boolean, cheeks: Look["cheeks"], es =
     }
     // mouth
     const my = -0.2;
+    if (fangs && emotion !== "shock" && emotion !== "joy" && emotion !== "love" && emotion !== "curious") {
+      g.fillStyle = "#fffdf0"; g.strokeStyle = ink; g.lineWidth = 0.018 * S;
+      for (const x of fangs === 1 ? [0.085] : [-0.085, 0.085]) { g.beginPath(); g.moveTo(X(x - 0.045), Y(my - 0.02)); g.lineTo(X(x + 0.045), Y(my - 0.02)); g.lineTo(X(x + 0.012), Y(my + 0.11)); g.closePath(); g.fill(); g.stroke(); }
+    }
     if (emotion === "happy") {
       g.lineWidth = 0.045 * S;
       g.beginPath();
@@ -467,7 +478,7 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
   const pants = plastic(look.pants, { rough: 0.6 });
   const shoes = plastic(look.shoes, { rough: 0.45 });
   const sole = plastic(look.sole, { rough: 0.5 });
-  const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1, look.gap ?? false) });
+  const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1, look.gap ?? false, look.eyes, look.fangs ?? 0) });
   const print = plastic("#ffffff", { decal: true, rough: 0.55, map: printTex(look.print, look.accent) });
   const arm = (side: "L" | "R") => {
     const sx = side === "L" ? 1 : -1;
@@ -534,8 +545,9 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
         {arm("L")}
         {arm("R")}
         {chest ? <group position={[0, 1.0 * U, (S.torso.d * U) / 2]}>{chest}</group> : null}
-        <BodyAcc look={look} />
-        <group position={[0, (S.torso.h + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
+        <BodyAcc look={look} emotion={emotion} />
+        {look.acc?.head2 ? <Head2 look={look.acc.head2} emotion={emotion} blink={blink} yaw={p.headYaw} /> : null}
+        <group position={[look.acc?.head2 ? -0.42 * U : 0, (S.torso.h + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
           <group rotation={[p.headPitch, 0, 0]}>
             <group position={[0, (H.h * U) / 2, 0]}>
               <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, H.r * U)} material={skin} castShadow receiveShadow />
@@ -624,6 +636,18 @@ const HeadAcc: React.FC<{ look: Look }> = ({ look }) => {
           </group>
         </group>
       )) : null}
+      {a.oddHorns ? (
+        <>
+          <group position={[-0.32 * U, (H.h / 2 - 0.04) * U, 0]} rotation={[0, 0, 0.35]}>
+            {[0, 1, 2, 3].map((i) => <mesh key={i} geometry={geoOf(`odd${i}`, () => new THREE.CylinderGeometry((0.125 - 0.032 * i) * U, (0.16 - 0.032 * i) * U, 0.3 * U, 14))} material={plastic(i % 2 ? mix(a.oddHorns!, "#a06a3a", 0.35) : a.oddHorns!, { rough: 0.4 })} position={[[0, 0.02, 0.12, 0.3][i] * -U, [0.1, 0.35, 0.57, 0.71][i] * U, 0]} rotation={[0, 0, [0, 0.2, 0.7, 1.2][i]]} castShadow />)}
+          </group>
+          <group position={[0.34 * U, (H.h / 2 - 0.04) * U, 0]} rotation={[0, 0, -0.4]}>
+            <mesh geometry={geoOf("oddStump", () => new THREE.CylinderGeometry(0.14 * U, 0.17 * U, 0.24 * U, 14))} material={plastic(a.oddHorns, { rough: 0.4 })} position={[0, 0.09 * U, 0]} castShadow />
+            <mesh geometry={rbox(0.36 * U, 0.12 * U, 0.33 * U, 0.03 * U)} material={plastic("#ff9ab8", { rough: 0.7 })} position={[0, 0.1 * U, 0]} rotation={[0, 0, 0.25]} />
+          </group>
+        </>
+      ) : null}
+      {a.toast ? [-1, 1].map((s) => <mesh key={`to${s}`} geometry={rbox(0.62 * U, 0.6 * U, 0.14 * U, 0.06 * U)} material={plastic(s < 0 ? "#d8944a" : "#b8702e", { rough: 0.8 })} position={[s * 0.06 * U, (H.h / 2 + (s < 0 ? 0.24 : 0.1)) * U, s * 0.2 * U]} rotation={[0, 0, s * 0.12]} castShadow />) : null}
       {a.party ? (
         <group position={[0, (H.h / 2 - 0.02) * U, 0]} rotation={[-0.08, 0, 0.1]}>
           <mesh geometry={geoOf("partyCone", () => new THREE.ConeGeometry(0.36 * U, 0.85 * U, 28))} material={plastic(a.party[0], { rough: 0.45 })} position={[0, 0.42 * U, 0]} castShadow />
@@ -693,7 +717,43 @@ const HeadAcc: React.FC<{ look: Look }> = ({ look }) => {
   );
 };
 /** on the body: belt + buckle, the dad's bag on a strap, the seller's apron, the kid's rocket backpack */
-const BodyAcc: React.FC<{ look: Look }> = ({ look }) => {
+/** the second head never agrees with the first */
+const OTHER: Record<Emotion, Emotion> = { joy: "flat", happy: "angry", love: "scared", sad: "joy", cry: "joy", flat: "joy", scared: "sly", shock: "love", angry: "happy", sly: "shock", curious: "flat" };
+const Head2: React.FC<{ look: Look; emotion: Emotion; blink: boolean; yaw: number }> = ({ look, emotion, blink, yaw }) => {
+  const H = SPEC.head;
+  return (
+    <group position={[0.62 * U, SPEC.torso.h * U, -0.05 * U]} rotation={[0, yaw * 0.6, -0.2]}>
+      {[0, 1, 2].map((i) => <mesh key={i} geometry={rbox(0.5 * U, 0.3 * U, 0.5 * U, 0.09 * U)} material={plastic(i % 2 ? look.skin : mix(look.skin, "#000000", 0.14), { rough: 0.5 })} position={[0, (0.08 + i * 0.26) * U, 0]} castShadow />)}
+      <group position={[0, (0.72 + H.h * 0.45) * U, 0.05 * U]} scale={0.9}>
+        <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, H.r * U)} material={plastic(look.skin, { rough: 0.42 })} castShadow receiveShadow />
+        <mesh geometry={geoOf("facePlane", () => new THREE.PlaneGeometry(FW * U, FH * U))} material={plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(OTHER[emotion], blink, look.cheeks, look.eyeScale ?? 1, false, look.eyes, look.fangs ?? 0) })} position={[0, 0, (H.d * U) / 2 + DECAL_OFF]} />
+        <HeadAcc look={look} />
+      </group>
+    </group>
+  );
+};
+/** the belly has a mouth of its own: it grins while he smiles, howls when he is scared, sulks when he cries */
+const bellyMouthTex = (e: Emotion) => {
+  const kind = e === "shock" || e === "scared" ? "howl" : e === "joy" || e === "love" ? "laugh" : e === "sad" || e === "cry" ? "sulk" : "grin";
+  return canvasTexture(`bellyMouth|${kind}`, 512, 384, (g, W, H) => {
+    g.clearRect(0, 0, W, H); g.lineWidth = 16; g.lineJoin = g.lineCap = "round"; g.strokeStyle = "#17161c";
+    const path = () => {
+      g.beginPath();
+      if (kind === "howl") g.ellipse(W / 2, H / 2, 150, 172, 0, 0, 7);
+      else if (kind === "laugh") { g.moveTo(24, 92); g.quadraticCurveTo(W / 2, 130, W - 24, 92); g.bezierCurveTo(W - 40, 440, 40, 440, 24, 92); }
+      else if (kind === "sulk") { g.moveTo(40, 290); g.quadraticCurveTo(W / 2, 20, W - 40, 290); g.quadraticCurveTo(W / 2, 190, 40, 290); }
+      else { g.moveTo(20, 130); g.quadraticCurveTo(W / 2, 230, W - 20, 130); g.quadraticCurveTo(W / 2, 400, 20, 130); }
+      g.closePath();
+    };
+    path(); g.fillStyle = "#5a0c28"; g.fill(); g.save(); path(); g.clip();
+    if (kind !== "grin" && kind !== "sulk") { g.fillStyle = "#ff7a9a"; g.beginPath(); g.ellipse(W / 2, kind === "howl" ? 330 : 345, 105, 76, 0, 0, 7); g.fill(); }
+    g.fillStyle = "#fffdf0"; g.lineWidth = 7;
+    const n = 7, y0 = (x: number) => (kind === "howl" ? H / 2 - 172 * Math.sqrt(Math.max(0, 1 - ((x - W / 2) / 150) ** 2)) : kind === "laugh" ? 92 + 19 * (1 - ((x - W / 2) / 232) ** 2) : kind === "sulk" ? 290 - 135 * (1 - ((x - W / 2) / 216) ** 2) : 130 + 50 * (1 - ((x - W / 2) / 236) ** 2));
+    for (let i = 0; i < n; i++) { const w = (W - 60) / n, x = 30 + i * w, h = [52, 84, 60, 40, 88, 58, 70][i] * (kind === "sulk" ? 0.75 : 1); g.beginPath(); g.moveTo(x, y0(x) - 8); g.lineTo(x + w, y0(x + w) - 8); g.lineTo(x + w * 0.5, y0(x + w / 2) + h); g.closePath(); g.fill(); g.stroke(); }
+    g.restore(); g.lineWidth = 16; path(); g.stroke();
+  });
+};
+const BodyAcc: React.FC<{ look: Look; emotion: Emotion }> = ({ look, emotion }) => {
   const S = SPEC;
   const a = look.acc ?? {};
   const fz = (S.torso.d * U) / 2;
@@ -726,6 +786,33 @@ const BodyAcc: React.FC<{ look: Look }> = ({ look }) => {
       ) : null}
       {a.belly ? (
         <mesh geometry={geoOf("bellyPatch", () => new THREE.SphereGeometry(0.68 * U, 28, 18))} material={plastic(a.belly, { rough: 0.6 })} position={[0, 0.82 * U, fz - 0.03 * U]} scale={[1, 1.12, 0.16]} receiveShadow />
+      ) : null}
+      {a.bellyMouth ? <mesh geometry={geoOf("bellyMouthPlane", () => new THREE.PlaneGeometry(1.2 * U, 0.9 * U))} material={plastic("#ffffff", { decal: true, rough: 0.4, map: bellyMouthTex(emotion) })} position={[0, 0.74 * U, fz + 0.095 * U]} /> : null}
+      {a.tinyArms ? [-1, 1].map((s) => (
+        <group key={`ta${s}`} position={[s * 0.44 * U, 1.72 * U, fz]} rotation={[emotion === "shock" || emotion === "joy" || emotion === "scared" ? -2.3 : -0.75, 0, s * (emotion === "shock" || emotion === "joy" ? 0.5 : -0.3)]}>
+          <mesh geometry={rbox(0.2 * U, 0.52 * U, 0.2 * U, 0.05 * U)} material={plastic(a.tinyArms!, { rough: 0.5 })} position={[0, -0.24 * U, 0]} castShadow />
+          <mesh geometry={rbox(0.28 * U, 0.2 * U, 0.28 * U, 0.07 * U)} material={plastic(mix(a.tinyArms!, "#ffffff", 0.35), { rough: 0.4 })} position={[0, -0.54 * U, 0]} castShadow />
+        </group>
+      )) : null}
+      {a.tail ? (
+        <group position={[-0.35 * U, 0.12 * U, -fz]}>
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <mesh key={i} geometry={rbox(0.48 * U, 0.48 * U, 0.48 * U, 0.14 * U)} material={plastic(i % 2 ? mix(a.tail![0], "#000000", 0.15) : a.tail![0], { rough: 0.55 })} position={[-(0.27 * i + 0.2) * U, (-0.5 + 0.018 * i * i) * U, (-0.3 - 0.03 * i) * U]} rotation={[0, 0, -0.09 * i]} scale={1 - i * 0.045} castShadow />)}
+          <mesh geometry={geoOf("tailTip", () => new THREE.SphereGeometry(0.3 * U, 16, 12))} material={plastic(a.tail[1], { rough: 0.6 })} position={[-2.6 * U, 1.0 * U, -0.6 * U]} castShadow />
+        </group>
+      ) : null}
+      {a.wings ? [-1, 1].map((s) => [0, 1, 2].map((i) => <mesh key={`w${s}${i}`} geometry={rbox(0.95 * U, 0.34 * U, 0.08 * U, 0.03 * U)} material={plastic(i % 2 ? a.wings! : mix(a.wings!, "#ffffff", 0.2), { rough: 0.5 })} position={[s * (1.35 - i * 0.12) * U, (2.05 - i * 0.3) * U, -fz - 0.1 * U]} rotation={[0, 0, s * (0.65 - i * 0.28)]} castShadow />)) : null}
+      {a.fishbowl ? (
+        <group position={[0, 1.02 * U, fz]}>
+          <mesh geometry={geoOf("bowlRim", () => new THREE.TorusGeometry(0.62 * U, 0.09 * U, 10, 36))} material={plastic("#33405a", { rough: 0.3 })} castShadow />
+          <mesh geometry={geoOf("bowlWater", () => new THREE.CircleGeometry(0.62 * U, 36))} material={plastic(a.fishbowl, { rough: 0.1, emissive: a.fishbowl, ei: 0.45 })} position={[0, 0, 0.012]} />
+          <group position={[0.02 * U, -0.02 * U, 0.1 * U]} rotation={[0, 0, 0.12]}>
+            <mesh geometry={geoOf("fishB", () => new THREE.SphereGeometry(0.27 * U, 18, 12))} material={plastic("#ff7a1a", { rough: 0.35 })} scale={[1, 0.72, 0.45]} />
+            <mesh geometry={geoOf("fishT", () => new THREE.ConeGeometry(0.2 * U, 0.3 * U, 4))} material={plastic("#ffb52a", { rough: 0.4 })} position={[0.33 * U, 0, 0]} rotation={[0, 0, Math.PI / 2]} scale={[1, 1, 0.35]} />
+            <mesh geometry={geoOf("fishE", () => new THREE.SphereGeometry(0.075 * U, 12, 10))} material={plastic("#ffffff", { rough: 0.3 })} position={[-0.13 * U, 0.05 * U, 0.1 * U]} />
+            <mesh geometry={geoOf("fishP", () => new THREE.SphereGeometry(0.042 * U, 10, 8))} material={plastic("#17161c", { rough: 0.3 })} position={[-0.14 * U, 0.05 * U, 0.155 * U]} />
+          </group>
+          {[[-0.36, 0.22, 0.05], [-0.28, 0.38, 0.035], [0.3, -0.38, 0.045]].map(([x, y, r], i) => <mesh key={i} geometry={geoOf(`bub${i}`, () => new THREE.SphereGeometry(r * U, 10, 8))} material={plastic("#ffffff", { rough: 0.2, emissive: "#ffffff", ei: 0.3 })} position={[x * U, y * U, 0.05 * U]} />)}
+        </group>
       ) : null}
       {a.spikes ? [1.7, 1.15, 0.6, 0.1].map((y, i) => (
         <mesh key={y} geometry={geoOf("spike", () => new THREE.ConeGeometry(0.2 * U, 0.5 * U, 4))} material={plastic(a.spikes!, { rough: 0.5, flat: true })} position={[0, y * U, -fz - 0.16 * U]} rotation={[-1.3, 0, 0]} scale={1 - i * 0.12} castShadow />

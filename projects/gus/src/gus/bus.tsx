@@ -234,20 +234,32 @@ export const BusInside: React.FC<{ t: number; look?: string; door?: number; glow
 };
 
 // ================================================================== THE BUS FROM OUTSIDE
-export type RiderLook = { c: string; face: "happy" | "sad" | "flat"; hair?: string; horns?: string };
-const riderFace = (f: RiderLook["face"]) => canvasTexture(`rider|${f}`, 128, 128, (g, W) => {
-  g.clearRect(0, 0, W, W); g.fillStyle = g.strokeStyle = "#17161c"; g.lineWidth = 7; g.lineCap = "round";
-  for (const k of [-1, 1]) { g.beginPath(); g.ellipse(64 + k * 26, 54, 12, 17, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(68 + k * 26, 47, 5, 0, 7); g.fill(); g.fillStyle = "#17161c"; }
-  g.beginPath(); if (f === "happy") g.arc(64, 74, 20, 0.4, 2.74); else if (f === "sad") g.arc(64, 108, 18, 3.6, 5.8); else { g.moveTo(50, 92); g.lineTo(78, 92); } g.stroke();
+export type RiderLook = { c: string; face: "happy" | "sad" | "flat"; hair?: string; horns?: string; eyes?: number; teeth?: number; top?: "stalks" | "fin" | "fingers" | "toast"; shape?: "blob" };
+const riderFace = (f: RiderLook["face"], eyes: number, teeth: number) => canvasTexture(`rider|${f}|${eyes}|${teeth}`, 192, 192, (g, W) => {
+  g.clearRect(0, 0, W, W); g.scale(1.5, 1.5); g.lineCap = "round";
+  const at: [number, number, number][] = eyes === 0 ? [] : eyes === 1 ? [[64, 48, 1.75]] : eyes === 2 ? [[38, 54, 1], [90, 54, 1]] : eyes === 3 ? [[34, 56, 0.9], [94, 56, 0.9], [64, 32, 0.9]] : eyes === 4 ? [[22, 50, 0.75], [50, 46, 0.85], [78, 46, 0.85], [106, 50, 0.75]] : [[24, 58, 0.65], [44, 34, 0.7], [64, 58, 0.8], [84, 34, 0.7], [104, 58, 0.65]];
+  for (const [x, y, k] of at) { g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x, y, 15 * k, 19 * k, 0, 0, 7); g.fill(); g.fillStyle = "#17161c"; g.beginPath(); g.ellipse(x, y, 11.5 * k, 16 * k, 0, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(x + 4 * k, y - 7 * k, 5 * k, 0, 7); g.fill(); }
+  g.fillStyle = g.strokeStyle = "#17161c"; g.lineWidth = 7;
+  const yAt = (x: number) => (f === "happy" ? 74 + Math.sqrt(Math.max(0, 400 - (x - 64) ** 2)) : f === "sad" ? 108 - Math.sqrt(Math.max(0, 324 - (x - 64) ** 2)) : 94);
+  g.beginPath(); if (f === "happy") g.arc(64, 74, 20, 0.4, 2.74); else if (f === "sad") g.arc(64, 108, 18, 3.6, 5.8); else { g.moveTo(44, 94); g.lineTo(84, 94); } g.stroke();
+  g.fillStyle = "#fff"; for (let i = 0; i < teeth; i++) { const x = 64 + (teeth === 1 ? 8 : (i - (teeth - 1) / 2) * (32 / teeth)); g.beginPath(); g.moveTo(x - 4.5, yAt(x)); g.lineTo(x + 4.5, yAt(x)); g.lineTo(x, yAt(x) + (i % 2 ? 11 : 15)); g.fill(); }
 });
-const Rider: React.FC<{ c: RiderLook; p: V3; flip?: boolean }> = ({ c, p, flip }) => (
-  <group position={p} rotation={[0, flip ? Math.PI : 0, 0]}>
-    <Bx s={[0.4, 0.42, 0.06]} p={[0, 0, 0]} c={c.c} round={0.028} cast={false} />
-    <mesh geometry={geoOf("riderFace", () => new THREE.PlaneGeometry(0.36, 0.36))} material={plastic("#ffffff", { decal: true, map: riderFace(c.face) })} position={[0, 0, 0.034]} />
-    {c.hair ? <Bx s={[0.44, 0.14, 0.09]} p={[0, 0.17, 0.01]} c={c.hair} round={0.04} cast={false} /> : null}
-    {c.horns ? [-1, 1].map((k) => <mesh key={k} geometry={geoOf("riderHorn", () => new THREE.ConeGeometry(0.05, 0.13, 10))} material={plastic(c.horns!, { rough: 0.4 })} position={[k * 0.13, 0.25, 0]} rotation={[0, 0, -k * 0.3]} />) : null}
-  </group>
-);
+const eyeTex = () => canvasTexture("riderEye", 64, 64, (g) => { g.fillStyle = "#fff"; g.beginPath(); g.arc(32, 32, 31, 0, 7); g.fill(); g.fillStyle = "#17161c"; g.beginPath(); g.arc(32, 34, 18, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(39, 26, 6, 0, 7); g.fill(); });
+const Rider: React.FC<{ c: RiderLook; p: V3; flip?: boolean }> = ({ c, p, flip }) => {
+  const eye = (x: number, y: number, r: number, k: string) => <mesh key={k} geometry={geoOf("riderEyeG", () => new THREE.CircleGeometry(1, 20))} material={plastic("#ffffff", { decal: true, map: eyeTex() })} position={[x, y, 0.045]} scale={r} />;
+  return (
+    <group position={p} rotation={[0, flip ? Math.PI : 0, 0]}>
+      {c.shape === "blob" ? <mesh geometry={geoOf("riderBlob", () => new THREE.CylinderGeometry(0.22, 0.24, 0.06, 28))} material={plastic(c.c, { rough: 0.45 })} rotation={[Math.PI / 2, 0, 0]} /> : <Bx s={[0.4, 0.42, 0.06]} p={[0, 0, 0]} c={c.c} round={0.028} cast={false} />}
+      <mesh geometry={geoOf("riderFace", () => new THREE.PlaneGeometry(0.36, 0.36))} material={plastic("#ffffff", { decal: true, map: riderFace(c.face, c.eyes ?? 2, c.teeth ?? 0) })} position={[0, 0, 0.034]} />
+      {c.hair ? <Bx s={[0.44, 0.14, 0.09]} p={[0, 0.17, 0.01]} c={c.hair} round={0.04} cast={false} /> : null}
+      {c.horns ? [-1, 1].map((k) => <mesh key={k} geometry={geoOf("riderHorn", () => new THREE.ConeGeometry(0.05, 0.13, 10))} material={plastic(c.horns!, { rough: 0.4 })} position={[k * 0.13, 0.25, 0]} rotation={[0, 0, -k * 0.3]} />) : null}
+      {c.top === "stalks" ? [-0.13, 0.02, 0.15].map((x, i) => <React.Fragment key={i}><Bx s={[0.025, 0.12, 0.03]} p={[x, 0.23 + 0.02 * (i % 2), 0]} c={c.c} cast={false} />{eye(x, 0.29 + 0.03 * (i % 2), 0.055, `e${i}`)}</React.Fragment>) : null}
+      {c.top === "fingers" ? [-0.15, -0.05, 0.05, 0.15].map((x, i) => <React.Fragment key={i}><Bx s={[0.085, 0.17, 0.05]} p={[x, 0.25 + 0.025 * (i === 1 || i === 2 ? 1 : 0), 0]} c={c.c} round={0.024} cast={false} />{eye(x, 0.28 + 0.025 * (i === 1 || i === 2 ? 1 : 0), 0.034, `f${i}`)}</React.Fragment>) : null}
+      {c.top === "fin" ? [-0.1, 0, 0.1].map((x, i) => <mesh key={i} geometry={geoOf("riderFin", () => new THREE.ConeGeometry(0.065, 0.16, 4))} material={plastic("#ff5a9a", { rough: 0.5 })} position={[x, 0.26 + (i === 1 ? 0.03 : 0), 0]} />) : null}
+      {c.top === "toast" ? <Bx s={[0.24, 0.17, 0.05]} p={[0.02, 0.26, -0.005]} c="#c87f3a" round={0.02} cast={false} /> : null}
+    </group>
+  );
+};
 const busYellow = "#f2b81a";
 export const BusOutside: React.FC<{ x: number; z?: number; t: number; door?: number; hazard?: boolean; stopArm?: number; kids?: boolean; snow?: boolean; pair?: boolean; riders?: (RiderLook | null)[] }> = ({ riders, x, z = 1.25, t, door = 0, hazard = false, stopArm = 0, kids = true, snow = false, pair = false }) => {
   const Lb = 9.6, Wb = 2.45, Hb = 2.9;

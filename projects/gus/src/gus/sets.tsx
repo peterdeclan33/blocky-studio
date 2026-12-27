@@ -69,13 +69,14 @@ export const Sandwich: React.FC<{ p: V3; s?: number }> = ({ p, s = 1 }) => (
 );
 const sofaFace = (f: "happy" | "sad" | "smug") => canvasTexture(`sofaFace|${f}`, 512, 256, (g, W, H) => {
   g.clearRect(0, 0, W, H); g.lineCap = "round";
-  for (const k of [-1, 1]) {
-    const x = W / 2 + k * 92, y = 96;
+  for (const [k, x, y, q] of [[-1, W / 2 - 104, 108, 1], [1, W / 2 + 104, 108, 1], [0, W / 2, 62, 0.8]]) {
+    g.save(); g.translate(x, y); g.scale(q, q); g.translate(-x, -y);
     g.fillStyle = "#17161c"; g.beginPath(); g.ellipse(x, y, 36, 52, 0, 0, 7); g.fill();
     g.fillStyle = "#fff"; g.beginPath(); g.arc(x + 13, y - 20, 14, 0, 7); g.fill(); g.beginPath(); g.arc(x - 12, y + 20, 6, 0, 7); g.fill();
     if (f === "smug") { g.fillStyle = "#c83a34"; g.fillRect(x - 45, y - 60, 90, 52); g.strokeStyle = "#17161c"; g.lineWidth = 14; g.beginPath(); g.moveTo(x - 40, y - 8); g.lineTo(x + 40, y - 8); g.stroke(); }
-    g.strokeStyle = "#17161c"; g.lineWidth = 14; g.beginPath(); const d = f === "sad" ? 14 : -6; g.moveTo(x - k * 34, 22 - d); g.lineTo(x + k * 34, 22 + d); g.stroke();
-    if (f === "sad") { g.fillStyle = "#6cc8ff"; g.beginPath(); g.ellipse(x + k * 14, y + 88, 17, 26, 0, 0, 7); g.fill(); }
+    g.strokeStyle = "#17161c"; g.lineWidth = 14; g.beginPath(); const d = f === "sad" ? 14 : -6; if (k) { g.moveTo(x - k * 34, 34 - d); g.lineTo(x + k * 34, 34 + d); g.stroke(); }
+    if (f === "sad" && k) { g.fillStyle = "#6cc8ff"; g.beginPath(); g.ellipse(x + k * 14, y + 88, 17, 26, 0, 0, 7); g.fill(); }
+    g.restore();
   }
   g.strokeStyle = "#17161c"; g.lineWidth = 14; g.beginPath();
   if (f === "sad") g.arc(W / 2, 232, 44, 3.6, 5.8); else if (f === "smug") { g.moveTo(W / 2 - 40, 176); g.quadraticCurveTo(W / 2 + 20, 202, W / 2 + 52, 160); }
@@ -86,14 +87,17 @@ const sofaFace = (f: "happy" | "sad" | "smug") => canvasTexture(`sofaFace|${f}`,
 export const SofaGuy: React.FC<{ p: V3; yaw?: number; s?: number; face?: "happy" | "sad" | "smug"; roll?: number }> = ({ p, yaw = 0, s = 1, face = "happy", roll = 0 }) => {
   const c = "#e8463e", d = "#c83a34";
   return (
-    <group position={p} rotation={[0, yaw, roll]} scale={s}>
+    <group position={p} rotation={[0, yaw, roll]} scale={s}><group position={[0, 0.2, 0]}>
+      <Bx s={[1.3, 0.05, 0.3]} p={[0, 0.41, 0.47]} c="#4a0c1c" /><Bx s={[0.5, 0.06, 0.62]} p={[0.18, 0.385, 0.62]} r={[0.35, 0, 0]} c="#ff7a9a" round={0.03} />
+      {[-0.72, -0.48, -0.24, 0, 0.24, 0.48, 0.72].map((x, i) => <mesh key={`t${i}`} geometry={geoOf("sofaTooth", () => new THREE.ConeGeometry(0.075, 0.2, 4))} material={plastic("#fffdf0", { rough: 0.35 })} position={[x, 0.33, 0.47]} rotation={[Math.PI, 0.785, 0]} scale={[1, i % 2 ? 1.25 : 0.85, 0.7]} />)}
       <Bx s={[2.0, 0.32, 0.9]} p={[0, 0.26, 0]} c={d} round={0.07} />
       {[-0.42, 0.42].map((x) => <Bx key={x} s={[0.82, 0.17, 0.72]} p={[x, 0.48, 0.06]} c={c} round={0.07} />)}
       <Bx s={[2.0, 0.82, 0.26]} p={[0, 0.8, -0.34]} c={c} round={0.11} />
       {[-1, 1].map((k) => <Bx key={k} s={[0.26, 0.5, 0.92]} p={[k * 0.98, 0.5, 0]} c={c} round={0.1} />)}
-      {[-1, 1].map((k) => [-0.34, 0.34].map((z) => <Cyl key={`${k}${z}`} r={0.045} r2={0.03} h={0.12} p={[k * 0.9, 0.06, z]} c="#5a3418" />))}
+      {[-1, 1].map((k) => [-0.34, 0.34].map((z) => <Cyl key={`${k}${z}`} r={0.045} r2={0.03} h={0.12} p={[k * 0.9, 0.06, z]} c="#ff9a2a" />))}
+      {[-1, 1].map((k) => [-0.34, 0.34].map((z) => <group key={`c${k}${z}`} position={[k * 0.8, -0.2, z]}><Cyl r={0.035} h={0.3} p={[0, 0.16, 0]} c="#ff9a2a" />{[-0.45, 0, 0.45].map((a) => <Bx key={a} s={[0.045, 0.04, 0.22]} p={[0.09 * Math.sin(a), 0.02, 0.09 * Math.cos(a)]} r={[0, a, 0]} c="#ff9a2a" round={0.015} />)}</group>))}
       <Card tex={sofaFace(face)} w={1.12} h={0.56} p={[0, 0.85, -0.2]} />
-    </group>
+    </group></group>
   );
 };
 export const RuleSign: React.FC<{ p: V3 }> = ({ p }) => (
@@ -202,7 +206,7 @@ const holeTex = () => canvasTexture("gusHole", 700, 760, (g, W, H) => {
   g.clearRect(0, 0, W, H);
   const path = () => {
     g.beginPath(); g.roundRect(250, 150, 200, 190, 30); // head
-    g.moveTo(262, 160); g.lineTo(225, 60); g.lineTo(320, 155); g.moveTo(438, 160); g.lineTo(475, 60); g.lineTo(380, 155);
+    g.moveTo(262, 165); g.lineTo(238, 70); g.lineTo(165, 30); g.lineTo(290, 40); g.lineTo(320, 155); g.moveTo(385, 155); g.lineTo(405, 105); g.lineTo(460, 120); g.lineTo(438, 175); g.moveTo(200, 600); g.lineTo(110, 610); g.lineTo(85, 540); g.lineTo(45, 555); g.lineTo(75, 680); g.lineTo(200, 670); g.moveTo(108, 520); g.arc(62, 520, 46, 0, 7);
     g.roundRect(175, 325, 350, 270, 20); g.roundRect(178, 560, 165, 200, 14); g.roundRect(357, 560, 165, 200, 14);
   };
   const arm = (s: number) => { g.save(); g.translate(350 + s * 185, 385); g.rotate(s * 0.72); g.beginPath(); g.roundRect(-70, -285, 140, 330, 24); g.restore(); };

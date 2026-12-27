@@ -84,11 +84,11 @@ const portraitTex = () =>
   canvasTexture("familyPic", 512, 400, (g, W, H) => {
     const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#8ad0ff"); gr.addColorStop(1, "#c8f0c0"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
     const head = (x: number, y: number, s: number, skin: string, hair: string | null, shirt: string, horns: boolean) => {
-      if (horns) { g.fillStyle = "#fff0c8"; for (const k of [-1, 1]) { g.beginPath(); g.moveTo(x + k * s * 0.5, y - s * 0.4); g.lineTo(x + k * s * 0.42, y - s * 0.98); g.lineTo(x + k * s * 0.12, y - s * 0.4); g.fill(); } }
+      if (horns) { g.fillStyle = "#fff0c8"; g.beginPath(); g.moveTo(x - s * 0.5, y - s * 0.4); g.lineTo(x - s * 0.52, y - s * 0.85); g.lineTo(x - s * 0.95, y - s * 0.95); g.lineTo(x - s * 0.3, y - s * 1.02); g.lineTo(x - s * 0.12, y - s * 0.4); g.fill(); g.fillRect(x + s * 0.2, y - s * 0.75, s * 0.28, s * 0.35); }
       g.fillStyle = shirt; g.fillRect(x - s * 0.9, y + s * 0.6, s * 1.8, H);
       g.fillStyle = skin; g.beginPath(); g.roundRect(x - s * 0.55, y - s * 0.55, s * 1.1, s * 1.15, s * 0.2); g.fill();
       if (hair) { g.fillStyle = hair; g.beginPath(); g.roundRect(x - s * 0.62, y - s * 0.68, s * 1.24, s * 0.4, s * 0.15); g.fill(); }
-      g.fillStyle = g.strokeStyle = "#17161c"; for (const k of [-1, 1]) { g.beginPath(); g.ellipse(x + k * s * 0.22, y, s * 0.09, s * 0.14, 0, 0, 7); g.fill(); }
+      g.fillStyle = g.strokeStyle = "#17161c"; if (horns) { g.beginPath(); g.ellipse(x, y - s * 0.28, s * 0.08, s * 0.12, 0, 0, 7); g.fill(); } for (const k of [-1, 1]) { g.beginPath(); g.ellipse(x + k * s * 0.22, y, s * 0.09, s * 0.14, 0, 0, 7); g.fill(); }
       g.lineWidth = s * 0.06; g.beginPath(); g.arc(x, y + s * 0.14, s * 0.2, 0.4, 2.74); g.stroke();
     };
     head(W * 0.52, H * 0.32, 104, "#8a4fe0", null, "#7a40d0", true);
