@@ -1,0 +1,16 @@
+{
+ "kid": {"skin":"#eec6a0","hair":{"style":"sidePart","color":"#7a5636"},"outfit":{"torso":{"kind":"plain","color":"#a9cfe8"},"sleeves":{"color":"#a9cfe8","length":0.4},"legs":{"color":"#c9b48c","shoes":"#f2f0ee"}}},
+ "gus": {"skin":"#8d57d6","hair":{"style":"bald","color":"#8d57d6"},"outfit":{"torso":{"kind":"plain","color":"#8d57d6"},"sleeves":{"color":"#8d57d6"},"legs":{"color":"#8d57d6","shoes":"#5f34a0"}}},
+ "mom": {"skin":"#b99be8","hair":{"style":"bun","color":"#4a2a80"},"outfit":{"torso":{"kind":"plain","color":"#2f8f7a"},"sleeves":{"color":"#2f8f7a"},"legs":{"color":"#38405a","shoes":"#1c2030"}}},
+ "sister": {"skin":"#b99be8","hair":{"style":"ponytail","color":"#4a2a80"},"outfit":{"torso":{"kind":"stripes","color":"#f2c230","color2":"#ffffff","bands":6},"sleeves":{"color":"#f2c230"},"legs":{"color":"#38405a","shoes":"#f2f0ee"}}},
+ "girl": {"skin":"#9a6440","hair":{"style":"curly","color":"#2a1a16"},"outfit":{"torso":{"kind":"plain","color":"#ff7eb0"},"sleeves":{"color":"#ff7eb0","length":0.4},"legs":{"color":"#ffffff","shoes":"#ff7eb0"}}},
+ "driver": {"skin":"#d9a27a","hair":{"style":"beanie","color":"#22355e"},"outfit":{"torso":{"kind":"coat","color":"#22355e","trim":"#f2c230"},"sleeves":{"color":"#22355e"},"legs":{"color":"#1a2238","shoes":"#0c0a0e"}}},
+ "teacher": {"skin":"#f0d0b0","hair":{"style":"bob","color":"#8a3a2a"},"outfit":{"torso":{"kind":"plaid","color":"#5a7a4a","color2":"#33502c"},"sleeves":{"color":"#5a7a4a"},"legs":{"color":"#3a3430"}}},
+ "mover": {"skin":"#c98f68","hair":{"style":"beanie","color":"#e8822a"},"outfit":{"torso":{"kind":"plain","color":"#e8822a"},"sleeves":{"color":"#e8822a","length":0.4},"legs":{"color":"#4a4038"}}},
+ "class1": {"skin":"#f0cda8","hair":{"style":"spikyTop","color":"#e0a83a"},"outfit":{"torso":{"kind":"stripes","color":"#3f9a5a","color2":"#e8f0e0","bands":5},"sleeves":{"color":"#3f9a5a"},"legs":{"color":"#3a4668"}}},
+ "class2": {"skin":"#7a4c30","hair":{"style":"tufts","color":"#1c1614"},"outfit":{"torso":{"kind":"plain","color":"#e85a4a"},"sleeves":{"color":"#e85a4a","length":0.4},"legs":{"color":"#2b3a50"}}},
+ "class3": {"skin":"#e8b890","hair":{"style":"long","color":"#c8602a"},"outfit":{"torso":{"kind":"plain","color":"#f7f2ea"},"sleeves":{"color":"#f7f2ea"},"legs":{"color":"#8a5aa0"}}},
+ "neighbor": {"skin":"#e6bd98","hair":{"style":"tufts","color":"#dcd8d0"},"outfit":{"torso":{"kind":"plaid","color":"#9a5a3a","color2":"#5e3420"},"sleeves":{"color":"#9a5a3a"},"legs":{"color":"#5a5248"}}},
+ "dragon": {"skin":"#4fb04a","hair":{"style":"bald","color":"#4fb04a"},"outfit":{"torso":{"kind":"plain","color":"#4fb04a"},"sleeves":{"color":"#4fb04a"},"legs":{"color":"#4fb04a","shoes":"#2f7a34"}}},
+ "robot": {"skin":"#b4bfc9","hair":{"style":"bald","color":"#b4bfc9"},"outfit":{"torso":{"kind":"plain","color":"#8794a2"},"sleeves":{"color":"#b4bfc9"},"legs":{"color":"#8794a2","shoes":"#4a545e"}}}
+}

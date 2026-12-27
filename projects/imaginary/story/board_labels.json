@@ -1,0 +1,942 @@
+[
+ {
+  "n": 1,
+  "id": "01_world",
+  "t": 0,
+  "dur": 0.8,
+  "line": "In this world,",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 2,
+  "id": "02_turn10",
+  "t": 0.8,
+  "dur": 1.03,
+  "line": "when you turn 10,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 3,
+  "id": "03_retires",
+  "t": 1.83,
+  "dur": 2,
+  "line": "your imaginary friend retires.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, whip-in, push-in 18 %"
+ },
+ {
+  "n": 4,
+  "id": "04_pack",
+  "t": 3.83,
+  "dur": 2.63,
+  "line": "You see, at midnight they pack a tiny suitcase,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 5,
+  "id": "05_shake",
+  "t": 6.47,
+  "dur": 0.9,
+  "line": "shake your hand and",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 6,
+  "id": "06_bus",
+  "t": 7.37,
+  "dur": 1.27,
+  "line": "get on a bus.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 7,
+  "id": "07_watch",
+  "t": 8.63,
+  "dur": 1.9,
+  "line": "Some of them get a gold watch.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 8,
+  "id": "08_cake",
+  "t": 10.53,
+  "dur": 1.6,
+  "line": "One dragon got a cake.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 9,
+  "id": "09_rule",
+  "t": 12.13,
+  "dur": 1.73,
+  "line": "And there's only one rule.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 10,
+  "id": "10_sign",
+  "t": 13.87,
+  "dur": 1.63,
+  "line": "Nobody stays past midnight.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 11,
+  "id": "11_sister",
+  "t": 15.5,
+  "dur": 1.03,
+  "line": "My sister's friend was",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 12,
+  "id": "12_sofa",
+  "t": 16.53,
+  "dur": 1.27,
+  "line": "a talking sofa.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 13,
+  "id": "13_fourmen",
+  "t": 17.8,
+  "dur": 1.13,
+  "line": "It took four men to",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 14,
+  "id": "14_stuck",
+  "t": 18.93,
+  "dur": 1.47,
+  "line": "get him on the bus.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 15,
+  "id": "15_weird",
+  "t": 20.4,
+  "dur": 1.6,
+  "line": "But here's the weird part.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "close-up, whip-in, push-in 28 %"
+ },
+ {
+  "n": 16,
+  "id": "16_full",
+  "t": 22,
+  "dur": 1.7,
+  "line": "The bus always leaves full, and",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 17,
+  "id": "17_onekid",
+  "t": 23.7,
+  "dur": 2.63,
+  "line": "it always comes back with one kid on it.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 18,
+  "id": "18_nobodyasks",
+  "t": 26.33,
+  "dur": 2.2,
+  "line": "Nobody ever asks about the kid.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 19,
+  "id": "19_gus",
+  "t": 28.53,
+  "dur": 1.27,
+  "line": "My friend is Gus.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 20,
+  "id": "20_ninefeet",
+  "t": 29.8,
+  "dur": 1,
+  "line": "He's nine feet tall,",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 21,
+  "id": "21_purple",
+  "t": 30.8,
+  "dur": 0.57,
+  "line": "he's purple,",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 22,
+  "id": "22_soup",
+  "t": 31.37,
+  "dur": 1.6,
+  "line": "and he's scared of soup.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 23,
+  "id": "23_notgood",
+  "t": 32.97,
+  "dur": 1.5,
+  "line": "I'm not good at much.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 24,
+  "id": "24_teachers",
+  "t": 34.47,
+  "dur": 1.5,
+  "line": "Teachers forget my name.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 25,
+  "id": "25_doors",
+  "t": 35.97,
+  "dur": 1.03,
+  "line": "Automatic doors don't",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 26,
+  "id": "26_doorface",
+  "t": 37,
+  "dur": 1.17,
+  "line": "open for me.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 27,
+  "id": "27_school",
+  "t": 38.17,
+  "dur": 1.23,
+  "line": "At school, they call me",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 28,
+  "id": "28_who",
+  "t": 39.4,
+  "dur": 2.1,
+  "line": "Who, because that's what everybody says",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 29,
+  "id": "29_walkin",
+  "t": 41.5,
+  "dur": 1.27,
+  "line": "when I walk in.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 30,
+  "id": "30_gusays",
+  "t": 42.77,
+  "dur": 1.6,
+  "line": "Gus always says one thing.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 31,
+  "id": "31_iseeyou",
+  "t": 44.37,
+  "dur": 1.5,
+  "line": "I see you, buddy.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 32,
+  "id": "32_birthday",
+  "t": 45.87,
+  "dur": 1.6,
+  "line": "Then came my tenth birthday.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 33,
+  "id": "33_nocake",
+  "t": 47.47,
+  "dur": 1.47,
+  "line": "Mom didn't make a cake.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 34,
+  "id": "34_tableforone",
+  "t": 48.93,
+  "dur": 1.7,
+  "line": "She just set the table for one,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 35,
+  "id": "35_ate",
+  "t": 50.63,
+  "dur": 0.8,
+  "line": "and ate.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 36,
+  "id": "36_midnight",
+  "t": 51.43,
+  "dur": 2.1,
+  "line": "At midnight, the bus pulled up.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 37,
+  "id": "37_hug",
+  "t": 53.53,
+  "dur": 1,
+  "line": "I hugged Gus for",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 38,
+  "id": "38_longtime",
+  "t": 54.53,
+  "dur": 1.4,
+  "line": "a really long time.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 39,
+  "id": "39_packs",
+  "t": 55.93,
+  "dur": 1.5,
+  "line": "I packed his suitcase.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 40,
+  "id": "40_sandwich",
+  "t": 57.43,
+  "dur": 1.83,
+  "line": "I even packed him a sandwich,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 41,
+  "id": "41_nosoup",
+  "t": 59.27,
+  "dur": 2.27,
+  "line": "so he wouldn't have to see any soup.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 42,
+  "id": "42_didnt",
+  "t": 61.53,
+  "dur": 1.47,
+  "line": "But Gus didn't get on.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 43,
+  "id": "43_crying",
+  "t": 63,
+  "dur": 1.27,
+  "line": "He just stood there crying,",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 44,
+  "id": "44_hands",
+  "t": 64.27,
+  "dur": 2.17,
+  "line": "and he handed the suitcase to me.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 45,
+  "id": "45_name",
+  "t": 66.43,
+  "dur": 1.7,
+  "line": "It had my name on it.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 46,
+  "id": "46_no",
+  "t": 68.13,
+  "dur": 1.13,
+  "line": "No, I said.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 47,
+  "id": "47_imkid",
+  "t": 69.27,
+  "dur": 1.03,
+  "line": "I'm the kid.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 48,
+  "id": "48_purpleone",
+  "t": 70.3,
+  "dur": 1.27,
+  "line": "You're the purple one.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 49,
+  "id": "49_prove",
+  "t": 71.57,
+  "dur": 1.7,
+  "line": "So I tried to prove it.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, whip-in, push-in 25 %"
+ },
+ {
+  "n": 50,
+  "id": "50_yelled",
+  "t": 73.27,
+  "dur": 1.73,
+  "line": "I yelled at the neighbors.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 51,
+  "id": "51_nothing",
+  "t": 75,
+  "dur": 0.7,
+  "line": "Nothing.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 52,
+  "id": "52_bell",
+  "t": 75.7,
+  "dur": 1.37,
+  "line": "I rang a doorbell, and",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 53,
+  "id": "53_finger",
+  "t": 77.07,
+  "dur": 1.6,
+  "line": "my finger went through it.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 54,
+  "id": "54_ranwindow",
+  "t": 78.67,
+  "dur": 1.47,
+  "line": "I ran up to Mom's window",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 55,
+  "id": "55_waved",
+  "t": 80.13,
+  "dur": 1.37,
+  "line": "and waved both arms.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 56,
+  "id": "56_curtain",
+  "t": 81.5,
+  "dur": 1.5,
+  "line": "She closed the curtain.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 57,
+  "id": "57_understood",
+  "t": 83,
+  "dur": 1.53,
+  "line": "That's when I understood.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 58,
+  "id": "58_fdoors",
+  "t": 84.53,
+  "dur": 0.8,
+  "line": "The doors.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 59,
+  "id": "59_fteach",
+  "t": 85.33,
+  "dur": 0.93,
+  "line": "The teachers.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 60,
+  "id": "60_fplate",
+  "t": 86.27,
+  "dur": 1.03,
+  "line": "The one plate.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 61,
+  "id": "61_gus10",
+  "t": 87.3,
+  "dur": 1.37,
+  "line": "Gus was turning 10.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 62,
+  "id": "62_iwashis",
+  "t": 88.67,
+  "dur": 1.97,
+  "line": "I was his imaginary friend.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 63,
+  "id": "63_lonely",
+  "t": 90.63,
+  "dur": 1.87,
+  "line": "You were lonely, I said.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 64,
+  "id": "64_gustalks",
+  "t": 92.5,
+  "dur": 2.27,
+  "line": "I'm nine feet tall and purple, said Gus.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 65,
+  "id": "65_nobodysit",
+  "t": 94.77,
+  "dur": 1.73,
+  "line": "Nobody would sit with me.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 66,
+  "id": "66_madeup",
+  "t": 96.5,
+  "dur": 2.2,
+  "line": "So I made up somebody normal.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 67,
+  "id": "67_honked",
+  "t": 98.7,
+  "dur": 1.3,
+  "line": "The driver honked.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 68,
+  "id": "68_honk1",
+  "t": 100,
+  "dur": 0.57,
+  "line": "Honk.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 69,
+  "id": "69_honk2",
+  "t": 100.57,
+  "dur": 0.6,
+  "line": "Honk.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 70,
+  "id": "70_honk3",
+  "t": 101.17,
+  "dur": 0.57,
+  "line": "Honk.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "close-up, push-in 6 %, shake"
+ },
+ {
+  "n": 71,
+  "id": "71_goton",
+  "t": 101.73,
+  "dur": 1.47,
+  "line": "And I got on that bus,",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 72,
+  "id": "72_therule",
+  "t": 103.2,
+  "dur": 1.4,
+  "line": "because that's the rule.",
+  "look": "NIGHT_EMBER",
+  "set": "waterStreet",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 73,
+  "id": "73_inbus",
+  "t": 104.6,
+  "dur": 1.7,
+  "line": "It was full of dragons, robots",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 74,
+  "id": "74_sadsofa",
+  "t": 106.3,
+  "dur": 1.73,
+  "line": "and one very sad sofa.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 75,
+  "id": "75_drove",
+  "t": 108.03,
+  "dur": 1.27,
+  "line": "We drove all night.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 76,
+  "id": "76_stopped",
+  "t": 109.3,
+  "dur": 1.7,
+  "line": "Then the driver stopped and pointed",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 77,
+  "id": "77_meq",
+  "t": 111,
+  "dur": 0.8,
+  "line": "at me.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 78,
+  "id": "78_asking",
+  "t": 111.8,
+  "dur": 2.93,
+  "line": "You, he said. Somebody's asking for you.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 79,
+  "id": "79_tinyhouse",
+  "t": 114.73,
+  "dur": 2.17,
+  "line": "Out the window was a tiny house.",
+  "look": "NIGHT_EMBER",
+  "set": "nightField",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 80,
+  "id": "80_girl",
+  "t": 116.9,
+  "dur": 2.7,
+  "line": "In the tiny house was a girl with no front teeth,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 81,
+  "id": "81_alone",
+  "t": 119.6,
+  "dur": 1.97,
+  "line": "sitting all alone at a tea party",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 82,
+  "id": "82_twocups",
+  "t": 121.57,
+  "dur": 1,
+  "line": "with two cups.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 83,
+  "id": "83_looked",
+  "t": 122.57,
+  "dur": 1.6,
+  "line": "She looked right at me.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 84,
+  "id": "84_nobodylooks",
+  "t": 124.17,
+  "dur": 2.1,
+  "line": "Nobody ever looks right at me.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "close-up, push-in 6 %"
+ },
+ {
+  "n": 85,
+  "id": "85_late",
+  "t": 126.27,
+  "dur": 1.37,
+  "line": "You're late, she said.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 86,
+  "id": "86_thatswho",
+  "t": 127.63,
+  "dur": 2.37,
+  "line": "So that's who the kid on the bus is.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 87,
+  "id": "87_backtowork",
+  "t": 130,
+  "dur": 2.27,
+  "line": "It's one of us, going back to work.",
+  "look": "DAY_SUN",
+  "set": "waterStreet",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 88,
+  "id": "88_closet",
+  "t": 132.27,
+  "dur": 1.83,
+  "line": "Now I live in her closet, and",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 89,
+  "id": "89_tea",
+  "t": 134.1,
+  "dur": 1.6,
+  "line": "I'm very good at tea.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 6 %"
+ },
+ {
+  "n": 90,
+  "id": "90_gusvisits",
+  "t": 135.7,
+  "dur": 1.53,
+  "line": "Gus visits every Sunday,",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 91,
+  "id": "91_normal",
+  "t": 137.23,
+  "dur": 2.2,
+  "line": "and she thinks he's completely normal.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %"
+ },
+ {
+  "n": 92,
+  "id": "92_soupagain",
+  "t": 139.43,
+  "dur": 1.6,
+  "line": "Last night she served soup.",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "medium, push-in 15 %, shake"
+ },
+ {
+  "n": 93,
+  "id": "93_hole",
+  "t": 141.03,
+  "dur": 0.8,
+  "line": "Gus moved to",
+  "look": "INTERIOR_NEUTRAL",
+  "set": "kitchen",
+  "camera": "wide, push-in 15 %"
+ },
+ {
+  "n": 94,
+  "id": "94_canada",
+  "t": 141.83,
+  "dur": 1.53,
+  "line": "Canada.",
+  "look": "DAY_SUN",
+  "set": "nightField",
+  "camera": "wide, push-in 15 %"
+ }
+]
