@@ -2,3 +2,5 @@ build/
 out/
 node_modules
 __pycache__/
+vo/*.wav
+sound/__pycache__/
