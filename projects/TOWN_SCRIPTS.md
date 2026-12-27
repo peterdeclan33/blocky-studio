@@ -52,7 +52,7 @@ Not town stories, so left out: the cat monologues (Not Today Mother, The Box, Th
   laughing pops out a balloon · your shadow is the size of your secret (full table: `projects/proj/plan/ideas.md`)
 
 ## New ideas (2026-12-27, not approved)
-- **Don't Notice Him 🦝** In this town, the mayor is three raccoons in a coat, and it's illegal to notice. I noticed.
+- **Don't Notice Him 🦝** (picked; script draft in `projects/raccoon-mayor/plan/script.txt`) In this town, the mayor is three raccoons in a coat, and it's illegal to notice. I noticed.
   *Twist:* the police are raccoons. So is my teacher. So is Mom. I'm the only one who never checked my own coat.
 - **Everybody Lie Down 🍦** In this town, when the ice cream truck comes, everybody lies face down in the road. I'm new. I bought a cone.
   *Twist:* the song was a lullaby for the thing under the road, and I made the truck stop to serve me. Now I drive the truck.
