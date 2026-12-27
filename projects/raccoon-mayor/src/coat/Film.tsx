@@ -260,12 +260,12 @@ const camAt = (C: (typeof CUTS)[number], T: number, k0: number, hits: number[]):
 type Chunk = { t: string; a: number; b: number; i: number };
 export const CHUNKS: Chunk[] = (() => {
   const out: Chunk[] = [];
-  RANGE.forEach(([a, b], i) => { let cur: number[] = []; const flush = () => { if (cur.length) out.push({ t: cur.map((n) => WORDS[n][0]).join(" "), a: WORDS[cur[0]][1] - 0.05, b: WORDS[cur[cur.length - 1]][2] + 0.35, i }); cur = []; };
+  RANGE.forEach(([a, b], i) => { let cur: number[] = []; const flush = () => { if (cur.length) out.push({ t: cur.map((n) => WORDS[n][0]).join(" "), a: fr(WORDS[cur[0]][1] - 0.03), b: WORDS[cur[cur.length - 1]][2] + 0.35, i }); cur = []; };
     for (let n = a; n < b; n++) { const len = [...cur, n].map((m) => WORDS[m][0]).join(" ").length; if (cur.length && (cur.length >= 3 || len > 15)) flush(); cur.push(n); if (/[.,?!]["']?$/.test(WORDS[n][0])) flush(); } flush(); });
   return out.map((q, k) => ({ ...q, b: Math.min(q.b, out[k + 1]?.a ?? DUR) }));
 })();
 const Caption: React.FC<{ T: number }> = ({ T }) => {
-  const q = CHUNKS.find((x) => T >= x.a && T < x.b); if (!q || (q.i === 19)) return null;
+  const q = CHUNKS.find((x) => T >= x.a && T < x.b); if (!q || (q.i === 19 || q.t === "Clang." || q.t === '"Shh."')) return null;
   const s = FILM[q.i], k = mv(T, q.a - 0.03, 0.2, 0.6, 1);
   return (<AbsoluteFill style={{ pointerEvents: "none" }}><div style={{ position: "absolute", left: 100, right: 100, top: 1920 * (s.cap ?? 0.755) - 130, height: 260, display: "flex", alignItems: "center", justifyContent: "center" }}><div style={{ transform: `scale(${k})`, textAlign: "center", fontFamily: "Poppins", fontWeight: 800, fontSize: 96, lineHeight: 1.05, wordSpacing: 10, color: "#ffffff", WebkitTextStroke: "16px #14121c", paintOrder: "stroke fill", textShadow: "0 6px 18px rgba(8,4,16,0.55)" }}>{q.t}</div></div></AbsoluteFill>);
 };
