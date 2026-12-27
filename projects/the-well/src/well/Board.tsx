@@ -25,12 +25,12 @@ const fontReady = (() => {
 void fontReady;
 
 // ------------------------------------------------------------------ helpers
-const G = 0.05; // the plaza's height
-const at = (x: number, y: number, z: number, yaw = 0, o: Partial<Pose> = {}, s = 1): Pose => { const b = base(x, z, yaw, s, o); return { ...b, y: b.y + y }; };
+export const G = 0.05; // the plaza's height
+export const at = (x: number, y: number, z: number, yaw = 0, o: Partial<Pose> = {}, s = 1): Pose => { const b = base(x, z, yaw, s, o); return { ...b, y: b.y + y }; };
 /** the float keeps his arms out */
 const duckArms = (p: Pose, l: Look): Pose => (l === KID ? { ...p, outL: Math.max(p.outL, 0.42), outR: Math.max(p.outR, 0.42) } : p);
 /** an actor; bar = [label, fill, tier] floats over the head */
-const A: React.FC<{ p: Pose; l: Look; e: Emotion; s?: number; held?: Held; blink?: boolean; ground?: number; bar?: [string, number, Tier]; bw?: number; bdy?: number }> = ({ p, l, e, s = 1, held, blink, ground, bar, bw, bdy = 0.42 }) => {
+export const A: React.FC<{ p: Pose; l: Look; e: Emotion; s?: number; held?: Held; blink?: boolean; ground?: number; bar?: [string, number, Tier]; bw?: number; bdy?: number }> = ({ p, l, e, s = 1, held, blink, ground, bar, bw, bdy = 0.42 }) => {
   const f = faceOf(p, l, s), hh = 0.151 * (l.body?.head?.[1] ?? 1) + (l.topH ?? 0.1);
   return (<>
     <Blocky pose={duckArms(p, l)} look={l} emotion={e} scale={s} held={held} blink={blink} />
@@ -39,17 +39,17 @@ const A: React.FC<{ p: Pose; l: Look; e: Emotion; s?: number; held?: Held; blink
   </>);
 };
 /** an actor turned any way in the air */
-const Fly: React.FC<{ at: V3; r: V3; l: Look; e: Emotion; o?: Partial<Pose>; s?: number; kids?: React.ReactNode }> = ({ at: q, r, l, e, o = {}, s = 1, kids }) => (
+export const Fly: React.FC<{ at: V3; r: V3; l: Look; e: Emotion; o?: Partial<Pose>; s?: number; kids?: React.ReactNode }> = ({ at: q, r, l, e, o = {}, s = 1, kids }) => (
   <group position={q} rotation={r} scale={s}><Blocky pose={duckArms({ ...base(0, 0, 0, 1, o), y: 0 }, l)} look={l} emotion={e} />{kids}</group>
 );
-const UP: Partial<Pose> = { armL: 2.7, armR: 2.7, outL: 0.35, outR: 0.35 };
-const FLAIL: Partial<Pose> = { armL: 2.2, armR: 1.1, outL: 0.9, outR: 1.1, legL: 0.5, legR: -0.5 };
+export const UP: Partial<Pose> = { armL: 2.7, armR: 2.7, outL: 0.35, outR: 0.35 };
+export const FLAIL: Partial<Pose> = { armL: 2.2, armR: 1.1, outL: 0.9, outR: 1.1, legL: 0.5, legR: -0.5 };
 const SHRUG: Partial<Pose> = { armL: 0.55, armR: 0.55, outL: 0.75, outR: 0.75 };
-const c = (pos: V3, look: V3, fov = 40): Cam => ({ pos, look, fov, roll: 0 }) as Cam;
+export const c = (pos: V3, look: V3, fov = 40): Cam => ({ pos, look, fov, roll: 0 }) as Cam;
 const ONE: [string, number, Tier] = ["1", 0.03, "red"];
 const crowd = (list: [number, number][], e: Emotion[], o: Partial<Pose> = {}, k0 = 0) => list.map(([x, z], i) => <A key={i} p={at(x, G, z, Math.atan2(WELL[0] - x, 9 - z) * 0.6, { ...o, headYaw: 0.1 * ((i % 3) - 1) })} l={FOLK[(i + k0) % FOLK.length]} e={e[i % e.length]} ground={G + 0.01} />);
 const BACK: [number, number][] = [[-2.5, 0.6], [-1.6, 0.1], [-0.75, 0.7], [0.75, 0.6], [1.6, 0.1], [2.5, 0.7], [0, -0.3], [-3.3, 0], [3.3, 0]];
-const Square: React.FC<{ children?: React.ReactNode; well?: boolean }> = ({ children, well = true }) => (<><World />{well ? <K.Well /> : null}{children}</>);
+export const Square: React.FC<{ children?: React.ReactNode; well?: boolean }> = ({ children, well = true }) => (<><World />{well ? <K.Well /> : null}{children}</>);
 
 // Gary stands in the boat, 8 x a person
 const GS = 8, DECK = 1.82;
