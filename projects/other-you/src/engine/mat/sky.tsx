@@ -419,7 +419,7 @@ export type SkyDomeProps = {
   brush?: number; // painterly gradient variation, default 0.06
 };
 
-export const SkyDome: React.FC<SkyDomeProps> = ({ top, mid, bottom, cloudColor, cloudLit, t, sun, moon, stars = 0, rays = 0, clouds = 1, cloudStyle = "mixed", cloudSeed = 0, cloudLight, horizon = 0.2, brush = 0.06 }) => {
+export const SkyDome: React.FC<SkyDomeProps> = ({ top, mid, bottom, cloudColor, cloudLit, t, sun, moon, stars = 0, rays = 0, clouds = 1, cloudStyle = "puffy", cloudSeed = 0, cloudLight, horizon = 0.2, brush = 0.06 }) => {
   const skyMat = useMemo(
     () =>
       new THREE.ShaderMaterial({

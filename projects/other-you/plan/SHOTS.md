@@ -7,7 +7,7 @@
 | 1 | 0:00 | Home, day | In this world, when you turn 10, a second you knocks on the door, | Push in on the two faces. | door creak, gasp |
 | 2 | 0:04 | Home, day | and only one of you can stay. | Vote Man leans in between. | low riser |
 | 3 | 0:06 | Kitchen | You see, your family holds a vote. | Slow push to the box. | paper shuffle, ding |
-| 4 | 0:08 | Cousin's yard | My cousin lost to a cousin who could juggle. | Whip in. Balls keep flying. | whip, pop pop pop |
+| 4 | 0:08 | Cousin's street | My cousin lost to a cousin who could juggle. | Whip in. Balls keep flying. | whip, pop pop pop |
 | 5 | 0:11 | Next door | The boy next door lost to himself with better hair. | Slide along. Hair sways. | sparkle, hair whoosh |
 | 6 | 0:15 | Front door, night | And there's only one rule. The loser walks out the door, | Low, behind the loser. | slow footsteps |
 | 7 | 0:18 | Front door, night | and nobody ever comes back in. | Hold on the shut door. | SLAM, silence |
@@ -17,7 +17,7 @@
 | 11 | 0:28 | Living room | I once sold our couch. | Hold. Money fans. | cash register |
 | 12 | 0:29 | Hallway | And I have never closed a door in my life. | Pull back. All doors open. | creak, creak, creak |
 | 13 | 0:32 | Kitchen | The fridge, | Hard cut. Food slides out. | glass clinks |
-| 14 | 0:33 | Driveway | the car, | Hard cut. Dad holds his hat. | car alarm |
+| 14 | 0:33 | Our street | the car, | Hard cut. Dad holds his hat. | car alarm |
 | 15 | 0:34 | Bathroom | the bathroom. | Hard cut. Grandma freezes. | splash, scream |
 | 16 | 0:34 | School hallway | At school, everyone calls me Drafty. | Track with him. Papers fly. | wind, lockers rattle |
 | 17 | 0:36 | Kitchen, snow | Mom always says one thing. "Were you born in a barn?" | Slow push on Mom. | blizzard, teeth chatter |
@@ -28,7 +28,7 @@
 | 22 | 0:49 | Kitchen | He wrote the toaster a thank-you note. | Slow push to the note. | ding, toast pops |
 | 23 | 0:51 | Living room | He bought back the couch. | Tilt up to the couch. | hero trumpet |
 | 24 | 0:52 | Living room | So I tried being nice, too. I hugged Grandma, | Slow push. She's rigid. | sweet strings |
-| 25 | 0:55 | Front yard | and she called the police. | Snap cut. | siren, handcuffs |
+| 25 | 0:55 | Our street | and she called the police. | Snap cut. | siren, handcuffs |
 | 26 | 0:57 | Living room, midnight | At midnight, the Vote Man opened the box. | Low angle, light from box. | clock bongs, creak |
 | 27 | 0:59 | Living room, midnight | Dad picked him. My sister picked him twice. | Pan Dad to sister. | 2 pen clicks |
 | 28 | 1:02 | Living room, midnight | The dog used both paws. | Drop down to the dog. | stamp, stamp |
