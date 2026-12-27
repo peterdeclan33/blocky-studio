@@ -9,7 +9,7 @@ export const plastic = (color: string, o: PlasticOpts = {}) => {
   const key = [color, o.rough ?? 0.5, o.flat ? 1 : 0, o.map?.uuid ?? "", o.alphaMap?.uuid ?? "", o.transparent ? 1 : 0, o.opacity ?? 1, o.decal ? 1 : 0, o.side ?? 0, o.emissive ?? "", o.ei ?? 0].join("|");
   let m = mats.get(key);
   if (!m) {
-    if (mats.size > 400) mats.clear();
+    if (mats.size > 3000) mats.clear();
     m = new THREE.MeshStandardMaterial({
       color,
       roughness: o.rough ?? 0.5,
@@ -39,7 +39,7 @@ const geos = new Map<string, THREE.BufferGeometry>();
 export const geoOf = (key: string, make: () => THREE.BufferGeometry) => {
   let g = geos.get(key);
   if (!g) {
-    if (geos.size > 400) geos.clear();
+    if (geos.size > 3000) geos.clear();
     g = make();
     geos.set(key, g);
   }

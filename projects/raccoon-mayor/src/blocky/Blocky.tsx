@@ -68,8 +68,8 @@ const DECAL_OFF = 0.0045; // m, decal planes stand this far off their surface
 // ------------------------------------------------------------------ face decal
 const FW = SPEC.head.w - 2 * SPEC.head.r; // flat front of the head (U)
 const FH = SPEC.head.h - 2 * SPEC.head.r;
-const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, style: Look["eyes"] = "oval", iris = "#3a7ae0", brow: [string, number] = ["#17161c", 1]) =>
-  canvasTexture(`face|${emotion}|${blink ? 1 : 0}|${cheeks}|${es}|${style}|${iris}|${brow}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
+const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, style: Look["eyes"] = "oval", iris = "#3a7ae0", brow: [string, number] = ["#17161c", 1], talk = 0) =>
+  canvasTexture(`face|${emotion}|${blink ? 1 : 0}|${cheeks}|${es}|${style}|${iris}|${brow}|${talk}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
     // face coordinates in U, origin = head centre, y up
     const X = (x: number) => (x / FW + 0.5) * W;
     const Y = (y: number) => (0.5 - y / FH) * H;
@@ -210,7 +210,14 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
     // mouth
     g.strokeStyle = ink;
     const my = -0.2;
-    if (emotion === "happy") {
+    if (talk > 0 && emotion !== "shock") {
+      // speaking: teeth, tongue, three openings
+      const wd = [0, 0.1, 0.15, 0.12][talk], hg = [0, 0.045, 0.085, 0.13][talk], cy0 = my - 0.03;
+      g.save(); g.beginPath(); g.ellipse(X(emotion === "sly" ? 0.04 : 0), Y(cy0), wd * S, hg * S, 0, 0, Math.PI * 2); g.fillStyle = "#8a1026"; g.fill(); g.clip();
+      g.fillStyle = "#ff7f98"; g.beginPath(); g.ellipse(X(0), Y(cy0 - hg * 0.9), wd * 0.75 * S, hg * 0.6 * S, 0, 0, Math.PI * 2); g.fill();
+      if (talk > 1) { g.fillStyle = "#ffffff"; g.fillRect(X(-0.2), Y(cy0 + hg), 0.4 * S, hg * 0.42 * S); }
+      g.restore(); g.lineWidth = 0.028 * S; g.beginPath(); g.ellipse(X(emotion === "sly" ? 0.04 : 0), Y(cy0), wd * S, hg * S, 0, 0, Math.PI * 2); g.stroke();
+    } else if (emotion === "happy") {
       g.lineWidth = 0.045 * S;
       g.beginPath();
       g.arc(X(0), Y(my + 0.1), 0.15 * S, Math.PI * 0.22, Math.PI * 0.78);
@@ -434,7 +441,8 @@ export const handOf = (p: Pose, look: Look, side: "L" | "R", s = 1): V3 => {
   return [p.x + v.x, p.y + legFix(p, look, s) + v.y, p.z + v.z];
 };
 
-export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?: boolean; cone?: ConeProps; held?: Held; chest?: React.ReactNode; scale?: number }> = ({
+export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?: boolean; cone?: ConeProps; held?: Held; chest?: React.ReactNode; scale?: number; talk?: number }> = ({
+  talk = 0,
   pose: p,
   look,
   emotion,
@@ -452,7 +460,7 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
   const pants = plastic(look.pants, { rough: 0.6 });
   const shoes = plastic(look.shoes, { rough: 0.45 });
   const sole = plastic(look.sole, { rough: 0.5 });
-  const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1, look.eyes, look.iris, look.brow) });
+  const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1, look.eyes, look.iris, look.brow, talk) });
   const print = plastic("#ffffff", { decal: true, rough: 0.55, map: printTex(look.print, look.accent) });
   const arm = (side: "L" | "R") => {
     const sx = side === "L" ? 1 : -1;

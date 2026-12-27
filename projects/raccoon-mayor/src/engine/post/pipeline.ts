@@ -14,7 +14,7 @@
 import * as THREE from "three";
 import {
   BLOOM_PREFILTER_FRAG,
-  DOF_FRAG,
+  AO_FRAG, DOF_FRAG,
   DOWN_FRAG,
   EDGE_FRAG,
   FINAL_FRAG,
@@ -73,6 +73,7 @@ export class PostPipeline {
   edgeRT!: THREE.WebGLRenderTarget;
   inkRT!: THREE.WebGLRenderTarget;
   dofRT!: THREE.WebGLRenderTarget;
+  aoRT!: THREE.WebGLRenderTarget;
   down: THREE.WebGLRenderTarget[] = [];
   up: THREE.WebGLRenderTarget[] = [];
 
@@ -83,6 +84,7 @@ export class PostPipeline {
   edgeMat: Mat;
   inkMat: Mat;
   dofMat: Mat;
+  aoMat: Mat;
   preMat: Mat;
   downMat: Mat;
   upMat: Mat;
@@ -119,6 +121,7 @@ export class PostPipeline {
       tEdge: { value: null },
       tDepth: { value: null },
       tBloom: { value: this.black },
+      tAO: { value: null },
       uTexel: { value: new THREE.Vector2() },
       uOutline: { value: 1 },
       uInk: { value: new THREE.Vector3() },
@@ -148,6 +151,7 @@ export class PostPipeline {
       uRes: { value: new THREE.Vector2(1080, 1920) },
       ...depthU(),
     });
+    this.aoMat = mkMat(AO_FRAG, { tDepth: { value: null }, tNormal: { value: null }, uNear: { value: 0.1 }, uFar: { value: 100 }, uTan: { value: 1 }, uAspect: { value: 1 }, uRad: { value: 0.5 }, uRes: { value: new THREE.Vector2() } });
     this.dofMat = mkMat(DOF_FRAG, {
       tColor: { value: null },
       uTexel: { value: new THREE.Vector2() },
@@ -202,6 +206,7 @@ export class PostPipeline {
     });
     this.inkRT = halfRT(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.dofRT = halfRT(w, h);
+    this.aoRT = halfRT(Math.ceil(w / 2), Math.ceil(h / 2));
     this.down = [];
     this.up = [];
     let lw = w,
@@ -215,7 +220,7 @@ export class PostPipeline {
   }
 
   private disposeTargets() {
-    [this.sceneRT, this.normalRT, this.edgeRT, this.inkRT, this.dofRT, ...this.down, ...this.up].forEach((t) => {
+    [this.sceneRT, this.normalRT, this.edgeRT, this.inkRT, this.dofRT, this.aoRT, ...this.down, ...this.up].forEach((t) => {
       if (!t) return;
       t.depthTexture?.dispose();
       t.dispose();
@@ -442,6 +447,13 @@ export class PostPipeline {
       m.uniforms.uPersp.value = persp;
     };
 
+    // 2b. ambient occlusion
+    if (needDepth) {
+      const u = this.aoMat.uniforms;
+      u.tDepth.value = this.normalRT.depthTexture; u.tNormal.value = this.normalRT.texture; u.uNear.value = near; u.uFar.value = far;
+      u.uTan.value = Math.tan((cam.fov * Math.PI) / 360); u.uAspect.value = w / h; u.uRad.value = 0.5;
+      this.blit(gl, this.aoMat, this.aoRT);
+    }
     // 3. edges
     if (s.outline.enabled) {
       const u = this.edgeMat.uniforms;
@@ -497,6 +509,7 @@ export class PostPipeline {
       u.tEdge.value = this.edgeRT.texture;
       u.tDepth.value = this.normalRT.depthTexture;
       u.tBloom.value = bloomTex;
+      u.tAO.value = this.aoRT.texture;
       u.uTexel.value.copy(texel);
       u.uOutline.value = s.outline.enabled ? 1 : 0;
       u.uInk.value.copy(v3(hexToRgb(s.outline.color)));

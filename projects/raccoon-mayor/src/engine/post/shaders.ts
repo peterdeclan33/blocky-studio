@@ -121,6 +121,7 @@ varying vec2 vUv;
 uniform sampler2D tScene;
 uniform sampler2D tEdge;
 uniform sampler2D tDepth;
+uniform sampler2D tAO;
 uniform sampler2D tBloom;
 uniform vec2 uTexel;
 uniform float uOutline;      // 0/1
@@ -238,6 +239,7 @@ void main() {
     float k = clamp(1.0 + uSharpen * (l0 - lb) / max(lb + 0.05, 1e-3), 0.6, 1.6);
     col *= k;
   }
+  { float ao = 0.0; for (int j = 0; j < 4; j++) for (int i = 0; i < 4; i++) ao += texture2D(tAO, vUv + (vec2(float(i), float(j)) - 1.5) * 2.0 * uTexel).r; ao /= 16.0; col *= mix(vec3(0.30, 0.20, 0.34), vec3(1.0), ao); }
   if (uBloom > 0.0) col += texture2D(tBloom, vUv).rgb * uBloom * uBloomTint;
   col = grade(col);
   if (uOutline > 0.5) {
@@ -283,6 +285,31 @@ void main() {
 // 3. Depth of field
 //    Background samples cannot spill sharp foreground over a blurred background, and blurred
 //    foreground does spread over what is behind it.
+// screen-space ambient occlusion: soft contact shade where things touch (half resolution, blurred in the ink pass)
+export const AO_FRAG = /* glsl */ `
+precision highp float;
+varying vec2 vUv;
+uniform sampler2D tDepth, tNormal;
+uniform float uNear, uFar, uTan, uAspect, uRad;
+uniform vec2 uRes;
+float vz(vec2 uv) { float d = texture2D(tDepth, uv).x; return d >= 0.999999 ? 1e5 : (uNear * uFar) / (uFar - d * (uFar - uNear)); }
+vec3 vp(vec2 uv, float z) { return vec3((uv * 2.0 - 1.0) * vec2(uTan * uAspect, uTan) * z, -z); }
+void main() {
+  float z = vz(vUv);
+  if (z > 60.0) { gl_FragColor = vec4(1.0); return; }
+  vec3 p = vp(vUv, z), n = normalize(texture2D(tNormal, vUv).xyz * 2.0 - 1.0);
+  vec2 q = mod(floor(gl_FragCoord.xy), 4.0);
+  float a0 = (q.x * 4.0 + q.y) * 0.3927 * 2.7, occ = 0.0;
+  float px = min(uRad / (uTan * z) * 0.5, 0.16);
+  for (int i = 0; i < 14; i++) {
+    float u = (float(i) + 0.5) / 14.0, a = a0 + float(i) * 2.39996;
+    vec2 o = vec2(cos(a) / uAspect, sin(a)) * px * u, uv = vUv + o;
+    vec3 d = vp(uv, vz(uv)) - p; float l = length(d) + 1e-4;
+    occ += max(0.0, dot(n, d / l) - 0.12) * smoothstep(1.0, 0.15, l / uRad);
+  }
+  gl_FragColor = vec4(vec3(clamp(1.0 - occ / 14.0 * 2.6, 0.0, 1.0)), 1.0);
+}`;
+
 export const DOF_FRAG = /* glsl */ `
 precision highp float;
 varying vec2 vUv;
