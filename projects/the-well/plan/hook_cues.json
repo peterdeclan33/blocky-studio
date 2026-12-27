@@ -488,16 +488,16 @@
    "gain": -9
   },
   {
-   "t": 8.84,
+   "t": 8.78,
    "kind": "tick",
    "var": 0,
-   "gain": -10
+   "gain": -11
   },
   {
-   "t": 8.86,
-   "kind": "sparkle",
+   "t": 8.97,
+   "kind": "tick",
    "var": 1,
-   "gain": -17
+   "gain": -11
   }
  ],
  "beds": [
