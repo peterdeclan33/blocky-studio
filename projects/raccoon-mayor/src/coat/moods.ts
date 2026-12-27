@@ -24,6 +24,7 @@ const O: Record<string, Opts> = {
   night: { hemi: ["#7a8cf0", "#4a3a5a", 0.8], key: ["#b8c8ff", 2.3, 42], fill: ["#ffb060", 0.8], rim: ["#a8d0ff", 5.0], exposure: 0.42, sat: 1.08, vignette: [0.42, "#04082a"], bloom: [0.7, 0.65, 50], sky: NIGHT_SKY, camFill: 0.35 },
   dawn: { hemi: ["#d8c8f8", "#8a5a5a", 0.8], key: ["#ffc890", 3.4, 24], fill: ["#8a98f0", 0.6], rim: ["#ffd8a0", 4.4], exposure: 0.3, sat: 1.14, hi: "#ffe0c0", vignette: [0.28, "#1a0a30"], bloom: [0.84, 0.5, 46], sky: DAWN_SKY, camFill: 0.3 },
   warm: { hemi: ["#fff0dc", "#a87a5a", 0.85], key: ["#ffe4b8", 3.4, 40], fill: ["#a0b8ff", 0.5], rim: ["#ffdca0", 3.6], exposure: 0.3, sat: 1.16, hi: "#fff0d8", vignette: [0.24, "#2a1a10"], bloom: [0.86, 0.45, 40], sky: DAY_SKY, camFill: 0.3 },
+  cosy: { hemi: ["#fff4e4", "#c08a60", 1.15], key: ["#ffe8c4", 3.4, 40], fill: ["#a0b8ff", 0.6], rim: ["#ffdca0", 3.8], exposure: 0.62, sat: 1.16, hi: "#fff0d8", vignette: [0.22, "#2a1a10"], bloom: [0.88, 0.4, 40], sky: DAY_SKY, camFill: 0.6 },
   storm: { hemi: ["#4a5a8a", "#101018", 0.6], key: ["#c8d8ff", 2.6, 55], fill: ["#2a3a7a", 0.6], rim: ["#d8e4ff", 5.0], exposure: 0.48, sat: 0.7, vignette: [0.55, "#020408"], bloom: [0.65, 0.7, 50], sky: STORM_SKY, camFill: 0.26 },
   memory: { hemi: ["#ffe8c8", "#8a6a4a", 0.95], key: ["#ffe0b0", 3.2, 35], fill: ["#d0b0a0", 0.5], rim: ["#fff0d0", 4.0], exposure: 0.54, sat: 0.6, hi: "#ffe0b0", vignette: [0.55, "#3a2010"], bloom: [0.7, 0.6, 48], sky: { ...DAY_SKY, top: "#c8a888", mid: "#e8d0b0", bottom: "#fff0d8", sunOn: 0.3 }, camFill: 0.22 },
   hall: { hemi: ["#f0f4ff", "#8a8a7a", 0.95], key: ["#f4f8ff", 2.8, 70], fill: ["#ffd8a8", 0.55], rim: ["#ffffff", 3.2], exposure: 0.5, sat: 1.1, vignette: [0.24, "#1a2030"], bloom: [0.85, 0.4, 36], sky: DAY_SKY, camFill: 0.24 },
@@ -34,7 +35,7 @@ const O: Record<string, Opts> = {
 };
 const FOG: Record<string, [string, number]> = {
   day: ["#cfe6ff", 0.0045], autumn: ["#f0d8b8", 0.008], noon: ["#e8f0ff", 0.005], dusk: ["#c88aa8", 0.007], night: ["#2a3a80", 0.008],
-  dawn: ["#b8a0c0", 0.012], warm: ["#f0e4d0", 0.006], storm: ["#1a2030", 0.04], memory: ["#f0dcc0", 0.02], golden: ["#ffd8a8", 0.006], hall: ["#e8ecf0", 0.0], lake: ["#0c3c42", 0.012], room: ["#fff0e0", 0], bedroom: ["#141c38", 0],
+  dawn: ["#b8a0c0", 0.012], warm: ["#f0e4d0", 0.006], cosy: ["#f0e4d0", 0.0], storm: ["#1a2030", 0.04], memory: ["#f0dcc0", 0.02], golden: ["#ffd8a8", 0.006], hall: ["#e8ecf0", 0.0], lake: ["#0c3c42", 0.012], room: ["#fff0e0", 0], bedroom: ["#141c38", 0],
 };
 const cache = new Map<string, MoodPreset>();
 export const moodOf = (scene: string, id: string, cam: Cam): MoodPreset => {
@@ -50,4 +51,4 @@ export const moodOf = (scene: string, id: string, cam: Cam): MoodPreset => {
 /** which set a scene mood is shot in, when a shot does not say */
 export const MOODS = Object.keys(O);
 /** how lit the town is, and the colour of its clouds, per mood */
-export const GLOW: Record<string, [number, string]> = { day: [0, "#ffffff"], noon: [0, "#fff6e0"], dusk: [0.8, "#ff9a90"], golden: [0.4, "#fff0d8"], night: [1, "#40508e"], warm: [0.15, "#fff0e0"], dawn: [0.4, "#ffc0b0"] };
+export const GLOW: Record<string, [number, string]> = { day: [0, "#ffffff"], noon: [0, "#fff6e0"], dusk: [0.8, "#ff9a90"], golden: [0.4, "#fff0d8"], night: [1, "#40508e"], warm: [0.15, "#fff0e0"], cosy: [0.15, "#fff0e0"], dawn: [0.4, "#ffc0b0"] };

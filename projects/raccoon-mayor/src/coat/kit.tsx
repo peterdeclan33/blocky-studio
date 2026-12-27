@@ -32,8 +32,8 @@ export const Text: React.FC<{ p: V3; r?: V3; w: number; h: number; lines: string
     <planeGeometry args={[w, h]} />
   </mesh>
 );
-export const Puff: React.FC<{ p: V3; s?: number; c?: string; n?: number; op?: number; seed?: number }> = ({ p, s = 1, c = "#ffffff", n = 8, op = 0.85, seed = 1 }) => (
-  <>{Array.from({ length: n }, (_, i) => { const a = i * 2.4 + seed, d = 0.25 + ((i * 7) % 5) * 0.13; return <Ball key={i} r={(0.2 + ((i * 3) % 4) * 0.06) * s} p={[p[0] + Math.sin(a) * d * s, p[1] + (((i * 5) % 7) / 7) * 0.7 * s, p[2] + Math.cos(a) * d * s * 0.6]} c={c} op={op} />; })}</>
+export const Puff: React.FC<{ p: V3; s?: number; c?: string; n?: number; op?: number; seed?: number; fat?: number }> = ({ p, s = 1, c = "#ffffff", n = 8, op = 0.85, seed = 1, fat = 1 }) => (
+  <>{Array.from({ length: n }, (_, i) => { const a = i * 2.4 + seed, d = 0.25 + ((i * 7) % 5) * 0.13; return <Ball key={i} r={(0.2 + ((i * 3) % 4) * 0.06) * s * fat} p={[p[0] + Math.sin(a) * d * s, p[1] + (((i * 5) % 7) / 7) * 0.7 * s, p[2] + Math.cos(a) * d * s * 0.6]} c={c} op={op} />; })}</>
 );
 export const Drops: React.FC<{ p: V3; n?: number; r?: number; h?: number; c?: string; k?: number }> = ({ p, n = 14, r = 0.45, h = 1.3, c = "#6ad0ff", k = 0.035 }) => (
   <>{Array.from({ length: n }, (_, i) => { const a = i * 2.4; return <Ball key={i} r={k * (0.7 + (i % 3) * 0.35)} s={[1, 1.5, 1]} p={[p[0] + Math.sin(a) * r * (0.7 + (i % 4) * 0.15), p[1] + ((((((i * 7) % n) / n - CLK.T * 0.9) % 1) + 1) % 1) * h, p[2] + Math.cos(a) * r * (0.7 + (i % 4) * 0.15)]} c={c} e={0.2} />; })}</>
