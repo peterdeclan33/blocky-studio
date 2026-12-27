@@ -1,0 +1,1042 @@
+{
+ "source": {
+  "audio": "vo/voice_tight.wav",
+  "script": "plan/script.txt",
+  "model": "small",
+  "duration": 43.407
+ },
+ "turns": [
+  {
+   "turn": 1,
+   "text": "In this town, every compliment you get makes you float a little higher.",
+   "words": [
+    {
+     "w": "In",
+     "t": 0.0,
+     "end": 0.1
+    },
+    {
+     "w": "this",
+     "t": 0.1,
+     "end": 0.24
+    },
+    {
+     "w": "town,",
+     "t": 0.24,
+     "end": 0.54
+    },
+    {
+     "w": "every",
+     "t": 0.78,
+     "end": 1.02
+    },
+    {
+     "w": "compliment",
+     "t": 1.02,
+     "end": 1.36
+    },
+    {
+     "w": "you",
+     "t": 1.36,
+     "end": 1.6
+    },
+    {
+     "w": "get",
+     "t": 1.6,
+     "end": 1.74
+    },
+    {
+     "w": "makes",
+     "t": 1.74,
+     "end": 2.0
+    },
+    {
+     "w": "you",
+     "t": 2.0,
+     "end": 2.12
+    },
+    {
+     "w": "float",
+     "t": 2.12,
+     "end": 2.32
+    },
+    {
+     "w": "a",
+     "t": 2.32,
+     "end": 2.46
+    },
+    {
+     "w": "little",
+     "t": 2.46,
+     "end": 2.56
+    },
+    {
+     "w": "higher.",
+     "t": 2.56,
+     "end": 2.82
+    }
+   ]
+  },
+  {
+   "turn": 2,
+   "text": "The dog next door is such a good boy, he lives on the roof.",
+   "words": [
+    {
+     "w": "The",
+     "t": 3.14,
+     "end": 3.18
+    },
+    {
+     "w": "dog",
+     "t": 3.18,
+     "end": 3.36
+    },
+    {
+     "w": "next",
+     "t": 3.36,
+     "end": 3.54
+    },
+    {
+     "w": "door",
+     "t": 3.54,
+     "end": 3.8
+    },
+    {
+     "w": "is",
+     "t": 3.8,
+     "end": 3.94
+    },
+    {
+     "w": "such",
+     "t": 3.94,
+     "end": 4.04
+    },
+    {
+     "w": "a",
+     "t": 4.04,
+     "end": 4.12
+    },
+    {
+     "w": "good",
+     "t": 4.12,
+     "end": 4.246
+    },
+    {
+     "w": "boy,",
+     "t": 4.246,
+     "end": 4.34
+    },
+    {
+     "w": "he",
+     "t": 4.76,
+     "end": 4.84
+    },
+    {
+     "w": "lives",
+     "t": 4.84,
+     "end": 5.04
+    },
+    {
+     "w": "on",
+     "t": 5.04,
+     "end": 5.22
+    },
+    {
+     "w": "the",
+     "t": 5.22,
+     "end": 5.3
+    },
+    {
+     "w": "roof.",
+     "t": 5.3,
+     "end": 5.48
+    }
+   ]
+  },
+  {
+   "turn": 3,
+   "text": "The most popular girl in school has to tie herself to her locker.",
+   "words": [
+    {
+     "w": "The",
+     "t": 5.82,
+     "end": 5.88
+    },
+    {
+     "w": "most",
+     "t": 5.88,
+     "end": 5.98
+    },
+    {
+     "w": "popular",
+     "t": 5.98,
+     "end": 6.36
+    },
+    {
+     "w": "girl",
+     "t": 6.36,
+     "end": 6.62
+    },
+    {
+     "w": "in",
+     "t": 6.62,
+     "end": 6.76
+    },
+    {
+     "w": "school",
+     "t": 6.76,
+     "end": 7.0
+    },
+    {
+     "w": "has",
+     "t": 7.0,
+     "end": 7.42
+    },
+    {
+     "w": "to",
+     "t": 7.42,
+     "end": 7.54
+    },
+    {
+     "w": "tie",
+     "t": 7.54,
+     "end": 7.7
+    },
+    {
+     "w": "herself",
+     "t": 7.7,
+     "end": 7.96
+    },
+    {
+     "w": "to",
+     "t": 7.96,
+     "end": 8.12
+    },
+    {
+     "w": "her",
+     "t": 8.12,
+     "end": 8.22
+    },
+    {
+     "w": "locker.",
+     "t": 8.22,
+     "end": 8.46
+    }
+   ]
+  },
+  {
+   "turn": 4,
+   "text": "And me? Everyone says I'm fine. Just fine. So I stay on the ground.",
+   "words": [
+    {
+     "w": "And",
+     "t": 8.78,
+     "end": 8.84
+    },
+    {
+     "w": "me?",
+     "t": 8.84,
+     "end": 8.96
+    },
+    {
+     "w": "Everyone",
+     "t": 9.06,
+     "end": 9.24
+    },
+    {
+     "w": "says",
+     "t": 9.24,
+     "end": 9.44
+    },
+    {
+     "w": "I'm",
+     "t": 9.44,
+     "end": 9.62
+    },
+    {
+     "w": "fine.",
+     "t": 9.62,
+     "end": 9.84
+    },
+    {
+     "w": "Just",
+     "t": 10.14,
+     "end": 10.28
+    },
+    {
+     "w": "fine.",
+     "t": 10.28,
+     "end": 10.6
+    },
+    {
+     "w": "So",
+     "t": 10.74,
+     "end": 10.84
+    },
+    {
+     "w": "I",
+     "t": 10.84,
+     "end": 10.94
+    },
+    {
+     "w": "stay",
+     "t": 10.94,
+     "end": 11.1
+    },
+    {
+     "w": "on",
+     "t": 11.1,
+     "end": 11.22
+    },
+    {
+     "w": "the",
+     "t": 11.22,
+     "end": 11.28
+    },
+    {
+     "w": "ground.",
+     "t": 11.28,
+     "end": 11.5
+    }
+   ]
+  },
+  {
+   "turn": 5,
+   "text": "Except around my best friend, Ollie. He tells me I'm awesome every single day. Two inches. Best two inches of my life.",
+   "words": [
+    {
+     "w": "Except",
+     "t": 11.84,
+     "end": 12.06
+    },
+    {
+     "w": "around",
+     "t": 12.06,
+     "end": 12.26
+    },
+    {
+     "w": "my",
+     "t": 12.26,
+     "end": 12.48
+    },
+    {
+     "w": "best",
+     "t": 12.48,
+     "end": 12.66
+    },
+    {
+     "w": "friend,",
+     "t": 12.66,
+     "end": 12.92
+    },
+    {
+     "w": "Ollie.",
+     "t": 13.02,
+     "end": 13.2
+    },
+    {
+     "w": "He",
+     "t": 13.5,
+     "end": 13.58
+    },
+    {
+     "w": "tells",
+     "t": 13.58,
+     "end": 13.78
+    },
+    {
+     "w": "me",
+     "t": 13.78,
+     "end": 13.96
+    },
+    {
+     "w": "I'm",
+     "t": 13.96,
+     "end": 14.06
+    },
+    {
+     "w": "awesome",
+     "t": 14.06,
+     "end": 14.3
+    },
+    {
+     "w": "every",
+     "t": 14.3,
+     "end": 14.62
+    },
+    {
+     "w": "single",
+     "t": 14.62,
+     "end": 14.88
+    },
+    {
+     "w": "day.",
+     "t": 14.88,
+     "end": 15.14
+    },
+    {
+     "w": "Two",
+     "t": 15.38,
+     "end": 15.52
+    },
+    {
+     "w": "inches.",
+     "t": 15.52,
+     "end": 15.74
+    },
+    {
+     "w": "Best",
+     "t": 16.1,
+     "end": 16.26
+    },
+    {
+     "w": "two",
+     "t": 16.26,
+     "end": 16.46
+    },
+    {
+     "w": "inches",
+     "t": 16.46,
+     "end": 16.62
+    },
+    {
+     "w": "of",
+     "t": 16.62,
+     "end": 16.8
+    },
+    {
+     "w": "my",
+     "t": 16.8,
+     "end": 16.92
+    },
+    {
+     "w": "life.",
+     "t": 16.92,
+     "end": 17.2
+    }
+   ]
+  },
+  {
+   "turn": 6,
+   "text": "But nobody ever says anything nice to Ollie. His shoes have never left the floor.",
+   "words": [
+    {
+     "w": "But",
+     "t": 17.34,
+     "end": 17.5
+    },
+    {
+     "w": "nobody",
+     "t": 17.5,
+     "end": 17.84
+    },
+    {
+     "w": "ever",
+     "t": 17.84,
+     "end": 18.06
+    },
+    {
+     "w": "says",
+     "t": 18.06,
+     "end": 18.28
+    },
+    {
+     "w": "anything",
+     "t": 18.28,
+     "end": 18.54
+    },
+    {
+     "w": "nice",
+     "t": 18.54,
+     "end": 18.84
+    },
+    {
+     "w": "to",
+     "t": 18.84,
+     "end": 19.04
+    },
+    {
+     "w": "Ollie.",
+     "t": 19.04,
+     "end": 19.26
+    },
+    {
+     "w": "His",
+     "t": 19.54,
+     "end": 19.64
+    },
+    {
+     "w": "shoes",
+     "t": 19.64,
+     "end": 19.84
+    },
+    {
+     "w": "have",
+     "t": 19.84,
+     "end": 20.0
+    },
+    {
+     "w": "never",
+     "t": 20.0,
+     "end": 20.18
+    },
+    {
+     "w": "left",
+     "t": 20.18,
+     "end": 20.42
+    },
+    {
+     "w": "the",
+     "t": 20.42,
+     "end": 20.56
+    },
+    {
+     "w": "floor.",
+     "t": 20.56,
+     "end": 20.72
+    }
+   ]
+  },
+  {
+   "turn": 7,
+   "text": "So for his birthday, I wrote him a hundred compliments.",
+   "words": [
+    {
+     "w": "So",
+     "t": 21.0,
+     "end": 21.12
+    },
+    {
+     "w": "for",
+     "t": 21.12,
+     "end": 21.26
+    },
+    {
+     "w": "his",
+     "t": 21.26,
+     "end": 21.38
+    },
+    {
+     "w": "birthday,",
+     "t": 21.38,
+     "end": 21.66
+    },
+    {
+     "w": "I",
+     "t": 21.98,
+     "end": 22.12
+    },
+    {
+     "w": "wrote",
+     "t": 22.12,
+     "end": 22.28
+    },
+    {
+     "w": "him",
+     "t": 22.28,
+     "end": 22.42
+    },
+    {
+     "w": "a",
+     "t": 22.42,
+     "end": 22.453
+    },
+    {
+     "w": "hundred",
+     "t": 22.453,
+     "end": 22.68
+    },
+    {
+     "w": "compliments.",
+     "t": 22.68,
+     "end": 23.04
+    }
+   ]
+  },
+  {
+   "turn": 8,
+   "text": "Nice hair. Cool shoes. Best laugh in the whole world.",
+   "words": [
+    {
+     "w": "Nice",
+     "t": 23.48,
+     "end": 23.62
+    },
+    {
+     "w": "hair.",
+     "t": 23.62,
+     "end": 23.9
+    },
+    {
+     "w": "Cool",
+     "t": 24.1,
+     "end": 24.22
+    },
+    {
+     "w": "shoes.",
+     "t": 24.22,
+     "end": 24.5
+    },
+    {
+     "w": "Best",
+     "t": 24.86,
+     "end": 25.0
+    },
+    {
+     "w": "laugh",
+     "t": 25.0,
+     "end": 25.2
+    },
+    {
+     "w": "in",
+     "t": 25.2,
+     "end": 25.34
+    },
+    {
+     "w": "the",
+     "t": 25.34,
+     "end": 25.4
+    },
+    {
+     "w": "whole",
+     "t": 25.4,
+     "end": 25.58
+    },
+    {
+     "w": "world.",
+     "t": 25.58,
+     "end": 25.88
+    }
+   ]
+  },
+  {
+   "turn": 9,
+   "text": "He lifted off. He laughed. He kept going.",
+   "words": [
+    {
+     "w": "He",
+     "t": 26.1,
+     "end": 26.18
+    },
+    {
+     "w": "lifted",
+     "t": 26.18,
+     "end": 26.38
+    },
+    {
+     "w": "off.",
+     "t": 26.38,
+     "end": 26.6
+    },
+    {
+     "w": "He",
+     "t": 26.78,
+     "end": 26.88
+    },
+    {
+     "w": "laughed.",
+     "t": 26.88,
+     "end": 27.1
+    },
+    {
+     "w": "He",
+     "t": 27.32,
+     "end": 27.38
+    },
+    {
+     "w": "kept",
+     "t": 27.38,
+     "end": 27.52
+    },
+    {
+     "w": "going.",
+     "t": 27.52,
+     "end": 27.76
+    }
+   ]
+  },
+  {
+   "turn": 10,
+   "text": "Past the roofs. Past the birds. Into the clouds.",
+   "words": [
+    {
+     "w": "Past",
+     "t": 27.76,
+     "end": 28.16
+    },
+    {
+     "w": "the",
+     "t": 28.16,
+     "end": 28.36
+    },
+    {
+     "w": "roofs.",
+     "t": 28.36,
+     "end": 28.56
+    },
+    {
+     "w": "Past",
+     "t": 28.84,
+     "end": 29.02
+    },
+    {
+     "w": "the",
+     "t": 29.02,
+     "end": 29.2
+    },
+    {
+     "w": "birds.",
+     "t": 29.2,
+     "end": 29.44
+    },
+    {
+     "w": "Into",
+     "t": 29.44,
+     "end": 29.68
+    },
+    {
+     "w": "the",
+     "t": 29.68,
+     "end": 29.82
+    },
+    {
+     "w": "clouds.",
+     "t": 29.82,
+     "end": 30.14
+    }
+   ]
+  },
+  {
+   "turn": 11,
+   "text": "That's when I remembered. The only thing that brings you down is an insult.",
+   "words": [
+    {
+     "w": "That's",
+     "t": 30.48,
+     "end": 30.66
+    },
+    {
+     "w": "when",
+     "t": 30.66,
+     "end": 30.76
+    },
+    {
+     "w": "I",
+     "t": 30.76,
+     "end": 30.84
+    },
+    {
+     "w": "remembered.",
+     "t": 30.84,
+     "end": 31.08
+    },
+    {
+     "w": "The",
+     "t": 31.4,
+     "end": 31.5
+    },
+    {
+     "w": "only",
+     "t": 31.5,
+     "end": 31.66
+    },
+    {
+     "w": "thing",
+     "t": 31.66,
+     "end": 31.86
+    },
+    {
+     "w": "that",
+     "t": 31.86,
+     "end": 32.0
+    },
+    {
+     "w": "brings",
+     "t": 32.0,
+     "end": 32.2
+    },
+    {
+     "w": "you",
+     "t": 32.2,
+     "end": 32.36
+    },
+    {
+     "w": "down",
+     "t": 32.36,
+     "end": 32.58
+    },
+    {
+     "w": "is",
+     "t": 32.58,
+     "end": 32.8
+    },
+    {
+     "w": "an",
+     "t": 32.8,
+     "end": 32.9
+    },
+    {
+     "w": "insult.",
+     "t": 32.9,
+     "end": 33.2
+    }
+   ]
+  },
+  {
+   "turn": 12,
+   "text": "So I looked up at my best friend and yelled the meanest thing I could think of.",
+   "words": [
+    {
+     "w": "So",
+     "t": 33.48,
+     "end": 33.62
+    },
+    {
+     "w": "I",
+     "t": 33.62,
+     "end": 33.74
+    },
+    {
+     "w": "looked",
+     "t": 33.74,
+     "end": 33.9
+    },
+    {
+     "w": "up",
+     "t": 33.9,
+     "end": 34.04
+    },
+    {
+     "w": "at",
+     "t": 34.04,
+     "end": 34.18
+    },
+    {
+     "w": "my",
+     "t": 34.18,
+     "end": 34.28
+    },
+    {
+     "w": "best",
+     "t": 34.28,
+     "end": 34.48
+    },
+    {
+     "w": "friend",
+     "t": 34.48,
+     "end": 34.74
+    },
+    {
+     "w": "and",
+     "t": 34.74,
+     "end": 35.1
+    },
+    {
+     "w": "yelled",
+     "t": 35.1,
+     "end": 35.28
+    },
+    {
+     "w": "the",
+     "t": 35.28,
+     "end": 35.44
+    },
+    {
+     "w": "meanest",
+     "t": 35.44,
+     "end": 35.72
+    },
+    {
+     "w": "thing",
+     "t": 35.72,
+     "end": 35.88
+    },
+    {
+     "w": "I",
+     "t": 35.88,
+     "end": 36.02
+    },
+    {
+     "w": "could",
+     "t": 36.02,
+     "end": 36.1
+    },
+    {
+     "w": "think",
+     "t": 36.1,
+     "end": 36.26
+    },
+    {
+     "w": "of.",
+     "t": 36.26,
+     "end": 36.46
+    }
+   ]
+  },
+  {
+   "turn": 13,
+   "text": "Your jokes are terrible!",
+   "words": [
+    {
+     "w": "Your",
+     "t": 36.68,
+     "end": 36.78
+    },
+    {
+     "w": "jokes",
+     "t": 36.78,
+     "end": 37.08
+    },
+    {
+     "w": "are",
+     "t": 37.08,
+     "end": 37.24
+    },
+    {
+     "w": "terrible!",
+     "t": 37.24,
+     "end": 37.56
+    }
+   ]
+  },
+  {
+   "turn": 14,
+   "text": "He drifted down and landed right next to me.",
+   "words": [
+    {
+     "w": "He",
+     "t": 37.84,
+     "end": 37.94
+    },
+    {
+     "w": "drifted",
+     "t": 37.94,
+     "end": 38.24
+    },
+    {
+     "w": "down",
+     "t": 38.24,
+     "end": 38.48
+    },
+    {
+     "w": "and",
+     "t": 38.48,
+     "end": 38.78
+    },
+    {
+     "w": "landed",
+     "t": 38.78,
+     "end": 39.02
+    },
+    {
+     "w": "right",
+     "t": 39.02,
+     "end": 39.24
+    },
+    {
+     "w": "next",
+     "t": 39.24,
+     "end": 39.44
+    },
+    {
+     "w": "to",
+     "t": 39.44,
+     "end": 39.58
+    },
+    {
+     "w": "me.",
+     "t": 39.58,
+     "end": 39.68
+    }
+   ]
+  },
+  {
+   "turn": 15,
+   "text": "You don't mean that.",
+   "words": [
+    {
+     "w": "You",
+     "t": 39.88,
+     "end": 40.0
+    },
+    {
+     "w": "don't",
+     "t": 40.0,
+     "end": 40.18
+    },
+    {
+     "w": "mean",
+     "t": 40.18,
+     "end": 40.28
+    },
+    {
+     "w": "that.",
+     "t": 40.28,
+     "end": 40.54
+    }
+   ]
+  },
+  {
+   "turn": 16,
+   "text": "Nope.",
+   "words": [
+    {
+     "w": "Nope.",
+     "t": 40.86,
+     "end": 41.14
+    }
+   ]
+  },
+  {
+   "turn": 17,
+   "text": "And we both floated two inches off the ground.",
+   "words": [
+    {
+     "w": "And",
+     "t": 41.5,
+     "end": 41.58
+    },
+    {
+     "w": "we",
+     "t": 41.58,
+     "end": 41.68
+    },
+    {
+     "w": "both",
+     "t": 41.68,
+     "end": 41.9
+    },
+    {
+     "w": "floated",
+     "t": 41.9,
+     "end": 42.2
+    },
+    {
+     "w": "two",
+     "t": 42.2,
+     "end": 42.36
+    },
+    {
+     "w": "inches",
+     "t": 42.36,
+     "end": 42.6
+    },
+    {
+     "w": "off",
+     "t": 42.6,
+     "end": 42.84
+    },
+    {
+     "w": "the",
+     "t": 42.84,
+     "end": 42.96
+    },
+    {
+     "w": "ground.",
+     "t": 42.96,
+     "end": 43.18
+    }
+   ]
+  }
+ ]
+}

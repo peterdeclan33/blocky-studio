@@ -1,0 +1,27 @@
+voice: 45.03s -> 43.41s (29 pauses cut, 1.62s removed)
+pace: 186 words, 247.9 -> 257.1 wpm (target 260): OK
+audio 43.41 s, whisper 184 words, script 186 words, 13.6 s
+first word 0.00 s, last word ends 43.18 s
+differences script | whisper:
+  'good boy,' | 'goodbye,'
+  'herself' | 'yourself'
+  'a hundred' | '100'
+  'Past' | 'Pass'
+  'Past' | 'pass'
+  L 1   0.00-  2.82  In this town, every compliment you get makes you float a little higher.
+  L 2   3.14-  5.48  The dog next door is such a good boy, he lives on the roof.
+  L 3   5.82-  8.46  The most popular girl in school has to tie herself to her locker.
+  L 4   8.78- 11.50  And me? Everyone says I'm fine. Just fine. So I stay on the ground.
+  L 5  11.84- 17.20  Except around my best friend, Ollie. He tells me I'm awesome every single day. Two inches. Best two inches of my life.
+  L 6  17.34- 20.72  But nobody ever says anything nice to Ollie. His shoes have never left the floor.
+  L 7  21.00- 23.04  So for his birthday, I wrote him a hundred compliments.
+  L 8  23.48- 25.88  Nice hair. Cool shoes. Best laugh in the whole world.
+  L 9  26.10- 27.76  He lifted off. He laughed. He kept going.
+  L10  27.76- 30.14  Past the roofs. Past the birds. Into the clouds.
+  L11  30.48- 33.20  That's when I remembered. The only thing that brings you down is an insult.
+  L12  33.48- 36.46  So I looked up at my best friend and yelled the meanest thing I could think of.
+  L13  36.68- 37.56  Your jokes are terrible!
+  L14  37.84- 39.68  He drifted down and landed right next to me.
+  L15  39.88- 40.54  You don't mean that.
+  L16  40.86- 41.14  Nope.
+  L17  41.50- 43.18  And we both floated two inches off the ground.

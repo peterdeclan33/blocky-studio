@@ -1,0 +1,260 @@
+// "Your Imaginary Friend Retires": 92 shots, hard cuts on the words (plan.gen.ts), a push-in inside every shot. Each
+// shot stages its actors and props as pure functions of the time inside the shot (tau); Fit() finds the lens distance.
+import React from "react";
+import { AbsoluteFill, useCurrentFrame } from "remotion";
+import { SUB, subFrame, useFonts } from "../engine/core/frame";
+import { View } from "../engine/core/View";
+import type { Cam } from "../engine/core/View";
+import { makeChunks } from "../engine/core/captions";
+import { PopCaptions } from "../library/PopCaptions";
+import { Blocky } from "../blocky/Blocky";
+import type { Held, Look } from "../blocky/Blocky";
+import type { Emotion, Pose, V3 } from "../blocky/motion";
+import { L } from "../blocky/motion";
+import { Blob } from "../blocky/Contact";
+import { alivePose, autoBlink } from "../library/acting";
+import { facePoint, SINK } from "../library/characters";
+import { Fit } from "../library/fit";
+import type { FitOpts } from "../library/fit";
+import { Hallway, NightStreet, STREET } from "../library/places";
+import { DURATION, SHOTS, WORDS } from "../plan.gen";
+import { C1, C2, C3, DRAGON, DRIVER, GIRL, GUS, GUS_HAT, KID, KID_HAT, LADY, MOM, MOVER, NEIGHBOR, NEWKID, ROBOT, S, SISTER, TEACHER } from "./cast";
+import { moodOf } from "./moods";
+import { BUS, BusInside, BusOutside, Cafeteria } from "./bus";
+import type { RiderLook } from "./bus";
+import { Ball, Bx, Cyl, Home, HOME } from "./home";
+import { FxNode, Street } from "./town";
+import type { Fx } from "./town";
+import { AutoDoor, Cake, Canada, Classroom, CLOSET, DINE, Dining, GirlRoom, GR, MH, MomHouse, NightRoad, OpenCase, Plate, Puffs, RuleSign, Ruler, Sandwich, SofaGuy, Soup, Suitcase } from "./sets";
+
+export const FILM_FRAMES = DURATION;
+const FPS = 30;
+type Item = { key: string; look: Look; pose: Pose; emo: Emotion; s: number; seed: number; ghost?: number; held?: Held; chest?: React.ReactNode; gy: number; sit?: boolean };
+type Op = { emo?: Emotion; s?: number; gy?: number; o?: Partial<Pose>; ghost?: number; held?: Held; seat?: number; w?: number };
+type C = { t: number; tau: number; d: number; u: number };
+let T0 = 0;
+let N = 0;
+const a = (key: string, look: Look, x: number, z: number, yaw: number, op: Op = {}): Item => {
+  const s = op.s ?? 1, gy = op.gy ?? 0, seed = 3 + (N++ % 9) + key.length;
+  const sit = op.seat !== undefined;
+  const y = sit ? gy + op.seat! + 0.14 * s : gy + (L - SINK) * s;
+  const legs = sit ? { legL: Math.PI / 2, legR: Math.PI / 2, armL: 0.55, armR: 0.55 } : {};
+  const p: Pose = { x, y, z, yaw, pitch: 0, legL: 0, legR: 0, armL: 0.06, armR: 0.06, outL: 0.05, outR: 0.05, headPitch: 0, headYaw: 0, ...legs, ...(op.o ?? {}) };
+  if (sit && op.o?.pitch) { p.legL += op.o.pitch; p.legR += op.o.pitch; }
+  return { key, look, pose: alivePose(p, T0, seed, op.w ?? 1), emo: op.emo ?? "happy", s, seed, ghost: op.ghost, held: op.held, gy, sit };
+};
+const kid = (x: number, z: number, yaw: number, op: Op = {}, hat = false) => a("kid", hat ? KID_HAT : KID, x, z, yaw, op);
+const gus = (x: number, z: number, yaw: number, op: Op = {}, hat = false) => a("gus", hat ? GUS_HAT : GUS, x, z, yaw, { s: S.gus, ...op });
+const mom = (x: number, z: number, yaw: number, op: Op = {}) => a("mom", MOM, x, z, yaw, { s: S.adult, emo: "flat", ...op });
+const girl = (x: number, z: number, yaw: number, op: Op = {}) => a("girl", GIRL, x, z, yaw, { s: S.girl, emo: "joy", ...op });
+const driver = (x: number, z: number, yaw: number, op: Op = {}) => a("driver", DRIVER, x, z, yaw, { s: S.adult, emo: "flat", ...op });
+const robot = (x: number, z: number, yaw: number, op: Op = {}) => a("robot", ROBOT, x, z, yaw, op);
+const dragon = (x: number, z: number, yaw: number, op: Op = {}) => a("dragon", DRAGON, x, z, yaw, { s: 1.35, ...op });
+const x2 = (key: string, look: Look, x: number, z: number, yaw: number, op: Op = {}) => a(key, look, x, z, yaw, op);
+const CASE = (tag?: string, c?: string, side: "L" | "R" = "R", s = 1): Held => ({ side, node: <Suitcase p={[0, 0, 0]} yaw={0.35} tag={tag} c={c} s={s} /> });
+const WAVE = (c: C, side: "L" | "R" = "R"): Partial<Pose> => (side === "R" ? { armR: 0.2, outR: 2.45 + 0.28 * Math.sin(c.t * 9) } : { armL: 0.2, outL: 2.45 + 0.28 * Math.sin(c.t * 9) });
+const UP = (c: C): Partial<Pose> => ({ outL: 2.5 + 0.15 * Math.sin(c.t * 14), outR: 2.5 - 0.15 * Math.sin(c.t * 14), armL: 0.1, armR: 0.1 });
+const SHRUG: Partial<Pose> = { armL: 0.75, armR: 0.75, outL: 0.6, outR: 0.6 };
+const HOLD: Partial<Pose> = { armL: 1.2, armR: 1.2, outL: -0.05, outR: -0.05 };
+
+// ------------------------------------------------------------------ framing helpers
+const box = (lo: V3, hi: V3): V3[] => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]] as V3);
+const topOf = (i: Item) => 1.16 + (i.look.acc?.party ? 0.27 : i.look.acc?.horns ? 0.13 : 0);
+const body = (i: Item): V3[] => { const p = i.pose, s = i.s, low = i.sit ? 0.2 : L; return box([p.x - 0.42 * s, p.y - low * s, p.z - 0.25 * s], [p.x + 0.42 * s, p.y + topOf(i) * s, p.z + 0.25 * s]); };
+const upper = (i: Item): V3[] => { const p = i.pose, s = i.s; return box([p.x - 0.42 * s, p.y - 0.02 * s, p.z - 0.2 * s], [p.x + 0.42 * s, p.y + topOf(i) * s, p.z + 0.2 * s]); };
+const bust = (i: Item): V3[] => { const p = i.pose, s = i.s; return box([p.x - 0.36 * s, p.y + 0.36 * s, p.z - 0.18 * s], [p.x + 0.36 * s, p.y + topOf(i) * s, p.z + 0.18 * s]); };
+const head = (i: Item): V3[] => { const f = facePoint(i.pose, i.s), r = 0.17 * i.s, e = (topOf(i) - 1.16) * i.s; return box([f[0] - r, f[1] - r * 1.1, f[2] - r], [f[0] + r, f[1] + r * 1.2 + e, f[2] + r]); };
+const near = (c: V3, r: number): V3[] => box([c[0] - r, c[1] - r, c[2] - r], [c[0] + r, c[1] + r, c[2] + r]);
+
+type SetOpts = { night?: boolean; couch?: boolean; dining?: boolean; board?: string; desks?: boolean; hole?: boolean; tea?: boolean; pic?: string; chairs?: [boolean, boolean]; curtain?: number; hide?: number[]; bus?: { x?: number; door?: number; riders?: (RiderLook | null)[]; z?: number } | null };
+export type Stage = { act: Item[]; props?: React.ReactNode; fx?: Fx[]; set?: SetOpts };
+type M = Record<string, Item>;
+type Shot = { lens: [number, number, number]; st: (c: C) => Stage; pts: (m: M, c: C) => V3[]; o: FitOpts & { dof?: number; cut?: number } };
+const sh = (lens: [number, number, number], st: Shot["st"], pts: Shot["pts"], o: Shot["o"] = {}): Shot => ({ lens, st, pts, o });
+const D = (deg: number) => (deg * Math.PI) / 180;
+const heart = (tau: number, at: number, p: V3, s = 1): Fx => ({ kind: "heart", p, u: (tau - at) / 0.9, s });
+
+// the bus outside: parked with its door by the near sidewalk
+const BX = -2.5, G = 0.12, WZ = 3.55;
+const FRIENDS: (RiderLook | null)[] = [{ c: "#4fc46a", face: "sad", horns: "#fff0c8" }, { c: "#b8c4d4", face: "flat" }, { c: "#ff8ac8", face: "happy", horns: "#ffd23a" }, { c: "#ffb52a", face: "sad" }, { c: "#5fd8ff", face: "flat", horns: "#ffffff" }, { c: "#b48cf0", face: "sad" }, { c: "#ff7a5a", face: "happy", horns: "#fff0c8" }, { c: "#9be36e", face: "flat" }, null];
+const KIDFACE: RiderLook = { c: "#f0c090", face: "flat", hair: "#6a3a1c" };
+const ONE = (face: RiderLook["face"]): (RiderLook | null)[] => [null, null, null, null, null, { ...KIDFACE, face }, null, null, null];
+const SEAT = (r: number) => BUS.rowZ(r + 3) + 0.02; // passengers sit in the back half, the lens stands in the front
+const hideRows = (...r: number[]) => r.flatMap((k) => [BUS.num(k, true), BUS.num(k, false)]);
+const TZ = GR.table[2];
+const seatGirl = (c: C, emo: Emotion, o: Partial<Pose> = {}) => girl(-0.9, TZ - 0.02, 1.0, { emo, seat: 0.33, o: { headYaw: -0.35, ...o } });
+
+const SPECS: Record<string, Shot> = {
+  // ---------------------------------------------------------------- the law
+  world: sh([4, 2, 54], (c) => ({ act: [gus(-0.6, -3.5, 0.12, { emo: "joy", o: WAVE(c, "L") }), kid(0.75, -3.0, -0.08, { emo: "joy" }), dragon(-2.9, -6.0, 0.4, { emo: "happy" }), x2("c1", C1, -1.95, -5.6, 0.3, { emo: "joy" }), robot(2.6, -6.0, -0.4, { emo: "happy" }), x2("c2", C2, 3.5, -6.1, -0.4, { emo: "joy" })] }), (m) => [...body(m.gus), ...body(m.kid)], { pad: 0.86, face: 0.46 }),
+  turn10: sh([-14, 5, 42], (c) => ({ act: [x2("c1", NEWKID, -1.0, -1.95, 0, { emo: "love", o: { ...UP(c) }, gy: 0.12 }), robot(-2.1, -2.2, 0.35, { emo: "joy", s: 1.1 })], set: { dining: true }, props: <><Cake p={[DINE[0], 0.75, DINE[2] + 0.05]} t={c.t} s={1.25} /></>, }), (m) => [...upper(m.c1), ...head(m.robot), ...near([DINE[0], 0.85, DINE[2] + 0.1], 0.25)], { pad: 0.8, face: 0.44 }),
+  retires: sh([16, 3, 46], (c) => ({ act: [robot(-0.1 + 0.5 * c.tau, -3.3, 0.5, { emo: "flat", held: CASE(undefined, "#e0423a"), o: { legL: 0.35 * Math.sin(c.t * 7), legR: -0.35 * Math.sin(c.t * 7), armL: 0.3 * Math.sin(c.t * 7) } }), x2("c1", NEWKID, -1.5, -4.0, 0.7, { emo: "cry", o: WAVE(c) })] }), (m) => [...body(m.robot), ...head(m.c1)], { pad: 0.82, face: 0.44 }),
+  pack: sh([18, 14, 42], (c) => ({ act: [dragon(-1.0, -1.98, 0.05, { emo: "sad", o: { armL: 1.0 + 0.2 * Math.sin(c.t * 5), armR: 1.0 - 0.2 * Math.sin(c.t * 5), headPitch: 0.3 } })], set: { night: true, dining: true }, props: <OpenCase p={[DINE[0], 0.75, DINE[2] + 0.02]} c="#2aa58a"><Ball r={0.07} p={[-0.24, 0.2, 0.05]} c="#ff5f6e" /><Bx s={[0.2, 0.1, 0.24]} p={[0.0, 0.19, 0]} c="#ffd23a" /><Bx s={[0.16, 0.07, 0.2]} p={[0.25, 0.18, 0.04]} c="#5fb8ff" r={[0, 0.4, 0]} /></OpenCase> }), (m) => [...upper(m.dragon), ...near([DINE[0], 0.85, DINE[2]], 0.4)], { pad: 0.84, face: 0.46 }),
+  shake: sh([6, 4, 44], (c) => ({ act: [robot(2.05, WZ, 1.2, { gy: G, emo: "sad", s: 1.15, o: { armR: 1.2 + 0.1 * Math.sin(c.t * 12), headYaw: -0.5 } }), x2("c1", NEWKID, 3.1, WZ + 0.05, -1.2, { gy: G, emo: "sad", o: { armL: 1.35 + 0.1 * Math.sin(c.t * 12), headYaw: 0.5 } })], set: { bus: { door: 1 } } }), (m) => [...upper(m.robot), ...upper(m.c1)], { pad: 0.84, face: 0.44 }),
+  bus: sh([60, 7, 50], (c) => ({ act: [robot(1.55, 3.3, Math.PI * 0.86, { gy: G, emo: "sad", s: 1.15, held: CASE(undefined, "#e0423a", "L"), o: { headYaw: -1.2 } }), x2("c1", NEWKID, 3.2, 4.2, -2.2, { gy: G, emo: "cry", o: { ...WAVE(c, "L"), headYaw: 1.2 } })], set: { bus: { door: 1, riders: FRIENDS } } }), (m) => [...body(m.robot), ...body(m.c1), [0.2, 3.0, 2.5]], { pad: 0.9, face: 0.46 }),
+  watch: sh([-12, 0, 34], (c) => ({ act: [robot(2.4, WZ, -0.05, { gy: G, emo: "love", s: 1.15, held: { side: "L", node: <group position={[0, -0.02, 0]}><Cyl r={0.12} h={0.035} p={[0, 0, 0]} rot={[Math.PI / 2, 0, 0]} c="#ffc93a" e={0.35} seg={26} /><Cyl r={0.095} h={0.04} p={[0, 0, 0.004]} rot={[Math.PI / 2, 0, 0]} c="#fffbe8" seg={26} /><Bx s={[0.012, 0.07, 0.01]} p={[0, 0.03, 0.03]} c="#1a1a22" /><Bx s={[0.05, 0.012, 0.01]} p={[0.022, 0, 0.03]} c="#1a1a22" /><Bx s={[0.07, 0.12, 0.02]} p={[0, 0.17, 0]} c="#d89a1a" /><Bx s={[0.07, 0.12, 0.02]} p={[0, -0.17, 0]} c="#d89a1a" /></group> }, o: { armL: 2.0, outL: 0.12, headYaw: 0.25 } })], set: { bus: { door: 1, riders: FRIENDS } }, fx: [heart(c.tau, 0.5, [2.0, 1.9, 3.7], 0.8)] }), (m) => [...bust(m.robot), ...near([2.9, 1.75, 3.9], 0.16)], { pad: 0.84, face: 0.44 }),
+  cake: sh([10, 4, 40], (c) => ({ act: [dragon(2.0, WZ, 0.12, { gy: G, emo: "joy", o: HOLD }), robot(3.25, 3.0, -0.3, { gy: G, emo: "flat", s: 1.15, o: { headYaw: 0.5 } })], set: { bus: { riders: FRIENDS } }, props: <Cake p={[2.07, 1.17, 4.17]} t={c.t} s={1.35} /> }), (m) => [...upper(m.dragon), ...head(m.robot)], { pad: 0.82, face: 0.44 }),
+  rule: sh([-8, -3, 34], (c) => ({ act: [driver(2.3, WZ, -0.08, { gy: G, emo: "angry", o: { armL: 2.6, outL: 0.25, headPitch: 0.05 } })], set: { bus: { door: 1 } } }), (m) => bust(m.driver), { pad: 0.8, face: 0.44 }),
+  sign: sh([-6, 1, 48], (c) => ({ act: [robot(1.2, WZ + 0.45, 0.25, { gy: G, emo: "scared", s: 1.15, o: { headPitch: -0.3, headYaw: 0.35 } }), dragon(3.3, WZ + 0.3, -0.3, { gy: G, emo: "scared", o: { headPitch: -0.2, headYaw: -0.3 } })], set: { bus: { x: -7 } }, props: <RuleSign p={[2.2, G, 3.2]} /> }), (m) => [...upper(m.robot), ...upper(m.dragon), [1.1, 3.05, 3.2], [3.3, 3.05, 3.2]], { pad: 0.88, face: 0.5 }),
+  // ---------------------------------------------------------------- the sofa, the weird part
+  sister: sh([-6, 5, 46], (c) => ({ act: [x2("sister", SISTER, 0.75, -2.55, 0.25, { emo: "joy", o: { armL: 0.3, outL: 1.35 } })], set: { couch: false }, props: <SofaGuy p={[2.6, 0, -3.1]} yaw={-0.05} face="happy" /> }), (m) => [...body(m.sister), [3.5, 0.1, -2.7], [3.5, 1.2, -3.1]], { pad: 0.86, face: 0.44 }),
+  sofa: sh([-12, 2, 38], () => ({ act: [], set: { couch: false }, props: <SofaGuy p={[2.6, 0, -3.1]} yaw={-0.1} face="smug" /> }), () => box([1.55, 0.05, -3.4], [3.65, 1.25, -2.7]), { pad: 0.92, face: 0.46 }),
+  fourmen: sh([10, 4, 50], (c) => { const j = 0.03 * Math.sin(c.t * 11); return { act: [x2("m1", MOVER, 0.55, 3.95, 1.45, { gy: G, emo: "angry", s: 1.1, o: { ...HOLD, headYaw: -0.8 } }), x2("m2", { ...MOVER, shirt: "#3a9af0", skin: "#8a5432" }, 0.55, 2.95, 1.45, { gy: G, emo: "scared", s: 1.1, o: { ...HOLD, headYaw: -0.8 } }), x2("m3", { ...MOVER, shirt: "#5ac04a" }, 3.45, 3.95, -1.45, { gy: G, emo: "shock", s: 1.1, o: { ...HOLD, headYaw: 0.8 } }), x2("m4", MOVER, 3.45, 2.95, -1.45, { gy: G, emo: "angry", s: 1.1, o: { ...HOLD, headYaw: 0.8 } })], set: { bus: { x: -6.5, door: 1 } }, props: <SofaGuy p={[2.0, 0.75 + j, 3.4]} face="happy" roll={j} s={1.0} /> }; }, (m) => [...body(m.m1), ...body(m.m3)], { pad: 0.88, face: 0.46 }),
+  stuck: sh([20, 5, 48], (c) => ({ act: [x2("m1", MOVER, 0.9, 3.75, Math.PI - 0.35, { gy: G, emo: "angry", s: 1.1, o: { ...HOLD, armL: 1.5, armR: 1.5, pitch: 0.15 } }), x2("m2", { ...MOVER, shirt: "#3a9af0", skin: "#8a5432" }, 2.7, 3.75, Math.PI + 0.35, { gy: G, emo: "angry", s: 1.1, o: { ...HOLD, armL: 1.5, armR: 1.5, pitch: 0.15 } })], set: { bus: { door: 1 } }, props: <SofaGuy p={[1.75, 0.95 + 0.02 * Math.sin(c.t * 16), 2.85]} face="sad" roll={0.16 + 0.03 * Math.sin(c.t * 13)} s={0.92} /> }), (m) => [...body(m.m1), ...body(m.m2), [1.7, 2.35, 3]], { pad: 0.86, face: 0.44 }),
+  weird: sh([8, 0, 32], (c) => ({ act: [kid(0.2, -3.2, 0.05, { emo: "sly", o: { headYaw: 0.12 } })] }), (m) => bust(m.kid), { pad: 0.82, face: 0.44, dof: 2.2 }),
+  full: sh([20, 3, 44], () => ({ act: [], set: { bus: { x: 0, riders: FRIENDS } } }), () => box([-1.9, 0.75, 2.48], [2.4, 2.95, 2.55]), { pad: 0.92, face: 0.46 }),
+  onekid: sh([6, 2, 36], () => ({ act: [], set: { bus: { x: 0, riders: ONE("flat") } } }), () => box([-1.0, 0.75, 2.48], [2.0, 2.95, 2.55]), { pad: 0.98, face: 0.46 }),
+  nobodyasks: sh([-14, 4, 46], (c) => ({ act: [kid(1.6, 3.5, 0.05, { gy: G, emo: "sad", held: CASE("WHO", undefined, "L") }), x2("nb", NEIGHBOR, 0.4, 4.3, -1.1, { gy: G, s: S.adult, emo: "happy", o: { headYaw: 0.4 } }), x2("lady", LADY, 2.9, 4.1, 1.1, { gy: G, s: S.adult, emo: "joy", o: { headYaw: -0.4 } })], set: { bus: { door: 1 } } }), (m) => [...body(m.kid), ...upper(m.nb), ...upper(m.lady)], { pad: 0.86, face: 0.45 }),
+  // ---------------------------------------------------------------- Gus and the narrator
+  gus: sh([14, -8, 50], (c) => ({ act: [gus(-0.35, -3.6, 0.15, { emo: "joy", o: WAVE(c) }), kid(0.95, -3.1, -0.15, { emo: "love", o: { headPitch: -0.35, headYaw: -0.4 } })] }), (m) => [...body(m.gus), ...body(m.kid)], { pad: 0.84, face: 0.46 }),
+  ninefeet: sh([0, 3, 46], (c) => ({ act: [gus(-0.45, -3.6, 0.05, { emo: "happy", o: { headPitch: 0.05 } }), kid(0.85, -3.2, -0.05, { emo: "flat", o: { armL: 0.1, outL: 1.0 } })], props: <Ruler p={[1.65, 0.02, -3.6]} h={2.66} /> }), (m) => [...body(m.gus), ...body(m.kid), [1.95, 3.0, -3.6]], { pad: 0.86, face: 0.47 }),
+  purple: sh([-16, 2, 30], () => ({ act: [gus(-0.2, -3.5, -0.1, { emo: "love" })] }), (m) => bust(m.gus), { pad: 0.82, face: 0.45, dof: 2 }),
+  soup: sh([-10, 3, 48], (c) => ({ act: [gus(-0.75, -2.55, 0, { emo: "shock", o: { ...UP(c), pitch: -0.12, legL: -0.12, legR: -0.12 } })], set: { dining: true }, props: <Soup p={[DINE[0] + 0.15, 0.75, DINE[2] + 0.1]} t={c.t} s={1.7} /> }), (m) => [...upper(m.gus), [-1.9, 2.75, -2.5], [0.4, 2.75, -2.5], ...near([DINE[0], 0.8, DINE[2] + 0.1], 0.2)], { pad: 0.9, face: 0.47 }),
+  notgood: sh([-10, 2, 38], () => ({ act: [kid(0.2, -3.2, -0.05, { emo: "flat", o: SHRUG })] }), (m) => [...upper(m.kid), [-0.5, 0.6, -3.2], [0.9, 0.6, -3.2]], { pad: 0.82, face: 0.44 }),
+  teachers: sh([12, 3, 42], (c) => ({ act: [x2("teacher", TEACHER, -0.65, -2.3, 0.35, { s: S.adult, emo: "curious", o: { armR: 2.2, outR: 0.1, headYaw: 0.15 } }), kid(0.65, -1.6, 0.35, { emo: "flat", o: { headYaw: -0.2 } })], set: { board: "HELLO... UM...", desks: false } }), (m) => [...upper(m.teacher), ...upper(m.kid), [-1.5, 2.4, -2.9], [1.5, 2.4, -2.9]], { pad: 0.9, face: 0.46 }),
+  doors: sh([4, 3, 46], (c) => ({ act: [kid(0, -2.85, 0, { gy: 0.02, emo: "curious", o: { headPitch: -0.3, ...WAVE(c, "L") } })] }), () => box([-1.05, 0, -2.2], [1.05, 2.75, -2.2]), { pad: 0.9, face: 0.47 }),
+  doorface: sh([-6, 1, 32], () => ({ act: [kid(0.52, -2.62, 0, { gy: 0.02, emo: "flat", o: { armL: 1.7, armR: 1.7, outL: 0.25, outR: 0.25 } })] }), (m) => [...head(m.kid), [0.02, 1.0, -2.6], [1.0, 1.0, -2.6]], { pad: 0.8, face: 0.44 }),
+  school: sh([10, 9, 48], (c) => ({ act: [x2("c1", C1, -1.35, 0.02, 0, { seat: 0.42, emo: "joy" }), x2("c2", C2, 0, 0.02, 0, { seat: 0.42, emo: "joy", o: { headYaw: 0.4 } }), x2("c3", C3, 1.35, 0.02, 0, { seat: 0.42, emo: "sly", o: { headYaw: -0.3 } }), gus(-2.05, -1.9, 0.2, { emo: "happy", o: { armR: 0.1, outR: 2.75 } })], set: { board: "ROLL CALL" } }), (m) => [...head(m.c1), ...upper(m.c2), ...head(m.c3), ...head(m.gus)], { pad: 0.86, face: 0.47 }),
+  who: sh([0, -2, 42], () => ({ act: [x2("c1", C1, -0.95, -1.6, 0.2, { emo: "curious", o: SHRUG }), x2("c2", C2, 0, -1.1, 0, { emo: "curious", o: SHRUG }), x2("c3", C3, 0.95, -1.6, -0.2, { emo: "curious", o: SHRUG })], set: { board: "WHO?", desks: false } }), (m) => [...upper(m.c1), ...upper(m.c2), ...upper(m.c3), [0, 2.6, -2.9]], { pad: 0.9, face: 0.46 }),
+  walkin: sh([5, 1, 40], (c) => ({ act: [kid(0, -4.2 + 0.7 * c.tau, 0.05, { emo: "flat", o: { legL: 0.35 * Math.sin(c.t * 7), legR: -0.35 * Math.sin(c.t * 7), armL: -0.3 * Math.sin(c.t * 7), armR: 0.3 * Math.sin(c.t * 7) } })] }), (m) => body(m.kid), { pad: 0.7, face: 0.46 }),
+  gusays: sh([-4, 4, 42], () => ({ act: [gus(-0.45, -3.75, 0.55, { emo: "happy", o: { pitch: 0.28, legL: 0.28, legR: 0.28, headPitch: 0.15, headYaw: -0.1 } }), kid(0.85, -3.1, -0.45, { emo: "sad", o: { headPitch: -0.3, headYaw: -0.25 } })] }), (m) => [...head(m.gus), ...upper(m.kid), [-0.9, 2.4, -3.5]], { pad: 0.78, face: 0.45 }),
+  iseeyou: sh([18, -4, 28], () => ({ act: [gus(-0.3, -3.6, 0.3, { emo: "joy" })] }), (m) => bust(m.gus), { pad: 0.84, face: 0.45, dof: 2.2 }),
+  // ---------------------------------------------------------------- the birthday
+  birthday: sh([8, 3, 40], (c) => ({ act: [kid(1.0, -1.7, 0.05, { emo: "joy", o: UP(c) }, true)], set: { night: true } }), (m) => [...upper(m.kid), [0.35, 1.55, -1.7], [1.65, 1.55, -1.7]], { pad: 0.82, face: 0.45 }),
+  nocake: sh([12, 5, 48], () => ({ act: [mom(-2.55, -2.75, Math.PI, { emo: "flat" }), kid(-0.55, -1.7, 0.1, { emo: "sad", o: { headYaw: -0.55 } }, true), gus(0.75, -2.3, -0.15, { emo: "sad", o: { headYaw: -0.3, headPitch: 0.15 } })], set: { night: true } }), (m) => [...upper(m.mom), ...body(m.kid), ...upper(m.gus)], { pad: 0.9, face: 0.46 }),
+  tableforone: sh([-4, 7, 46], () => ({ act: [mom(DINE[0], DINE[2] - 0.68, 0, { seat: 0.46, emo: "flat", o: { armR: 0.95, armL: 0.95, headPitch: 0.12 } }), kid(0.15, -1.55, -0.25, { emo: "sad", o: { headYaw: -0.3 } }, true), gus(1.25, -2.4, -0.3, { emo: "sad", o: { headPitch: 0.25 } })], set: { night: true, dining: true }, props: <Plate p={[DINE[0], 0.75, DINE[2] - 0.05]} /> }), (m) => [...upper(m.mom), ...body(m.kid), ...head(m.gus), ...near([-1.6, 0.7, -0.8], 0.1)], { pad: 0.9, face: 0.46 }),
+  midnight: sh([22, 3, 54], () => ({ act: [kid(2.9, 3.9, 0.1, { gy: G, emo: "scared", o: { headYaw: -0.4 } }, true), gus(3.95, 3.5, -0.05, { gy: G, emo: "sad", o: { headYaw: -0.4 } })], set: { bus: { x: -2.7, door: 1, riders: FRIENDS } } }), (m) => [...body(m.kid), ...body(m.gus), [-0.4, 2.9, 2.5]], { pad: 0.88, face: 0.46 }),
+  hug: sh([-2, 3, 44], () => ({ act: [gus(1.7, 3.35, 0.95, { gy: G, emo: "sad", o: { armL: 0.75, armR: 0.75, outL: -0.12, outR: -0.12, pitch: 0.1, legL: 0.1, legR: 0.1, headPitch: 0.4, headYaw: -0.25 } }), kid(2.13, 3.66, 0.95 + Math.PI, { gy: G, emo: "sad", o: { armL: 1.6, armR: 1.6, outL: 0.45, outR: 0.45, headYaw: 0.9 } })], set: { bus: { x: -6, door: 1, riders: FRIENDS } } }), (m) => [...body(m.gus), ...body(m.kid)], { pad: 0.8, face: 0.46 }),
+  longtime: sh([22, 6, 30], () => ({ act: [gus(1.7, 3.35, 0.95, { gy: G, emo: "cry", o: { armL: 0.75, armR: 0.75, outL: -0.12, outR: -0.12, pitch: 0.1, legL: 0.1, legR: 0.1, headPitch: 0.35, headYaw: -0.35 } }), kid(2.13, 3.66, 0.95 + Math.PI, { gy: G, emo: "sad", o: { armL: 1.6, armR: 1.6, outL: 0.45, outR: 0.45, headYaw: 0.9 } })], set: { bus: { x: -6, door: 1, riders: FRIENDS } } }), (m) => [...head(m.gus), ...head(m.kid)], { pad: 0.7, face: 0.46 }),
+  packs: sh([-12, 13, 42], (c) => ({ act: [kid(-1.0, -1.95, 0.0, { gy: 0.2, emo: "sad", o: { armL: 1.05 + 0.2 * Math.sin(c.t * 5), armR: 1.05 - 0.2 * Math.sin(c.t * 5), headPitch: 0.28 } })], set: { night: true, dining: true }, props: <OpenCase p={[DINE[0], 0.75, DINE[2] + 0.05]}><Bx s={[0.3, 0.1, 0.26]} p={[-0.2, 0.19, 0.02]} c="#c9a2f2" round={0.03} /><Bx s={[0.12, 0.22, 0.04]} p={[0.08, 0.2, 0.02]} r={[1.3, 0.3, 0]} c="#ff8a1f" /><Ball r={0.075} p={[0.28, 0.21, 0.04]} c="#ff5f6e" /></OpenCase> }), (m) => [...upper(m.kid), ...near([DINE[0], 0.85, DINE[2]], 0.42)], { pad: 0.84, face: 0.46 }),
+  sandwich: sh([6, 3, 34], () => ({ act: [kid(-1.0, -1.75, 0, { emo: "happy", o: HOLD })], set: { night: true }, props: <Sandwich p={[-1.0, 0.92, -1.25]} s={1.15} /> }), (m) => [...head(m.kid), ...near([-1.0, 0.95, -1.3], 0.3)], { pad: 0.78, face: 0.46 }),
+  nosoup: sh([-16, 4, 46], (c) => ({ act: [gus(0.15, -2.2, -0.15, { emo: "scared", o: { headYaw: -0.45, headPitch: 0.3, armL: 0.9, armR: 0.9, outL: -0.1, outR: -0.1, pitch: -0.08, legL: -0.08, legR: -0.08 } })], set: { night: true, dining: true }, props: <Soup p={[DINE[0] - 0.2, 0.75, DINE[2] + 0.1]} t={c.t} s={1.7} /> }), (m) => [...upper(m.gus), ...near([DINE[0] - 0.2, 0.9, DINE[2]], 0.28)], { pad: 0.86, face: 0.46 }),
+  // ---------------------------------------------------------------- the wrong suitcase
+  didnt: sh([10, 2, 50], () => ({ act: [gus(2.0, 3.4, 0.1, { gy: G, emo: "sad" }), kid(3.25, 3.75, -0.3, { gy: G, emo: "curious", o: { headPitch: -0.25, headYaw: -0.35, armR: 0.2, outR: 1.3 } })], set: { bus: { door: 1, riders: FRIENDS } } }), (m) => [...body(m.gus), ...body(m.kid), [0.9, 2.9, 2.5]], { pad: 0.86, face: 0.46 }),
+  crying: sh([-10, -4, 30], () => ({ act: [gus(2.2, 3.5, -0.08, { gy: G, emo: "cry", o: { headPitch: 0.08 } })], set: { bus: { riders: FRIENDS } } }), (m) => bust(m.gus), { pad: 0.84, face: 0.45, dof: 2 }),
+  hands: sh([0, 4, 42], () => ({ act: [gus(1.6, 3.25, 0.75, { gy: G, emo: "cry", o: { armL: 0.75, armR: 0.75, outL: -0.1, outR: -0.1, pitch: 0.22, legL: 0.22, legR: 0.22, headPitch: 0.2, headYaw: -0.25 } }), kid(3.0, 4.0, -0.75, { gy: G, emo: "curious", o: { headYaw: 0.15 } })], set: { bus: { x: -6, riders: FRIENDS } }, props: <Suitcase p={[2.3, 1.22, 4.0]} yaw={0.1} s={1.15} /> }), (m) => [...upper(m.gus), ...body(m.kid)], { pad: 0.84, face: 0.46 }),
+  name: sh([-4, 5, 34], () => ({ act: [kid(2.4, 3.4, 0, { gy: G, emo: "shock", o: { ...HOLD, armL: 1.05, armR: 1.05, headPitch: 0.22 } })], set: { bus: { x: -6 } }, props: <Suitcase p={[2.4, 1.03, 4.0]} yaw={0} tag="WHO" s={1.35} /> }), (m) => [...head(m.kid), ...box([2.0, 0.5, 4.0], [2.8, 1.0, 4.1])], { pad: 0.8, face: 0.47 }),
+  no: sh([8, 0, 28], () => ({ act: [kid(2.4, 3.5, 0.05, { gy: G, emo: "scared", o: { headYaw: 0.1 } })], set: { bus: { x: -6 } } }), (m) => bust(m.kid), { pad: 0.86, face: 0.44, dof: 2.2 }),
+  imkid: sh([-14, -2, 42], () => ({ act: [kid(1.9, 3.9, -0.1, { gy: G, emo: "angry", o: { armR: 1.35, outR: -0.35 } }), gus(3.0, 2.9, -0.25, { gy: G, emo: "cry" })], set: { bus: { x: -6 } } }), (m) => [...upper(m.kid), ...head(m.gus)], { pad: 0.8, face: 0.46 }),
+  purpleone: sh([6, -4, 42], () => ({ act: [gus(2.2, 3.4, 0.05, { gy: G, emo: "cry", o: { headPitch: 0.45, armL: 0.5, armR: 0.5, outL: 0.5, outR: 0.5 } })], set: { bus: { riders: FRIENDS } } }), (m) => body(m.gus), { pad: 0.8, face: 0.46 }),
+  prove: sh([-12, 1, 30], () => ({ act: [kid(2.4, 3.6, -0.1, { gy: G, emo: "angry" })], set: { bus: null } }), (m) => bust(m.kid), { pad: 0.82, face: 0.44, dof: 2 }),
+  yelled: sh([10, 5, 48], (c) => ({ act: [kid(1.75, 3.75, -0.7, { gy: G, emo: "shock", o: { ...UP(c), headYaw: 0.3 } }), x2("nb", NEIGHBOR, 0.2, 4.0, 0.5, { gy: G, s: S.adult, emo: "happy", o: { headYaw: -0.3 } }), x2("lady", LADY, 0.95, 2.9, 0.1, { gy: G, s: S.adult, emo: "joy", o: { headYaw: -0.4 } })], set: { bus: null } }), (m) => [...body(m.kid), ...body(m.nb), ...head(m.lady), [2.4, 1.7, 3.7]], { pad: 0.86, face: 0.45 }),
+  nothing: sh([0, 1, 36], (c) => ({ act: [kid(1.5, 3.1, 0, { gy: G, emo: "shock", o: UP(c) }), x2("nb", NEIGHBOR, 0.75, 3.75, 1.2, { gy: G, s: S.adult, emo: "happy", o: { headYaw: -0.4 } }), x2("lady", LADY, 2.25, 3.75, -1.2, { gy: G, s: S.adult, emo: "joy", o: { headYaw: 0.4 } })], set: { bus: null } }), (m) => [...bust(m.kid), ...bust(m.nb), ...bust(m.lady)], { pad: 0.88, face: 0.44 }),
+  bell: sh([12, 4, 40], () => ({ act: [kid(-2.6, -4.9, -1.7, { emo: "curious", o: { armL: 1.72, headYaw: 0.95 } })] }), (m) => [...body(m.kid), ...near(MH.bell, 0.15), [-4.3, 2.0, -5.5]], { pad: 0.84, face: 0.46 }),
+  finger: sh([10, 2, 30], () => ({ act: [kid(-2.72, -4.95, -1.7, { emo: "shock", ghost: 0.85, o: { armL: 1.92, headYaw: 1.05 } })], fx: [] }), (m) => [...head(m.kid), ...near(MH.bell, 0.16)], { pad: 0.78, face: 0.46 }),
+  ranwindow: sh([26, 6, 46], (c) => ({ act: [kid(-0.35 - 0.5 * c.tau, -4.5, -1.75, { emo: "scared", o: { headYaw: 1.0, pitch: 0.12, legL: 0.6 * Math.sin(c.t * 11), legR: -0.6 * Math.sin(c.t * 11), armL: -0.7 * Math.sin(c.t * 11), armR: 0.7 * Math.sin(c.t * 11) } }), mom(MH.win[0] - 0.1, MH.z - 0.75, 0, { gy: 0.15, emo: "flat" })] }), (m) => [...body(m.kid), ...box([-2.6, 0.9, -5.6], [-0.9, 2.3, -5.6])], { pad: 0.86, face: 0.46 }),
+  waved: sh([14, 8, 42], (c) => ({ act: [kid(-1.35, -4.6, Math.PI, { emo: "scared", o: UP(c) }), mom(MH.win[0] - 0.12, MH.z - 0.7, 0.05, { gy: 0.2, emo: "flat" })] }), (m) => [...upper(m.kid), ...box([-2.6, 0.9, -5.6], [-0.9, 2.3, -5.6])], { pad: 0.88, face: 0.46 }),
+  curtain: sh([8, 2, 38], (c) => ({ act: [kid(-1.75, -4.75, 0.05, { emo: "cry" })], set: { curtain: 1 } }), (m) => [...upper(m.kid), ...box([-2.5, 1.0, -5.6], [-1.0, 2.2, -5.6])], { pad: 0.86, face: 0.46 }),
+  // ---------------------------------------------------------------- the truth
+  understood: sh([0, 1, 24], () => ({ act: [kid(2.4, 3.6, 0, { gy: G, emo: "shock" })], set: { bus: null } }), (m) => head(m.kid), { pad: 0.74, face: 0.44, push: 0.16, dof: 2.4 }),
+  fdoors: sh([-8, 3, 42], () => ({ act: [kid(0, -2.8, 0, { gy: 0.02, emo: "flat", ghost: 0.45 })] }), () => box([-1.0, 0, -2.2], [1.0, 2.7, -2.2]), { pad: 0.92, face: 0.47 }),
+  fteach: sh([4, 3, 48], (c) => ({ act: [x2("teacher", TEACHER, -1.05, -2.1, 0.25, { s: S.adult, emo: "love", o: { ...WAVE(c), headYaw: 0.5 } }), kid(-0.1, -1.6, 0.2, { emo: "flat", ghost: 0.45 }), gus(1.5, -2.0, -0.2, { emo: "joy", o: WAVE(c, "L") })], set: { board: "HI GUS!", desks: false } }), (m) => [...upper(m.teacher), ...body(m.kid), ...upper(m.gus)], { pad: 0.88, face: 0.46 }),
+  fplate: sh([-16, 16, 38], () => ({ act: [mom(DINE[0] + 0.2, DINE[2] - 0.85, 0, { emo: "love", o: { headPitch: 0.15 } })], set: { night: true, dining: true }, props: <><Plate p={[DINE[0] - 0.2, 0.75, DINE[2] + 0.12]} /><group position={[DINE[0] + 0.33, 0.75, DINE[2] + 0.2]} rotation={[-0.35, 0, 0]}><Bx s={[0.46, 0.24, 0.02]} p={[0, 0.12, 0]} c="#fffdf2" /><NameCard text="GUS" /></group></> }), (m) => [...bust(m.mom), ...near([DINE[0] - 0.15, 0.85, DINE[2] + 0.2], 0.28), ...near([DINE[0] + 0.33, 0.85, DINE[2] + 0.2], 0.24)], { pad: 0.82, face: 0.48 }),
+  gus10: sh([6, -3, 32], () => ({ act: [gus(2.2, 3.5, 0.05, { gy: G, emo: "cry" }, true)], set: { bus: { x: -6 } } }), (m) => bust(m.gus), { pad: 0.84, face: 0.46 }),
+  iwashis: sh([-6, 2, 46], () => ({ act: [gus(1.65, 3.4, 0.2, { gy: G, emo: "sad", o: { headPitch: 0.2, headYaw: 0.3 } }, true), kid(2.95, 3.8, -0.1, { gy: G, emo: "sad", ghost: 0.45, o: { headYaw: -0.1 } })], set: { bus: { x: -6 } } }), (m) => [...body(m.gus), ...body(m.kid)], { pad: 0.84, face: 0.46 }),
+  lonely: sh([-10, 3, 42], () => ({ act: [gus(1.7, 3.0, 0.35, { gy: G, seat: 0.3, emo: "sad", o: { headPitch: 0.2, headYaw: 0.2 } }, true), kid(2.95, 3.3, -0.3, { gy: G, seat: 0.3, emo: "happy", ghost: 0.6, o: { headPitch: -0.2, headYaw: -0.35 } })], set: { bus: null }, props: <Bench2 x={2.3} z={3.05} /> }), (m) => [...upper(m.gus), ...upper(m.kid)], { pad: 0.82, face: 0.46 }),
+  gustalks: sh([14, 0, 34], () => ({ act: [gus(1.7, 3.0, 0.15, { gy: G, seat: 0.3, emo: "cry", o: { armL: 0.9, armR: 0.9, outL: 0.45, outR: 0.45 } }, true)], set: { bus: null }, props: <Bench2 x={2.3} z={3.05} /> }), (m) => bust(m.gus), { pad: 0.8, face: 0.46 }),
+  nobodysit: sh([10, 8, 50], () => ({ act: [gus(-1.8, -0.62, 0, { seat: 0.46, emo: "sad", o: { headPitch: 0.15, armL: 0.8, armR: 0.8 } }), x2("c1", C1, 0.35, -1.5, 0.9, { emo: "joy", o: { headYaw: -0.6 } }), x2("c2", C2, 0.95, -1.0, -0.9, { emo: "joy" }), x2("c3", C3, 1.4, -1.7, -0.8, { emo: "sly" })], props: null }), (m) => [...upper(m.gus), ...upper(m.c1), ...upper(m.c2), [-2.6, 0.7, 0.4]], { pad: 0.88, face: 0.46 }),
+  madeup: sh([-4, 4, 46], (c) => ({ act: [gus(-1.0, 1.15, 0.35, { emo: "love", o: UP(c) }), kid(0.3, 1.75, -0.15, { emo: "curious", ghost: 0.88, o: { outL: 0.5, outR: 0.5 } })], props: <Puffs p={[0.3, 0, 1.75]} t={c.t} n={16} /> }), (m) => [...body(m.gus), ...body(m.kid), [-1.9, 2.8, 1.2]], { pad: 0.86, face: 0.46 }),
+  // ---------------------------------------------------------------- the bus
+  honked: sh([16, 0, 38], () => ({ act: [driver(1.9, 3.35, 0.1, { gy: G, emo: "flat", o: { armR: 1.3, outR: 0.2 } })], set: { bus: { door: 1 } } }), (m) => upper(m.driver), { pad: 0.74, face: 0.44 }),
+  honk1: sh([62, -2, 46], (c) => ({ act: [], set: { bus: { x: BX + 0.05 * Math.sin(c.t * 40), riders: FRIENDS } } }), () => box([3.4, 0.2, 0.05], [3.9, 2.9, 2.45]), { pad: 0.88, face: 0.46 }),
+  honk2: sh([0, 2, 44], (c) => ({ act: [gus(1.65, 3.3, 0.1, { gy: G, emo: "shock", o: UP(c) }, true), kid(3.1, 3.8, -0.1, { gy: G, emo: "shock", ghost: 0.7, o: UP(c) })], set: { bus: { x: -6, riders: FRIENDS } } }), (m) => [...upper(m.gus), ...body(m.kid), [0.55, 2.7, 3.3]], { pad: 0.88, face: 0.46 }),
+  honk3: sh([0, 0, 22], () => ({ act: [driver(2.0, 3.6, 0, { gy: G, emo: "angry" })], set: { bus: { door: 1 } } }), (m) => head(m.driver), { pad: 0.8, face: 0.44, push: 0.16 }),
+  goton: sh([18, 3, 48], () => ({ act: [kid(1.75, 3.15, 0.15, { gy: G + 0.12, emo: "sad", held: CASE("WHO", undefined, "R"), o: { headYaw: 0.35, headPitch: -0.12 } }), gus(3.25, 3.95, -0.9, { gy: G, emo: "cry", o: { headPitch: 0.2, headYaw: 0.35 } }, true)], set: { bus: { door: 1, riders: FRIENDS } } }), (m) => [...body(m.kid), ...body(m.gus)], { pad: 0.84, face: 0.46 }),
+  therule: sh([-20, 7, 50], (c) => ({ act: [gus(1.6, 3.7, Math.PI - 0.75, { gy: G, emo: "cry", o: { ...WAVE(c, "L"), headYaw: 0.1 } }, true)], set: { bus: { x: 8.5 + 2 * c.tau, riders: FRIENDS } } }), (m) => [...body(m.gus), [4.6, 2.9, 2.5], [4.6, 0.2, 2.5]], { pad: 0.86, face: 0.46 }),
+  inbus: sh([0, 4, 56], () => ({ act: [dragon(-1.25, SEAT(3), 0.2, { seat: BUS.seatTop, emo: "sad", s: 1.2 }), kid(1.05, SEAT(3), -0.1, { seat: BUS.seatTop, emo: "scared", o: { headYaw: -0.4 } }), robot(0.9, SEAT(5), -0.05, { seat: BUS.seatTop, emo: "flat", s: 1.15 }), x2("al", { ...ROBOT, skin: "#ffc070", shirt: "#e88a3a", pants: "#8a5030" }, -0.95, SEAT(5), 0.05, { seat: BUS.seatTop, emo: "sad", s: 1.15 })], set: { hide: hideRows(0, 1, 2, 3, 4, 5, 7) } }), (m) => [...upper(m.dragon), ...upper(m.kid), ...head(m.robot)], { pad: 0.9, face: 0.46 }),
+  sadsofa: sh([-3, 5, 48], () => ({ act: [kid(1.45, SEAT(5), -0.2, { seat: BUS.seatTop, emo: "flat", o: { headYaw: -0.5 } })], set: { hide: hideRows(0, 1, 2, 3, 4, 5, 6, 7) }, props: <SofaGuy p={[0, 0, SEAT(3)]} face="sad" s={1.02} /> }), (m) => [...box([-1.1, 0.05, SEAT(3)], [1.1, 1.25, SEAT(3)]), ...head(m.kid)], { pad: 0.92, face: 0.47 }),
+  drove: sh([12, 9, 50], (c) => ({ act: [], props: <BusOutside x={-1 + 3 * c.tau} t={c.t} riders={[...FRIENDS.slice(0, 5), KIDFACE, ...FRIENDS.slice(6, 8), null]} /> }), () => [[-5.2, 0, 2.4], [5.4, 0, 2.4], [0, 5.4, 0]], { pad: 0.94, face: 0.56, follow: false }),
+  stopped: sh([176, 4, 42], (c) => ({ act: [driver(0.1, 2.9, Math.PI, { emo: "flat", o: { armR: 1.45, outR: 0.12, headPitch: 0.1 } })], set: { hide: hideRows(0, 1, 2, 3, 4) } }), (m) => upper(m.driver), { pad: 0.72, face: 0.45 }),
+  asking: sh([0, 4, 40], () => ({ act: [kid(1.05, SEAT(4), -0.1, { seat: BUS.seatTop, emo: "curious", o: { armR: 1.45, outR: -0.45, headYaw: -0.1 } }), robot(-1.0, SEAT(4), 0.3, { seat: BUS.seatTop, emo: "curious", s: 1.1, o: { headYaw: 0.6 } })], set: { hide: hideRows(0, 1, 2, 3, 4, 5, 6) } }), (m) => [...upper(m.kid), ...head(m.robot)], { pad: 0.82, face: 0.46 }),
+  // ---------------------------------------------------------------- the tiny house
+  tinyhouse: sh([6, 4, 44], () => ({ act: [] }), () => box([-1.7, 0, -4], [1.7, 3.6, -4]), { pad: 0.74, face: 0.52, follow: false }),
+  girl: sh([28, 2, 32], (c) => ({ act: [seatGirl(c, "joy", { armL: 0.25, armR: 0.25 })] }), (m) => bust(m.girl), { pad: 0.76, face: 0.44 }),
+  alone: sh([4, 9, 50], (c) => ({ act: [seatGirl(c, "sad")] }), (m) => [...body(m.girl), [1.3, 0, TZ], [1.3, 0.9, TZ], [0, 2.5, GR.back]], { pad: 0.88, face: 0.48 }),
+  twocups: sh([4, 20, 32], (c) => ({ act: [seatGirl(c, "happy", { headPitch: 0.2 })] }), (m) => [...box([-0.48, GR.th, TZ - 0.2], [0.48, GR.th + 0.3, TZ + 0.25]), ...head(m.girl)], { pad: 0.86, face: 0.48 }),
+  looked: sh([0, -1, 24], () => ({ act: [girl(0, 0.2, 0, { emo: "happy" })], set: { tea: false, chairs: [false, false] } }), (m) => head(m.girl), { pad: 0.66, face: 0.44, push: 0.14, dof: 2.4 }),
+  nobodylooks: sh([-5, 1, 32], () => ({ act: [kid(0.2, 0.2, 0, { emo: "shock", held: CASE("WHO") })], set: { tea: false, chairs: [false, false] } }), (m) => bust(m.kid), { pad: 0.8, face: 0.44, dof: 2 }),
+  late: sh([2, 4, 42], () => ({ act: [girl(-0.55, 0.55, 0.45, { emo: "joy", o: { armR: 0.1, outR: 0.55, armL: 1.5, outL: 0.2, headPitch: -0.12 } }), kid(0.65, 0.4, -0.35, { emo: "love", held: CASE("WHO", undefined, "L") })], set: { chairs: [false, false], tea: false } }), (m) => [...body(m.girl), ...body(m.kid)], { pad: 0.84, face: 0.46 }),
+  thatswho: sh([6, 2, 36], () => ({ act: [], set: { bus: { x: 0, riders: ONE("happy") } } }), () => box([-0.6, 0.95, 2.48], [1.6, 2.9, 2.55]), { pad: 0.98, face: 0.46 }),
+  backtowork: sh([8, 2, 46], (c) => ({ act: [kid(1.75, 3.5, 0.2, { gy: G, emo: "joy", held: CASE("WHO", undefined, "R"), o: WAVE(c, "L") }), driver(3.0, 3.3, -0.35, { gy: G, emo: "happy", o: { armR: 0.1, outR: 0.1, headYaw: -0.3 } })], set: { bus: { door: 1 } } }), (m) => [...body(m.kid), ...body(m.driver)], { pad: 0.82, face: 0.46 }),
+  // ---------------------------------------------------------------- now
+  closet: sh([-4, 2, 42], () => ({ act: [kid(CLOSET[0], CLOSET[2] + 0.12, -0.05, { gy: 0.06, emo: "happy", s: 0.96 })] }), () => box([CLOSET[0] - 0.75, 0, CLOSET[2] + 0.3], [CLOSET[0] + 0.75, 2.35, CLOSET[2] + 0.3]), { pad: 0.88, face: 0.47 }),
+  tea: sh([0, 7, 44], (c) => ({ act: [seatGirl(c, "joy", { headYaw: 0.1 }), kid(0.95, TZ - 0.02, -1.0, { seat: 0.33, emo: "sly", held: { side: "R", node: <Cyl r={0.055} r2={0.038} h={0.08} p={[0, 0.03, 0]} c="#3aa0f0" /> }, o: { armR: 1.5, outR: -0.1, headYaw: 0.5 } })] }), (m) => [...body(m.girl), ...body(m.kid)], { pad: 0.88, face: 0.46 }),
+  gusvisits: sh([-6, 2, 50], (c) => ({ act: [gus(0.35, -1.6, 0, { emo: "joy", s: 1.78, o: WAVE(c, "L") }), girl(-0.95, -0.9, 0.35, { emo: "love", o: { headPitch: -0.3, headYaw: 0.3, ...UP(c) } })], set: { tea: false, chairs: [false, false] } }), (m) => [...body(m.gus), ...body(m.girl)], { pad: 0.88, face: 0.46 }),
+  normal: sh([0, 8, 48], (c) => ({ act: [seatGirl(c, "flat", { headYaw: -0.6 }), gus(1.15, TZ - 0.25, -0.5, { seat: 0.1, emo: "happy", s: 1.6, o: { headYaw: 0.3, armL: 0.8, armR: 0.8 } }), kid(-0.05, -2.45, 0, { emo: "sly" })], set: { chairs: [true, false] } }), (m) => [...body(m.girl), ...upper(m.gus), ...head(m.kid)], { pad: 0.88, face: 0.46 }),
+  soupagain: sh([-8, 4, 48], (c) => ({ act: [girl(-0.75, 0.3, 0.2, { emo: "joy", o: { ...HOLD, headPitch: -0.05 } }), gus(0.65, -0.9, -0.15, { emo: "shock", s: 1.78, o: { ...UP(c), pitch: -0.12, legL: -0.12, legR: -0.12 } })], set: { tea: false, chairs: [false, false] }, props: <Soup p={[-0.67, 0.68, 0.72]} t={c.t} s={1.3} steam={false} /> }), (m) => [...body(m.girl), ...body(m.gus), [-0.3, 2.75, -0.9], [1.6, 2.75, -0.9]], { pad: 0.9, face: 0.46 }),
+  hole: sh([0, 3, 50], () => ({ act: [girl(-1.25, -1.5, 0.25, { emo: "flat" }), kid(1.35, -1.6, -0.25, { emo: "flat" })], set: { hole: true, tea: false, chairs: [false, false] } }), (m) => [...body(m.girl), ...body(m.kid), ...box([-1.35, 0, GR.back], [1.35, 2.9, GR.back])], { pad: 0.9, face: 0.47 }),
+  canada: sh([-4, 1, 48], (c) => ({ act: [gus(-0.45, 0, 0.1, { emo: "love", held: CASE(undefined, "#2aa58a", "L", 1.3), o: WAVE(c, "R") })], props: null }), (m) => [...body(m.gus), [2.5, 2.2, -0.4], [2.5, 0, -0.4]], { pad: 0.86, face: 0.47 }),
+};
+export const SPEC_IDS = Object.keys(SPECS);
+import { textTex } from "../library/props";
+import { Card } from "./home";
+function NameCard({ text }: { text: string }) { return <Card tex={textTex(`nc${text}`, [text], { w: 384, h: 200, bg: "#fffdf2", fg: "#8444e0", px: 140, border: "#ffc93a" })} w={0.44} h={0.225} p={[0, 0.12, 0.013]} />; }
+/** a bench at the bus stop */
+function Bench2({ x, z }: { x: number; z: number }) { return <group position={[x, G, z]}><Bx s={[2.9, 0.08, 0.5]} p={[0, 0.26, -0.05]} c="#c8763a" />{[-1.2, 0, 1.2].map((k) => <Bx key={k} s={[0.09, 0.24, 0.42]} p={[k, 0.12, -0.05]} c="#2f3a54" />)}</group>; }
+
+// ------------------------------------------------------------------ the composition
+const at = (i: number, t: number): { spec: Shot; c: C; st: Stage; m: M } => {
+  const s = SHOTS[i], d = s.end - s.t, spec = SPECS[s.id];
+  const c: C = { t, tau: t - s.t, d, u: Math.min(1, Math.max(0, (t - s.t) / d)) };
+  T0 = t; N = i;
+  const st = spec.st(c);
+  return { spec, c, st, m: Object.fromEntries(st.act.map((x) => [x.key, x])) };
+};
+export const shotIndexAt = (n: number) => { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (n >= Math.round(SHOTS[k].t * FPS)) i = k; return i; };
+const CHUNKS = makeChunks((WORDS as unknown as [string, number, number][]).map(([w, x, y]) => [w.replace(/["“”]/g, ""), x, y]), DURATION / FPS);
+const CAP_UNTIL = (WORDS[WORDS.length - 1] as unknown as [string, number, number])[2] + 0.6;
+const memo = new Map<string, ReturnType<typeof Fit>>();
+export const camFor = (i: number, t: number): Cam => {
+  const s = SHOTS[i], sp = SPECS[s.id];
+  let f = memo.get(s.id);
+  if (!f) { f = Fit(...sp.lens, (tt) => { const q = at(i, tt); return sp.pts(q.m, q.c); }, sp.o); memo.set(s.id, f); }
+  const c = f(t, t - s.t, s.t, s.end);
+  if (s.place === "bus" && c.pos[2] > 4.9 && c.look[2] < 4) { const k = (4.9 - c.look[2]) / (c.pos[2] - c.look[2]); c.pos = [0, 1, 2].map((j) => c.look[j] + k * (c.pos[j] - c.look[j])) as V3; } // stay behind the windshield
+  return c.pos[1] < 0.16 ? { ...c, pos: [c.pos[0], 0.16, c.pos[2]] } : c;
+};
+const Place: React.FC<{ place: string; t: number; o: SetOpts; children: React.ReactNode }> = ({ place, t, o, children }) => {
+  if (place === "street") return <Street t={t}>{children}</Street>;
+  if (place === "door") return <Street t={t}><AutoDoor z={-2.2} />{children}</Street>;
+  if (place === "night") return <NightStreet t={t} car={false}>{o.bus === null ? null : <BusOutside x={o.bus?.x ?? BX} t={t} door={o.bus?.door ?? 0} riders={o.bus?.riders ?? Array(9).fill(null)} />}{children}</NightStreet>;
+  if (place === "mom") return <NightStreet t={t} car={false} skip={[1]}><MomHouse curtain={o.curtain ?? 0} />{children}</NightStreet>;
+  if (place === "home") return <Home t={t} night={o.night} couch={o.couch ?? true}>{o.dining ? <Dining chairs /> : null}{children}</Home>;
+  if (place === "class") return <Classroom board={o.board ?? ""} desks={o.desks ?? true}>{children}</Classroom>;
+  if (place === "hall") return <><Hallway t={t} />{children}</>;
+  if (place === "cafe") return <Cafeteria t={t}>{children}</Cafeteria>;
+  if (place === "bus") return <BusInside t={t} look="night" hide={new Set(o.hide ?? [])}>{children}</BusInside>;
+  if (place === "road" || place === "house") return <NightRoad house={place === "house"}>{children}</NightRoad>;
+  if (place === "canada") return <Canada>{children}</Canada>;
+  return <GirlRoom t={t} tea={o.tea ?? true} hole={o.hole} chairs={o.chairs}>{children}</GirlRoom>;
+};
+export const Film: React.FC<{ sub?: boolean; captions?: boolean }> = ({ sub = false, captions = true }) => {
+  const ready = useFonts();
+  const g = useCurrentFrame();
+  const n0 = sub ? Math.floor(g / SUB) : g;
+  const i = shotIndexAt(n0), shot = SHOTS[i];
+  const { fp } = sub ? subFrame(g, SUB, 0.35) : { fp: g };
+  const t = fp / FPS;
+  const { spec, st } = at(i, t);
+  const cam: Cam = { ...camFor(i, t), roll: (i % 2 ? 1 : -1) * (0.5 + 0.8 * Math.min(1, (t - shot.t) / Math.max(0.5, shot.end - shot.t))) };
+  const mood = moodOf(shot.mood, shot.id, camFor(i, shot.t));
+  if (!ready) return null;
+  return (
+    <AbsoluteFill style={{ background: "#0a0c14" }}>
+      <View mood={mood} cam={cam} t={t} blur={spec.o.dof ?? 1.1}>
+        <Place place={shot.place} t={t} o={st.set ?? {}}>
+          {st.props}
+          {(st.fx ?? []).map((f, k) => <FxNode key={k} fx={f} cam={cam.pos as V3} t={t} />)}
+          {st.act.map((x) => (
+            <React.Fragment key={`${shot.id}${x.key}`}>
+              <Blocky pose={x.pose} look={x.look} emotion={x.emo} blink={autoBlink(t, x.seed)} scale={x.s} held={x.held} ghost={x.ghost} />
+              {x.sit ? null : <Blob p={[x.pose.x, x.gy + 0.012, x.pose.z]} sx={0.95 * x.s} sz={0.7 * x.s} op={x.ghost ? 0.15 : 0.5} />}
+            </React.Fragment>
+          ))}
+        </Place>
+      </View>
+      {captions ? <PopCaptions chunks={CHUNKS} t={n0 / FPS} until={CAP_UNTIL} /> : null}
+    </AbsoluteFill>
+  );
+};
+export { HOME, STREET, D };
