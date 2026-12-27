@@ -17,7 +17,7 @@ const base = { hairStyle: "none" as const, print: "ring" as const, noPrint: true
 const F = 0.52; // the front of the head and torso
 
 /** the stamp on a forehead (in the head's frame, so it moves with the head) */
-export const stampNode = (lines = ["TOO SMALL", "LOVE, GARY"], y = 0.36, w = 0.86) => <Text key="stamp" p={[0, y * U, 0.575 * U]} r={[0, 0, 0.09]} w={w * U} h={w * 0.42 * U} lines={lines} fg="#d01020" bg="#ffe9d8" border="#d01020" px={215} />;
+export const stampNode = (lines = ["TOO SMALL", "LOVE, GARY"], y = 0.36, w = 0.86) => <Text key="stamp" order={3} p={[0, y * U, 0.575 * U]} r={[0, 0, 0.09]} w={w * U} h={w * 0.42 * U} lines={lines} fg="#d01020" bg="#ffe9d8" border="#d01020" px={215} />;
 
 // ------------------------------------------------------------------ the kid: tiny, big head, ginger flame hair, duck float
 const GINGER = "#ff7420", GING2 = "#e85a10";

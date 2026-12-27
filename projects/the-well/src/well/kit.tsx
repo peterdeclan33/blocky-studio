@@ -59,8 +59,8 @@ const textTex = (key: string, lines: string[], fg: string, bg: string | null, bo
     g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle"; g.font = `800 ${px}px Poppins, Arial, sans-serif`;
     lines.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (lines.length - 1) / 2) * px * 1.05 + px * 0.06, W - px * 0.6));
   });
-export const Text: React.FC<{ p: V3; r?: V3; w: number; h: number; lines: string[]; fg?: string; bg?: string | null; border?: string | null; px?: number }> = ({ p, r, w, h, lines, fg = "#2a1a10", bg = null, border = null, px = 120 }) => (
-  <mesh position={p} rotation={r} material={plastic("#ffffff", { decal: true, rough: 0.8, map: textTex("t", lines, fg, bg, border, Math.round((600 * w) / h), 600, px) })}>
+export const Text: React.FC<{ p: V3; r?: V3; w: number; h: number; lines: string[]; fg?: string; bg?: string | null; border?: string | null; px?: number; order?: number }> = ({ p, r, w, h, lines, fg = "#2a1a10", bg = null, border = null, px = 120, order = 0 }) => (
+  <mesh renderOrder={order} position={p} rotation={r} material={plastic("#ffffff", { decal: true, rough: 0.8, map: textTex("t", lines, fg, bg, border, Math.round((600 * w) / h), 600, px) })}>
     <planeGeometry args={[w, h]} />
   </mesh>
 );

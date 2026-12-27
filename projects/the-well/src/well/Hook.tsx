@@ -66,7 +66,7 @@ const shotAt = (t: number): Out => {
       return { mood: "day", id: "h0", cam: cam([0, -5.2, 0.4], [0.05, 1, 0], 60, [0, -4.5, 0.3], [0, 1, 0], 58, ss(0, 1, u)), node: (<><Shaft t={t} e="joy" /><pointLight position={[0.5, -4.2, 1.2]} color="#fff4e4" intensity={9} distance={7} />
         <Fly at={[0.05 + 0.07 * s, -2.45 - 0.25 * u + 0.08 * Math.sin(t * 9), -0.5]} r={[1.42 + 0.06 * s, 0, 0.1 + 0.1 * s]} l={KID} e="shock" o={{ armL: 1.5 + 0.9 * s, armR: 1.5 - 0.9 * s, outL: 1.0, outR: 1.0, legL: 0.6 * s, legR: -0.6 * s, headPitch: -0.12 }} /></>) }; }
     case 1: // EVERY FRIDAY: the whole town is having a great time
-      return { mood: "day", id: "h1", cam: cam([-0.4, 1.0, 11.4], [-0.75, 1.72, 3], 37, [-0.7, 1.15, 9.4], [-0.95, 1.8, 3], 37, u), node: <Square><Crowd t={t} e={["joy", "happy"]} o={UP} /><Heave t={t} w={0.3 + 0.3 * Math.sin(t * 6)} go={0} /></Square> };
+      return { mood: "day", id: "h1", cam: cam([-0.9, 1.0, 11.4], [-1.3, 1.72, 3], 38, [-1.1, 1.15, 9.9], [-1.4, 1.8, 3], 37, u), node: <Square><Crowd t={t} e={["joy", "happy"]} o={UP} /><Heave t={t} w={0.3 + 0.3 * Math.sin(t * 6)} go={0} /></Square> };
     case 2: { // THE KID WITH THE LOWEST: past everybody's bar, down to him
       const x = lerp(-2.7, 2.5, ss(0, 0.92, u));
       const row: [Look, string, number, K.Tier][] = [[CHIEF, "2,000", 0.8, "gold"], [TEACHER, "500", 0.5, "green"], [FOLK[4], "320", 0.42, "green"], [FOLK[2], "40", 0.22, "red"], [KID, "1", 0.03, "red"]];

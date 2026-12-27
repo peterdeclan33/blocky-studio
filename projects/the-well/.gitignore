@@ -3,3 +3,4 @@ out/
 node_modules
 __pycache__/
 vo/*.wav
+video/hook_v1.mp4
