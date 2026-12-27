@@ -3,1038 +3,2379 @@
   "audio": "vo/voice_tight.wav",
   "script": "plan/script.txt",
   "model": "small",
-  "duration": 43.407
+  "duration": 134.533
  },
  "turns": [
   {
    "turn": 1,
-   "text": "In this town, every compliment you get makes you float a little higher.",
+   "text": "In this world, when you turn 10, your imaginary friend retires. You see, at midnight they pack a tiny suitcase, shake your hand and get on a bus. Some of them get a gold watch. One dragon got a cake.",
    "words": [
     {
      "w": "In",
      "t": 0.0,
-     "end": 0.1
+     "end": 0.16
     },
     {
      "w": "this",
-     "t": 0.1,
-     "end": 0.24
+     "t": 0.16,
+     "end": 0.36
     },
     {
-     "w": "town,",
-     "t": 0.24,
-     "end": 0.54
+     "w": "world,",
+     "t": 0.36,
+     "end": 0.78
     },
     {
-     "w": "every",
-     "t": 0.78,
-     "end": 1.02
-    },
-    {
-     "w": "compliment",
-     "t": 1.02,
+     "w": "when",
+     "t": 1.22,
      "end": 1.36
     },
     {
      "w": "you",
      "t": 1.36,
-     "end": 1.6
+     "end": 1.52
     },
     {
-     "w": "get",
-     "t": 1.6,
-     "end": 1.74
+     "w": "turn",
+     "t": 1.52,
+     "end": 1.72
     },
     {
-     "w": "makes",
-     "t": 1.74,
-     "end": 2.0
+     "w": "10,",
+     "t": 1.72,
+     "end": 2.1
     },
     {
-     "w": "you",
-     "t": 2.0,
-     "end": 2.12
+     "w": "your",
+     "t": 2.5,
+     "end": 2.62
     },
     {
-     "w": "float",
-     "t": 2.12,
-     "end": 2.32
+     "w": "imaginary",
+     "t": 2.62,
+     "end": 3.06
+    },
+    {
+     "w": "friend",
+     "t": 3.06,
+     "end": 3.56
+    },
+    {
+     "w": "retires.",
+     "t": 3.56,
+     "end": 4.2
+    },
+    {
+     "w": "You",
+     "t": 4.58,
+     "end": 4.72
+    },
+    {
+     "w": "see,",
+     "t": 4.72,
+     "end": 4.86
+    },
+    {
+     "w": "at",
+     "t": 5.16,
+     "end": 5.3
+    },
+    {
+     "w": "midnight",
+     "t": 5.3,
+     "end": 5.64
+    },
+    {
+     "w": "they",
+     "t": 5.64,
+     "end": 5.92
+    },
+    {
+     "w": "pack",
+     "t": 5.92,
+     "end": 6.16
     },
     {
      "w": "a",
-     "t": 2.32,
-     "end": 2.46
+     "t": 6.16,
+     "end": 6.32
     },
     {
-     "w": "little",
-     "t": 2.46,
-     "end": 2.56
+     "w": "tiny",
+     "t": 6.32,
+     "end": 6.62
     },
     {
-     "w": "higher.",
-     "t": 2.56,
-     "end": 2.82
+     "w": "suitcase,",
+     "t": 6.62,
+     "end": 7.1
+    },
+    {
+     "w": "shake",
+     "t": 7.54,
+     "end": 7.74
+    },
+    {
+     "w": "your",
+     "t": 7.74,
+     "end": 7.96
+    },
+    {
+     "w": "hand",
+     "t": 7.96,
+     "end": 8.3
+    },
+    {
+     "w": "and",
+     "t": 8.3,
+     "end": 8.46
+    },
+    {
+     "w": "get",
+     "t": 8.46,
+     "end": 8.62
+    },
+    {
+     "w": "on",
+     "t": 8.62,
+     "end": 8.76
+    },
+    {
+     "w": "a",
+     "t": 8.76,
+     "end": 8.86
+    },
+    {
+     "w": "bus.",
+     "t": 8.86,
+     "end": 9.06
+    },
+    {
+     "w": "Some",
+     "t": 9.52,
+     "end": 9.68
+    },
+    {
+     "w": "of",
+     "t": 9.68,
+     "end": 9.78
+    },
+    {
+     "w": "them",
+     "t": 9.78,
+     "end": 9.9
+    },
+    {
+     "w": "get",
+     "t": 9.9,
+     "end": 10.06
+    },
+    {
+     "w": "a",
+     "t": 10.06,
+     "end": 10.14
+    },
+    {
+     "w": "gold",
+     "t": 10.14,
+     "end": 10.34
+    },
+    {
+     "w": "watch.",
+     "t": 10.34,
+     "end": 10.78
+    },
+    {
+     "w": "One",
+     "t": 11.4,
+     "end": 11.78
+    },
+    {
+     "w": "dragon",
+     "t": 11.78,
+     "end": 12.14
+    },
+    {
+     "w": "got",
+     "t": 12.14,
+     "end": 12.4
+    },
+    {
+     "w": "a",
+     "t": 12.4,
+     "end": 12.52
+    },
+    {
+     "w": "cake.",
+     "t": 12.52,
+     "end": 12.82
     }
    ]
   },
   {
    "turn": 2,
-   "text": "The dog next door is such a good boy, he lives on the roof.",
+   "text": "And there's only one rule. Nobody stays past midnight.",
    "words": [
     {
-     "w": "The",
-     "t": 3.14,
-     "end": 3.18
+     "w": "And",
+     "t": 13.1,
+     "end": 13.22
     },
     {
-     "w": "dog",
-     "t": 3.18,
-     "end": 3.36
+     "w": "there's",
+     "t": 13.22,
+     "end": 13.38
     },
     {
-     "w": "next",
-     "t": 3.36,
-     "end": 3.54
+     "w": "only",
+     "t": 13.38,
+     "end": 13.6
     },
     {
-     "w": "door",
-     "t": 3.54,
-     "end": 3.8
+     "w": "one",
+     "t": 13.6,
+     "end": 13.96
     },
     {
-     "w": "is",
-     "t": 3.8,
-     "end": 3.94
+     "w": "rule.",
+     "t": 13.96,
+     "end": 14.34
     },
     {
-     "w": "such",
-     "t": 3.94,
-     "end": 4.04
+     "w": "Nobody",
+     "t": 14.72,
+     "end": 15.0
     },
     {
-     "w": "a",
-     "t": 4.04,
-     "end": 4.12
+     "w": "stays",
+     "t": 15.0,
+     "end": 15.44
     },
     {
-     "w": "good",
-     "t": 4.12,
-     "end": 4.246
+     "w": "past",
+     "t": 15.44,
+     "end": 15.86
     },
     {
-     "w": "boy,",
-     "t": 4.246,
-     "end": 4.34
-    },
-    {
-     "w": "he",
-     "t": 4.76,
-     "end": 4.84
-    },
-    {
-     "w": "lives",
-     "t": 4.84,
-     "end": 5.04
-    },
-    {
-     "w": "on",
-     "t": 5.04,
-     "end": 5.22
-    },
-    {
-     "w": "the",
-     "t": 5.22,
-     "end": 5.3
-    },
-    {
-     "w": "roof.",
-     "t": 5.3,
-     "end": 5.48
+     "w": "midnight.",
+     "t": 15.86,
+     "end": 16.3
     }
    ]
   },
   {
    "turn": 3,
-   "text": "The most popular girl in school has to tie herself to her locker.",
+   "text": "My sister's friend was a talking sofa. It took four men to get him on the bus. But here's the weird part. The bus always leaves full, and it always comes back with one kid on it. Nobody ever asks about the kid.",
    "words": [
     {
+     "w": "My",
+     "t": 16.72,
+     "end": 16.86
+    },
+    {
+     "w": "sister's",
+     "t": 16.86,
+     "end": 17.3
+    },
+    {
+     "w": "friend",
+     "t": 17.3,
+     "end": 17.52
+    },
+    {
+     "w": "was",
+     "t": 17.52,
+     "end": 17.72
+    },
+    {
+     "w": "a",
+     "t": 17.72,
+     "end": 17.88
+    },
+    {
+     "w": "talking",
+     "t": 17.88,
+     "end": 18.14
+    },
+    {
+     "w": "sofa.",
+     "t": 18.14,
+     "end": 18.54
+    },
+    {
+     "w": "It",
+     "t": 19.0,
+     "end": 19.16
+    },
+    {
+     "w": "took",
+     "t": 19.16,
+     "end": 19.36
+    },
+    {
+     "w": "four",
+     "t": 19.36,
+     "end": 19.72
+    },
+    {
+     "w": "men",
+     "t": 19.72,
+     "end": 20.0
+    },
+    {
+     "w": "to",
+     "t": 20.0,
+     "end": 20.16
+    },
+    {
+     "w": "get",
+     "t": 20.16,
+     "end": 20.32
+    },
+    {
+     "w": "him",
+     "t": 20.32,
+     "end": 20.42
+    },
+    {
+     "w": "on",
+     "t": 20.42,
+     "end": 20.52
+    },
+    {
+     "w": "the",
+     "t": 20.52,
+     "end": 20.66
+    },
+    {
+     "w": "bus.",
+     "t": 20.66,
+     "end": 20.98
+    },
+    {
+     "w": "But",
+     "t": 21.22,
+     "end": 21.4
+    },
+    {
+     "w": "here's",
+     "t": 21.4,
+     "end": 21.66
+    },
+    {
+     "w": "the",
+     "t": 21.66,
+     "end": 21.78
+    },
+    {
+     "w": "weird",
+     "t": 21.78,
+     "end": 22.04
+    },
+    {
+     "w": "part.",
+     "t": 22.04,
+     "end": 22.34
+    },
+    {
      "w": "The",
-     "t": 5.82,
-     "end": 5.88
+     "t": 22.66,
+     "end": 22.72
     },
     {
-     "w": "most",
-     "t": 5.88,
-     "end": 5.98
+     "w": "bus",
+     "t": 22.72,
+     "end": 22.94
     },
     {
-     "w": "popular",
-     "t": 5.98,
-     "end": 6.36
+     "w": "always",
+     "t": 22.94,
+     "end": 23.4
     },
     {
-     "w": "girl",
-     "t": 6.36,
-     "end": 6.62
+     "w": "leaves",
+     "t": 23.4,
+     "end": 23.7
     },
     {
-     "w": "in",
-     "t": 6.62,
-     "end": 6.76
+     "w": "full,",
+     "t": 23.7,
+     "end": 24.12
     },
     {
-     "w": "school",
-     "t": 6.76,
-     "end": 7.0
+     "w": "and",
+     "t": 24.12,
+     "end": 24.5
     },
     {
-     "w": "has",
-     "t": 7.0,
-     "end": 7.42
+     "w": "it",
+     "t": 24.5,
+     "end": 24.62
     },
     {
-     "w": "to",
-     "t": 7.42,
-     "end": 7.54
+     "w": "always",
+     "t": 24.62,
+     "end": 24.94
     },
     {
-     "w": "tie",
-     "t": 7.54,
-     "end": 7.7
+     "w": "comes",
+     "t": 24.94,
+     "end": 25.24
     },
     {
-     "w": "herself",
-     "t": 7.7,
-     "end": 7.96
+     "w": "back",
+     "t": 25.24,
+     "end": 25.54
     },
     {
-     "w": "to",
-     "t": 7.96,
-     "end": 8.12
+     "w": "with",
+     "t": 25.54,
+     "end": 25.74
     },
     {
-     "w": "her",
-     "t": 8.12,
-     "end": 8.22
+     "w": "one",
+     "t": 25.74,
+     "end": 26.1
     },
     {
-     "w": "locker.",
-     "t": 8.22,
-     "end": 8.46
+     "w": "kid",
+     "t": 26.1,
+     "end": 26.4
+    },
+    {
+     "w": "on",
+     "t": 26.4,
+     "end": 26.62
+    },
+    {
+     "w": "it.",
+     "t": 26.62,
+     "end": 26.8
+    },
+    {
+     "w": "Nobody",
+     "t": 27.0,
+     "end": 27.2
+    },
+    {
+     "w": "ever",
+     "t": 27.2,
+     "end": 27.46
+    },
+    {
+     "w": "asks",
+     "t": 27.46,
+     "end": 27.84
+    },
+    {
+     "w": "about",
+     "t": 27.84,
+     "end": 28.14
+    },
+    {
+     "w": "the",
+     "t": 28.14,
+     "end": 28.34
+    },
+    {
+     "w": "kid.",
+     "t": 28.34,
+     "end": 28.58
     }
    ]
   },
   {
    "turn": 4,
-   "text": "And me? Everyone says I'm fine. Just fine. So I stay on the ground.",
+   "text": "My friend is Gus. He's nine feet tall, he's purple, and he's scared of soup. I'm not good at much. Teachers forget my name. Automatic doors don't open for me. At school, they call me Who, because that's what everybody says when I walk in.",
    "words": [
     {
-     "w": "And",
-     "t": 8.78,
-     "end": 8.84
+     "w": "My",
+     "t": 28.58,
+     "end": 28.9
     },
     {
-     "w": "me?",
-     "t": 8.84,
-     "end": 8.96
+     "w": "friend",
+     "t": 28.9,
+     "end": 29.24
     },
     {
-     "w": "Everyone",
-     "t": 9.06,
-     "end": 9.24
+     "w": "is",
+     "t": 29.24,
+     "end": 29.44
     },
     {
-     "w": "says",
-     "t": 9.24,
-     "end": 9.44
+     "w": "Gus.",
+     "t": 29.44,
+     "end": 29.7
+    },
+    {
+     "w": "He's",
+     "t": 30.06,
+     "end": 30.3
+    },
+    {
+     "w": "nine",
+     "t": 30.3,
+     "end": 30.52
+    },
+    {
+     "w": "feet",
+     "t": 30.52,
+     "end": 30.74
+    },
+    {
+     "w": "tall,",
+     "t": 30.74,
+     "end": 31.12
+    },
+    {
+     "w": "he's",
+     "t": 31.5,
+     "end": 31.66
+    },
+    {
+     "w": "purple,",
+     "t": 31.66,
+     "end": 31.94
+    },
+    {
+     "w": "and",
+     "t": 32.34,
+     "end": 32.42
+    },
+    {
+     "w": "he's",
+     "t": 32.42,
+     "end": 32.58
+    },
+    {
+     "w": "scared",
+     "t": 32.58,
+     "end": 32.86
+    },
+    {
+     "w": "of",
+     "t": 32.86,
+     "end": 33.0
+    },
+    {
+     "w": "soup.",
+     "t": 33.0,
+     "end": 33.32
     },
     {
      "w": "I'm",
-     "t": 9.44,
-     "end": 9.62
+     "t": 33.64,
+     "end": 33.74
     },
     {
-     "w": "fine.",
-     "t": 9.62,
-     "end": 9.84
+     "w": "not",
+     "t": 33.74,
+     "end": 33.92
     },
     {
-     "w": "Just",
-     "t": 10.14,
-     "end": 10.28
+     "w": "good",
+     "t": 33.92,
+     "end": 34.1
     },
     {
-     "w": "fine.",
-     "t": 10.28,
-     "end": 10.6
+     "w": "at",
+     "t": 34.1,
+     "end": 34.24
     },
     {
-     "w": "So",
-     "t": 10.74,
-     "end": 10.84
+     "w": "much.",
+     "t": 34.24,
+     "end": 34.58
+    },
+    {
+     "w": "Teachers",
+     "t": 34.84,
+     "end": 35.12
+    },
+    {
+     "w": "forget",
+     "t": 35.12,
+     "end": 35.44
+    },
+    {
+     "w": "my",
+     "t": 35.44,
+     "end": 35.7
+    },
+    {
+     "w": "name.",
+     "t": 35.7,
+     "end": 36.0
+    },
+    {
+     "w": "Automatic",
+     "t": 36.36,
+     "end": 36.68
+    },
+    {
+     "w": "doors",
+     "t": 36.68,
+     "end": 37.1
+    },
+    {
+     "w": "don't",
+     "t": 37.1,
+     "end": 37.4
+    },
+    {
+     "w": "open",
+     "t": 37.4,
+     "end": 37.64
+    },
+    {
+     "w": "for",
+     "t": 37.64,
+     "end": 37.92
+    },
+    {
+     "w": "me.",
+     "t": 37.92,
+     "end": 38.1
+    },
+    {
+     "w": "At",
+     "t": 38.3,
+     "end": 38.44
+    },
+    {
+     "w": "school,",
+     "t": 38.44,
+     "end": 38.74
+    },
+    {
+     "w": "they",
+     "t": 38.74,
+     "end": 38.98
+    },
+    {
+     "w": "call",
+     "t": 38.98,
+     "end": 39.2
+    },
+    {
+     "w": "me",
+     "t": 39.2,
+     "end": 39.4
+    },
+    {
+     "w": "Who,",
+     "t": 39.4,
+     "end": 39.8
+    },
+    {
+     "w": "because",
+     "t": 40.08,
+     "end": 40.3
+    },
+    {
+     "w": "that's",
+     "t": 40.3,
+     "end": 40.62
+    },
+    {
+     "w": "what",
+     "t": 40.62,
+     "end": 40.74
+    },
+    {
+     "w": "everybody",
+     "t": 40.74,
+     "end": 40.98
+    },
+    {
+     "w": "says",
+     "t": 40.98,
+     "end": 41.38
+    },
+    {
+     "w": "when",
+     "t": 41.38,
+     "end": 41.6
     },
     {
      "w": "I",
-     "t": 10.84,
-     "end": 10.94
+     "t": 41.6,
+     "end": 41.72
     },
     {
-     "w": "stay",
-     "t": 10.94,
-     "end": 11.1
+     "w": "walk",
+     "t": 41.72,
+     "end": 41.96
     },
     {
-     "w": "on",
-     "t": 11.1,
-     "end": 11.22
-    },
-    {
-     "w": "the",
-     "t": 11.22,
-     "end": 11.28
-    },
-    {
-     "w": "ground.",
-     "t": 11.28,
-     "end": 11.5
+     "w": "in.",
+     "t": 41.96,
+     "end": 42.26
     }
    ]
   },
   {
    "turn": 5,
-   "text": "Except around my best friend, Ollie. He tells me I'm awesome every single day. Two inches. Best two inches of my life.",
+   "text": "Gus always says one thing. \"I see you, buddy.\"",
    "words": [
     {
-     "w": "Except",
-     "t": 11.84,
-     "end": 12.06
+     "w": "Gus",
+     "t": 42.52,
+     "end": 42.72
     },
     {
-     "w": "around",
-     "t": 12.06,
-     "end": 12.26
+     "w": "always",
+     "t": 42.72,
+     "end": 43.14
     },
     {
-     "w": "my",
-     "t": 12.26,
-     "end": 12.48
+     "w": "says",
+     "t": 43.14,
+     "end": 43.48
     },
     {
-     "w": "best",
-     "t": 12.48,
-     "end": 12.66
+     "w": "one",
+     "t": 43.48,
+     "end": 43.8
     },
     {
-     "w": "friend,",
-     "t": 12.66,
-     "end": 12.92
+     "w": "thing.",
+     "t": 43.8,
+     "end": 44.12
     },
     {
-     "w": "Ollie.",
-     "t": 13.02,
-     "end": 13.2
+     "w": "\"I",
+     "t": 44.4,
+     "end": 44.56
     },
     {
-     "w": "He",
-     "t": 13.5,
-     "end": 13.58
+     "w": "see",
+     "t": 44.56,
+     "end": 44.78
     },
     {
-     "w": "tells",
-     "t": 13.58,
-     "end": 13.78
+     "w": "you,",
+     "t": 44.78,
+     "end": 44.96
     },
     {
-     "w": "me",
-     "t": 13.78,
-     "end": 13.96
-    },
-    {
-     "w": "I'm",
-     "t": 13.96,
-     "end": 14.06
-    },
-    {
-     "w": "awesome",
-     "t": 14.06,
-     "end": 14.3
-    },
-    {
-     "w": "every",
-     "t": 14.3,
-     "end": 14.62
-    },
-    {
-     "w": "single",
-     "t": 14.62,
-     "end": 14.88
-    },
-    {
-     "w": "day.",
-     "t": 14.88,
-     "end": 15.14
-    },
-    {
-     "w": "Two",
-     "t": 15.38,
-     "end": 15.52
-    },
-    {
-     "w": "inches.",
-     "t": 15.52,
-     "end": 15.74
-    },
-    {
-     "w": "Best",
-     "t": 16.1,
-     "end": 16.26
-    },
-    {
-     "w": "two",
-     "t": 16.26,
-     "end": 16.46
-    },
-    {
-     "w": "inches",
-     "t": 16.46,
-     "end": 16.62
-    },
-    {
-     "w": "of",
-     "t": 16.62,
-     "end": 16.8
-    },
-    {
-     "w": "my",
-     "t": 16.8,
-     "end": 16.92
-    },
-    {
-     "w": "life.",
-     "t": 16.92,
-     "end": 17.2
+     "w": "buddy.\"",
+     "t": 44.96,
+     "end": 45.2
     }
    ]
   },
   {
    "turn": 6,
-   "text": "But nobody ever says anything nice to Ollie. His shoes have never left the floor.",
+   "text": "Then came my tenth birthday. Mom didn't make a cake. She just set the table for one, and ate.",
    "words": [
     {
-     "w": "But",
-     "t": 17.34,
-     "end": 17.5
+     "w": "Then",
+     "t": 45.52,
+     "end": 45.68
     },
     {
-     "w": "nobody",
-     "t": 17.5,
-     "end": 17.84
+     "w": "came",
+     "t": 45.68,
+     "end": 45.92
     },
     {
-     "w": "ever",
-     "t": 17.84,
-     "end": 18.06
+     "w": "my",
+     "t": 45.92,
+     "end": 46.12
     },
     {
-     "w": "says",
-     "t": 18.06,
-     "end": 18.28
+     "w": "tenth",
+     "t": 46.12,
+     "end": 46.54
     },
     {
-     "w": "anything",
-     "t": 18.28,
-     "end": 18.54
+     "w": "birthday.",
+     "t": 46.54,
+     "end": 46.84
     },
     {
-     "w": "nice",
-     "t": 18.54,
-     "end": 18.84
+     "w": "Mom",
+     "t": 47.22,
+     "end": 47.4
     },
     {
-     "w": "to",
-     "t": 18.84,
-     "end": 19.04
+     "w": "didn't",
+     "t": 47.4,
+     "end": 47.7
     },
     {
-     "w": "Ollie.",
-     "t": 19.04,
-     "end": 19.26
+     "w": "make",
+     "t": 47.7,
+     "end": 47.86
     },
     {
-     "w": "His",
-     "t": 19.54,
-     "end": 19.64
+     "w": "a",
+     "t": 47.86,
+     "end": 47.98
     },
     {
-     "w": "shoes",
-     "t": 19.64,
-     "end": 19.84
+     "w": "cake.",
+     "t": 47.98,
+     "end": 48.22
     },
     {
-     "w": "have",
-     "t": 19.84,
-     "end": 20.0
+     "w": "She",
+     "t": 48.52,
+     "end": 48.64
     },
     {
-     "w": "never",
-     "t": 20.0,
-     "end": 20.18
+     "w": "just",
+     "t": 48.64,
+     "end": 48.82
     },
     {
-     "w": "left",
-     "t": 20.18,
-     "end": 20.42
+     "w": "set",
+     "t": 48.82,
+     "end": 49.0
     },
     {
      "w": "the",
-     "t": 20.42,
-     "end": 20.56
+     "t": 49.0,
+     "end": 49.14
     },
     {
-     "w": "floor.",
-     "t": 20.56,
-     "end": 20.72
+     "w": "table",
+     "t": 49.14,
+     "end": 49.44
+    },
+    {
+     "w": "for",
+     "t": 49.44,
+     "end": 49.62
+    },
+    {
+     "w": "one,",
+     "t": 49.62,
+     "end": 49.96
+    },
+    {
+     "w": "and",
+     "t": 49.96,
+     "end": 50.36
+    },
+    {
+     "w": "ate.",
+     "t": 50.36,
+     "end": 50.66
     }
    ]
   },
   {
    "turn": 7,
-   "text": "So for his birthday, I wrote him a hundred compliments.",
+   "text": "At midnight, the bus pulled up. I hugged Gus for a really long time. I packed his suitcase. I even packed him a sandwich, so he wouldn't have to see any soup.",
    "words": [
     {
-     "w": "So",
-     "t": 21.0,
-     "end": 21.12
+     "w": "At",
+     "t": 50.98,
+     "end": 51.14
     },
     {
-     "w": "for",
-     "t": 21.12,
-     "end": 21.26
+     "w": "midnight,",
+     "t": 51.14,
+     "end": 51.44
     },
     {
-     "w": "his",
-     "t": 21.26,
-     "end": 21.38
+     "w": "the",
+     "t": 51.64,
+     "end": 51.74
     },
     {
-     "w": "birthday,",
-     "t": 21.38,
-     "end": 21.66
+     "w": "bus",
+     "t": 51.74,
+     "end": 51.96
+    },
+    {
+     "w": "pulled",
+     "t": 51.96,
+     "end": 52.24
+    },
+    {
+     "w": "up.",
+     "t": 52.24,
+     "end": 52.44
     },
     {
      "w": "I",
-     "t": 21.98,
-     "end": 22.12
+     "t": 52.72,
+     "end": 52.86
     },
     {
-     "w": "wrote",
-     "t": 22.12,
-     "end": 22.28
+     "w": "hugged",
+     "t": 52.86,
+     "end": 53.22
     },
     {
-     "w": "him",
-     "t": 22.28,
-     "end": 22.42
+     "w": "Gus",
+     "t": 53.22,
+     "end": 53.4
+    },
+    {
+     "w": "for",
+     "t": 53.4,
+     "end": 53.64
     },
     {
      "w": "a",
-     "t": 22.42,
-     "end": 22.453
+     "t": 53.64,
+     "end": 53.78
     },
     {
-     "w": "hundred",
-     "t": 22.453,
-     "end": 22.68
+     "w": "really",
+     "t": 53.78,
+     "end": 54.12
     },
     {
-     "w": "compliments.",
-     "t": 22.68,
-     "end": 23.04
+     "w": "long",
+     "t": 54.12,
+     "end": 54.46
+    },
+    {
+     "w": "time.",
+     "t": 54.46,
+     "end": 54.82
+    },
+    {
+     "w": "I",
+     "t": 55.14,
+     "end": 55.28
+    },
+    {
+     "w": "packed",
+     "t": 55.28,
+     "end": 55.52
+    },
+    {
+     "w": "his",
+     "t": 55.52,
+     "end": 55.72
+    },
+    {
+     "w": "suitcase.",
+     "t": 55.72,
+     "end": 56.02
+    },
+    {
+     "w": "I",
+     "t": 56.72,
+     "end": 56.96
+    },
+    {
+     "w": "even",
+     "t": 56.96,
+     "end": 57.14
+    },
+    {
+     "w": "packed",
+     "t": 57.14,
+     "end": 57.44
+    },
+    {
+     "w": "him",
+     "t": 57.44,
+     "end": 57.6
+    },
+    {
+     "w": "a",
+     "t": 57.6,
+     "end": 57.7
+    },
+    {
+     "w": "sandwich,",
+     "t": 57.7,
+     "end": 58.08
+    },
+    {
+     "w": "so",
+     "t": 58.08,
+     "end": 58.34
+    },
+    {
+     "w": "he",
+     "t": 58.34,
+     "end": 58.46
+    },
+    {
+     "w": "wouldn't",
+     "t": 58.46,
+     "end": 58.66
+    },
+    {
+     "w": "have",
+     "t": 58.66,
+     "end": 58.8
+    },
+    {
+     "w": "to",
+     "t": 58.8,
+     "end": 58.92
+    },
+    {
+     "w": "see",
+     "t": 58.92,
+     "end": 59.12
+    },
+    {
+     "w": "any",
+     "t": 59.12,
+     "end": 59.28
+    },
+    {
+     "w": "soup.",
+     "t": 59.28,
+     "end": 59.64
     }
    ]
   },
   {
    "turn": 8,
-   "text": "Nice hair. Cool shoes. Best laugh in the whole world.",
+   "text": "But Gus didn't get on. He just stood there crying, and he handed the suitcase to me.",
    "words": [
     {
-     "w": "Nice",
-     "t": 23.48,
-     "end": 23.62
+     "w": "But",
+     "t": 59.9,
+     "end": 60.04
     },
     {
-     "w": "hair.",
-     "t": 23.62,
-     "end": 23.9
+     "w": "Gus",
+     "t": 60.04,
+     "end": 60.22
     },
     {
-     "w": "Cool",
-     "t": 24.1,
-     "end": 24.22
+     "w": "didn't",
+     "t": 60.22,
+     "end": 60.6
     },
     {
-     "w": "shoes.",
-     "t": 24.22,
-     "end": 24.5
+     "w": "get",
+     "t": 60.6,
+     "end": 60.74
     },
     {
-     "w": "Best",
-     "t": 24.86,
-     "end": 25.0
+     "w": "on.",
+     "t": 60.74,
+     "end": 61.0
     },
     {
-     "w": "laugh",
-     "t": 25.0,
-     "end": 25.2
+     "w": "He",
+     "t": 61.26,
+     "end": 61.36
     },
     {
-     "w": "in",
-     "t": 25.2,
-     "end": 25.34
+     "w": "just",
+     "t": 61.36,
+     "end": 61.56
+    },
+    {
+     "w": "stood",
+     "t": 61.56,
+     "end": 61.8
+    },
+    {
+     "w": "there",
+     "t": 61.8,
+     "end": 62.06
+    },
+    {
+     "w": "crying,",
+     "t": 62.06,
+     "end": 62.5
+    },
+    {
+     "w": "and",
+     "t": 62.84,
+     "end": 62.96
+    },
+    {
+     "w": "he",
+     "t": 62.96,
+     "end": 63.06
+    },
+    {
+     "w": "handed",
+     "t": 63.06,
+     "end": 63.3
     },
     {
      "w": "the",
-     "t": 25.34,
-     "end": 25.4
+     "t": 63.3,
+     "end": 63.5
     },
     {
-     "w": "whole",
-     "t": 25.4,
-     "end": 25.58
+     "w": "suitcase",
+     "t": 63.5,
+     "end": 63.72
     },
     {
-     "w": "world.",
-     "t": 25.58,
-     "end": 25.88
+     "w": "to",
+     "t": 63.72,
+     "end": 64.1
+    },
+    {
+     "w": "me.",
+     "t": 64.1,
+     "end": 64.28
     }
    ]
   },
   {
    "turn": 9,
-   "text": "He lifted off. He laughed. He kept going.",
+   "text": "It had my name on it.",
    "words": [
     {
-     "w": "He",
-     "t": 26.1,
-     "end": 26.18
+     "w": "It",
+     "t": 64.54,
+     "end": 64.68
     },
     {
-     "w": "lifted",
-     "t": 26.18,
-     "end": 26.38
+     "w": "had",
+     "t": 64.68,
+     "end": 64.8
     },
     {
-     "w": "off.",
-     "t": 26.38,
-     "end": 26.6
+     "w": "my",
+     "t": 64.8,
+     "end": 64.98
     },
     {
-     "w": "He",
-     "t": 26.78,
-     "end": 26.88
+     "w": "name",
+     "t": 64.98,
+     "end": 65.28
     },
     {
-     "w": "laughed.",
-     "t": 26.88,
-     "end": 27.1
+     "w": "on",
+     "t": 65.28,
+     "end": 65.48
     },
     {
-     "w": "He",
-     "t": 27.32,
-     "end": 27.38
-    },
-    {
-     "w": "kept",
-     "t": 27.38,
-     "end": 27.52
-    },
-    {
-     "w": "going.",
-     "t": 27.52,
-     "end": 27.76
+     "w": "it.",
+     "t": 65.48,
+     "end": 65.64
     }
    ]
   },
   {
    "turn": 10,
-   "text": "Past the roofs. Past the birds. Into the clouds.",
+   "text": "\"No,\" I said. \"I'm the kid. You're the purple one.\"",
    "words": [
     {
-     "w": "Past",
-     "t": 27.76,
-     "end": 28.16
+     "w": "\"No,\"",
+     "t": 65.82,
+     "end": 66.2
+    },
+    {
+     "w": "I",
+     "t": 66.48,
+     "end": 66.68
+    },
+    {
+     "w": "said.",
+     "t": 66.68,
+     "end": 66.92
+    },
+    {
+     "w": "\"I'm",
+     "t": 67.24,
+     "end": 67.46
     },
     {
      "w": "the",
-     "t": 28.16,
-     "end": 28.36
+     "t": 67.46,
+     "end": 67.62
     },
     {
-     "w": "roofs.",
-     "t": 28.36,
-     "end": 28.56
+     "w": "kid.",
+     "t": 67.62,
+     "end": 67.88
     },
     {
-     "w": "Past",
-     "t": 28.84,
-     "end": 29.02
-    },
-    {
-     "w": "the",
-     "t": 29.02,
-     "end": 29.2
-    },
-    {
-     "w": "birds.",
-     "t": 29.2,
-     "end": 29.44
-    },
-    {
-     "w": "Into",
-     "t": 29.44,
-     "end": 29.68
+     "w": "You're",
+     "t": 68.18,
+     "end": 68.44
     },
     {
      "w": "the",
-     "t": 29.68,
-     "end": 29.82
+     "t": 68.44,
+     "end": 68.56
     },
     {
-     "w": "clouds.",
-     "t": 29.82,
-     "end": 30.14
+     "w": "purple",
+     "t": 68.56,
+     "end": 68.86
+    },
+    {
+     "w": "one.\"",
+     "t": 68.86,
+     "end": 69.2
     }
    ]
   },
   {
    "turn": 11,
-   "text": "That's when I remembered. The only thing that brings you down is an insult.",
+   "text": "So I tried to prove it. I yelled at the neighbors. Nothing. I rang a doorbell, and my finger went through it. I ran up to Mom's window and waved both arms. She closed the curtain.",
    "words": [
     {
-     "w": "That's",
-     "t": 30.48,
-     "end": 30.66
-    },
-    {
-     "w": "when",
-     "t": 30.66,
-     "end": 30.76
+     "w": "So",
+     "t": 69.4,
+     "end": 69.64
     },
     {
      "w": "I",
-     "t": 30.76,
-     "end": 30.84
+     "t": 69.64,
+     "end": 69.76
     },
     {
-     "w": "remembered.",
-     "t": 30.84,
-     "end": 31.08
+     "w": "tried",
+     "t": 69.76,
+     "end": 69.96
     },
     {
-     "w": "The",
-     "t": 31.4,
-     "end": 31.5
+     "w": "to",
+     "t": 69.96,
+     "end": 70.14
     },
     {
-     "w": "only",
-     "t": 31.5,
-     "end": 31.66
+     "w": "prove",
+     "t": 70.14,
+     "end": 70.38
     },
     {
-     "w": "thing",
-     "t": 31.66,
-     "end": 31.86
+     "w": "it.",
+     "t": 70.38,
+     "end": 70.56
     },
     {
-     "w": "that",
-     "t": 31.86,
-     "end": 32.0
+     "w": "I",
+     "t": 70.78,
+     "end": 70.9
     },
     {
-     "w": "brings",
-     "t": 32.0,
-     "end": 32.2
+     "w": "yelled",
+     "t": 70.9,
+     "end": 71.22
     },
     {
-     "w": "you",
-     "t": 32.2,
-     "end": 32.36
+     "w": "at",
+     "t": 71.22,
+     "end": 71.4
     },
     {
-     "w": "down",
-     "t": 32.36,
-     "end": 32.58
+     "w": "the",
+     "t": 71.4,
+     "end": 71.52
     },
     {
-     "w": "is",
-     "t": 32.58,
-     "end": 32.8
+     "w": "neighbors.",
+     "t": 71.52,
+     "end": 71.8
     },
     {
-     "w": "an",
-     "t": 32.8,
-     "end": 32.9
+     "w": "Nothing.",
+     "t": 72.26,
+     "end": 72.6
     },
     {
-     "w": "insult.",
-     "t": 32.9,
-     "end": 33.2
+     "w": "I",
+     "t": 72.96,
+     "end": 73.08
+    },
+    {
+     "w": "rang",
+     "t": 73.08,
+     "end": 73.26
+    },
+    {
+     "w": "a",
+     "t": 73.26,
+     "end": 73.4
+    },
+    {
+     "w": "doorbell,",
+     "t": 73.4,
+     "end": 73.8
+    },
+    {
+     "w": "and",
+     "t": 73.8,
+     "end": 73.98
+    },
+    {
+     "w": "my",
+     "t": 73.98,
+     "end": 74.14
+    },
+    {
+     "w": "finger",
+     "t": 74.14,
+     "end": 74.44
+    },
+    {
+     "w": "went",
+     "t": 74.44,
+     "end": 74.66
+    },
+    {
+     "w": "through",
+     "t": 74.66,
+     "end": 74.92
+    },
+    {
+     "w": "it.",
+     "t": 74.92,
+     "end": 75.14
+    },
+    {
+     "w": "I",
+     "t": 75.34,
+     "end": 75.48
+    },
+    {
+     "w": "ran",
+     "t": 75.48,
+     "end": 75.66
+    },
+    {
+     "w": "up",
+     "t": 75.66,
+     "end": 75.82
+    },
+    {
+     "w": "to",
+     "t": 75.82,
+     "end": 75.98
+    },
+    {
+     "w": "Mom's",
+     "t": 75.98,
+     "end": 76.3
+    },
+    {
+     "w": "window",
+     "t": 76.3,
+     "end": 76.6
+    },
+    {
+     "w": "and",
+     "t": 76.6,
+     "end": 76.78
+    },
+    {
+     "w": "waved",
+     "t": 76.78,
+     "end": 77.16
+    },
+    {
+     "w": "both",
+     "t": 77.16,
+     "end": 77.44
+    },
+    {
+     "w": "arms.",
+     "t": 77.44,
+     "end": 77.88
+    },
+    {
+     "w": "She",
+     "t": 78.3,
+     "end": 78.38
+    },
+    {
+     "w": "closed",
+     "t": 78.38,
+     "end": 78.7
+    },
+    {
+     "w": "the",
+     "t": 78.7,
+     "end": 78.94
+    },
+    {
+     "w": "curtain.",
+     "t": 78.94,
+     "end": 79.24
     }
    ]
   },
   {
    "turn": 12,
-   "text": "So I looked up at my best friend and yelled the meanest thing I could think of.",
+   "text": "That's when I understood. The doors. The teachers. The one plate.",
    "words": [
     {
-     "w": "So",
-     "t": 33.48,
-     "end": 33.62
+     "w": "That's",
+     "t": 79.54,
+     "end": 79.82
+    },
+    {
+     "w": "when",
+     "t": 79.82,
+     "end": 79.9
     },
     {
      "w": "I",
-     "t": 33.62,
-     "end": 33.74
+     "t": 79.9,
+     "end": 80.04
     },
     {
-     "w": "looked",
-     "t": 33.74,
-     "end": 33.9
+     "w": "understood.",
+     "t": 80.04,
+     "end": 80.3
     },
     {
-     "w": "up",
-     "t": 33.9,
-     "end": 34.04
+     "w": "The",
+     "t": 80.84,
+     "end": 80.96
     },
     {
-     "w": "at",
-     "t": 34.04,
-     "end": 34.18
+     "w": "doors.",
+     "t": 80.96,
+     "end": 81.32
     },
     {
-     "w": "my",
-     "t": 34.18,
-     "end": 34.28
+     "w": "The",
+     "t": 81.74,
+     "end": 81.88
     },
     {
-     "w": "best",
-     "t": 34.28,
-     "end": 34.48
+     "w": "teachers.",
+     "t": 81.88,
+     "end": 82.28
     },
     {
-     "w": "friend",
-     "t": 34.48,
-     "end": 34.74
+     "w": "The",
+     "t": 82.68,
+     "end": 82.78
     },
     {
-     "w": "and",
-     "t": 34.74,
-     "end": 35.1
+     "w": "one",
+     "t": 82.78,
+     "end": 83.02
     },
     {
-     "w": "yelled",
-     "t": 35.1,
-     "end": 35.28
-    },
-    {
-     "w": "the",
-     "t": 35.28,
-     "end": 35.44
-    },
-    {
-     "w": "meanest",
-     "t": 35.44,
-     "end": 35.72
-    },
-    {
-     "w": "thing",
-     "t": 35.72,
-     "end": 35.88
-    },
-    {
-     "w": "I",
-     "t": 35.88,
-     "end": 36.02
-    },
-    {
-     "w": "could",
-     "t": 36.02,
-     "end": 36.1
-    },
-    {
-     "w": "think",
-     "t": 36.1,
-     "end": 36.26
-    },
-    {
-     "w": "of.",
-     "t": 36.26,
-     "end": 36.46
+     "w": "plate.",
+     "t": 83.02,
+     "end": 83.32
     }
    ]
   },
   {
    "turn": 13,
-   "text": "Your jokes are terrible!",
+   "text": "Gus was turning 10. I was his imaginary friend.",
    "words": [
     {
-     "w": "Your",
-     "t": 36.68,
-     "end": 36.78
+     "w": "Gus",
+     "t": 83.74,
+     "end": 83.9
     },
     {
-     "w": "jokes",
-     "t": 36.78,
-     "end": 37.08
+     "w": "was",
+     "t": 83.9,
+     "end": 84.18
     },
     {
-     "w": "are",
-     "t": 37.08,
-     "end": 37.24
+     "w": "turning",
+     "t": 84.18,
+     "end": 84.46
     },
     {
-     "w": "terrible!",
-     "t": 37.24,
-     "end": 37.56
+     "w": "10.",
+     "t": 84.46,
+     "end": 84.86
+    },
+    {
+     "w": "I",
+     "t": 84.86,
+     "end": 85.42
+    },
+    {
+     "w": "was",
+     "t": 85.42,
+     "end": 85.62
+    },
+    {
+     "w": "his",
+     "t": 85.62,
+     "end": 85.76
+    },
+    {
+     "w": "imaginary",
+     "t": 85.76,
+     "end": 86.36
+    },
+    {
+     "w": "friend.",
+     "t": 86.36,
+     "end": 86.86
     }
    ]
   },
   {
    "turn": 14,
-   "text": "He drifted down and landed right next to me.",
+   "text": "\"You were lonely,\" I said.",
    "words": [
     {
-     "w": "He",
-     "t": 37.84,
-     "end": 37.94
+     "w": "\"You",
+     "t": 87.2,
+     "end": 87.44
     },
     {
-     "w": "drifted",
-     "t": 37.94,
-     "end": 38.24
+     "w": "were",
+     "t": 87.44,
+     "end": 87.6
     },
     {
-     "w": "down",
-     "t": 38.24,
-     "end": 38.48
+     "w": "lonely,\"",
+     "t": 87.6,
+     "end": 88.1
     },
     {
-     "w": "and",
-     "t": 38.48,
-     "end": 38.78
+     "w": "I",
+     "t": 88.38,
+     "end": 88.62
     },
     {
-     "w": "landed",
-     "t": 38.78,
-     "end": 39.02
-    },
-    {
-     "w": "right",
-     "t": 39.02,
-     "end": 39.24
-    },
-    {
-     "w": "next",
-     "t": 39.24,
-     "end": 39.44
-    },
-    {
-     "w": "to",
-     "t": 39.44,
-     "end": 39.58
-    },
-    {
-     "w": "me.",
-     "t": 39.58,
-     "end": 39.68
+     "w": "said.",
+     "t": 88.62,
+     "end": 88.9
     }
    ]
   },
   {
    "turn": 15,
-   "text": "You don't mean that.",
+   "text": "\"I'm nine feet tall and purple,\" said Gus. \"Nobody would sit with me. So I made up somebody normal.\"",
    "words": [
     {
-     "w": "You",
-     "t": 39.88,
-     "end": 40.0
+     "w": "\"I'm",
+     "t": 89.24,
+     "end": 89.38
     },
     {
-     "w": "don't",
-     "t": 40.0,
-     "end": 40.18
+     "w": "nine",
+     "t": 89.38,
+     "end": 89.62
     },
     {
-     "w": "mean",
-     "t": 40.18,
-     "end": 40.28
+     "w": "feet",
+     "t": 89.62,
+     "end": 89.88
     },
     {
-     "w": "that.",
-     "t": 40.28,
-     "end": 40.54
+     "w": "tall",
+     "t": 89.88,
+     "end": 90.24
+    },
+    {
+     "w": "and",
+     "t": 90.24,
+     "end": 90.46
+    },
+    {
+     "w": "purple,\"",
+     "t": 90.46,
+     "end": 90.84
+    },
+    {
+     "w": "said",
+     "t": 91.16,
+     "end": 91.42
+    },
+    {
+     "w": "Gus.",
+     "t": 91.42,
+     "end": 91.68
+    },
+    {
+     "w": "\"Nobody",
+     "t": 92.04,
+     "end": 92.36
+    },
+    {
+     "w": "would",
+     "t": 92.36,
+     "end": 92.62
+    },
+    {
+     "w": "sit",
+     "t": 92.62,
+     "end": 92.86
+    },
+    {
+     "w": "with",
+     "t": 92.86,
+     "end": 93.08
+    },
+    {
+     "w": "me.",
+     "t": 93.08,
+     "end": 93.3
+    },
+    {
+     "w": "So",
+     "t": 93.5,
+     "end": 93.68
+    },
+    {
+     "w": "I",
+     "t": 93.68,
+     "end": 93.8
+    },
+    {
+     "w": "made",
+     "t": 93.8,
+     "end": 93.96
+    },
+    {
+     "w": "up",
+     "t": 93.96,
+     "end": 94.1
+    },
+    {
+     "w": "somebody",
+     "t": 94.1,
+     "end": 94.48
+    },
+    {
+     "w": "normal.\"",
+     "t": 94.48,
+     "end": 94.9
     }
    ]
   },
   {
    "turn": 16,
-   "text": "Nope.",
+   "text": "The driver honked. Honk. Honk. Honk. And I got on that bus, because that's the rule.",
    "words": [
     {
-     "w": "Nope.",
-     "t": 40.86,
-     "end": 41.14
+     "w": "The",
+     "t": 95.24,
+     "end": 95.34
+    },
+    {
+     "w": "driver",
+     "t": 95.34,
+     "end": 95.64
+    },
+    {
+     "w": "honked.",
+     "t": 95.64,
+     "end": 96.14
+    },
+    {
+     "w": "Honk.",
+     "t": 96.44,
+     "end": 96.86
+    },
+    {
+     "w": "Honk.",
+     "t": 97.08,
+     "end": 97.44
+    },
+    {
+     "w": "Honk.",
+     "t": 97.58,
+     "end": 98.12
+    },
+    {
+     "w": "And",
+     "t": 98.3,
+     "end": 98.42
+    },
+    {
+     "w": "I",
+     "t": 98.42,
+     "end": 98.56
+    },
+    {
+     "w": "got",
+     "t": 98.56,
+     "end": 98.72
+    },
+    {
+     "w": "on",
+     "t": 98.72,
+     "end": 98.94
+    },
+    {
+     "w": "that",
+     "t": 98.94,
+     "end": 99.1
+    },
+    {
+     "w": "bus,",
+     "t": 99.1,
+     "end": 99.44
+    },
+    {
+     "w": "because",
+     "t": 99.44,
+     "end": 99.82
+    },
+    {
+     "w": "that's",
+     "t": 99.82,
+     "end": 100.26
+    },
+    {
+     "w": "the",
+     "t": 100.26,
+     "end": 100.4
+    },
+    {
+     "w": "rule.",
+     "t": 100.4,
+     "end": 100.7
     }
    ]
   },
   {
    "turn": 17,
-   "text": "And we both floated two inches off the ground.",
+   "text": "It was full of dragons, robots and one very sad sofa. We drove all night. Then the driver stopped and pointed at me. \"You,\" he said. \"Somebody's asking for you.\"",
    "words": [
     {
-     "w": "And",
-     "t": 41.5,
-     "end": 41.58
+     "w": "It",
+     "t": 100.96,
+     "end": 101.04
     },
     {
-     "w": "we",
-     "t": 41.58,
-     "end": 41.68
+     "w": "was",
+     "t": 101.04,
+     "end": 101.16
     },
     {
-     "w": "both",
-     "t": 41.68,
-     "end": 41.9
+     "w": "full",
+     "t": 101.16,
+     "end": 101.36
     },
     {
-     "w": "floated",
-     "t": 41.9,
-     "end": 42.2
+     "w": "of",
+     "t": 101.36,
+     "end": 101.46
     },
     {
-     "w": "two",
-     "t": 42.2,
-     "end": 42.36
+     "w": "dragons,",
+     "t": 101.46,
+     "end": 102.02
     },
     {
-     "w": "inches",
-     "t": 42.36,
-     "end": 42.6
+     "w": "robots",
+     "t": 102.28,
+     "end": 102.64
     },
     {
-     "w": "off",
-     "t": 42.6,
-     "end": 42.84
+     "w": "and",
+     "t": 102.9,
+     "end": 102.98
+    },
+    {
+     "w": "one",
+     "t": 102.98,
+     "end": 103.28
+    },
+    {
+     "w": "very",
+     "t": 103.28,
+     "end": 103.68
+    },
+    {
+     "w": "sad",
+     "t": 103.68,
+     "end": 104.18
+    },
+    {
+     "w": "sofa.",
+     "t": 104.18,
+     "end": 104.64
+    },
+    {
+     "w": "We",
+     "t": 105.0,
+     "end": 105.1
+    },
+    {
+     "w": "drove",
+     "t": 105.1,
+     "end": 105.34
+    },
+    {
+     "w": "all",
+     "t": 105.34,
+     "end": 105.7
+    },
+    {
+     "w": "night.",
+     "t": 105.7,
+     "end": 106.0
+    },
+    {
+     "w": "Then",
+     "t": 106.26,
+     "end": 106.42
     },
     {
      "w": "the",
-     "t": 42.84,
-     "end": 42.96
+     "t": 106.42,
+     "end": 106.54
     },
     {
-     "w": "ground.",
-     "t": 42.96,
-     "end": 43.18
+     "w": "driver",
+     "t": 106.54,
+     "end": 106.86
+    },
+    {
+     "w": "stopped",
+     "t": 106.86,
+     "end": 107.24
+    },
+    {
+     "w": "and",
+     "t": 107.24,
+     "end": 107.54
+    },
+    {
+     "w": "pointed",
+     "t": 107.54,
+     "end": 107.84
+    },
+    {
+     "w": "at",
+     "t": 107.84,
+     "end": 108.04
+    },
+    {
+     "w": "me.",
+     "t": 108.04,
+     "end": 108.2
+    },
+    {
+     "w": "\"You,\"",
+     "t": 108.48,
+     "end": 108.7
+    },
+    {
+     "w": "he",
+     "t": 109.0,
+     "end": 109.1
+    },
+    {
+     "w": "said.",
+     "t": 109.1,
+     "end": 109.38
+    },
+    {
+     "w": "\"Somebody's",
+     "t": 109.68,
+     "end": 110.08
+    },
+    {
+     "w": "asking",
+     "t": 110.08,
+     "end": 110.36
+    },
+    {
+     "w": "for",
+     "t": 110.36,
+     "end": 110.62
+    },
+    {
+     "w": "you.\"",
+     "t": 110.62,
+     "end": 110.82
+    }
+   ]
+  },
+  {
+   "turn": 18,
+   "text": "Out the window was a tiny house. In the tiny house was a girl with no front teeth, sitting all alone at a tea party with two cups.",
+   "words": [
+    {
+     "w": "Out",
+     "t": 111.04,
+     "end": 111.2
+    },
+    {
+     "w": "the",
+     "t": 111.2,
+     "end": 111.36
+    },
+    {
+     "w": "window",
+     "t": 111.36,
+     "end": 111.66
+    },
+    {
+     "w": "was",
+     "t": 111.66,
+     "end": 111.9
+    },
+    {
+     "w": "a",
+     "t": 111.9,
+     "end": 112.06
+    },
+    {
+     "w": "tiny",
+     "t": 112.06,
+     "end": 112.3
+    },
+    {
+     "w": "house.",
+     "t": 112.3,
+     "end": 112.74
+    },
+    {
+     "w": "In",
+     "t": 112.74,
+     "end": 113.18
+    },
+    {
+     "w": "the",
+     "t": 113.18,
+     "end": 113.32
+    },
+    {
+     "w": "tiny",
+     "t": 113.32,
+     "end": 113.58
+    },
+    {
+     "w": "house",
+     "t": 113.58,
+     "end": 113.9
+    },
+    {
+     "w": "was",
+     "t": 113.9,
+     "end": 114.1
+    },
+    {
+     "w": "a",
+     "t": 114.1,
+     "end": 114.22
+    },
+    {
+     "w": "girl",
+     "t": 114.22,
+     "end": 114.56
+    },
+    {
+     "w": "with",
+     "t": 114.56,
+     "end": 114.8
+    },
+    {
+     "w": "no",
+     "t": 114.8,
+     "end": 115.02
+    },
+    {
+     "w": "front",
+     "t": 115.02,
+     "end": 115.3
+    },
+    {
+     "w": "teeth,",
+     "t": 115.3,
+     "end": 115.68
+    },
+    {
+     "w": "sitting",
+     "t": 115.92,
+     "end": 116.18
+    },
+    {
+     "w": "all",
+     "t": 116.18,
+     "end": 116.52
+    },
+    {
+     "w": "alone",
+     "t": 116.52,
+     "end": 116.88
+    },
+    {
+     "w": "at",
+     "t": 116.88,
+     "end": 117.08
+    },
+    {
+     "w": "a",
+     "t": 117.08,
+     "end": 117.18
+    },
+    {
+     "w": "tea",
+     "t": 117.18,
+     "end": 117.4
+    },
+    {
+     "w": "party",
+     "t": 117.4,
+     "end": 117.72
+    },
+    {
+     "w": "with",
+     "t": 117.72,
+     "end": 117.94
+    },
+    {
+     "w": "two",
+     "t": 117.94,
+     "end": 118.2
+    },
+    {
+     "w": "cups.",
+     "t": 118.2,
+     "end": 118.54
+    }
+   ]
+  },
+  {
+   "turn": 19,
+   "text": "She looked right at me. Nobody ever looks right at me.",
+   "words": [
+    {
+     "w": "She",
+     "t": 118.92,
+     "end": 119.08
+    },
+    {
+     "w": "looked",
+     "t": 119.08,
+     "end": 119.28
+    },
+    {
+     "w": "right",
+     "t": 119.28,
+     "end": 119.52
+    },
+    {
+     "w": "at",
+     "t": 119.52,
+     "end": 119.76
+    },
+    {
+     "w": "me.",
+     "t": 119.76,
+     "end": 119.94
+    },
+    {
+     "w": "Nobody",
+     "t": 120.14,
+     "end": 120.4
+    },
+    {
+     "w": "ever",
+     "t": 120.4,
+     "end": 120.82
+    },
+    {
+     "w": "looks",
+     "t": 120.82,
+     "end": 121.12
+    },
+    {
+     "w": "right",
+     "t": 121.12,
+     "end": 121.36
+    },
+    {
+     "w": "at",
+     "t": 121.36,
+     "end": 121.58
+    },
+    {
+     "w": "me.",
+     "t": 121.58,
+     "end": 121.76
+    }
+   ]
+  },
+  {
+   "turn": 20,
+   "text": "\"You're late,\" she said.",
+   "words": [
+    {
+     "w": "\"You're",
+     "t": 122.04,
+     "end": 122.2
+    },
+    {
+     "w": "late,\"",
+     "t": 122.2,
+     "end": 122.5
+    },
+    {
+     "w": "she",
+     "t": 122.84,
+     "end": 123.02
+    },
+    {
+     "w": "said.",
+     "t": 123.02,
+     "end": 123.36
+    }
+   ]
+  },
+  {
+   "turn": 21,
+   "text": "So that's who the kid on the bus is. It's one of us, going back to work.",
+   "words": [
+    {
+     "w": "So",
+     "t": 123.64,
+     "end": 123.78
+    },
+    {
+     "w": "that's",
+     "t": 123.78,
+     "end": 124.24
+    },
+    {
+     "w": "who",
+     "t": 124.24,
+     "end": 124.34
+    },
+    {
+     "w": "the",
+     "t": 124.34,
+     "end": 124.44
+    },
+    {
+     "w": "kid",
+     "t": 124.44,
+     "end": 124.66
+    },
+    {
+     "w": "on",
+     "t": 124.66,
+     "end": 124.8
+    },
+    {
+     "w": "the",
+     "t": 124.8,
+     "end": 124.9
+    },
+    {
+     "w": "bus",
+     "t": 124.9,
+     "end": 125.14
+    },
+    {
+     "w": "is.",
+     "t": 125.14,
+     "end": 125.44
+    },
+    {
+     "w": "It's",
+     "t": 125.72,
+     "end": 125.92
+    },
+    {
+     "w": "one",
+     "t": 125.92,
+     "end": 126.08
+    },
+    {
+     "w": "of",
+     "t": 126.08,
+     "end": 126.2
+    },
+    {
+     "w": "us,",
+     "t": 126.2,
+     "end": 126.46
+    },
+    {
+     "w": "going",
+     "t": 126.74,
+     "end": 126.94
+    },
+    {
+     "w": "back",
+     "t": 126.94,
+     "end": 127.16
+    },
+    {
+     "w": "to",
+     "t": 127.16,
+     "end": 127.34
+    },
+    {
+     "w": "work.",
+     "t": 127.34,
+     "end": 127.62
+    }
+   ]
+  },
+  {
+   "turn": 22,
+   "text": "Now I live in her closet, and I'm very good at tea. Gus visits every Sunday, and she thinks he's completely normal.",
+   "words": [
+    {
+     "w": "Now",
+     "t": 127.96,
+     "end": 128.16
+    },
+    {
+     "w": "I",
+     "t": 128.16,
+     "end": 128.34
+    },
+    {
+     "w": "live",
+     "t": 128.34,
+     "end": 128.5
+    },
+    {
+     "w": "in",
+     "t": 128.5,
+     "end": 128.62
+    },
+    {
+     "w": "her",
+     "t": 128.62,
+     "end": 128.74
+    },
+    {
+     "w": "closet,",
+     "t": 128.74,
+     "end": 129.16
+    },
+    {
+     "w": "and",
+     "t": 129.16,
+     "end": 129.56
+    },
+    {
+     "w": "I'm",
+     "t": 129.56,
+     "end": 129.72
+    },
+    {
+     "w": "very",
+     "t": 129.72,
+     "end": 130.08
+    },
+    {
+     "w": "good",
+     "t": 130.08,
+     "end": 130.34
+    },
+    {
+     "w": "at",
+     "t": 130.34,
+     "end": 130.46
+    },
+    {
+     "w": "tea.",
+     "t": 130.46,
+     "end": 130.76
+    },
+    {
+     "w": "Gus",
+     "t": 131.02,
+     "end": 131.18
+    },
+    {
+     "w": "visits",
+     "t": 131.18,
+     "end": 131.56
+    },
+    {
+     "w": "every",
+     "t": 131.56,
+     "end": 131.94
+    },
+    {
+     "w": "Sunday,",
+     "t": 131.94,
+     "end": 132.32
+    },
+    {
+     "w": "and",
+     "t": 132.32,
+     "end": 132.76
+    },
+    {
+     "w": "she",
+     "t": 132.76,
+     "end": 132.92
+    },
+    {
+     "w": "thinks",
+     "t": 132.92,
+     "end": 133.16
+    },
+    {
+     "w": "he's",
+     "t": 133.16,
+     "end": 133.4
+    },
+    {
+     "w": "completely",
+     "t": 133.4,
+     "end": 133.84
+    },
+    {
+     "w": "normal.",
+     "t": 133.84,
+     "end": 134.26
+    }
+   ]
+  },
+  {
+   "turn": 23,
+   "text": "Last night she served soup. Gus moved to Canada.",
+   "words": [
+    {
+     "w": "Last",
+     "t": 134.26,
+     "end": 134.56
+    },
+    {
+     "w": "night",
+     "t": 134.56,
+     "end": 134.86
+    },
+    {
+     "w": "she",
+     "t": 134.86,
+     "end": 135.16
+    },
+    {
+     "w": "served",
+     "t": 135.16,
+     "end": 135.46
+    },
+    {
+     "w": "soup.",
+     "t": 135.46,
+     "end": 135.76
+    },
+    {
+     "w": "Gus",
+     "t": 135.76,
+     "end": 136.06
+    },
+    {
+     "w": "moved",
+     "t": 136.06,
+     "end": 136.36
+    },
+    {
+     "w": "to",
+     "t": 136.36,
+     "end": 136.66
+    },
+    {
+     "w": "Canada.",
+     "t": 136.66,
+     "end": 136.96
     }
    ]
   }
