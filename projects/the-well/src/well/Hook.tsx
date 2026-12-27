@@ -18,23 +18,23 @@ const { Bx, Ball, Cyl, HP } = K;
 export const HOOK_END = 9.26;
 /** cut times: the words In / every / the kid / health / thrown / down / I've / It / throwing */
 export const CUT = [0, 1.0, 2.22, 3.06, 3.84, 4.4, 5.36, 7.72, 8.26, HOOK_END];
-const u01 = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
+export const u01 = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
 const mix3 = (a: V3, b: V3, u: number): V3 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
-const shake = (t: number, amt: number): V3 => [amt * Math.sin(t * 71), amt * Math.sin(t * 93 + 1), 0];
-const cam = (a: V3, la: V3, fa: number, b: V3, lb: V3, fb: number, u: number, sh: V3 = [0, 0, 0]): Cam => { const p = mix3(a, b, u), l = mix3(la, lb, u); return c([p[0] + sh[0], p[1] + sh[1], p[2]], [l[0] + sh[0], l[1] + sh[1], l[2]], lerp(fa, fb, u)); };
+export const shake = (t: number, amt: number): V3 => [amt * Math.sin(t * 71), amt * Math.sin(t * 93 + 1), 0];
+export const cam = (a: V3, la: V3, fa: number, b: V3, lb: V3, fb: number, u: number, sh: V3 = [0, 0, 0]): Cam => { const p = mix3(a, b, u), l = mix3(la, lb, u); return c([p[0] + sh[0], p[1] + sh[1], p[2]], [l[0] + sh[0], l[1] + sh[1], l[2]], lerp(fa, fb, u)); };
 
 /** 0 -> 1 with a springy overshoot that rings out (x = seconds since the start) */
-const spring = (x: number, w = 17, d = 6.5) => (x <= 0 ? 0 : 1 - Math.exp(-d * x) * Math.cos(w * x));
+export const spring = (x: number, w = 17, d = 6.5) => (x <= 0 ? 0 : 1 - Math.exp(-d * x) * Math.cos(w * x));
 /** a hit that rings: 0, a peak, then a few smaller swings back to 0 */
-const ring = (x: number, w = 26, d = 8) => (x <= 0 ? 0 : Math.exp(-d * x) * Math.sin(w * x));
+export const ring = (x: number, w = 26, d = 8) => (x <= 0 ? 0 : Math.exp(-d * x) * Math.sin(w * x));
 /** squash (k < 1) or stretch (k > 1) something about a point on the ground */
-const Sq: React.FC<{ x: number; z: number; k: number; y?: number; r?: V3; children?: React.ReactNode }> = ({ x, z, k, y = G, r = [0, 0, 0], children }) => <group position={[x, y, z]} rotation={r} scale={[1 / Math.sqrt(k), k, 1 / Math.sqrt(k)]}><group position={[-x, -y, -z]}>{children}</group></group>;
+export const Sq: React.FC<{ x: number; z: number; k: number; y?: number; r?: V3; children?: React.ReactNode }> = ({ x, z, k, y = G, r = [0, 0, 0], children }) => <group position={[x, y, z]} rotation={r} scale={[1 / Math.sqrt(k), k, 1 / Math.sqrt(k)]}><group position={[-x, -y, -z]}>{children}</group></group>;
 /** one jump cycle: height 0..1 and squash; the body crouches, springs, hangs, lands */
-const jump = (ph: number): [number, number] => { const u = ((ph % 1) + 1) % 1; if (u < 0.3) return [0, 1 - 0.13 * Math.sin((u / 0.3) * Math.PI)]; const v = (u - 0.3) / 0.7; return [4 * v * (1 - v), 1 + 0.09 * Math.cos(v * Math.PI) ** 2]; };
+export const jump = (ph: number): [number, number] => { const u = ((ph % 1) + 1) % 1; if (u < 0.3) return [0, 1 - 0.13 * Math.sin((u / 0.3) * Math.PI)]; const v = (u - 0.3) / 0.7; return [4 * v * (1 - v), 1 + 0.09 * Math.cos(v * Math.PI) ** 2]; };
 
 /** the crowd: everybody jumps on their own beat, arms follow late; fling = blown away by the blast */
 const SPOTS: [number, number][] = [[-2.5, 0.6], [-1.6, 0.1], [-0.75, 0.7], [0.75, 0.6], [1.6, 0.1], [2.5, 0.7], [0, -0.3]];
-const Crowd: React.FC<{ t: number; e: Emotion[]; amt?: number; o?: Partial<Pose>; fling?: number; from?: number; look?: number }> = ({ t, e, amt = 0.16, o = {}, fling = 0, from = 0, look = 0 }) => (<>{SPOTS.slice(from).map(([x, z], i) => {
+export const Crowd: React.FC<{ t: number; e: Emotion[]; amt?: number; o?: Partial<Pose>; fling?: number; from?: number; look?: number }> = ({ t, e, amt = 0.16, o = {}, fling = 0, from = 0, look = 0 }) => (<>{SPOTS.slice(from).map(([x, z], i) => {
   const ph = t * (1.75 + 0.13 * (i % 3)) + i * 0.37, [h, k0] = jump(ph), k = 1 + (k0 - 1) * Math.min(1, amt * 6), d = Math.hypot(x, z - 3) || 1, late = Math.sin((ph - 0.12) * Math.PI * 2), up = (o.armL ?? 0) > 1.5 ? 1 : 0;
   const f = clamp(fling * 1.5 - 0.06 * i), px = x + (fling * 1.5 * x) / d, pz = z + (fling * 1.0 * (z - 3)) / d, py = G + h * amt + Math.sin(f * Math.PI) * 1.1;
   const p = alivePose(at(px, py, pz, -x * 0.12, { ...o, armL: (o.armL ?? 0.1) + up * 0.45 * late, armR: (o.armR ?? 0.1) - up * 0.45 * Math.sin((ph - 0.3) * Math.PI * 2), sway: 0.07 * late * Math.min(1, amt * 5), headPitch: -0.12 * h - 0.1, headYaw: look, legL: f * 0.9, legR: -f * 0.6 }), t, i + 3);
@@ -61,7 +61,7 @@ const Heave: React.FC<{ t: number; pump?: number; lag?: number; back?: number; g
 };
 const arc = (u: number, h = 1.7): V3 => [lerp(-1.45, 0, u), lerp(2.35, 0.75, u) + h * 4 * u * (1 - u), lerp(3.9, 3.05, u)];
 
-type Out = { mood: string; id: string; cam: Cam; node: React.ReactNode; over?: React.ReactNode };
+export type Out = { mood: string; id: string; cam: Cam; node: React.ReactNode; over?: React.ReactNode };
 const FRIDAYS: { l: Look; m: string; e: Emotion }[] = [
   { l: KID0, m: "day", e: "shock" }, { l: KID_WET, m: "storm", e: "sad" }, { l: KIDS, m: "golden", e: "shock" }, { l: KID_HAIRCUT, m: "noon", e: "curious" }, { l: KID_PJ, m: "night", e: "shock" }, { l: KIDS, m: "autumn", e: "sad" },
   { l: KID_HAIRCUT, m: "dusk", e: "sly" }, { l: KID_WET, m: "day", e: "sad" }, { l: KID, m: "storm", e: "curious" }, { l: KID, m: "golden", e: "happy" }, { l: KID, m: "day", e: "sly" }];

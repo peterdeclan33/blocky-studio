@@ -9,8 +9,8 @@ import { facePoint } from "../library/characters";
 
 export const cur: { cam: Cam; dy: number } = { dy: 0, cam: { pos: [0, 0, 1], look: [0, 0, 0], fov: 40 } as Cam };
 
-export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; e?: number; round?: number; op?: number; rough?: number }> = ({ s, p, c, r, e = 0, round, op, rough = 0.6 }) => (
-  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.3))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e, transparent: op !== undefined, opacity: op })} position={p} rotation={r} castShadow={op === undefined} receiveShadow />
+export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; e?: number; round?: number; op?: number; rough?: number; sh?: boolean }> = ({ s, p, c, r, e = 0, round, op, rough = 0.6, sh = true }) => (
+  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.3))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e, transparent: op !== undefined, opacity: op })} position={p} rotation={r} castShadow={sh && op === undefined} receiveShadow />
 );
 export const Cyl: React.FC<{ r: number; r2?: number; h: number; p: V3; c: string; rot?: V3; seg?: number; e?: number; open?: boolean; op?: number }> = ({ r, r2, h, p, c, rot, seg = 28, e = 0, open = false, op }) => (
   <mesh geometry={geoOf(`cy${r}|${r2 ?? r}|${h}|${seg}|${open}`, () => new THREE.CylinderGeometry(r, r2 ?? r, h, seg, 1, open))} material={plastic(c, { emissive: e ? c : undefined, ei: e, side: open ? THREE.DoubleSide : undefined, transparent: op !== undefined, opacity: op })} position={p} rotation={rot} castShadow={op === undefined} receiveShadow />
@@ -168,7 +168,7 @@ export const Room: React.FC<{ wall: string; floor: string; trim?: string; w?: nu
     <Bx s={[w, 0.1, d + 4]} p={[0, -0.05, 2]} c={floor} rough={0.8} />
     {Array.from({ length: 9 }, (_, i) => <Bx key={i} s={[0.02, 0.012, d + 4]} p={[-w / 2 + (i + 0.5) * (w / 9), 0.003, 2]} c="#5a3a22" />)}
     <Bx s={[w, h, 0.1]} p={[0, h / 2, -d / 2]} c={wall} rough={0.9} />
-    {[-1, 1].map((s) => <Bx key={s} s={[0.1, h, d + 4]} p={[(s * w) / 2, h / 2, 2]} c={wall} rough={0.9} />)}
+    {[-1, 1].map((s) => <Bx key={s} s={[0.1, h, d + 4]} p={[(s * w) / 2, h / 2, 2]} c={wall} rough={0.9} sh={false} />)}
     <Bx s={[w, 0.18, 0.06]} p={[0, 0.09, -d / 2 + 0.08]} c={trim} />
     {win ? (<group position={[w * 0.27, 2.1, -d / 2 + 0.06]}>
       <Bx s={[1.3, 1.2, 0.06]} p={[0, 0, 0]} c={trim} /><Bx s={[1.12, 1.02, 0.06]} p={[0, 0, 0.02]} c={win} e={0.5} /><Bx s={[0.06, 1.02, 0.08]} p={[0, 0, 0.03]} c={trim} /><Bx s={[1.12, 0.06, 0.08]} p={[0, 0, 0.03]} c={trim} />

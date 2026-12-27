@@ -42,10 +42,10 @@ export const KID_KING: Look = { ...KIDS, headNode: kingHead };
 
 /** the kid with loose parts, for animation: the float slides (fy, block units) and tips (ft), the spikes stretch (hair) and lean (lean) */
 export const FLOATS = new WeakSet<Look>([KID]);
-export const kidLook = (fy = 0, ft = 0, hair = 1, lean = 0): Look => {
-  const l: Look = { ...KID, bodyNode: [...hoodie, <group key="dk" position={[0, fy * U, 0]} rotation={[ft, 0, ft * 0.6]}>{duck}</group>],
-    headNode: [...kidHair.slice(0, 2), ...kidHair.slice(9), <group key="sp" position={[0, 0.62 * U, 0]} rotation={[0, 0, lean]} scale={[1, hair, 1]}><group position={[0, -0.62 * U, 0]}>{kidHair.slice(2, 9)}</group></group>, ...kidFace, stampNode()] };
-  FLOATS.add(l);
+export const kidLook = (fy = 0, ft = 0, hair = 1, lean = 0, o: { float?: boolean; stamp?: boolean } = {}): Look => {
+  const l: Look = { ...KID, bodyNode: o.float === false ? hoodie : [...hoodie, <group key="dk" position={[0, fy * U, 0]} rotation={[ft, 0, ft * 0.6]}>{duck}</group>],
+    headNode: [...kidHair.slice(0, 2), ...kidHair.slice(9), <group key="sp" position={[0, 0.62 * U, 0]} rotation={[0, 0, lean]} scale={[1, hair, 1]}><group position={[0, -0.62 * U, 0]}>{kidHair.slice(2, 9)}</group></group>, ...kidFace, ...(o.stamp === false ? [] : [stampNode()])] };
+  if (o.float !== false) FLOATS.add(l);
   return l;
 };
 

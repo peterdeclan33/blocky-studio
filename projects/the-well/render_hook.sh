@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Full-size hook: motion blur (4 sub-frames averaged) on the fast stretches, single frames elsewhere. usage: render_hook.sh <tag>
+# Full-size frames: motion blur (4 sub-frames averaged) on the fast stretches, single frames elsewhere. usage: render_hook.sh <tag>  (COMP=Part2 ONLY="one 0 9; blur 10 20" for other parts)
 set -euo pipefail
 cd "$(dirname "$0")"; export BLOCKY_BROWSER="${BLOCKY_BROWSER:-$(ls /opt/pw-browsers/chromium_headless_shell-*/*/chrome-headless-shell | head -1)}"
 T=out/frames/$1; mkdir -p "$T"
@@ -13,6 +13,6 @@ for i in range(b-a+1):
     m=np.mean([np.asarray(Image.open(f),np.float32) for f in fs[i*k:i*k+k]],0); Image.fromarray((m+.5).astype('uint8')).save(f'{T}/s{a+i:03d}.jpeg',quality=95,subsampling=0)
 P
   echo "$4-$5 done"; }
-one(){ R Hook $1 $2 $1 $2 1; }; blur(){ R HookSub $(($1*4)) $(($2*4+3)) $1 $2 4; }
+one(){ R ${COMP:-Hook} $1 $2 $1 $2 1; }; blur(){ R ${COMP:-Hook}Sub $(($1*4)) $(($2*4+3)) $1 $2 4; }
 if [ -n "${ONLY:-}" ]; then eval "$ONLY"; exit; fi
 one 0 14; blur 15 20; one 21 109; blur 110 201; one 202 247; blur 248 262; one 263 277
