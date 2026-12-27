@@ -102,6 +102,16 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
     g.strokeStyle = ink;
     for (const s of [-1, 1]) {
       const cx = X(s * ex), cy = Y(ey);
+      if (emotion === "creep" || emotion === "stare") {
+        // wide open, never blinking, pinprick pupils, a tired ring underneath
+        g.fillStyle = "rgba(90,40,90,0.35)";
+        g.beginPath(); g.ellipse(cx, cy + 0.045 * S, 0.155 * S, 0.15 * S, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "#ffffff"; g.lineWidth = 0.018 * S;
+        g.beginPath(); g.arc(cx, cy, 0.138 * S, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = ink;
+        g.beginPath(); g.arc(cx, cy, 0.034 * S, 0, Math.PI * 2); g.fill();
+        continue;
+      }
       if (emotion === "love" && !blink) {
         // heart eyes
         g.fillStyle = "#e8234a";
@@ -193,7 +203,7 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
       }
     }
     // one angled brow stroke each
-    for (const s of [-1, 1]) {
+    if (emotion !== "creep" && emotion !== "stare") for (const s of [-1, 1]) {
       g.lineWidth = 0.05 * S * brow[1];
       g.strokeStyle = brow[0];
       const by = (es - 1) * 0.14 + (emotion === "shock" ? 0.31 : emotion === "joy" || emotion === "love" ? 0.29 : emotion === "curious" ? (s < 0 ? 0.33 : 0.25) : emotion === "sly" ? 0.22 : 0.26);
@@ -209,7 +219,19 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
     // mouth
     g.strokeStyle = ink;
     const my = -0.2;
-    if (emotion === "happy") {
+    if (emotion === "stare") {
+      g.lineWidth = 0.035 * S;
+      g.beginPath(); g.moveTo(X(-0.13), Y(-0.24)); g.lineTo(X(0.13), Y(-0.24)); g.stroke();
+    } else if (emotion === "creep") {
+      // a grin from ear to ear with too many teeth
+      const grin = () => { g.beginPath(); g.moveTo(X(-0.36), Y(-0.1)); g.quadraticCurveTo(X(0), Y(-0.27), X(0.36), Y(-0.1)); g.quadraticCurveTo(X(0), Y(-0.62), X(-0.36), Y(-0.1)); g.closePath(); };
+      g.save(); grin(); g.fillStyle = "#fffbe6"; g.fill(); g.clip();
+      g.lineWidth = 0.014 * S; g.strokeStyle = "#5a3a40";
+      for (let i = -7; i <= 7; i++) { g.beginPath(); g.moveTo(X(i * 0.048), Y(0)); g.lineTo(X(i * 0.043), Y(-0.5)); g.stroke(); }
+      g.lineWidth = 0.02 * S; g.beginPath(); g.moveTo(X(-0.36), Y(-0.1)); g.quadraticCurveTo(X(0), Y(-0.44), X(0.36), Y(-0.1)); g.stroke();
+      g.restore(); g.strokeStyle = ink; g.lineWidth = 0.028 * S; grin(); g.stroke();
+      for (const s of [-1, 1]) { g.beginPath(); g.arc(X(s * 0.36), Y(-0.1), 0.05 * S, s > 0 ? -1.2 : Math.PI - 0.6, s > 0 ? 0.6 : Math.PI + 1.2); g.stroke(); }
+    } else if (emotion === "happy") {
       g.lineWidth = 0.045 * S;
       g.beginPath();
       g.arc(X(0), Y(my + 0.1), 0.15 * S, Math.PI * 0.22, Math.PI * 0.78);
@@ -433,6 +455,13 @@ export const handOf = (p: Pose, look: Look, side: "L" | "R", s = 1): V3 => {
   return [p.x + v.x, p.y + legFix(p, look, s) + v.y, p.z + v.z];
 };
 
+/** just a drawn face on a plane, w metres wide (windows, the moon) */
+export const FaceDecal: React.FC<{ p: V3; w: number; e: Emotion; flat?: boolean }> = ({ p, w, e, flat }) => (
+  <mesh position={p} scale={[w, (w * FH) / FW, 1]}>
+    <planeGeometry args={[1, 1]} />
+    {flat ? <meshBasicMaterial map={faceTex(e, false, "none")} transparent fog={false} /> : <primitive object={plastic("#ffffff", { decal: true, rough: 0.6, map: faceTex(e, false, "none") })} attach="material" />}
+  </mesh>
+);
 export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?: boolean; cone?: ConeProps; held?: Held; chest?: React.ReactNode; scale?: number }> = ({
   pose: p,
   look,
@@ -525,7 +554,7 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
         {arm("R")}
         {chest ? <group position={[0, 1.0 * U, (S.torso.d * U) / 2]}>{chest}</group> : null}
         <group position={[0, (S.torso.h * B.th + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
-          <group rotation={[p.headPitch, 0, 0]}>
+          <group rotation={[p.headPitch, 0, p.headRoll ?? 0]}>
             <group position={[0, (H.h * B.head[1] * U) / 2, 0]} scale={B.head}>
               <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, B.hr * U)} material={skin} castShadow receiveShadow />
               <mesh geometry={geoOf("facePlane", () => new THREE.PlaneGeometry(FW * U, FH * U))} material={face} position={[0, 0, (H.d * U) / 2 + DECAL_OFF]} />

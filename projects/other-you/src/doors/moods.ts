@@ -15,12 +15,13 @@ const DUSK_SKY = { ...blockyDay.sky, top: "#2a3a80", mid: "#c86a7a", bottom: "#f
 const STORM_SKY = { ...blockyDay.sky, top: "#101420", mid: "#202838", bottom: "#3a4458", clouds: 1, cloudColor: "#1a2030", cloudLit: "#4a5470", sunOn: 0 };
 const AUTUMN_SKY = { ...blockyDay.sky, top: "#4a7ad0", mid: "#a8c8e8", bottom: "#f8e0b8", clouds: 0.5, sunOn: 0.6 };
 
-const CITY_SKY = { ...blockyDay.sky, top: "#2c4aa8", mid: "#8a90d8", bottom: "#ffc498", clouds: 0, cloudColor: "#c89ac0", cloudLit: "#ffe0c8", sunOn: 0 };
+const CITY_SKY = { ...blockyDay.sky, top: "#0a1030", mid: "#1c4a58", bottom: "#7fa890", clouds: 0, cloudColor: "#c89ac0", cloudLit: "#ffe0c8", sunOn: 0 };
 const CAVE_SKY = { ...blockyDay.sky, top: "#0a3038", mid: "#06242c", bottom: "#0c3c42", clouds: 0, sunOn: 0 };
 const O: Record<string, Opts> = {
   day: { hemi: ["#c8dcff", "#5a6a3a", 0.85], key: ["#fff0d2", 3.9, 48], fill: ["#b8c8ff", 0.4], rim: ["#ffffff", 2.8], exposure: 0.5, sat: 1.12, vignette: [0.18, "#1a2030"], bloom: [0.85, 0.35, 34], sky: DAY_SKY, camFill: 0.22 },
   autumn: { hemi: ["#ffe0c0", "#6a4a2a", 0.85], key: ["#ffd8a0", 3.6, 30], fill: ["#a8b8f0", 0.45], rim: ["#ffd0a0", 3.6], exposure: 0.5, sat: 1.15, hi: "#ffe8c8", vignette: [0.22, "#2a1408"], bloom: [0.78, 0.45, 40], sky: AUTUMN_SKY, camFill: 0.22 },
-  city: { hemi: ["#b8c0f0", "#5a4a48", 0.85], key: ["#ffd8a8", 3.2, 34], fill: ["#8a98f0", 0.55], rim: ["#ffcf98", 3.2], exposure: 0.44, sat: 1.12, hi: "#ffe8d0", vignette: [0.26, "#1a1030"], bloom: [0.8, 0.5, 42], sky: CITY_SKY, camFill: 0.3 },
+  city: { hemi: ["#7ab0b8", "#2a2438", 0.8], key: ["#c8e8e0", 2.6, 38], fill: ["#7a5ae0", 0.7], rim: ["#a8ffe0", 3.4], exposure: 0.47, sat: 1.05, vignette: [0.42, "#04080e"], bloom: [0.7, 0.6, 46], sky: CITY_SKY, camFill: 0.36 },
+  eerie: { hemi: ["#7aa8a0", "#2a1a30", 0.75], key: ["#d0f0d0", 2.3, 40], fill: ["#8a4ae0", 0.7], rim: ["#a0ffd0", 3.2], exposure: 0.48, sat: 1.05, vignette: [0.46, "#04080a"], bloom: [0.7, 0.55, 44], sky: NIGHT_SKY, camFill: 0.34 },
   noon: { hemi: ["#fff8e0", "#6a7a3a", 1.0], key: ["#fffbe8", 4.4, 72], fill: ["#c0d4ff", 0.45], rim: ["#fff8d8", 3.2], exposure: 0.56, sat: 1.12, hi: "#fff8e0", vignette: [0.16, "#2a2010"], bloom: [0.72, 0.6, 46], sky: DAY_SKY, camFill: 0.22 },
   dusk: { hemi: ["#d8a8c0", "#3a2a3a", 0.75], key: ["#ffb080", 3.2, 12], fill: ["#6a7ad8", 0.6], rim: ["#ffc090", 4.4], exposure: 0.6, sat: 1.05, hi: "#ffd0b0", vignette: [0.36, "#1a0a20"], bloom: [0.72, 0.55, 44], sky: DUSK_SKY, camFill: 0.55 },
   night: { hemi: ["#5a6aa8", "#1a1a2a", 0.7], key: ["#a8b8ff", 2.4, 45], fill: ["#3a4a9a", 0.6], rim: ["#c8d8ff", 4.2], exposure: 0.46, sat: 0.9, vignette: [0.45, "#04060e"], bloom: [0.7, 0.6, 46], sky: NIGHT_SKY, camFill: 0.26 },
@@ -35,7 +36,7 @@ const O: Record<string, Opts> = {
   bedroom: { hemi: ["#7a88e0", "#241a3a", 0.75], key: ["#b0c0ff", 2.2, 45], fill: ["#ffb060", 0.9], rim: ["#8fd0ff", 4.0], exposure: 0.52, sat: 1.08, vignette: [0.36, "#06081a"], bloom: [0.68, 0.55, 42], sky: NIGHT_SKY, camFill: 0.26 },
 };
 const FOG: Record<string, [string, number]> = {
-  city: ["#c8a8c8", 0.012], day: ["#b9d2f0", 0.006], autumn: ["#f0d8b8", 0.008], noon: ["#e8f0ff", 0.005], dusk: ["#b890a8", 0.012], night: ["#141c38", 0.02],
+  city: ["#4a7a78", 0.017], eerie: ["#142028", 0], day: ["#b9d2f0", 0.006], autumn: ["#f0d8b8", 0.008], noon: ["#e8f0ff", 0.005], dusk: ["#b890a8", 0.012], night: ["#141c38", 0.02],
   dawn: ["#b8a0c0", 0.012], warm: ["#f0e4d0", 0.006], storm: ["#1a2030", 0.04], memory: ["#f0dcc0", 0.02], golden: ["#ffc890", 0.008], hall: ["#e8ecf0", 0.0], lake: ["#0c3c42", 0.012], room: ["#fff0e0", 0], bedroom: ["#141c38", 0],
 };
 const cache = new Map<string, MoodPreset>();

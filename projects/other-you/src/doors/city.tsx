@@ -5,6 +5,7 @@ import * as THREE from "three";
 import { canvasTexture, geoOf, plastic } from "../blocky/mat";
 import { mulberry } from "../engine/mat/paint";
 import type { V3 } from "../blocky/motion";
+import { Bare, Watcher, WeirdC } from "./weird";
 import { Ball, Bx, Cyl, Text, Tube } from "./kit";
 
 // ------------------------------------------------------------------ textures (near white, tinted by the material)
@@ -48,14 +49,15 @@ export const Door: React.FC<{ p?: V3; yaw?: number; open?: number; col?: string;
     </group></group>
   </group>);
 type WinP = { p: V3; w?: number; h?: number; lit?: boolean; shutter?: string; box?: boolean; lite?: boolean; trim?: string; i?: number };
-export const Win: React.FC<WinP> = ({ p, w = 0.95, h = 1.35, lit, shutter, box, lite, trim = "#fbf4e6", i = 0 }) => (<group position={p}>
+export const Win: React.FC<WinP> = ({ p, w = 0.95, h = 1.35, lit, shutter, box, lite, trim = "#fbf4e6", i = 0 }) => { const { night } = React.useContext(WeirdC), who = night ? i % 3 !== 1 : i % 3 === 0; return (<group position={p}>
+  {who ? <Watcher p={[0, lite ? 0 : -0.12, 0.092]} k={Math.min(1, w * 1.05)} lite={lite} /> : null}
   <Bx s={[w + 0.2, h + 0.18, 0.1]} p={[0, 0, 0.02]} c={trim} /><Bx s={[w, h, 0.06]} p={[0, 0, 0.055]} c={lit ? "#ffd890" : "#6fa4cc"} e={lit ? 0.55 : 0} round={0.01} rough={0.12} />
   <Bx s={[w, 0.05, 0.05]} p={[0, 0, 0.09]} c={trim} />{lite ? null : <Bx s={[0.045, h, 0.05]} p={[0, 0, 0.09]} c={trim} />}
   <Bx s={[w + 0.36, 0.1, 0.24]} p={[0, -h / 2 - 0.12, 0.1]} c={trim} /><Bx s={[w + 0.36, 0.14, 0.18]} p={[0, h / 2 + 0.15, 0.08]} c={trim} />
   {lite ? null : [-1, 1].map((q) => <Bx key={q} s={[w * 0.2, h * 0.96, 0.03]} p={[q * w * 0.4, 0, 0.088]} c={lit ? "#fff0d0" : "#e8eef4"} round={0.01} />)}
   {shutter ? [-1, 1].map((q) => <group key={q} position={[q * (w / 2 + 0.29), 0, 0.03]}><Bx s={[0.34, h + 0.06, 0.07]} p={[0, 0, 0]} c={shutter} />{lite ? null : [-0.45, -0.27, -0.09, 0.09, 0.27, 0.45].map((y) => <Bx key={y} s={[0.25, 0.09, 0.03]} p={[0, y * h, 0.04]} c={shutter} />)}</group>) : null}
   {box ? <><Bx s={[w + 0.1, 0.2, 0.24]} p={[0, -h / 2 - 0.02, 0.24]} c="#7a4a2a" />{Array.from({ length: 9 }, (_, k) => <Ball key={k} r={0.085} p={[(k / 8 - 0.5) * w, -h / 2 + 0.13 + (k % 2) * 0.06, 0.26]} c={k % 2 ? "#3f8c3a" : ["#ff5a8a", "#ffc83a", "#ff7a3a", "#ffffff"][(i + k) % 4]} />)}</> : null}
-</group>);
+</group>); };
 /** a black iron rail with posts, from x0 to x1 */
 const Rail: React.FC<{ x0: number; x1: number; z: number; y?: number; n?: number }> = ({ x0, x1, z, y = 0, n = 9 }) => (<>{[0.08, 0.85].map((h) => <Bx key={h} s={[x1 - x0, 0.05, 0.05]} p={[(x0 + x1) / 2, y + h, z]} c="#23242c" />)}{Array.from({ length: n }, (_, k) => <Bx key={k} s={[0.03, 0.8, 0.03]} p={[x0 + (k / (n - 1)) * (x1 - x0), y + 0.45, z]} c="#23242c" round={0.005} />)}</>);
 const Lantern: React.FC<{ p: V3 }> = ({ p }) => (<group position={p}><Bx s={[0.1, 0.2, 0.05]} p={[0, 0, 0.02]} c="#23242c" /><Bx s={[0.17, 0.26, 0.17]} p={[0, 0, 0.16]} c="#ffb84a" e={0.9} round={0.02} /><Bx s={[0.22, 0.05, 0.22]} p={[0, 0.16, 0.16]} c="#23242c" /><Bx s={[0.2, 0.04, 0.2]} p={[0, -0.14, 0.16]} c="#23242c" /></group>);
@@ -99,7 +101,7 @@ export const RowHouse: React.FC<RowP> = ({ i, w = 3.6, dx = -0.72, st = 0.6, flo
 };
 
 // ------------------------------------------------------------------ street furniture
-export const CityTree: React.FC<{ p: V3; s?: number; i?: number }> = ({ p, s = 1, i = 0 }) => (<group position={p} scale={s} rotation={[0, i * 1.3, 0]}>
+export const CityTree: React.FC<{ p: V3; s?: number; i?: number }> = ({ p, s = 1, i = 0 }) => React.useContext(WeirdC).night ? <Bare p={p} s={s * 1.1} i={i} /> : (<group position={p} scale={s} rotation={[0, i * 1.3, 0]}>
   <Bx s={[0.95, 0.03, 0.95]} p={[0, 0.02, 0]} c="#4a3020" /><Cyl r={0.09} r2={0.14} h={2.3} p={[0, 1.15, 0]} c="#6a4428" />{[-1, 1].map((q) => <Tube key={q} r={0.045} c="#6a4428" pts={[[0, 1.7, 0], [q * 0.25, 2.1, 0.05], [q * 0.5, 2.4, 0.1]]} />)}
   {([[0, 3.2, 0, 0.85, 0], [0.62, 2.8, 0.2, 0.6, 1], [-0.62, 2.75, 0.1, 0.62, 2], [0.1, 2.65, 0.55, 0.55, 1], [0, 2.7, -0.55, 0.6, 2], [0.4, 3.45, 0.25, 0.5, 3], [-0.38, 3.4, 0.3, 0.52, 3], [0.05, 3.85, 0, 0.48, 3], [-0.3, 2.45, 0.4, 0.38, 0], [0.75, 3.2, -0.2, 0.42, 3]] as number[][]).map(([x, y, z, r, k], j) => <mesh key={j} geometry={geoOf("leaf", () => new THREE.IcosahedronGeometry(1, 2))} material={plastic(["#3f8a34", "#357a2e", "#2f6e2c", "#5aa544"][k], { rough: 0.85, flat: true })} position={[x, y, z]} scale={r} rotation={[j, j * 2, 0]} castShadow receiveShadow />)}
 </group>);
@@ -130,12 +132,12 @@ export const Block: React.FC<{ z?: number; sw?: number; first?: number; x0?: num
     {tree.map((x, k) => <CityTree key={k} p={[x, 0, 2.3]} i={k + 1} s={0.95} />)}{lamp.map((x) => <StreetLamp key={x} p={[x, 0, 2.6]} />)}
   </group>{children}</>);
 /** looking down the street of doors: row houses on both sides, and terraces of front doors climbing the hill at the end */
-export const CityStreet: React.FC<{ n?: number; road?: number; from?: number; z0?: number; hill?: number; cars?: boolean; trees?: boolean; on?: (k: number, x: number, y: number) => React.ReactNode }> = ({ n = 6, road = 1.9, from = 0, z0 = 2, hill = 4, cars = true, trees = true, on }) => {
+export const CityStreet: React.FC<{ n?: number; road?: number; from?: number; z0?: number; hill?: number; cars?: boolean; trees?: boolean; lean?: number; sky?: boolean; on?: (k: number, x: number, y: number) => React.ReactNode }> = ({ n = 6, road = 1.9, from = 0, z0 = 2, hill = 4, cars = true, trees = true, lean = 0, sky, on }) => {
   const X = road + 2.3, end = z0 - n * 3.62 - 3;
-  return (<><Ground />
+  return (<>{sky ? null : <Ground />}
     {Array.from({ length: 14 }, (_, k) => <Bx key={k} s={[0.13, 0.02, 1.0]} p={[0, -0.15, 6 - k * 2.2]} c="#f0c83a" />)}
     {[-1, 1].map((q) => <React.Fragment key={q}><Tx s={[2.3, 0.16, 60]} p={[q * (road + 1.15), -0.08, end + 32]} c="#a69b8e" t="slab" cast={false} /><Bx s={[0.18, 0.18, 60]} p={[q * road, -0.075, end + 32]} c="#d8d0c4" />
-      {Array.from({ length: n - from }, (_, j) => { const k = j + from, i = k * 2 + (q > 0 ? 1 : 0); return <group key={k} position={[q * X, 0, z0 - k * 3.62]} rotation={[0, (-q * Math.PI) / 2, 0]}><RowHouse i={i + 2} lite={k > 2} balcony={k % 2 === 0} land={0.6} shop={i === 5 ? "BAKERY" : i === 8 ? "TOYS" : undefined} on={on ? (f, x, y) => on(i * 3 + f, x, y) : undefined} /></group>; })}
+      {Array.from({ length: n - from }, (_, j) => { const k = j + from, i = k * 2 + (q > 0 ? 1 : 0); return <group key={k} position={[q * X, 0, z0 - k * 3.62]} rotation={[((k % 3) - 1) * lean * 0.35, 0, q * lean]}><group rotation={[0, (-q * Math.PI) / 2, 0]}><RowHouse i={i + 2} lite={k > 2} balcony={k % 2 === 0} land={0.6} shop={i === 5 ? "BAKERY" : i === 8 ? "TOYS" : undefined} on={on ? (f, x, y) => on(i * 3 + f, x, y) : undefined} /></group></group>; })}
       {trees ? [1, 3, 5].map((k) => <CityTree key={k} p={[q * (road + 0.45), 0, z0 - k * 3.62 - (q > 0 ? 1.8 : 0)]} s={0.85} i={k + q} />) : null}
       {[0, 2, 4].map((k) => <StreetLamp key={k} p={[q * (road + 0.35), 0, z0 - k * 3.62 - (q > 0 ? 0 : 1.8)]} />)}</React.Fragment>)}
     {cars ? <><Car p={[-road + 0.72, -0.15, z0 - 9]} c="#3a8ad0" /><Car p={[road - 0.72, -0.15, z0 - 13.5]} yaw={Math.PI} c="#e2503a" /></> : null}

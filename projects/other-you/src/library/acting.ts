@@ -116,6 +116,8 @@ const TAKES: Record<Emotion, Take> = {
   sad: { pitch: 0.08, headPitch: 0.26, armL: -0.05, armR: -0.05, outL: -0.03, outR: -0.03, ant: -1, bob: -0.02 },
   curious: { headPitch: -0.05, sway: 0.09, headYaw: 0.12, ant: 0.5 },
   sly: { pitch: 0.06, headPitch: 0.06, headYaw: -0.1, ant: -0.3 },
+  creep: {}, // dead still: only the face changes
+  stare: {},
   love: { headPitch: -0.08, sway: -0.08, ant: 0.6, armL: 0.3, armR: 0.3 },
 };
 /** add the reaction takes to a pose: the head leads (starts 2 frames before the word, 0.22 s), the body follows (wind-up
