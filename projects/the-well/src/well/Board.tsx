@@ -11,7 +11,7 @@ import type { Emotion, Pose, V3 } from "../blocky/motion";
 import { base, sit } from "../library/characters";
 import { moodOf } from "./moods";
 import * as K from "./kit";
-import { CHIEF, FOLK, GARY, GUY, KID, KID0, KIDS, KID_HAIRCUT, KID_KING, KID_PJ, KID_WET, LAW, MAYOR, MAYOR_BALD, MAYOR_PJ, MAYOR_STAMPED, MOM, TEACHER } from "./cast";
+import { CHIEF, FLOATS, FOLK, GARY, GUY, KID, KID0, KIDS, KID_HAIRCUT, KID_KING, KID_PJ, KID_WET, LAW, MAYOR, MAYOR_BALD, MAYOR_PJ, MAYOR_STAMPED, MOM, TEACHER } from "./cast";
 import type { Tier } from "./kit";
 
 const { Bx, Cyl, Ball, Tube, HP, WELL } = K;
@@ -28,7 +28,7 @@ void fontReady;
 export const G = 0.05; // the plaza's height
 export const at = (x: number, y: number, z: number, yaw = 0, o: Partial<Pose> = {}, s = 1): Pose => { const b = base(x, z, yaw, s, o); return { ...b, y: b.y + y }; };
 /** the float keeps his arms out */
-const duckArms = (p: Pose, l: Look): Pose => (l === KID ? { ...p, outL: Math.max(p.outL, 0.42), outR: Math.max(p.outR, 0.42) } : p);
+const duckArms = (p: Pose, l: Look): Pose => (FLOATS.has(l) ? { ...p, outL: Math.max(p.outL, 0.42), outR: Math.max(p.outR, 0.42) } : p);
 /** an actor; bar = [label, fill, tier] floats over the head */
 export const A: React.FC<{ p: Pose; l: Look; e: Emotion; s?: number; held?: Held; blink?: boolean; ground?: number; bar?: [string, number, Tier]; bw?: number; bdy?: number }> = ({ p, l, e, s = 1, held, blink, ground, bar, bw, bdy = 0.42 }) => {
   const f = faceOf(p, l, s), hh = 0.151 * (l.body?.head?.[1] ?? 1) + (l.topH ?? 0.1);
@@ -39,8 +39,8 @@ export const A: React.FC<{ p: Pose; l: Look; e: Emotion; s?: number; held?: Held
   </>);
 };
 /** an actor turned any way in the air */
-export const Fly: React.FC<{ at: V3; r: V3; l: Look; e: Emotion; o?: Partial<Pose>; s?: number; kids?: React.ReactNode }> = ({ at: q, r, l, e, o = {}, s = 1, kids }) => (
-  <group position={q} rotation={r} scale={s}><Blocky pose={duckArms({ ...base(0, 0, 0, 1, o), y: 0 }, l)} look={l} emotion={e} />{kids}</group>
+export const Fly: React.FC<{ at: V3; r: V3; l: Look; e: Emotion; o?: Partial<Pose>; s?: number; kids?: React.ReactNode; sq?: number; blink?: boolean }> = ({ at: q, r, l, e, o = {}, s = 1, kids, sq = 1, blink }) => (
+  <group position={q} rotation={r} scale={[s / Math.sqrt(sq), s * sq, s / Math.sqrt(sq)]}><Blocky pose={duckArms({ ...base(0, 0, 0, 1, o), y: 0 }, l)} look={l} emotion={e} blink={blink} />{kids}</group>
 );
 export const UP: Partial<Pose> = { armL: 2.7, armR: 2.7, outL: 0.35, outR: 0.35 };
 export const FLAIL: Partial<Pose> = { armL: 2.2, armR: 1.1, outL: 0.9, outR: 1.1, legL: 0.5, legR: -0.5 };

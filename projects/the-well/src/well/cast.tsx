@@ -40,6 +40,15 @@ const kingHead = [...kidHair, ...kidFace, stampNode(["BEST CATCH", "LOVE, GARY"]
 export const KID_PJ: Look = { ...KIDS, headNode: kingHead, shirt: "#8a6af0", pants: "#8a6af0", shoes: "#ff9ac8", sole: "#ffffff", shorts: false, bodyNode: [0, 1, 2, 3, 4].flatMap((i) => [o(`m${i}`, 0.13, [-0.65 + (i % 3) * 0.62, 0.45 + ((i * 7) % 5) * 0.3, 0.5], "#ffe04a", [1, 1, 0.25])]) };
 export const KID_KING: Look = { ...KIDS, headNode: kingHead };
 
+/** the kid with loose parts, for animation: the float slides (fy, block units) and tips (ft), the spikes stretch (hair) and lean (lean) */
+export const FLOATS = new WeakSet<Look>([KID]);
+export const kidLook = (fy = 0, ft = 0, hair = 1, lean = 0): Look => {
+  const l: Look = { ...KID, bodyNode: [...hoodie, <group key="dk" position={[0, fy * U, 0]} rotation={[ft, 0, ft * 0.6]}>{duck}</group>],
+    headNode: [...kidHair.slice(0, 2), ...kidHair.slice(9), <group key="sp" position={[0, 0.62 * U, 0]} rotation={[0, 0, lean]} scale={[1, hair, 1]}><group position={[0, -0.62 * U, 0]}>{kidHair.slice(2, 9)}</group></group>, ...kidFace, stampNode()] };
+  FLOATS.add(l);
+  return l;
+};
+
 // ------------------------------------------------------------------ the mayor: a ball in a tailcoat, short legs, tall hat, monocle
 const mFace = [o("nose", 0.17, [0, -0.06, 0.55], "#ff9a90"), b("chin", [0.86, 0.3, 0.7], [0, -0.55, 0.16], "#f4b49c", undefined, 0.14), ri("mon", 0.17, 0.03, [0.21, 0.05, 0.54], "#ffc81a"), b("mch", [0.02, 0.6, 0.02], [0.39, -0.24, 0.53], "#ffc81a"),
   ...[-1, 1].flatMap((s) => [o(`m1${s}`, 0.17, [s * 0.16, -0.2, 0.55], "#ffffff", [1.3, 0.6, 0.6]), o(`m2${s}`, 0.13, [s * 0.4, -0.17, 0.53], "#ffffff", [1.2, 0.6, 0.6]), o(`m3${s}`, 0.1, [s * 0.56, -0.05, 0.5], "#ffffff"), o(`sb${s}`, 0.2, [s * 0.54, 0.0, 0.05], "#ffffff", [0.6, 1.2, 1])])];
