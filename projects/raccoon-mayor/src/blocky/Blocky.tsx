@@ -34,6 +34,9 @@ export type Look = {
   /** extra parts in the head's frame (origin = head centre) and the torso's frame (origin = hips); metres */
   headNode?: React.ReactNode;
   bodyNode?: React.ReactNode;
+  /** a cloth sleeve with its own hand, in place of the arm boxes (origin = shoulder pivot); noArms: the shot draws them */
+  sleeveNode?: React.ReactNode;
+  noArms?: boolean;
   /** how far the head-top things rise above the head (m), for the health bar */
   topH?: number;
   /** eye size (1 = the family default) */
@@ -460,11 +463,13 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
     return (
       <group key={side} position={[sx * armX(look, out), SHOULDER_Y * B.th, 0]} rotation={[0, 0, sx * out]}>
         <group rotation={[-raise, 0, 0]} scale={[B.aw, B.al, B.aw]}>
+          {look.sleeveNode ?? (<>
           <mesh geometry={rbox((S.arm.w + 0.06) * U, sl, (S.arm.d + 0.06) * U, EDGE)} material={shirt} position={[0, top - sl / 2, 0]} castShadow receiveShadow />
           {look.cuffs ? <mesh geometry={rbox((S.arm.w + 0.1) * U, 0.14 * U, (S.arm.d + 0.1) * U, EDGE)} material={plastic(look.cuffs, { rough: 0.5 })} position={[0, top - sl + 0.05 * U, 0]} castShadow /> : null}
           <mesh geometry={rbox(S.arm.w * U, (S.arm.h - S.sleeve + 0.02) * U, S.arm.d * U, EDGE)} material={look.longSleeves ? shirt : skin} position={[0, top - sl - ((S.arm.h - S.sleeve - 0.02) * U) / 2, 0]} castShadow receiveShadow />
           {/* hand: a lighter end cap, so a raised arm doesn't read as a plain box */}
           <mesh geometry={rbox((S.arm.w + 0.03) * U, 0.26 * U, (S.arm.d + 0.03) * U, EDGE)} material={hand} position={[0, -HAND + 0.12 * U, 0]} castShadow receiveShadow />
+          </>)}
           {cone && cone.side === side ? (
             <group position={[0, -HAND - GRIP, 0]}>
               <group rotation={[raise, 0, -sx * out]}>
@@ -518,8 +523,8 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
         <BodyAcc look={look} />
         {look.bodyNode}
         </group>
-        {arm("L")}
-        {arm("R")}
+        {look.noArms ? null : arm("L")}
+        {look.noArms ? null : arm("R")}
         {chest ? <group position={[0, 1.0 * U, (S.torso.d * U) / 2]}>{chest}</group> : null}
         <group position={[0, (S.torso.h * B.th + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
           <group rotation={[p.headPitch, 0, 0]}>
