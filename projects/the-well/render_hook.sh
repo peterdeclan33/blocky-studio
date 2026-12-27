@@ -14,4 +14,5 @@ for i in range(b-a+1):
 P
   echo "$4-$5 done"; }
 one(){ R Hook $1 $2 $1 $2 1; }; blur(){ R HookSub $(($1*4)) $(($2*4+3)) $1 $2 4; }
-one 0 14; blur 15 20; one 21 66; blur 67 95; one 96 109; blur 110 201; one 202 247; blur 248 262; one 263 277
+if [ -n "${ONLY:-}" ]; then eval "$ONLY"; exit; fi
+one 0 14; blur 15 20; one 21 109; blur 110 201; one 202 247; blur 248 262; one 263 277

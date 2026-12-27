@@ -90,7 +90,7 @@ const shotAt = (t: number, tb: number): Out => {
       return { mood: "day", id: "h3", cam: cam([0.15, 1.3, 9.0], [0, 1.18, 4.9], 38, [0.05, 1.35, 7.9], [0, 1.24, 4.9], 38, ss(0, 1, u), shake(t, 0.05 * Math.max(0, ring(land, 30, 9)) + 0.02 * lift)), node: <Square well={false}><Crowd t={t} e={["curious", "happy"]} amt={0.05} />
         <A p={at(0, G - 1.6 + 1.6 * rise + 0.5 * lift, 4.1, 0, { armL: lerp(2.7, 1.95, grab), armR: lerp(2.7, 1.95, grab), outL: lerp(0.5, 0.02, grab), outR: lerp(0.5, 0.02, grab), headYaw: 0.1 * Math.sin(t * 9) })} l={MAYOR} e="joy" s={1.12} />
         <Sq x={0} z={5} k={1 - 0.3 * v - 0.08 * grab * (1 - lift) + 0.16 * lift}><A p={at(0, G + 1.1 * lift, 5.0, 0, { headPitch: look, headYaw: 0.05 + 0.05 * Math.sin(t * 5) - (t > 3.42 && t < 3.62 ? 0.25 * spring(t - 3.42, 14, 7) : 0), armL: 0.2 + 1.1 * grab + 0.4 * Math.max(0, v), armR: 0.2 + 1.1 * grab + 0.4 * Math.max(0, v), outL: 0.42 + 0.5 * grab, outR: 0.42 + 0.5 * grab, legL: 0.6 * lift * Math.sin(t * 40), legR: -0.6 * lift * Math.sin(t * 40) })} l={kidLook(-0.5 * v - 0.5 * lift, 0.1 * v, 1 - 0.7 * v, 0)} e={t < 3.42 ? "curious" : t < 3.6 ? "sad" : "shock"} blink={q > 0.08 && q < 0.16} ground={G + 0.01} /></Sq>
-        <HP p={[0, hy + 0.9 * lift, 5.2]} n="1" fill={0.03} tier="red" w={0.86 * (1 + 0.16 * v)} /></Square> }; }
+        <HP p={[0, hy + 0.15 * lift, 5.2]} n="1" fill={0.03} tier="red" w={0.86 * (1 + 0.16 * v)} /></Square> }; }
     case 4: { // THROWN: wind-up, launch, and the camera chases him over the top
       const back = Math.sin(u01(q, 0, 0.17) * Math.PI * 0.5) * (1 - u01(q, 0.13, 0.19)), go = u01(q, 0.13, 0.23), f = u01(q, 0.17, 0.57), p = arc(f, 1.5), fast = Math.abs(1 - 2 * f);
       return { mood: "day", id: "h4", cam: cam([0.3, 0.9, 10.8], [-1.0, 1.95, 3.4], 40, [0.4, 1.2, 9.6], [0.0, 1.75, 3.2], 38, ss(0, 1, u), [0.1 * p[0] * u, 0.2 * Math.sin(f * Math.PI) + 0.05 * ring(q - 0.18, 40, 9), 0]), node: <Square><Crowd t={t} e={["joy"]} o={UP} amt={0.42} look={lerp(-0.4, 0.2, f)} /><Heave t={t} back={back} lag={-back} go={go} kid={f <= 0} />
@@ -141,9 +141,9 @@ const W: [number, string][] = [[0, "IN THIS TOWN"], [1.0, "EVERY FRIDAY"], [2.22
 const STOP: Record<number, number> = { 1: 2.1, 6: 5.2, 9: 7.55 };
 const CH = W.map(([a, w], i) => ({ a: Math.max(0, a - (i === 7 || i === 10 ? 0 : 2 / 30)) - (i ? 0 : 0.2), b: STOP[i] ?? Math.max(0, (W[i + 1]?.[0] ?? HOOK_END + 1) - 2 / 30), words: [w] }));
 
-/** sub = sub-frames per frame, averaged into motion blur (a half-open shutter) */
+/** sub = sub-frames per frame, averaged into motion blur (a quarter-open shutter: more smears the faces and numbers) */
 export const HookFilm: React.FC<{ sub?: number }> = ({ sub = 1 }) => {
-  const f = useCurrentFrame(), base = Math.floor(f / sub) / 30 + 1e-6, t = base + (f % sub) / (sub * 60);
+  const f = useCurrentFrame(), base = Math.floor(f / sub) / 30 + 1e-6, t = base + (f % sub) / (sub * 120);
   const s = shotAt(Math.min(t, HOOK_END - 0.001), Math.min(base, HOOK_END - 0.001));
   K.cur.cam = s.cam; K.cur.dy = 0;
   return (<AbsoluteFill style={{ background: "#000" }}><View mood={moodOf(s.mood, s.id, s.cam)} cam={s.cam} t={1.3 + base} blur={0}>{s.node}</View>{s.over}<PopCaptions chunks={CH as never} t={base} until={HOOK_END + 1} /></AbsoluteFill>);
