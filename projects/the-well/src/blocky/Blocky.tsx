@@ -4,7 +4,7 @@
 // the group tree here mirrors coneMatrix() in motion.ts, so held props land exactly where the maths says.
 import React from "react";
 import * as THREE from "three";
-import { CONE, GRIP, HAND, SCOOP_R, SCOOP_SEAT, SCOOP_STACK, SHOULDER_Y, shoulderXOf, SPEC, U } from "./motion";
+import { CONE, GRIP, HAND, SCOOP_R, SCOOP_SEAT, SCOOP_STACK, SHOULDER_Y, SPEC, U } from "./motion";
 import type { Emotion, Pose, V3 } from "./motion";
 import { canvasTexture, geoOf, plastic, rbox } from "./mat";
 import { mix } from "../engine/util";
@@ -21,6 +21,21 @@ export type Look = {
   accent: string; // print / hair ties / antenna tips
   print: "bolt" | "heart" | "ring" | "star" | "bow";
   cheeks: "freckles" | "blush" | "none";
+  /** (the well) a body of its own: torso width / height / depth, leg length and width, arm width and length, head
+   * [w, h, d], head corner radius; all relative to the family default */
+  body?: { tw?: number; th?: number; td?: number; leg?: number; lw?: number; aw?: number; al?: number; head?: [number, number, number]; hr?: number };
+  /** eyes: "oval" (default), "white" (white ball + coloured iris), "dot", "lash"; brows: [colour, thickness] */
+  eyes?: "oval" | "white" | "dot" | "lash";
+  iris?: string;
+  brow?: [string, number];
+  longSleeves?: boolean;
+  shorts?: boolean;
+  noPrint?: boolean;
+  /** extra parts in the head's frame (origin = head centre) and the torso's frame (origin = hips); metres */
+  headNode?: React.ReactNode;
+  bodyNode?: React.ReactNode;
+  /** how far the head-top things rise above the head (m), for the health bar */
+  topH?: number;
   /** eye size (1 = the family default) */
   eyeScale?: number;
   /** clothing details: a belt and sleeve cuffs (colours) */
@@ -50,8 +65,8 @@ const DECAL_OFF = 0.0045; // m, decal planes stand this far off their surface
 // ------------------------------------------------------------------ face decal
 const FW = SPEC.head.w - 2 * SPEC.head.r; // flat front of the head (U)
 const FH = SPEC.head.h - 2 * SPEC.head.r;
-const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1) =>
-  canvasTexture(`face|${emotion}|${blink ? 1 : 0}|${cheeks}|${es}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
+const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, style: Look["eyes"] = "oval", iris = "#3a7ae0", brow: [string, number] = ["#17161c", 1]) =>
+  canvasTexture(`face|${emotion}|${blink ? 1 : 0}|${cheeks}|${es}|${style}|${iris}|${brow}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
     // face coordinates in U, origin = head centre, y up
     const X = (x: number) => (x / FW + 0.5) * W;
     const Y = (y: number) => (0.5 - y / FH) * H;
@@ -136,6 +151,31 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
         g.stroke();
       } else {
         const big = (emotion === "shock" ? 1.14 : emotion === "sad" ? 0.94 : 1) * es;
+        if (style === "white") {
+          g.lineWidth = 0.025 * S;
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.ellipse(cx, cy, 0.13 * big * S, 0.15 * big * S, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          const k = emotion === "shock" ? 0.6 : 1;
+          g.fillStyle = iris;
+          g.beginPath(); g.arc(cx - s * 0.02 * S, cy + 0.01 * S, 0.085 * big * k * S, 0, Math.PI * 2); g.fill();
+          g.fillStyle = ink;
+          g.beginPath(); g.arc(cx - s * 0.02 * S, cy + 0.01 * S, 0.048 * big * k * S, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.arc(cx + 0.02 * S, cy - 0.03 * S, 0.024 * big * S, 0, Math.PI * 2); g.fill();
+          g.fillStyle = ink;
+          continue;
+        }
+        if (style === "dot") {
+          g.beginPath(); g.arc(cx, cy, 0.062 * big * S, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#ffffff";
+          g.beginPath(); g.arc(cx + 0.02 * S, cy - 0.022 * S, 0.018 * S, 0, Math.PI * 2); g.fill();
+          g.fillStyle = ink;
+          continue;
+        }
+        if (style === "lash") {
+          g.lineWidth = 0.026 * S;
+          for (const q of [0.35, 0.8, 1.25]) { g.beginPath(); g.moveTo(cx + s * Math.cos(q) * 0.09 * big * S, cy - Math.sin(q) * 0.13 * big * S); g.lineTo(cx + s * Math.cos(q) * 0.155 * big * S, cy - Math.sin(q) * 0.2 * big * S); g.stroke(); }
+        }
         g.beginPath();
         g.ellipse(cx, cy, 0.105 * big * S, 0.15 * big * S, 0, 0, Math.PI * 2);
         g.fill();
@@ -151,8 +191,9 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
       }
     }
     // one angled brow stroke each
-    g.lineWidth = 0.05 * S;
     for (const s of [-1, 1]) {
+      g.lineWidth = 0.05 * S * brow[1];
+      g.strokeStyle = brow[0];
       const by = (es - 1) * 0.14 + (emotion === "shock" ? 0.31 : emotion === "joy" || emotion === "love" ? 0.29 : emotion === "curious" ? (s < 0 ? 0.33 : 0.25) : emotion === "sly" ? 0.22 : 0.26);
       // angle: + = inner end up (sad/worried), - = inner end down
       const tilt = emotion === "sad" ? 0.42 : emotion === "shock" ? 0.12 : emotion === "joy" || emotion === "love" ? -0.05 : emotion === "sly" ? -0.4 : emotion === "curious" ? (s < 0 ? 0.2 : -0.15) : -0.08;
@@ -164,6 +205,7 @@ const faceTex = (emotion: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 
       g.stroke();
     }
     // mouth
+    g.strokeStyle = ink;
     const my = -0.2;
     if (emotion === "happy") {
       g.lineWidth = 0.045 * S;
@@ -372,6 +414,23 @@ export const Cone: React.FC<{ scoops: number; colors: string[]; pop?: [number, n
 };
 
 // ------------------------------------------------------------------ the character
+/** shoulder x for a look's own body (the arm touches the torso's side) */
+const armX = (look: Look, out: number) => ((look.body?.tw ?? 1) + 0.46 * (look.body?.aw ?? 1) + 0.6 * Math.abs(Math.sin(out)) * (look.body?.aw ?? 1)) * U;
+/** poses put the hips one default leg above the floor: move them for shorter or longer legs (not when sitting) */
+const legFix = (p: Pose, look: Look, s: number) => (Math.abs(p.legL) > 1 ? 0 : -(1 - (look.body?.leg ?? 1)) * SPEC.leg.h * U * s);
+/** head centre in the world, for a look's own body */
+export const faceOf = (p: Pose, look: Look, s = 1): V3 => {
+  const h = (SPEC.torso.h * (look.body?.th ?? 1) + SPEC.head.gap + (SPEC.head.h * (look.body?.head?.[1] ?? 1)) / 2) * U * s;
+  return [p.x + Math.sin(p.yaw) * Math.sin(p.pitch) * h, p.y + legFix(p, look, s) + Math.cos(p.pitch) * h, p.z + Math.cos(p.yaw) * Math.sin(p.pitch) * h];
+};
+/** the end of a hand in the world, for a look's own body */
+export const handOf = (p: Pose, look: Look, side: "L" | "R", s = 1): V3 => {
+  const sx = side === "L" ? 1 : -1, raise = side === "L" ? p.armL : p.armR, out = side === "L" ? p.outL : p.outR;
+  const v = new THREE.Vector3(0, -(HAND + GRIP) * (look.body?.al ?? 1), 0).applyAxisAngle(new THREE.Vector3(1, 0, 0), -raise).applyAxisAngle(new THREE.Vector3(0, 0, 1), sx * out);
+  v.add(new THREE.Vector3(sx * armX(look, out), SHOULDER_Y * (look.body?.th ?? 1), 0)).applyAxisAngle(new THREE.Vector3(1, 0, 0), p.pitch).multiplyScalar(s).applyAxisAngle(new THREE.Vector3(0, 1, 0), p.yaw);
+  return [p.x + v.x, p.y + legFix(p, look, s) + v.y, p.z + v.z];
+};
+
 export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?: boolean; cone?: ConeProps; held?: Held; chest?: React.ReactNode; scale?: number }> = ({
   pose: p,
   look,
@@ -383,13 +442,14 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
   scale = 1,
 }) => {
   const S = SPEC;
+  const B = { tw: 1, th: 1, td: 1, leg: 1, lw: 1, aw: 1, al: 1, head: [1, 1, 1] as [number, number, number], hr: S.head.r, ...look.body };
   const skin = plastic(look.skin, { rough: 0.42 });
   const hand = plastic(mix(look.skin, "#fff4e8", 0.28), { rough: 0.4 });
   const shirt = plastic(look.shirt, { rough: 0.55 });
   const pants = plastic(look.pants, { rough: 0.6 });
   const shoes = plastic(look.shoes, { rough: 0.45 });
   const sole = plastic(look.sole, { rough: 0.5 });
-  const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1) });
+  const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1, look.eyes, look.iris, look.brow) });
   const print = plastic("#ffffff", { decal: true, rough: 0.55, map: printTex(look.print, look.accent) });
   const arm = (side: "L" | "R") => {
     const sx = side === "L" ? 1 : -1;
@@ -398,11 +458,11 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
     const top = S.arm.up * U; // arm top above the pivot
     const sl = S.sleeve * U;
     return (
-      <group key={side} position={[sx * shoulderXOf(out), SHOULDER_Y, 0]} rotation={[0, 0, sx * out]}>
-        <group rotation={[-raise, 0, 0]}>
+      <group key={side} position={[sx * armX(look, out), SHOULDER_Y * B.th, 0]} rotation={[0, 0, sx * out]}>
+        <group rotation={[-raise, 0, 0]} scale={[B.aw, B.al, B.aw]}>
           <mesh geometry={rbox((S.arm.w + 0.06) * U, sl, (S.arm.d + 0.06) * U, EDGE)} material={shirt} position={[0, top - sl / 2, 0]} castShadow receiveShadow />
           {look.cuffs ? <mesh geometry={rbox((S.arm.w + 0.1) * U, 0.14 * U, (S.arm.d + 0.1) * U, EDGE)} material={plastic(look.cuffs, { rough: 0.5 })} position={[0, top - sl + 0.05 * U, 0]} castShadow /> : null}
-          <mesh geometry={rbox(S.arm.w * U, (S.arm.h - S.sleeve + 0.02) * U, S.arm.d * U, EDGE)} material={skin} position={[0, top - sl - ((S.arm.h - S.sleeve - 0.02) * U) / 2, 0]} castShadow receiveShadow />
+          <mesh geometry={rbox(S.arm.w * U, (S.arm.h - S.sleeve + 0.02) * U, S.arm.d * U, EDGE)} material={look.longSleeves ? shirt : skin} position={[0, top - sl - ((S.arm.h - S.sleeve - 0.02) * U) / 2, 0]} castShadow receiveShadow />
           {/* hand: a lighter end cap, so a raised arm doesn't read as a plain box */}
           <mesh geometry={rbox((S.arm.w + 0.03) * U, 0.26 * U, (S.arm.d + 0.03) * U, EDGE)} material={hand} position={[0, -HAND + 0.12 * U, 0]} castShadow receiveShadow />
           {cone && cone.side === side ? (
@@ -437,8 +497,9 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
     const pantsH = (S.leg.h - S.shoe.h + 0.03) * U;
     const shoeH = S.shoe.h * U;
     return (
-      <group key={side} position={[sx * S.hipX * U, 0, 0]} rotation={[-sw, 0, 0]}>
-        <mesh geometry={rbox(S.leg.w * U, pantsH, S.leg.d * U, EDGE)} material={pants} position={[0, -pantsH / 2, 0]} castShadow receiveShadow />
+      <group key={side} position={[sx * S.hipX * U * Math.max(B.lw, Math.min(B.tw, 1.25)), 0, 0]} rotation={[-sw, 0, 0]} scale={[B.lw, B.leg, B.lw]}>
+        <mesh geometry={rbox(S.leg.w * U, pantsH, S.leg.d * U, EDGE)} material={look.shorts ? skin : pants} position={[0, -pantsH / 2, 0]} castShadow receiveShadow />
+        {look.shorts ? <mesh geometry={rbox((S.leg.w + 0.05) * U, 0.85 * U, (S.leg.d + 0.08) * U, EDGE)} material={pants} position={[0, -0.42 * U, 0]} castShadow receiveShadow /> : null}
         <mesh geometry={rbox(S.shoe.w * U, shoeH * 0.78, S.shoe.d * U, EDGE)} material={shoes} position={[0, -S.leg.h * U + shoeH * 0.22 + (shoeH * 0.78) / 2, 0]} castShadow receiveShadow />
         <mesh geometry={rbox((S.shoe.w + 0.02) * U, shoeH * 0.24, (S.shoe.d + 0.02) * U, 0.02 * U)} material={sole} position={[0, -S.leg.h * U + (shoeH * 0.24) / 2 + 0.002, 0]} castShadow receiveShadow />
       </group>
@@ -446,24 +507,28 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
   };
   const H = S.head;
   return (
-    <group position={[p.x, p.y, p.z]} rotation={[0, p.yaw, 0]} scale={scale}>
+    <group position={[p.x, p.y + legFix(p, look, scale), p.z]} rotation={[0, p.yaw, 0]} scale={scale}>
       <group rotation={[p.pitch, 0, 0]}>
         {leg("L")}
         {leg("R")}
         <group position={[0, p.bob ?? 0, 0]} rotation={[0, p.twist ?? 0, p.sway ?? 0]}>
+        <group scale={[B.tw, B.th, B.td]}>
         <mesh geometry={rbox(S.torso.w * U, S.torso.h * U, S.torso.d * U, EDGE)} material={shirt} position={[0, (S.torso.h * U) / 2, 0]} castShadow receiveShadow />
-        <mesh geometry={geoOf("printPlane", () => new THREE.PlaneGeometry(1.15 * U, 1.15 * U))} material={print} position={[0, 1.12 * U, (S.torso.d * U) / 2 + DECAL_OFF]} />
+        {look.noPrint ? null : <mesh geometry={geoOf("printPlane", () => new THREE.PlaneGeometry(1.15 * U, 1.15 * U))} material={print} position={[0, 1.12 * U, (S.torso.d * U) / 2 + DECAL_OFF]} scale={[1 / B.tw, 1 / B.th, 1]} />}
+        <BodyAcc look={look} />
+        {look.bodyNode}
+        </group>
         {arm("L")}
         {arm("R")}
         {chest ? <group position={[0, 1.0 * U, (S.torso.d * U) / 2]}>{chest}</group> : null}
-        <BodyAcc look={look} />
-        <group position={[0, (S.torso.h + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
+        <group position={[0, (S.torso.h * B.th + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
           <group rotation={[p.headPitch, 0, 0]}>
-            <group position={[0, (H.h * U) / 2, 0]}>
-              <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, H.r * U)} material={skin} castShadow receiveShadow />
+            <group position={[0, (H.h * B.head[1] * U) / 2, 0]} scale={B.head}>
+              <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, B.hr * U)} material={skin} castShadow receiveShadow />
               <mesh geometry={geoOf("facePlane", () => new THREE.PlaneGeometry(FW * U, FH * U))} material={face} position={[0, 0, (H.d * U) / 2 + DECAL_OFF]} />
               <Hair look={look} ant={p.ant ?? 0} wob={p.antWob ?? 0} />
               <HeadAcc look={look} />
+              {look.headNode}
             </group>
           </group>
         </group>
