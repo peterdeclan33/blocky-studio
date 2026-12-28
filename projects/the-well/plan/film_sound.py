@@ -14,10 +14,10 @@ for t in CUT3 + CUT4: c(t, "cut", -12)
 def yoink(t, g=-2): c(t - .12, "creak", -10); c(t, "whoosh", g); c(t + .02, "boing", -7); c(t + .04, "zap", -14); c(t + .36, "bloop", -7)
 # --- the town
 c(24.4,"bloop",-6); c(24.46,"pop",-8); c(24.7,"squeak",-9)
-for a, land in ((26.45,27.12),(28.2,28.85),(30.55,31.2)):
+for a, land in ((26.45,27.24),(28.2,28.98),(30.55,31.26)):
     c(a-.55,"riser",-13); c(a,"whoosh",-4); c(a+.02,"bloop",-5); c(land-.2,"swish",-9); c(land,"thud",-3); c(land+.02,"hit",-9)
 c(27.2,"bloop",-5); many(27.4,27.85,4,"bloop",-14); c(29.6,"pop",-6); c(29.65,"sparkle",-11); c(31.45,"boing",-9); c(31.75,"sparkle",-10); c(31.8,"ding",-13)
-c(33.3,"whoosh",-7); c(33.55,"hit",-2); c(33.56,"thud",-3); c(33.7,"squeak",-12)
+c(33.2,"whoosh",-7); c(33.42,"hit",-2); c(33.43,"thud",-3); c(33.6,"squeak",-12)
 for t in (35.05,35.45): c(t,"hit",-7)
 c(36.1,"thud",-8); c(36.72,"thud",-7); many(37.8,38.1,3,"pop",-12)
 c(39.6,"whoosh",-12); many(39.3,40.25,9,"bloop",-15); c(41.0,"swish",-10); c(41.45,"thud",-9); c(41.5,"squeak",-13)
