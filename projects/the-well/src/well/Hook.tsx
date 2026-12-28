@@ -19,7 +19,7 @@ export const HOOK_END = 9.26;
 /** cut times: the words In / every / the kid / health / thrown / down / I've / It / throwing */
 export const CUT = [0, 1.0, 2.22, 3.06, 3.84, 4.4, 5.36, 7.72, 8.26, HOOK_END];
 export const u01 = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
-const mix3 = (a: V3, b: V3, u: number): V3 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+export const mix3 = (a: V3, b: V3, u: number): V3 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
 export const shake = (t: number, amt: number): V3 => [amt * Math.sin(t * 71), amt * Math.sin(t * 93 + 1), 0];
 export const cam = (a: V3, la: V3, fa: number, b: V3, lb: V3, fb: number, u: number, sh: V3 = [0, 0, 0]): Cam => { const p = mix3(a, b, u), l = mix3(la, lb, u); return c([p[0] + sh[0], p[1] + sh[1], p[2]], [l[0] + sh[0], l[1] + sh[1], l[2]], lerp(fa, fb, u)); };
 
@@ -51,7 +51,7 @@ const Shaft: React.FC<{ t: number; e: Emotion }> = ({ t, e }) => (<>
   })}
 </>);
 /** the mayor with the kid over his head. pump = -1 (crouch) .. 1 (arms at full stretch); back = the wind-up; go = the throw 0..1 and its follow-through */
-const Heave: React.FC<{ t: number; pump?: number; lag?: number; back?: number; go?: number; e?: Emotion; kid?: boolean }> = ({ t, pump = 0, lag = 0, back = 0, go = 0, e = "shock", kid = true }) => {
+export const Heave: React.FC<{ t: number; pump?: number; lag?: number; back?: number; go?: number; e?: Emotion; kid?: boolean }> = ({ t, pump = 0, lag = 0, back = 0, go = 0, e = "shock", kid = true }) => {
   const k = 1 + 0.09 * pump - 0.1 * back + 0.1 * Math.sin(go * Math.PI), arm = 2.95 + 0.12 * pump + 0.5 * back - 2.1 * go;
   const m = at(-1.75, G, 3.75, 1.0, { armL: arm, armR: arm, pitch: -0.3 * back + 0.5 * go, legL: -0.3 * back + 0.5 * go + 0.35 * go, legR: -0.3 * back + 0.5 * go - 0.35 * go, headYaw: -0.4 + 0.2 * go, headPitch: -0.14 + 0.1 * back });
   const a = handOf(m, MAYOR, "L"), b = handOf(m, MAYOR, "R"), wig = Math.sin(t * 17), wig2 = Math.sin(t * 17 - 0.9);
@@ -132,7 +132,7 @@ const shotAt = (t: number, tb: number): Out => {
   }
 };
 /** the big FRIDAY counter */
-const Counter: React.FC<{ n: number; u: number }> = ({ n, u }) => {
+export const Counter: React.FC<{ n: number; u: number }> = ({ n, u }) => {
   const s = 1 + 0.35 * Math.max(0, 1 - u / 0.1), big = n === 11;
   const st: React.CSSProperties = { fontFamily: "Poppins", fontWeight: 800, color: big ? "#ffd23a" : "#ffffff", WebkitTextStroke: "14px #140c1c", paintOrder: "stroke fill", lineHeight: 0.95 };
   return <div style={{ position: "absolute", top: 190, left: 0, right: 0, textAlign: "center", transform: `scale(${s * (big ? 1.12 : 1)}) rotate(${n % 2 ? -3 : 3}deg)` }}><div style={{ ...st, fontSize: 92 }}>FRIDAY</div><div style={{ ...st, fontSize: 250 }}>#{n}</div></div>;

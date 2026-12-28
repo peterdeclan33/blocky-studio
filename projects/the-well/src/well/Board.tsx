@@ -52,13 +52,13 @@ const BACK: [number, number][] = [[-2.5, 0.6], [-1.6, 0.1], [-0.75, 0.7], [0.75,
 export const Square: React.FC<{ children?: React.ReactNode; well?: boolean }> = ({ children, well = true }) => (<><World />{well ? <K.Well /> : null}{children}</>);
 
 // Gary stands in the boat, 8 x a person
-const GS = 8, DECK = 1.82;
-const garyPose = (o: Partial<Pose> = {}, x = -1, z = -0.6, yaw = 0) => at(x, DECK, z, yaw, o, GS);
-const Gary: React.FC<{ p: Pose; e: Emotion }> = ({ p, e }) => <Blocky pose={p} look={GARY} emotion={e} scale={GS} />;
-const Pan: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => (<group position={p} scale={k}><Cyl r={1.25} r2={1.05} h={0.3} p={[0, 0, 0]} c="#22242c" /><Cyl r={1.12} h={0.04} p={[0, 0.15, 0]} c="#3a3e4a" /><Bx s={[0.3, 0.16, 1.6]} p={[0, 0.02, -1.9]} c="#6a3a1a" /><Bx s={[0.6, 0.24, 0.42]} p={[0.2, 0.28, 0.1]} r={[0, 0.5, 0]} c="#ffe04a" round={0.06} rough={0.3} /><Cyl r={0.62} h={0.03} p={[0.2, 0.18, 0.1]} c="#ffd23a" /></group>);
-const Ruler: React.FC<{ p: V3; r?: V3; k?: number }> = ({ p, r, k = 1 }) => (<group position={p} rotation={r} scale={k}><Bx s={[0.55, 4.6, 0.08]} p={[0, 0, 0]} c="#ffd84a" />{Array.from({ length: 19 }, (_, i) => <Bx key={i} s={[i % 3 ? 0.16 : 0.3, 0.035, 0.02]} p={[-0.2 + (i % 3 ? 0 : 0.07), -2.15 + i * 0.24, 0.05]} c="#2a1a10" />)}<K.Text p={[0.08, 1.75, 0.055]} w={0.5} h={0.4} lines={["KEEP"]} fg="#1a8a3a" px={230} /><K.Text p={[0.08, -0.7, 0.055]} w={0.5} h={0.4} lines={["NOPE"]} fg="#d01020" px={230} /></group>);
-const Shaft: React.FC<{ p?: V3; h?: number; r?: number }> = ({ p = [6, 0, 5], h = 40, r = 1.6 }) => <Cyl r={r * 0.6} r2={r * 1.7} h={h} p={[p[0], h / 2, p[2]]} c="#d8fff0" e={0.5} op={0.08} />;
-const BucketIn: React.FC<{ cut?: boolean; children?: React.ReactNode }> = ({ cut, children }) => { K.cur.dy = 9; return (<>
+export const GS = 8, DECK = 1.82;
+export const garyPose = (o: Partial<Pose> = {}, x = -1, z = -0.6, yaw = 0) => at(x, DECK, z, yaw, o, GS);
+export const Gary: React.FC<{ p: Pose; e: Emotion }> = ({ p, e }) => <Blocky pose={p} look={GARY} emotion={e} scale={GS} />;
+export const Pan: React.FC<{ p: V3; k?: number }> = ({ p, k = 1 }) => (<group position={p} scale={k}><Cyl r={1.25} r2={1.05} h={0.3} p={[0, 0, 0]} c="#22242c" /><Cyl r={1.12} h={0.04} p={[0, 0.15, 0]} c="#3a3e4a" /><Bx s={[0.3, 0.16, 1.6]} p={[0, 0.02, -1.9]} c="#6a3a1a" /><Bx s={[0.6, 0.24, 0.42]} p={[0.2, 0.28, 0.1]} r={[0, 0.5, 0]} c="#ffe04a" round={0.06} rough={0.3} /><Cyl r={0.62} h={0.03} p={[0.2, 0.18, 0.1]} c="#ffd23a" /></group>);
+export const Ruler: React.FC<{ p: V3; r?: V3; k?: number }> = ({ p, r, k = 1 }) => (<group position={p} rotation={r} scale={k}><Bx s={[0.55, 4.6, 0.08]} p={[0, 0, 0]} c="#ffd84a" />{Array.from({ length: 19 }, (_, i) => <Bx key={i} s={[i % 3 ? 0.16 : 0.3, 0.035, 0.02]} p={[-0.2 + (i % 3 ? 0 : 0.07), -2.15 + i * 0.24, 0.05]} c="#2a1a10" />)}<K.Text p={[0.08, 1.75, 0.055]} w={0.5} h={0.4} lines={["KEEP"]} fg="#1a8a3a" px={230} /><K.Text p={[0.08, -0.7, 0.055]} w={0.5} h={0.4} lines={["NOPE"]} fg="#d01020" px={230} /></group>);
+export const Shaft: React.FC<{ p?: V3; h?: number; r?: number }> = ({ p = [6, 0, 5], h = 40, r = 1.6 }) => <Cyl r={r * 0.6} r2={r * 1.7} h={h} p={[p[0], h / 2, p[2]]} c="#d8fff0" e={0.5} op={0.08} />;
+export const BucketIn: React.FC<{ cut?: boolean; children?: React.ReactNode }> = ({ cut, children }) => { K.cur.dy = 9; return (<>
   <K.Lake boat={false} /><group position={[0, 9, 0]}><mesh position={[0, 0.8, 0]}><cylinderGeometry args={[2.7, 2.4, 2.6, 40, 1, true, cut ? Math.PI / 2 : 0, cut ? Math.PI : Math.PI * 2]} /><meshStandardMaterial color="#a8b8c8" roughness={0.45} side={2} /></mesh><Cyl r={2.5} h={0.06} p={[0, -0.03, 0]} c="#6a7a8a" seg={40} />
     <group position={[0, 2.1, 0]} rotation={[Math.PI / 2, 0, Math.PI]}><mesh><torusGeometry args={[2.7, 0.09, 12, 60, cut ? Math.PI : Math.PI * 2]} /><meshStandardMaterial color="#dde8f0" roughness={0.25} /></mesh></group>{children}</group></>); };
 
@@ -192,7 +192,7 @@ export const CastSheet: React.FC = () => {
   return (<AbsoluteFill><View mood={moodOf("room", `cast${f}`, cam)} cam={cam} t={1} blur={0}><Bx s={[30, 0.1, 30]} p={[0, -0.05, 0]} c={bg} rough={1} /><Bx s={[30, 20, 0.1]} p={[0, 9, -5]} c={bg} rough={1} /><A p={at(0, 0, 0, 0.18, { outL: 0.12, outR: 0.12 })} l={l} e={e} ground={0.01} /></View></AbsoluteFill>);
 };
 
-function Polaroid() {
+export function Polaroid() {
   return (<AbsoluteFill style={{ pointerEvents: "none" }}>
     <div style={{ position: "absolute", left: 50, top: 150, right: 50, bottom: 190, border: "46px solid #fffdf6", borderBottomWidth: 270, boxShadow: "0 0 0 1200px #0d2a30, inset 0 0 40px rgba(0,0,0,.4)" }} />
     <div style={{ position: "absolute", left: 90, right: 90, bottom: 235, textAlign: "center", fontFamily: "Poppins", fontWeight: 800, color: "#d01020", transform: "rotate(-3deg)", lineHeight: 1.05 }}><div style={{ fontSize: 88 }}>BEST CATCH EVER</div><div style={{ fontSize: 62 }}>LOVE, GARY</div></div>

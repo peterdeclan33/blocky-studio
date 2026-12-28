@@ -24,10 +24,10 @@ const CUT = [9.26, 10.16, 11.94, 12.48, 13.94, 15.44, 16.46, 17.78, 18.68, 19.96
 const kid0 = (hair = 1, lean = 0) => kidLook(0, 0, hair, lean, { float: false, stamp: false });
 const kidS = (hair = 1, lean = 0) => kidLook(0, 0, hair, lean, { float: false });
 /** a bar that lands from above on the word at t0: [height above rest, squash ring, width factor] */
-const dropIn = (t: number, t0: number): [number, number, number] => { const f = u01(t, t0 - 0.12, t0), v = ring(t - t0, 24, 7); return [1.6 * (1 - f * f) + 0.06 * v, v, f <= 0 ? 0.001 : 1 + 0.16 * v]; };
+export const dropIn = (t: number, t0: number): [number, number, number] => { const f = u01(t, t0 - 0.12, t0), v = ring(t - t0, 24, 7); return [1.6 * (1 - f * f) + 0.06 * v, v, f <= 0 ? 0.001 : 1 + 0.16 * v]; };
 
 // ------------------------------------------------------------------ the birthday
-const Balloon: React.FC<{ x: number; y: number; k: string; t: number; i: number }> = ({ x, y, k, t, i }) => { const dx = 0.05 * Math.sin(t * 1.7 + i * 2), dy = 0.04 * Math.sin(t * 2.3 + i); return (<><Ball r={0.26} s={[1, 1.2, 1]} p={[x + dx, y + dy, -1.6]} c={k} /><Tube r={0.008} c="#ffffff" pts={[[x + dx, y + dy - 0.3, -1.6], [x + dx * 0.4 + 0.05, 1.8, -1.6], [x, 1, -1.6]]} /></>); };
+export const Balloon: React.FC<{ x: number; y: number; k: string; t: number; i: number }> = ({ x, y, k, t, i }) => { const dx = 0.05 * Math.sin(t * 1.7 + i * 2), dy = 0.04 * Math.sin(t * 2.3 + i); return (<><Ball r={0.26} s={[1, 1.2, 1]} p={[x + dx, y + dy, -1.6]} c={k} /><Tube r={0.008} c="#ffffff" pts={[[x + dx, y + dy - 0.3, -1.6], [x + dx * 0.4 + 0.05, 1.8, -1.6], [x, 1, -1.6]]} /></>); };
 const BAL: [number, number, string][] = [[-1.05, 2.65, "#ff5a8a"], [-0.7, 2.95, "#3ab8ff"], [1.05, 2.7, "#7ae05a"], [0.7, 3.0, "#ffd23a"]];
 const ROLL: [number, string, number, K.Tier][] = [[10.34, "40", 0.1, "red"], [10.42, "500", 0.35, "green"], [10.5, "2,000", 0.6, "gold"], [10.58, "6,000", 0.8, "gold"], [10.66, "9,999", 1, "gold"], [10.86, "9,000", 0.92, "gold"], [10.92, "4,000", 0.7, "gold"], [10.98, "900", 0.45, "green"], [11.04, "210", 0.25, "red"], [11.1, "40", 0.1, "red"], [11.16, "9", 0.06, "red"], [11.22, "1", 0.03, "red"]];
 const Party: React.FC<{ t: number }> = ({ t }) => {
