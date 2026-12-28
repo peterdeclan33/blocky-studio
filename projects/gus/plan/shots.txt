@@ -88,6 +88,3 @@ closet 416 room room
 tea 423 room room
 gusvisits 428 room room
 normal 432 room room
-soupagain 438 room room
-hole 443 room room
-canada 446 canada snow

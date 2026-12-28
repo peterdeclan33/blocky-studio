@@ -253,12 +253,64 @@ def sfx(kind, var=0):
         f = 1500 * j * (1 + 0.3 * np.sin(np.pi * t / d))
         x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 2
         return norm(stereo(x, pan), -12)
+    # ---- (gus) the bus, mouths, tears
+    if kind == "honk":
+        d = 0.42
+        t = tt(d)
+        x = sum(np.tanh(2.2 * np.sin(2 * np.pi * f * j ** 0.3 * t)) for f in (311, 392)) + 0.3 * np.sign(np.sin(2 * np.pi * 311 * t))
+        e = np.minimum(1, t / 0.012) * np.minimum(1, (d - t) / 0.06)
+        return norm(room(stereo(lp_fast(x * e, 3200), pan * 0.4), 0.45, 0.16, var), -4)
+    if kind == "engine":
+        d = 1.5
+        t = tt(d)
+        f = 48 * (1 + 0.5 * np.sin(np.pi * t / d))
+        ph = np.cumsum(f) / SR
+        x = lp_fast(2 * (ph % 1) - 1 + 0.5 * (2 * ((2 * ph) % 1) - 1), 420) + 0.12 * lp_fast(r.standard_normal(len(t)), 900)
+        return norm(stereo(x * np.sin(np.pi * t / d) ** 0.7, pan, 0.3), -8)
+    if kind == "chomp":
+        d = 0.2
+        n = int(d * SR)
+        x = np.zeros(n)
+        for t0, g in ((0, 1), (0.055, 0.55), (0.1, 0.35)):
+            a = int(t0 * SR); m = int(0.05 * SR)
+            x[a : a + m] += g * (lp_fast(r.standard_normal(m), 3400) * env(m, 0.0005, curve=9) + 0.8 * sine_sweep(300, 90, 0.05)[:m] * env(m, 0.0005, curve=6))
+        return norm(room(stereo(x, pan * 0.4), 0.25, 0.1, var), -3)
+    if kind == "gulp":
+        d = 0.24
+        t = tt(d)
+        f = 210 * j * (1 + 0.9 * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 1.2
+        return norm(room(stereo(lp_fast(x, 1200), 0), 0.25, 0.12, var), -6)
+    if kind == "bubble":
+        d = 0.5
+        y = np.zeros((int(d * SR), 2))
+        for k in range(6):
+            a = int(r.random() * 0.38 * SR); m = 0.06 + 0.04 * r.random(); f0 = 300 + 500 * r.random()
+            g = sine_sweep(f0, f0 * 2.1, m) * env(int(m * SR), 0.003, curve=4)
+            y[a : a + len(g)] += stereo(g, r.random() * 1.2 - 0.6)[: len(y) - a]
+        return norm(room(y, 0.25, 0.12, var), -9)
+    if kind == "slurp":
+        d = 0.42
+        n = int(d * SR)
+        x = bp_sweep(r.standard_normal(n), 700, 2600, q=5) * np.sin(np.pi * np.linspace(0, 1, n) ** 1.6) * (1 + 0.6 * np.sin(2 * np.pi * 31 * tt(d)[:n]))
+        return norm(stereo(x, pan), -10)
+    if kind == "gasp":
+        d = 0.32
+        n = int(d * SR)
+        x = bp_sweep(r.standard_normal(n), 500, 1900, q=2.5) * np.linspace(0, 1, n) ** 1.4 * np.minimum(1, np.linspace(1, 0, n) * 14)
+        return norm(room(stereo(x, pan), 0.3, 0.12, var), -9)
+    if kind == "sob":
+        d = 0.6
+        t = tt(d)
+        f = 330 * j * (1 - 0.3 * t / d) * (1 + 0.05 * np.sin(2 * np.pi * 7 * t))
+        x = lp_fast(np.tanh(1.6 * np.sin(2 * np.pi * np.cumsum(f) / SR)), 1100) * np.maximum(0, np.sin(2 * np.pi * 3.3 * t)) ** 0.8 * np.sin(np.pi * t / d)
+        return norm(room(stereo(x, pan), 0.35, 0.18, var), -12)
     raise ValueError(f"unknown sfx {kind!r}")
 
 
-SFX = ["cut", "pop", "thud", "step", "whoosh", "swish", "boing", "ding", "sparkle", "click", "creak", "door", "riser", "hit", "bloop", "zap", "tick", "squeak", "swing"]
+SFX = ["cut", "pop", "thud", "step", "whoosh", "swish", "boing", "ding", "sparkle", "click", "creak", "door", "riser", "hit", "bloop", "zap", "tick", "squeak", "swing", "honk", "engine", "chomp", "gulp", "bubble", "slurp", "gasp", "sob"]
 # where the hit of each sound is (s from its start): the mixer lines that point up with the cue time
-HIT = {"cut": 0.07, "riser": 1.2, "door": 0.65}
+HIT = {"cut": 0.07, "riser": 1.2, "door": 0.65, "gasp": 0.28}
 
 
 # ------------------------------------------------------------------ the ambience beds
@@ -334,6 +386,10 @@ def bed(place, dur, seed=0):
         t = np.arange(n) / SR
         y = stereo(sum(np.sin(2 * np.pi * f * t + r.random() * 6) * a for f, a in ((55, 1), (82.4, 0.6), (110, 0.4), (164.8, 0.2))) * (1 + 0.3 * np.sin(2 * np.pi * 0.07 * t)), 0, 0.5) * 0.25
         y += wind(180, 0.2)
+    elif place == "busride":
+        t = np.arange(n) / SR
+        y = stereo(lp_fast(2 * ((46 * t) % 1) - 1 + 0.5 * (2 * ((92.3 * t) % 1) - 1), 260), 0, 0.4) * 0.3 * (1 + 0.15 * np.sin(2 * np.pi * 1.7 * t))[:, None]
+        y += wind(420, 0.35)
     elif place == "quiet":
         y = wind(400, 0.08)
     elif place == "hollow":  # a low uneasy drone, cold wind, a far creak now and then
@@ -353,7 +409,7 @@ def bed(place, dur, seed=0):
     return norm(y, -18)
 
 
-BEDS = ["park", "street_night", "hallway", "store", "room_night", "space", "suburb", "quiet", "hollow"]
+BEDS = ["park", "street_night", "hallway", "store", "room_night", "space", "suburb", "quiet", "hollow", "busride"]
 
 
 def write(path, y):

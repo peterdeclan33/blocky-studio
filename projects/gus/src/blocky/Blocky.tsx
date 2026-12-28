@@ -46,7 +46,7 @@ export type Look = {
     /** (gus) curved horns [colour]; a party hat with a 10 [cone, pompom]; a school satchel on the back; a belly patch; a row of back spikes; a chest panel (robot) */
     horns?: string; party?: [string, string]; satchel?: string; belly?: string; spikes?: string; panel?: string; hornS?: number;
     /** (monsters) one long bent horn and one stump [colour]; a second mouth on the belly; two tiny useless arms [colour]; a tail [colour, tip]; a second head on its own neck; small wings; a goldfish bowl in the chest; toast popping out of the head */
-    oddHorns?: string; bellyMouth?: boolean; tinyArms?: string; tail?: [string, string]; head2?: Look; wings?: string; fishbowl?: string; toast?: boolean;
+    oddHorns?: string; bellyMouth?: boolean; tinyArms?: string; tail?: [string, string]; tailFlip?: boolean; head2?: Look; wings?: string; fishbowl?: string; toast?: boolean;
   };
 };
 /** something held in one hand (kept upright in the world, like the cone) or hugged against the chest */
@@ -795,7 +795,7 @@ const BodyAcc: React.FC<{ look: Look; emotion: Emotion }> = ({ look, emotion }) 
         </group>
       )) : null}
       {a.tail ? (
-        <group position={[-0.35 * U, 0.12 * U, -fz]}>
+        <group position={[(a.tailFlip ? 0.35 : -0.35) * U, 0.12 * U, -fz]} rotation={[0, a.tailFlip ? Math.PI : 0, 0]} scale={[1, 1, a.tailFlip ? -1 : 1]}>
           {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <mesh key={i} geometry={rbox(0.48 * U, 0.48 * U, 0.48 * U, 0.14 * U)} material={plastic(i % 2 ? mix(a.tail![0], "#000000", 0.15) : a.tail![0], { rough: 0.55 })} position={[-(0.27 * i + 0.2) * U, (-0.5 + 0.018 * i * i) * U, (-0.3 - 0.03 * i) * U]} rotation={[0, 0, -0.09 * i]} scale={1 - i * 0.045} castShadow />)}
           <mesh geometry={geoOf("tailTip", () => new THREE.SphereGeometry(0.3 * U, 16, 12))} material={plastic(a.tail[1], { rough: 0.6 })} position={[-2.6 * U, 1.0 * U, -0.6 * U]} castShadow />
         </group>

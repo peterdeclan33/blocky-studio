@@ -84,10 +84,11 @@ const sofaFace = (f: "happy" | "sad" | "smug") => canvasTexture(`sofaFace|${f}`,
   g.stroke();
 });
 /** the sister's friend: a sofa with a face (origin on the floor, faces +z) */
-export const SofaGuy: React.FC<{ p: V3; yaw?: number; s?: number; face?: "happy" | "sad" | "smug"; roll?: number }> = ({ p, yaw = 0, s = 1, face = "happy", roll = 0 }) => {
+export const SofaGuy: React.FC<{ p: V3; yaw?: number; s?: number; face?: "happy" | "sad" | "smug"; roll?: number; t?: number }> = ({ p, yaw = 0, s = 1, face = "happy", roll = 0, t = 0 }) => {
+  const q = 0.022 * Math.sin(t * 6.5); // it breathes
   const c = "#e8463e", d = "#c83a34";
   return (
-    <group position={p} rotation={[0, yaw, roll]} scale={s}><group position={[0, 0.2, 0]}>
+    <group position={p} rotation={[0, yaw, roll]} scale={s}><group position={[0, 0.2, 0]} scale={[1 - q * 0.5, 1 + q, 1]}>
       <Bx s={[1.3, 0.05, 0.3]} p={[0, 0.41, 0.47]} c="#4a0c1c" /><Bx s={[0.5, 0.06, 0.62]} p={[0.18, 0.385, 0.62]} r={[0.35, 0, 0]} c="#ff7a9a" round={0.03} />
       {[-0.72, -0.48, -0.24, 0, 0.24, 0.48, 0.72].map((x, i) => <mesh key={`t${i}`} geometry={geoOf("sofaTooth", () => new THREE.ConeGeometry(0.075, 0.2, 4))} material={plastic("#fffdf0", { rough: 0.35 })} position={[x, 0.33, 0.47]} rotation={[Math.PI, 0.785, 0]} scale={[1, i % 2 ? 1.25 : 0.85, 0.7]} />)}
       <Bx s={[2.0, 0.32, 0.9]} p={[0, 0.26, 0]} c={d} round={0.07} />
