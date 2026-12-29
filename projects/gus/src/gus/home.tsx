@@ -6,10 +6,11 @@ import React from "react";
 import * as THREE from "three";
 import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
 import type { V3 } from "../blocky/motion";
+import type { Tex } from "../blocky/mat";
 import { textTex } from "../library/props";
 
-export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean; op?: number; map?: THREE.Texture }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true, op, map }) => (
-  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, map, emissive: e ? c : undefined, ei: e, ...(op !== undefined ? { opacity: op } : {}) })} position={p} rotation={r} castShadow={cast} receiveShadow />
+export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean; op?: number; map?: THREE.Texture; tex?: Tex }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true, op, map, tex }) => (
+  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, map, tex, emissive: e ? c : undefined, ei: e, ...(op !== undefined ? { opacity: op } : {}) })} position={p} rotation={r} castShadow={cast} receiveShadow />
 );
 export const Cyl: React.FC<{ r: number; r2?: number; h: number; p: V3; c: string; rot?: V3; seg?: number; e?: number; rough?: number }> = ({ r, r2, h, p, c, rot, seg = 16, e = 0, rough = 0.6 }) => (
   <mesh geometry={geoOf(`cyl${r}|${r2 ?? r}|${h}|${seg}`, () => new THREE.CylinderGeometry(r, r2 ?? r, h, seg))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} rotation={rot} castShadow receiveShadow />
@@ -248,20 +249,20 @@ export const Home: React.FC<{ t: number; phone?: boolean; night?: boolean; couch
         const xl = -W / 2, xr = W / 2;
         return (
           <group>
-            <Bx s={[x - w / 2 - xl, H, 0.1]} p={[(xl + x - w / 2) / 2, H / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Bx s={[xr - (x + w / 2), H, 0.1]} p={[(xr + x + w / 2) / 2, H / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Bx s={[w, y - h / 2, 0.1]} p={[x, (y - h / 2) / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Bx s={[w, H - (y + h / 2), 0.1]} p={[x, (H + y + h / 2) / 2, z]} c="#ffffff" map={wp} round={0} />
+            <Bx s={[x - w / 2 - xl, H, 0.1]} p={[(xl + x - w / 2) / 2, H / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
+            <Bx s={[xr - (x + w / 2), H, 0.1]} p={[(xr + x + w / 2) / 2, H / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
+            <Bx s={[w, y - h / 2, 0.1]} p={[x, (y - h / 2) / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
+            <Bx s={[w, H - (y + h / 2), 0.1]} p={[x, (H + y + h / 2) / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
             <Window x={x} y={y} z={z - 0.06} w={w} h={h} night={night} />
           </group>
         );
       })()}
-      <Bx s={[0.1, H, 9]} p={[-W / 2 - 0.05, H / 2, 0.5]} c="#ffffff" map={wp} round={0} />
-      <Bx s={[0.1, H, 9]} p={[W / 2 + 0.05, H / 2, 0.5]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[0.1, H, 9]} p={[-W / 2 - 0.05, H / 2, 0.5]} c="#ffffff" map={wp} tex="panel" round={0} />
+      <Bx s={[0.1, H, 9]} p={[W / 2 + 0.05, H / 2, 0.5]} c="#ffffff" map={wp} tex="panel" round={0} />
       {/* skirting */}
       <Bx s={[W, 0.1, 0.03]} p={[0, 0.05, HOME.back + 0.01]} c="#f4f0e6" />
       {/* ceiling: no shadow, so the key light still reaches the room */}
-      <mesh geometry={geoOf("homeCeil", () => new THREE.PlaneGeometry(W + 0.4, 16))} material={plastic("#f4ecdc", { rough: 0.9, emissive: "#f4ecdc", ei: 0.35 })} position={[0, H, 3.5]} rotation={[Math.PI / 2, 0, 0]} />
+      <mesh geometry={geoOf("homeCeil", () => new THREE.PlaneGeometry(W + 0.4, 16))} material={plastic("#f4ecdc", { rough: 0.9, tex: "ceil", emissive: "#f4ecdc", ei: 0.35 })} position={[0, H, 3.5]} rotation={[Math.PI / 2, 0, 0]} />
       <Kitchen />
       <Living phone={phone} couch={couch} />
       {children}
@@ -295,26 +296,26 @@ export const Bedroom: React.FC<{ t: number; clock?: string; doorOpen?: number; c
         const wx = x0 - 1.85, wy = 1.6, ww = 1.0, wh = 1.2, z = -4.05;
         return (
           <group>
-            <Bx s={[wx - ww / 2 - (x0 - 3.5), H, 0.1]} p={[(x0 - 3.5 + wx - ww / 2) / 2, H / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Bx s={[x0 + 3.5 - (wx + ww / 2), H, 0.1]} p={[(x0 + 3.5 + wx + ww / 2) / 2, H / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Bx s={[ww, wy - wh / 2, 0.1]} p={[wx, (wy - wh / 2) / 2, z]} c="#ffffff" map={wp} round={0} />
-            <Bx s={[ww, H - (wy + wh / 2), 0.1]} p={[wx, (H + wy + wh / 2) / 2, z]} c="#ffffff" map={wp} round={0} />
+            <Bx s={[wx - ww / 2 - (x0 - 3.5), H, 0.1]} p={[(x0 - 3.5 + wx - ww / 2) / 2, H / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
+            <Bx s={[x0 + 3.5 - (wx + ww / 2), H, 0.1]} p={[(x0 + 3.5 + wx + ww / 2) / 2, H / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
+            <Bx s={[ww, wy - wh / 2, 0.1]} p={[wx, (wy - wh / 2) / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
+            <Bx s={[ww, H - (wy + wh / 2), 0.1]} p={[wx, (H + wy + wh / 2) / 2, z]} c="#ffffff" map={wp} tex="panel" round={0} />
             <Window x={wx} y={wy} z={z - 0.06} w={ww} h={wh} night frame="#c8d0e8" />
             {[-1, 1].map((s) => <Bx key={s} s={[0.28, 1.7, 0.06]} p={[wx + s * (ww / 2 + 0.16), 1.55, z + 0.12]} c="#7a5aa8" round={0.02} />)}
           </group>
         );
       })()}
-      <Bx s={[0.1, H, 9]} p={[x0 - 3.55, H / 2, 0.5]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[0.1, H, 9]} p={[x0 - 3.55, H / 2, 0.5]} c="#ffffff" map={wp} tex="panel" round={0} />
       {/* right wall with the door, ajar, hall light spilling in */}
-      <Bx s={[0.1, H, 2.1]} p={[x0 + 3.55, H / 2, -3.0]} c="#ffffff" map={wp} round={0} />
-      <Bx s={[0.1, H, 4.9]} p={[x0 + 3.55, H / 2, 2.45]} c="#ffffff" map={wp} round={0} />
-      <Bx s={[0.1, H - 2.1, 1.0]} p={[x0 + 3.55, 2.1 + (H - 2.1) / 2, -1.45]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[0.1, H, 2.1]} p={[x0 + 3.55, H / 2, -3.0]} c="#ffffff" map={wp} tex="panel" round={0} />
+      <Bx s={[0.1, H, 4.9]} p={[x0 + 3.55, H / 2, 2.45]} c="#ffffff" map={wp} tex="panel" round={0} />
+      <Bx s={[0.1, H - 2.1, 1.0]} p={[x0 + 3.55, 2.1 + (H - 2.1) / 2, -1.45]} c="#ffffff" map={wp} tex="panel" round={0} />
       <Bx s={[0.02, 2.1, 1.0]} p={[x0 + 3.62, 1.05, -1.45]} c="#ffd890" e={1.2} cast={false} />
       <group position={[x0 + 3.52, 0, -1.95]} rotation={[0, -doorOpen * 1.2, 0]}>
         <Bx s={[0.05, 2.08, 0.96]} p={[0, 1.04, 0.49]} c="#e8e0d0" />
         <Ball r={0.035} p={[-0.05, 1.0, 0.86]} c="#c8a040" />
       </group>
-      <Bx s={[7, H, 0.1]} p={[x0, H / 2, 4.05]} c="#ffffff" map={wp} round={0} cast={false} />
+      <Bx s={[7, H, 0.1]} p={[x0, H / 2, 4.05]} c="#ffffff" map={wp} tex="panel" round={0} cast={false} />
       <Bx s={[0.8, 1.9, 0.5]} p={[x0 - 1.6, 0.95, 3.75]} c="#6a4a7a" cast={false} />
       {/* ceiling (no shadow) */}
       <mesh geometry={geoOf("bedCeil", () => new THREE.PlaneGeometry(7.2, 10))} material={plastic("#2a3050", { rough: 0.9 })} position={[x0, H, 0.5]} rotation={[Math.PI / 2, 0, 0]} />

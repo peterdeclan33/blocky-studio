@@ -3,6 +3,7 @@
 // Every solid thing a person or a lens could run into is also listed as a box in boxesOf(place) for the clash check.
 import React from "react";
 import * as THREE from "three";
+import type { Tex } from "../blocky/mat";
 import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
 import type { V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
@@ -10,8 +11,8 @@ import { Tree } from "../blocky/World";
 import { HALL, Hallway, NightHouse, Park } from "../library/places";
 import { textTex } from "../library/props";
 
-export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean; op?: number }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true, op }) => (
-  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e, ...(op !== undefined ? { opacity: op } : {}) })} position={p} rotation={r} castShadow={cast} receiveShadow />
+export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean; op?: number; tex?: Tex }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true, op, tex }) => (
+  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, tex, emissive: e ? c : undefined, ei: e, ...(op !== undefined ? { opacity: op } : {}) })} position={p} rotation={r} castShadow={cast} receiveShadow />
 );
 export const Cyl: React.FC<{ r: number; r2?: number; h: number; p: V3; c: string; rot?: V3; seg?: number; e?: number; rough?: number }> = ({ r, r2, h, p, c, rot, seg = 12, e = 0, rough = 0.6 }) => (
   <mesh geometry={geoOf(`cyl${r}|${r2 ?? r}|${h}|${seg}`, () => new THREE.CylinderGeometry(r, r2 ?? r, h, seg))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} rotation={rot} castShadow receiveShadow />
@@ -59,7 +60,7 @@ export const Lawn: React.FC = () => {
   const tex = lawnTex();
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(30, 30);
-  return <mesh geometry={geoOf("lawnFH", () => new THREE.CircleGeometry(90, 64))} material={plastic(GRASS, { rough: 0.95, map: tex })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />;
+  return <mesh geometry={geoOf("lawnFH", () => new THREE.CircleGeometry(90, 64))} material={plastic(GRASS, { rough: 0.95, map: tex, tex: "grass" })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />;
 };
 const Hills: React.FC = () => (
   <>
@@ -92,14 +93,14 @@ export const Street: React.FC<{ t: number; children?: React.ReactNode }> = ({ t,
   <>
     <Lawn />
     <Hills />
-    <mesh geometry={geoOf("roadFH", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#55586a", { rough: 0.85 })} position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+    <mesh geometry={geoOf("roadFH", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#55586a", { rough: 0.85, tex: "asphalt" })} position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
     {Array.from({ length: 24 }, (_, i) => (
       <mesh key={i} geometry={geoOf("dashFH", () => new THREE.PlaneGeometry(1.2, 0.12))} material={plastic("#f0e0a0", { rough: 0.6 })} position={[-58 + i * 5, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} />
     ))}
     {[ST.walkNear, ST.walkFar].map((z) => (
       <group key={z}>
         {/* sidewalk slabs are flush with the lawn (y = 0.01): nobody stands IN a curb */}
-        <Bx s={[120, 0.02, 1.6]} p={[0, 0.01, z]} c="#b8b4ac" rough={0.9} round={0.005} cast={false} />
+        <Bx s={[120, 0.02, 1.6]} p={[0, 0.01, z]} c="#b8b4ac" rough={0.9} tex="slab" round={0.005} cast={false} />
         <Bx s={[120, 0.1, 0.14]} p={[0, 0.05, z - Math.sign(z) * 0.8]} c="#d0ccc4" cast={false} />
       </group>
     ))}

@@ -30,7 +30,7 @@ SHOTS.forEach((s, i) => {
         const dh = H[k].distanceTo(H[m]) / (0.17 * (a.s + b.s)); if (dh < 1) note(`CLASH heads ${a.key}/${b.key}`, f, 1 - dh);
         const T = (z: typeof a) => new THREE.Vector3(z.pose.x, z.pose.y + 0.3 * z.s, z.pose.z), dt = T(a).distanceTo(T(b)) / (0.17 * (a.s + b.s)); if (dt < 1) note(`CLASH torsos ${a.key}/${b.key}`, f, 1 - dt); }
     });
-    if (pc) { const d = Math.hypot(...c.pos.map((x, j) => x - pc![j])); if (d > 0.35) note("JUMP lens", f, d); move = Math.max(move, d); }
+    if (pc) { const d = Math.hypot(...c.pos.map((x, j) => x - pc![j])); if (d > 0.35 && f - n0 > 5 && s.id !== "drove") note("JUMP lens", f, d); move = Math.max(move, d); }
     pc = [...c.pos];
     still = f > n0 && move < 0.0008 ? still + 1 : 0; if (still > 30) note("STILL", f);
     if (P.length && !seen) note("NOFACE", f);

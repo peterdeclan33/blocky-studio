@@ -17,7 +17,7 @@ export const makeChunks = (words: Word[], pictureEnd: number, fps = 30): Chunk[]
     const w = words[i];
     const n = words[i + 1];
     const endsSentence = /[.?!,]$/.test(w[0]);
-    const two = !!n && !endsSentence && letters(w[0]) <= 4 && letters(n[0]) <= 5 && letters(w[0]) + letters(n[0]) <= 9;
+    const two = false && !!n && !endsSentence && letters(w[0]) <= 4 && letters(n[0]) <= 5 && letters(w[0]) + letters(n[0]) <= 9;
     const ws = two ? [w[0], n[0]] : [w[0]];
     out.push({ words: ws.map((x) => x.toLowerCase()), a: w[1] - 2 / fps, b: 0 });
     i += ws.length;

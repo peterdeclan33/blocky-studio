@@ -15,12 +15,13 @@
 import React from "react";
 import * as THREE from "three";
 import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
+import type { Tex } from "../blocky/mat";
 import type { V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
 import { Tree } from "../blocky/World";
 
-const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true }) => (
-  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} rotation={r} castShadow={cast} receiveShadow />
+const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean; tex?: Tex }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true, tex }) => (
+  <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, tex, emissive: e ? c : undefined, ei: e })} position={p} rotation={r} castShadow={cast} receiveShadow />
 );
 const Cyl: React.FC<{ r: number; h: number; p: V3; c: string; rot?: V3; seg?: number; e?: number }> = ({ r, h, p, c, rot, seg = 12, e = 0 }) => (
   <mesh geometry={geoOf(`cyl${r}|${h}|${seg}`, () => new THREE.CylinderGeometry(r, r, h, seg))} material={plastic(c, { rough: 0.45, emissive: e ? c : undefined, ei: e })} position={p} rotation={rot} castShadow receiveShadow />
@@ -40,7 +41,7 @@ export const Pool: React.FC<{ p: V3; r: number; c: string; op: number }> = ({ p,
   return <mesh geometry={geoOf("poolPlane", () => new THREE.PlaneGeometry(1, 1))} material={m} position={[p[0], p[1] + 0.012, p[2]]} rotation={[-Math.PI / 2, 0, 0]} scale={[r * 2, r * 2, 1]} renderOrder={3} userData={{ outline: false }} />;
 };
 const Ground: React.FC<{ c: string; r?: number; map?: THREE.Texture }> = ({ c, r = 60, map }) => (
-  <mesh geometry={geoOf(`ground${r}`, () => new THREE.CircleGeometry(r, 64))} material={plastic(c, { rough: 0.9, map })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+  <mesh geometry={geoOf(`ground${r}`, () => new THREE.CircleGeometry(r, 64))} material={plastic(c, { rough: 0.9, map, tex: "grass" })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
 );
 const grassTex = () =>
   canvasTexture("grassV2", 512, 512, (g, W, H) => {
@@ -226,8 +227,8 @@ export const NightHouse: React.FC<{ p: V3; wall: string; roof: string; door: str
   });
   return (
     <group position={p}>
-      <Bx s={[W, H, D]} p={[0, H / 2, -D / 2]} c={wall} rough={0.8} round={0.04} />
-      <mesh geometry={roofGeo} material={plastic(roof, { rough: 0.7, flat: true })} position={[0, H, -D / 2]} castShadow receiveShadow />
+      <Bx s={[W, H, D]} p={[0, H / 2, -D / 2]} c={wall} rough={0.8} round={0.04} tex={Math.round(p[0]) % 2 ? "brick" : "siding"} />
+      <mesh geometry={roofGeo} material={plastic(roof, { rough: 0.7, flat: true, tex: "shingle" })} position={[0, H, -D / 2]} castShadow receiveShadow />
       <Bx s={[0.8, 1.5, 0.08]} p={[0.9, 0.75, 0.03]} c={door} />
       <mesh geometry={geoOf("knob", () => new THREE.SphereGeometry(0.035, 8, 6))} material={plastic("#ffd23a", { rough: 0.2 })} position={[1.18, 0.75, 0.09]} />
       <Win p={[-1.0, 1.25, 0.03]} lit={lit[0]} />
@@ -263,13 +264,13 @@ export const NightStreet: React.FC<{ t: number; lamps?: number | number[]; porch
   return (
     <>
       <Ground c="#2f4a2a" />
-      <mesh geometry={geoOf("roadV2", () => new THREE.PlaneGeometry(80, STREET.road.w))} material={plastic(road, { rough: 0.85 })} position={[0, 0.005, STREET.road.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+      <mesh geometry={geoOf("roadV2", () => new THREE.PlaneGeometry(80, STREET.road.w))} material={plastic(road, { rough: 0.85, tex: "asphalt" })} position={[0, 0.005, STREET.road.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
       {Array.from({ length: 20 }, (_, i) => (
         <mesh key={i} geometry={geoOf("dash", () => new THREE.PlaneGeometry(1.2, 0.12))} material={plastic("#e8d890", { rough: 0.6 })} position={[-38 + i * 4, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
       ))}
       {[STREET.walkNear, STREET.walkFar].map((z) => (
         <group key={z}>
-          <Bx s={[80, 0.12, 1.6]} p={[0, 0.06, z]} c="#8a8a94" rough={0.9} round={0.02} cast={false} />
+          <Bx s={[80, 0.12, 1.6]} p={[0, 0.06, z]} c="#8a8a94" rough={0.9} round={0.02} cast={false} tex="slab" />
           <Bx s={[80, 0.14, 0.14]} p={[0, 0.07, z - Math.sign(z) * 0.8]} c="#a8a8b0" cast={false} />
         </group>
       ))}

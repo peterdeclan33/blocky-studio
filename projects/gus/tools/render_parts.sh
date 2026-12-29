@@ -16,5 +16,6 @@ for ((a = 0; a < N; a += K)); do
   echo "file '$p.mp4'" >> "$D/list.txt"
 done
 ffmpeg -nostdin -y -v error -f concat -safe 0 -i "$D/list.txt" -c copy out/renders/silent_v$V.mp4
-python3 sound/mix.py --cues plan/cues.json --voice vo/voice_fast.wav --video out/renders/silent_v$V.mp4 --out out/renders/gus_v$V.mp4
+python3 sound/music.py
+python3 sound/mix.py --music out/sound/music.wav --cues plan/cues.json --voice vo/voice_fast.wav --video out/renders/silent_v$V.mp4 --out out/renders/gus_v$V.mp4
 echo "ALL DONE $(date +%T)"

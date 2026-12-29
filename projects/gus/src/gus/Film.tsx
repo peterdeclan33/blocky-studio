@@ -1,6 +1,7 @@
 // "Your Imaginary Friend Retires": 92 shots, hard cuts on the words (plan.gen.ts), a push-in inside every shot. Each
 // shot stages its actors and props as pure functions of the time inside the shot (tau); Fit() finds the lens distance.
 import React from "react";
+import * as THREE from "three";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { SUB, subFrame, useFonts } from "../engine/core/frame";
 import { View } from "../engine/core/View";
@@ -14,6 +15,7 @@ import { L, ss } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
 import { alivePose, autoBlink, bigMove, hop } from "../library/acting";
 import { facePoint, SINK } from "../library/characters";
+import { aim } from "../engine/core/rig";
 import { Fit } from "../library/fit";
 import type { FitOpts } from "../library/fit";
 import { Hallway, NightStreet, STREET } from "../library/places";
@@ -236,11 +238,55 @@ export const shotIndexAt = (n: number) => { let i = 0; for (let k = 0; k < SHOTS
 const CHUNKS = makeChunks((WORDS as unknown as [string, number, number][]).map(([w, x, y]) => [w.replace(/["“”]/g, ""), x, y]), DURATION / FPS);
 const CAP_UNTIL = SHOTS[SHOTS.length - 1].t; // the last look plays without words
 const memo = new Map<string, ReturnType<typeof Fit>>();
+// ---- the hits frame FACES: about half the shots are close-ups. These shots are framed on the heads alone (everyone whose
+// head the wide framing shows stays in); in the others a prop, a sign or a whole body has to read, so they only come closer.
+const TIGHT = new Set("world shake rule weird nobodyasks gus notgood teachers doorface walkin gusays birthday nocake tableforone nosoup didnt no imkid prove yelled nothing understood iwashis honked honk2 honk3 stopped girl looked nobodylooks late backtowork midnight school who hands gusvisits tea fteach madeup gus10".split(" "));
+const OUT = new Set(["street", "night", "mom", "road", "house"]); // everywhere else the lens has walls around it
+const FULL = new Set("sign full onekid drove tinyhouse thatswho ninefeet name fplate honk1 twocups doors fdoors".split(" "));
+const lens = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.05, 500), hv = new THREE.Vector3();
+const headBox = (x: Item): V3[] => { const p = x.pose, s = x.s; return box([p.x - 0.27 * s, p.y + 0.6 * s, p.z - 0.2 * s], [p.x + 0.27 * s, p.y + topOf(x) * s, p.z + 0.2 * s]); };
+const proj = (c: Cam, p: V3) => { lens.fov = c.fov; lens.position.set(...c.pos); lens.lookAt(...c.look); lens.updateProjectionMatrix(); lens.updateMatrixWorld(); return hv.set(...p).project(lens); };
+const mid = (P: V3[]): V3 => [0, 1, 2].map((k) => (Math.min(...P.map((q) => q[k])) + Math.max(...P.map((q) => q[k]))) / 2) as V3;
+const tightMemo = new Map<string, { d: number; keys: Set<string>; c0: V3; still: boolean } | null>();
+const tightFor = (i: number, base: (t: number) => Cam) => {
+  const s = SHOTS[i], hit = tightMemo.get(s.id);
+  if (hit !== undefined) return hit;
+  const ts = [0.02, 0.35, 0.7, 0.97].map((u) => s.t + u * (s.end - s.t)), c = base(ts[2]);
+  const keys = new Set(at(i, ts[2]).st.act.filter((x) => { const h = proj(c, mid(headBox(x))); return h.z < 1 && Math.abs(h.x) < 0.95 && Math.abs(h.y) < 0.95; }).map((x) => x.key));
+  if (!keys.size) { tightMemo.set(s.id, null); return null; }
+  const sets = ts.map((t) => at(i, t).st.act.filter((x) => keys.has(x.key)).flatMap(headBox)).filter((p) => p.length);
+  const cs = sets.map(mid), still = Math.max(...cs.map((q) => Math.hypot(q[0] - cs[0][0], q[2] - cs[0][2]))) < 0.35;
+  const c0 = [0, 1, 2].map((k) => cs.reduce((a, q) => a + q[k], 0) / cs.length) as V3;
+  const L0 = Math.hypot(...c.pos.map((x, k) => x - c.look[k])), dir = c.pos.map((x, k) => (x - c.look[k]) / L0) as V3, pad = ["understood", "honk3", "looked", "nobodylooks", "gus10", "weird", "no"].includes(s.id) ? 0.8 : keys.size === 1 ? 0.55 : 0.9;
+  const ok = (d: number) => sets.every((P, n) => { const m = still ? c0 : cs[n], a = aim([m[0] + dir[0] * d, m[1] + dir[1] * d, m[2] + dir[2] * d], m, c.fov, 0.38); return P.every((q) => { const h = proj(a, q); return h.z < 1 && Math.abs(h.x) < pad && h.y < 0.9 && h.y > -0.27; }); });
+  let lo = 0.6, hi = 30;
+  for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
+  const r = { d: OUT.has(s.place) ? hi : Math.min(hi, Math.max(L0, 2.6)), keys, c0, still }; tightMemo.set(s.id, r); return r;
+};
+/** punch in on the cut, then push ~9 % a second while the lens circles a little: it never rests */
+const move = (tau: number, d: number) => (1 + 0.2 * Math.exp(-tau * 10)) * (1 - 0.09 * tau) / (1 - 0.09 * d);
 export const camFor = (i: number, t: number): Cam => {
-  const s = SHOTS[i], sp = SPECS[s.id];
+  const s = SHOTS[i], sp = SPECS[s.id], tau = t - s.t, d = s.end - s.t;
   let f = memo.get(s.id);
-  if (!f) { f = Fit(...sp.lens, (tt) => { const q = at(i, tt); return sp.pts(q.m, q.c); }, sp.o); memo.set(s.id, f); }
-  const c = f(t, t - s.t, s.t, s.end);
+  if (!f) { f = Fit(...sp.lens, (tt) => { const q = at(i, tt); return sp.pts(q.m, q.c); }, { ...sp.o, push: 0 }); memo.set(s.id, f); }
+  let c = f(t, tau, s.t, s.end);
+  const T = TIGHT.has(s.id) ? tightFor(i, (tt) => f!(tt, tt - s.t, s.t, s.end)) : null;
+  const k = Math.min(1.35, move(tau, d)), turn = (i % 2 ? 1 : -1) * D(FULL.has(s.id) ? 1.5 : 3.2) * (tau - d / 2);
+  const L = Math.hypot(...c.pos.map((x, j) => x - c.look[j]));
+  const room = OUT.has(s.place) ? 99 : Math.max(L * 1.02, 2.7);
+  let v = c.pos.map((x, j) => (x - c.look[j]) / L) as V3;
+  v = [v[0] * Math.cos(turn) + v[2] * Math.sin(turn), v[1], -v[0] * Math.sin(turn) + v[2] * Math.cos(turn)];
+  if (T) {
+    const P = T.still ? null : at(i, t).st.act.filter((x) => T.keys.has(x.key)).flatMap(headBox), m = P && P.length ? mid(P) : T.c0;
+    const dd = Math.min(room, T.d * k);
+    c = aim([m[0] + v[0] * dd, room < 99 ? Math.min(2.5, m[1] + v[1] * dd) : m[1] + v[1] * dd, m[2] + v[2] * dd], m, c.fov, 0.38);
+  } else {
+    const dd = Math.min(room, L * k * (FULL.has(s.id) ? 0.97 : 0.86));
+    c = { ...c, pos: [c.look[0] + v[0] * dd, c.look[1] + v[1] * dd, c.look[2] + v[2] * dd] };
+  }
+  // a hand holds it
+  const w = 0.011 * Math.min(3, L);
+  c = { ...c, look: [c.look[0] + w * Math.sin(t * 5.3 + i), c.look[1] + w * Math.sin(t * 6.7 + 2 * i), c.look[2]] };
   if (s.place === "bus" && c.pos[2] > 4.9 && c.look[2] < 4) { const k = (4.9 - c.look[2]) / (c.pos[2] - c.look[2]); c.pos = [0, 1, 2].map((j) => c.look[j] + k * (c.pos[j] - c.look[j])) as V3; } // stay behind the windshield
   if (s.place === "bus" || s.place === "road") c.pos = [c.pos[0], c.pos[1] + 0.008 * Math.sin(t * 23) + 0.006 * Math.sin(t * 37), c.pos[2]];
   if (s.id.startsWith("honk") && s.id !== "honked") { const k = 0.035 * Math.exp(-(t - s.t) * 4); c.pos = [c.pos[0] + k * Math.sin(t * 90), c.pos[1] + k * Math.cos(t * 77), c.pos[2]]; }

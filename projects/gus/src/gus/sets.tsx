@@ -138,10 +138,10 @@ export const Classroom: React.FC<{ board: string; desks?: boolean; children?: Re
   return (
     <group>
       <Floor w={9} d={10} z={1.5} />
-      <Bx s={[9, 3.2, 0.1]} p={[0, 1.6, -3.05]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[9, 3.2, 0.1]} p={[0, 1.6, -3.05]} c="#ffffff" map={wp} tex="panel" round={0} />
       <Bx s={[9, 0.12, 0.05]} p={[0, 0.06, -2.98]} c="#ffffff" />
-      {[-1, 1].map((k) => <Bx key={k} s={[0.1, 3.2, 10]} p={[k * 4.5, 1.6, 1.5]} c="#ffffff" map={wp} round={0} />)}
-      <mesh geometry={geoOf("clsCeil", () => new THREE.PlaneGeometry(9.2, 18))} material={plastic("#fbf6ea", { rough: 0.9, emissive: "#fbf6ea", ei: 0.35 })} position={[0, 3.2, 5.5]} rotation={[Math.PI / 2, 0, 0]} />
+      {[-1, 1].map((k) => <Bx key={k} s={[0.1, 3.2, 10]} p={[k * 4.5, 1.6, 1.5]} c="#ffffff" map={wp} tex="panel" round={0} />)}
+      <mesh geometry={geoOf("clsCeil", () => new THREE.PlaneGeometry(9.2, 18))} material={plastic("#fbf6ea", { rough: 0.9, tex: "ceil", emissive: "#fbf6ea", ei: 0.35 })} position={[0, 3.2, 5.5]} rotation={[Math.PI / 2, 0, 0]} />
       <Bx s={[4.0, 1.5, 0.07]} p={[0, 1.95, -2.97]} c="#c8854a" round={0.03} />
       <Card tex={textTex(`board|${board}`, [board], { w: 1024, h: 368, bg: "#23604a", fg: "#fff8e4", px: 150 })} w={3.8} h={1.32} p={[0, 1.95, -2.93]} />
       <Bx s={[4.0, 0.05, 0.14]} p={[0, 1.17, -2.9]} c="#a86a34" />
@@ -223,10 +223,10 @@ export const GirlRoom: React.FC<{ t: number; tea?: boolean; empty?: boolean; hol
   return (
     <group>
       <Floor w={7.4} d={10} z={1.8} />
-      <Bx s={[7.4, 3.0, 0.1]} p={[0, 1.5, GR.back - 0.05]} c="#ffffff" map={wp} round={0} />
+      <Bx s={[7.4, 3.0, 0.1]} p={[0, 1.5, GR.back - 0.05]} c="#ffffff" map={wp} tex="panel" round={0} />
       <Bx s={[7.4, 0.12, 0.05]} p={[0, 0.06, GR.back + 0.02]} c="#ffffff" />
-      {[-1, 1].map((k) => <Bx key={k} s={[0.1, 3.0, 10]} p={[k * 3.7, 1.5, 1.8]} c="#ffffff" map={wp} round={0} />)}
-      <mesh geometry={geoOf("grCeil", () => new THREE.PlaneGeometry(7.6, 10))} material={plastic("#fff0ea", { rough: 0.9, emissive: "#fff0ea", ei: 0.3 })} position={[0, 3.0, 1.8]} rotation={[Math.PI / 2, 0, 0]} />
+      {[-1, 1].map((k) => <Bx key={k} s={[0.1, 3.0, 10]} p={[k * 3.7, 1.5, 1.8]} c="#ffffff" map={wp} tex="panel" round={0} />)}
+      <mesh geometry={geoOf("grCeil", () => new THREE.PlaneGeometry(7.6, 10))} material={plastic("#fff0ea", { rough: 0.9, tex: "ceil", emissive: "#fff0ea", ei: 0.3 })} position={[0, 3.0, 1.8]} rotation={[Math.PI / 2, 0, 0]} />
       {hole ? (
         <>
           <Card tex={holeTex()} w={2.75} h={2.98} p={[0, 1.49, GR.back + 0.012]} />
@@ -273,8 +273,8 @@ const Closet: React.FC<{ p: V3 }> = ({ p }) => (
 const Hill: React.FC<{ p: V3; r: number; c: string }> = ({ p, r, c }) => <mesh geometry={geoOf("hillG", () => new THREE.SphereGeometry(1, 32, 16))} material={plastic(c, { rough: 0.95 })} position={p} scale={[r * 1.7, r, r]} receiveShadow />;
 export const NightRoad: React.FC<{ house?: boolean; children?: React.ReactNode }> = ({ house = false, children }) => (
   <>
-    <mesh geometry={geoOf("nrGround", () => new THREE.CircleGeometry(80, 48))} material={plastic("#2c5a4a", { rough: 0.95 })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
-    <mesh geometry={geoOf("nrRoad", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#3a3e52", { rough: 0.9 })} position={[0, 0.006, 1.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+    <mesh geometry={geoOf("nrGround", () => new THREE.CircleGeometry(80, 48))} material={plastic("#2c5a4a", { rough: 0.95, tex: "grass" })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+    <mesh geometry={geoOf("nrRoad", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#3a3e52", { rough: 0.9, tex: "asphalt" })} position={[0, 0.006, 1.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
     {Array.from({ length: 24 }, (_, i) => <Bx key={i} s={[1.3, 0.01, 0.13]} p={[-36 + i * 3, 0.012, 1.2]} c="#ffe08a" cast={false} />)}
     <Hill p={[-16, -5, -34]} r={13} c="#24505a" /><Hill p={[18, -6, -40]} r={16} c="#1f4454" /><Hill p={[2, -4, -46]} r={14} c="#1c3c50" />
     {[[-7, -7, 1.3], [6.8, -6, 1.2], [-11, -4, 1.1], [11, -9, 1.5], [3.6, -13, 1.4], [-3.8, -12, 1.3]].map(([x, z, s], i) => <Tree key={i} p={[x, 0, z]} s={s} kind={i % 2 ? "pine" : undefined} seed={i * 1.7} />)}

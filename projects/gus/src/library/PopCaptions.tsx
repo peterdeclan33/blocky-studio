@@ -31,7 +31,7 @@ export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; 
           textAlign: "center",
           fontFamily: "Poppins",
           fontWeight: 800,
-          fontSize: 100 * k,
+          fontSize: 124 * k,
           lineHeight: 1.06,
           color: "#ffffff",
           WebkitTextStroke: `${7 * k}px #140c1c`,
