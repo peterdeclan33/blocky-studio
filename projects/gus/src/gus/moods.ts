@@ -18,8 +18,10 @@ const AUTUMN_SKY = { ...blockyDay.sky, top: "#4a7ad0", mid: "#a8c8e8", bottom: "
 const O: Record<string, Opts> = {
   home: { hemi: ["#fff0dc", "#8a6a4a", 1.0], key: ["#ffe2b8", 3.3, 42], fill: ["#b8c8ff", 0.5], rim: ["#fff0d0", 3.4], exposure: 0.52, sat: 1.12, hi: "#fff0d8", vignette: [0.24, "#2a1a10"], bloom: [0.82, 0.45, 40], sky: DAY_SKY, camFill: 0.24 },
   eve: { hemi: ["#ffd8b0", "#5a4060", 0.8], key: ["#ffc888", 2.9, 44], fill: ["#8a9aff", 0.7], rim: ["#a8b8ff", 4.4], exposure: 0.48, sat: 1.12, hi: "#ffe4c0", vignette: [0.36, "#140a1c"], bloom: [0.72, 0.5, 42], sky: NIGHT_SKY, camFill: 0.22 },
-  room: { hemi: ["#ffe0e4", "#a06a7a", 0.9], key: ["#ffe4c4", 3.0, 46], fill: ["#a8b0ff", 0.6], rim: ["#ffe0f0", 3.8], exposure: 0.48, sat: 1.12, hi: "#ffeede", vignette: [0.28, "#2a1020"], bloom: [0.82, 0.45, 40], sky: NIGHT_SKY, camFill: 0.22 },
-  busin: { hemi: ["#c8d0ff", "#5a5a7a", 0.85], key: ["#ffe8c0", 2.7, 52], fill: ["#8aa0ff", 0.7], rim: ["#a8c4ff", 4.2], exposure: 0.48, sat: 1.08, vignette: [0.36, "#080a1e"], bloom: [0.78, 0.5, 40], sky: NIGHT_SKY, camFill: 0.24 },
+  room: { hemi: ["#ffd4b4", "#9a5a5a", 0.8], key: ["#ffd098", 2.9, 44], fill: ["#d8a0c0", 0.5], rim: ["#ffe0f0", 3.8], exposure: 0.48, sat: 1.12, hi: "#ffeede", vignette: [0.28, "#2a1020"], bloom: [0.82, 0.45, 40], sky: NIGHT_SKY, camFill: 0.22 },
+  lamp: { hemi: ["#ffc890", "#8a4a4a", 0.7], key: ["#ffc070", 2.9, 38], fill: ["#ff9a70", 0.5], rim: ["#ffd8a0", 3.8], exposure: 0.42, sat: 1.14, hi: "#ffdcae", vignette: [0.36, "#240c10"], bloom: [0.76, 0.5, 42], sky: NIGHT_SKY, camFill: 0.2 },
+  sunset: { hemi: ["#ffb890", "#4a2a2a", 0.7], key: ["#ff9a50", 3.4, 14], fill: ["#a07ac8", 0.5], rim: ["#ffc080", 4.8], exposure: 0.45, sat: 1.12, hi: "#ffd0a0", vignette: [0.36, "#200a10"], bloom: [0.72, 0.55, 44], sky: DUSK_SKY, camFill: 0.22 },
+  busin: { hemi: ["#ffd8b0", "#5a4a5a", 0.8], key: ["#ffd090", 2.7, 52], fill: ["#ff9a68", 0.55], rim: ["#a8c4ff", 4.2], exposure: 0.48, sat: 1.08, vignette: [0.36, "#080a1e"], bloom: [0.78, 0.5, 40], sky: NIGHT_SKY, camFill: 0.24 },
   snow: { hemi: ["#e0ecff", "#c8d8f0", 0.8], key: ["#fff4e0", 3.2, 40], fill: ["#a8c8ff", 0.45], rim: ["#ffffff", 3.0], exposure: 0.36, sat: 1.15, vignette: [0.18, "#1a2a4a"], bloom: [0.95, 0.3, 34], sky: DAY_SKY, camFill: 0.18 },
   day: { hemi: ["#c8dcff", "#5a6a3a", 0.85], key: ["#fff0d2", 3.9, 48], fill: ["#b8c8ff", 0.4], rim: ["#ffffff", 2.8], exposure: 0.5, sat: 1.12, vignette: [0.18, "#1a2030"], bloom: [0.85, 0.35, 34], sky: DAY_SKY, camFill: 0.22 },
   autumn: { hemi: ["#ffe0c0", "#6a4a2a", 0.85], key: ["#ffd8a0", 3.6, 30], fill: ["#a8b8f0", 0.45], rim: ["#ffd0a0", 3.6], exposure: 0.5, sat: 1.15, hi: "#ffe8c8", vignette: [0.22, "#2a1408"], bloom: [0.78, 0.45, 40], sky: AUTUMN_SKY, camFill: 0.22 },
@@ -34,12 +36,16 @@ const O: Record<string, Opts> = {
   golden: { hemi: ["#ffd8b0", "#6a4a3a", 0.85], key: ["#ffc880", 3.8, 16], fill: ["#8a9ae0", 0.55], rim: ["#ffd890", 5.0], exposure: 0.5, sat: 1.12, hi: "#ffe0b0", vignette: [0.28, "#2a0e08"], bloom: [0.7, 0.6, 46], sky: GOLD_SKY, camFill: 0.22 },
 };
 const FOG: Record<string, [string, number]> = {
-  home: ["#000000", 0], eve: ["#000000", 0], room: ["#000000", 0], busin: ["#000000", 0], snow: ["#dce8ff", 0.008],
+  home: ["#000000", 0], eve: ["#000000", 0], room: ["#000000", 0], lamp: ["#000000", 0], sunset: ["#c88a80", 0.01], busin: ["#000000", 0], snow: ["#dce8ff", 0.008],
   day: ["#b9d2f0", 0.006], autumn: ["#f0d8b8", 0.008], noon: ["#e8f0ff", 0.005], dusk: ["#b890a8", 0.012], night: ["#1a2550", 0.012],
   dawn: ["#b8a0c0", 0.012], warm: ["#f0e4d0", 0.006], storm: ["#1a2030", 0.04], memory: ["#f0dcc0", 0.02], golden: ["#ffc890", 0.008], hall: ["#e8ecf0", 0.0],
 };
 const cache = new Map<string, MoodPreset>();
-export const moodOf = (scene: string, id: string, cam: Cam): MoodPreset => {
+/** the last act is darker and warmer than the first (lamp light, a low sun), as in the hits */
+const LATE: Record<string, string> = { thatswho: "sunset", backtowork: "sunset" };
+const TEA = new Set(["closet", "tea", "gusvisits", "normal", "gulp"]);
+export const moodOf = (scene0: string, id: string, cam: Cam): MoodPreset => {
+  const scene = LATE[id] ?? (scene0 === "room" && TEA.has(id) ? "lamp" : scene0);
   const k = `${scene}|${id}`;
   const hit = cache.get(k);
   if (hit) return hit;

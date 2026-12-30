@@ -11,7 +11,7 @@ import { Tree } from "../blocky/World";
 import { Blades } from "../blocky/Blades";
 import { Blocky } from "../blocky/Blocky";
 import { L } from "../blocky/motion";
-import { C1, C3, LADY, NEIGHBOR } from "./cast";
+import { C1, C2, C3, LADY, MOM, NEIGHBOR, SISTER, TEACHER } from "./cast";
 import { HALL, Hallway, NightHouse, Park } from "../library/places";
 import { textTex } from "../library/props";
 
@@ -96,6 +96,8 @@ export const Doghouse: React.FC<{ p: V3 }> = ({ p }) => {
 const PASSERS = [
   { look: LADY, x: -4.6, z: -5.6, yaw: 0.3, v: 0, s: 1, wave: true }, { look: NEIGHBOR, x: 4.9, z: -5.4, yaw: -0.4, v: 0, s: 1.05, wave: false },
   { look: C1, x: -3.0, z: -7.2, yaw: 1.57, v: 0.35, s: 0.8, wave: false }, { look: C3, x: 3.2, z: -6.9, yaw: -0.2, v: 0, s: 0.8, wave: true },
+  { look: MOM, x: -6.3, z: -6.9, yaw: 0.5, v: 0, s: 1.05, wave: true }, { look: C2, x: 5.7, z: -7.4, yaw: 0.1, v: 0, s: 0.8, wave: true }, { look: TEACHER, x: 6.6, z: -6.8, yaw: -0.5, v: 0, s: 1.05, wave: true },
+  { look: SISTER, x: -8.2, z: -7.4, yaw: 1.57, v: 0.3, s: 0.8, wave: false },
 ];
 export const Street: React.FC<{ t: number; children?: React.ReactNode }> = ({ t, children }) => (
   <>

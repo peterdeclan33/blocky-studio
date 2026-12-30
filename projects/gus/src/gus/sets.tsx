@@ -147,6 +147,7 @@ export const Classroom: React.FC<{ board: string; desks?: boolean; children?: Re
       <Card tex={textTex(`board|${board}`, [board], { w: 1024, h: 368, bg: "#23604a", fg: "#fff8e4", px: 150 })} w={3.8} h={1.32} p={[0, 1.95, -2.93]} />
       <Bx s={[4.0, 0.05, 0.14]} p={[0, 1.17, -2.9]} c="#a86a34" />
       {[["#ff5a7a", -3.0, "A"], ["#ffc93a", -3.62, "B"], ["#3a9af0", 3.0, "C"], ["#5ac04a", 3.62, "D"]].map(([c, x, l]) => <Card key={l as string} tex={textTex(`abc${l}`, [l as string], { w: 200, h: 256, bg: c as string, fg: "#ffffff", px: 170 })} w={0.48} h={0.62} p={[x as number, 2.2, -2.96]} />)}
+      <Lanterns top={3.2} e={0.15} at={[...lanternRow(6, -3.2, 3.2, -2.1, 2.94, 0.16), ...lanternRow(5, -2.6, 2.6, -1.0, 2.96, 0.16), ...lanternRow(5, -2.2, 2.2, 1.4, 3.0, 0.15), ...lanternRow(4, -1.5, 1.6, 2.4, 3.02, 0.15)]} />
       {desks ? [[-1.35, 0.2], [0, 0.2], [1.35, 0.2]].map(([x, z], i) => <Desk key={i} p={[x, 0, z]} />) : null}
       {children}
     </group>
@@ -241,6 +242,7 @@ export const GirlRoom: React.FC<{ t: number; tea?: boolean; empty?: boolean; hol
         </>
       )}
       <Closet p={[2.55, 0, GR.back + 0.36]} />
+      <Lanterns top={3.0} e={0.6} at={[...lanternRow(6, -3.0, 3.0, -1.9, 2.72, 0.15), ...lanternRow(5, -2.5, 2.5, -0.9, 2.76, 0.15)]} />
       {/* bunting, a toy shelf, a teddy */}
       {Array.from({ length: 13 }, (_, i) => <mesh key={i} geometry={geoOf("flag", () => { const s = new THREE.Shape(); s.moveTo(-0.11, 0); s.lineTo(0.11, 0); s.lineTo(0, -0.24); s.lineTo(-0.11, 0); return new THREE.ShapeGeometry(s); })} material={plastic(["#ff5f6e", "#ffc93a", "#3aa0f0", "#5ac04a"][i % 4], { side: THREE.DoubleSide })} position={[-3.3 + i * 0.4, 2.72 - 0.12 * Math.sin((((i % 4) + 0.5) / 4) * Math.PI), GR.back + 0.06]} />)}
       <Bx s={[0.9, 0.5, 0.4]} p={[-3.1, 0.25, GR.back + 0.24]} c="#ffffff" round={0.03} />
@@ -270,12 +272,24 @@ const Closet: React.FC<{ p: V3 }> = ({ p }) => (
     {[-1, 1].map((k) => <Bx key={`d${k}`} s={[0.05, 2.2, 0.62]} p={[k * 0.86, 1.13, 0.56]} r={[0, k * 0.55, 0]} c="#fff4e4" />)}
   </group>
 );
+/** paper lanterns on strings: a ceiling in a tall frame is never a blank plate. [x, y, z, radius, colour] */
+export const Lanterns: React.FC<{ at: [number, number, number, number, string][]; top: number; e?: number }> = ({ at, top, e = 0.35 }) => (
+  <>{at.map(([x, y, z, r, c], i) => (
+    <group key={i} position={[x, y, z]}>
+      <Cyl r={0.008} h={top - y} p={[0, (top - y) / 2, 0]} c="#fff4e4" cast={false} />
+      <Ball r={r} p={[0, 0, 0]} s={[1, 0.88, 1]} c={c} e={e} seg={22} cast={false} />
+      <Cyl r={r * 0.36} h={0.03} p={[0, r * 0.88, 0]} c="#ffffff" cast={false} /><Cyl r={r * 0.36} h={0.03} p={[0, -r * 0.88, 0]} c="#ffffff" cast={false} />
+    </group>
+  ))}</>
+);
+const PARTY = ["#ff7a9a", "#ffc93a", "#5fc8ff", "#8ae07a", "#b48cf0"];
+export const lanternRow = (n: number, x0: number, x1: number, z: number, y: number, r = 0.17): [number, number, number, number, string][] => Array.from({ length: n }, (_, i) => [x0 + ((x1 - x0) * i) / (n - 1), y + 0.13 * Math.sin(i * 2.3 + z), z + 0.2 * Math.sin(i * 4.1), r * (0.85 + 0.3 * ((i * 7) % 3) / 2), PARTY[(i * 2 + Math.round(Math.abs(z))) % 5]]);
 // ------------------------------------------------------------------ the night road out of town, the smallest house
 const Hill: React.FC<{ p: V3; r: number; c: string }> = ({ p, r, c }) => <mesh geometry={geoOf("hillG", () => new THREE.SphereGeometry(1, 32, 16))} material={plastic(c, { rough: 0.95 })} position={p} scale={[r * 1.7, r, r]} receiveShadow />;
 export const NightRoad: React.FC<{ house?: boolean; children?: React.ReactNode }> = ({ house = false, children }) => (
   <>
     <mesh geometry={geoOf("nrGround", () => new THREE.CircleGeometry(80, 48))} material={plastic("#2c5a4a", { rough: 0.95, tex: "grass" })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
-    <Blades tint="#5f6e50" strips={[[-8, 8, -5, -1.4, 260], [-7, 7, 3.8, 6.5, 420]]} />
+    <Blades tint="#5f6e50" strips={house ? [[-8, 0.24, -5, -1.4, 260], [0.86, 8, -5, -1.4, 260], [-7, 7, 3.8, 6.5, 420]] : [[-8, 8, -5, -1.4, 260], [-7, 7, 3.8, 6.5, 420]]} />
     <mesh geometry={geoOf("nrRoad", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#3a3e52", { rough: 0.9, tex: "asphalt" })} position={[0, 0.006, 1.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
     {Array.from({ length: 24 }, (_, i) => <Bx key={i} s={[1.3, 0.01, 0.13]} p={[-36 + i * 3, 0.012, 1.2]} c="#ffe08a" cast={false} />)}
     <Hill p={[-16, -5, -34]} r={13} c="#24505a" /><Hill p={[18, -6, -40]} r={16} c="#1f4454" /><Hill p={[2, -4, -46]} r={14} c="#1c3c50" />

@@ -4,7 +4,7 @@ import type { Look } from "../blocky/Blocky";
 import { CAST } from "../library/characters";
 /** the narrator: the kid nobody remembers */
 export const KID: Look = { skin: "#f0c090", shirt: "#3f9cf0", pants: "#c89a5a", shoes: "#ffffff", sole: "#3f9cf0", hair: "#6a3a1c", hairStyle: "shaggy", accent: "#ffffff", print: "none", cheeks: "freckles", eyeScale: 1.28, cuffs: "#ffffff" };
-export const KID_HAT: Look = { ...KID, hairStyle: "none", acc: { party: ["#ff4f7a", "#ffd23a"] } };
+export const KID_HAT: Look = { ...KID, acc: { party: ["#ff4f7a", "#ffd23a"] } };
 /** Gus: nine feet of purple, cream horns, a school satchel (he is the one who goes to school) */
 export const GUS: Look = { skin: "#9a5cf0", shirt: "#8444e0", pants: "#7238c8", shoes: "#5a2aa8", sole: "#4a2090", hair: "#8444e0", hairStyle: "none", accent: "#ffffff", print: "none", cheeks: "blush", eyeScale: 1.36, eyes: [[-0.24, -0.02, 0.88], [0.24, -0.02, 0.88], [0, 0.225, 0.68]], fangs: 1, acc: { oddHorns: "#ffe9b8", belly: "#d4b0ff", bellyMouth: true, tinyArms: "#b07cf4", tail: ["#8444e0", "#ff8a1f"], satchel: "#ff8a1f" } };
 export const GUS_HAT: Look = { ...GUS, acc: { ...GUS.acc, party: ["#ff4f7a", "#ffd23a"] } };

@@ -665,7 +665,7 @@ const HeadAcc: React.FC<{ look: Look }> = ({ look }) => {
       ) : null}
       {a.toast ? [-1, 1].map((s) => <mesh key={`to${s}`} geometry={rbox(0.62 * U, 0.6 * U, 0.14 * U, 0.06 * U)} material={plastic(s < 0 ? "#d8944a" : "#b8702e", { rough: 0.8 })} position={[s * 0.06 * U, (H.h / 2 + (s < 0 ? 0.24 : 0.1)) * U, s * 0.2 * U]} rotation={[0, 0, s * 0.12]} castShadow />) : null}
       {a.party ? (
-        <group position={[0, (H.h / 2 - 0.02) * U, 0]} rotation={[-0.08, 0, 0.1]}>
+        <group position={[0, (H.h / 2 + (look.hairStyle === "shaggy" ? 0.13 : -0.02)) * U, 0]} rotation={[-0.08, 0, 0.1]}>
           <mesh geometry={geoOf("partyCone", () => new THREE.ConeGeometry(0.36 * U, 0.85 * U, 28))} material={plastic(a.party[0], { rough: 0.45 })} position={[0, 0.42 * U, 0]} castShadow />
           <mesh geometry={geoOf("partyRing", () => new THREE.TorusGeometry(0.35 * U, 0.035 * U, 8, 28))} material={plastic(a.party[1], { rough: 0.4 })} position={[0, 0.02 * U, 0]} rotation={[Math.PI / 2, 0, 0]} />
           <mesh geometry={geoOf("partyPom", () => new THREE.SphereGeometry(0.11 * U, 14, 10))} material={plastic(a.party[1], { rough: 0.9 })} position={[0, 0.86 * U, 0]} castShadow />

@@ -12,11 +12,11 @@ import { textTex } from "../library/props";
 export const Bx: React.FC<{ s: V3; p: V3; c: string; r?: V3; rough?: number; e?: number; round?: number; cast?: boolean; op?: number; map?: THREE.Texture; tex?: Tex }> = ({ s, p, c, r, rough = 0.6, e = 0, round, cast = true, op, map, tex }) => (
   <mesh geometry={rbox(s[0], s[1], s[2], round ?? Math.min(0.03, Math.min(...s) * 0.2))} material={plastic(c, { rough, map, tex, emissive: e ? c : undefined, ei: e, ...(op !== undefined ? { opacity: op } : {}) })} position={p} rotation={r} castShadow={cast} receiveShadow />
 );
-export const Cyl: React.FC<{ r: number; r2?: number; h: number; p: V3; c: string; rot?: V3; seg?: number; e?: number; rough?: number }> = ({ r, r2, h, p, c, rot, seg = 16, e = 0, rough = 0.6 }) => (
-  <mesh geometry={geoOf(`cyl${r}|${r2 ?? r}|${h}|${seg}`, () => new THREE.CylinderGeometry(r, r2 ?? r, h, seg))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} rotation={rot} castShadow receiveShadow />
+export const Cyl: React.FC<{ r: number; r2?: number; h: number; p: V3; c: string; rot?: V3; seg?: number; e?: number; rough?: number; cast?: boolean }> = ({ r, r2, h, p, c, rot, seg = 16, e = 0, rough = 0.6, cast = true }) => (
+  <mesh geometry={geoOf(`cyl${r}|${r2 ?? r}|${h}|${seg}`, () => new THREE.CylinderGeometry(r, r2 ?? r, h, seg))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} rotation={rot} castShadow={cast} receiveShadow />
 );
-export const Ball: React.FC<{ r: number; p: V3; c: string; s?: V3; e?: number; rough?: number; seg?: number }> = ({ r, p, c, s, e = 0, rough = 0.7, seg = 16 }) => (
-  <mesh geometry={geoOf(`ball${r}|${seg}`, () => new THREE.SphereGeometry(r, seg, Math.max(6, seg * 0.66)))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} scale={s} castShadow receiveShadow />
+export const Ball: React.FC<{ r: number; p: V3; c: string; s?: V3; e?: number; rough?: number; seg?: number; cast?: boolean }> = ({ r, p, c, s, e = 0, rough = 0.7, seg = 16, cast = true }) => (
+  <mesh geometry={geoOf(`ball${r}|${seg}`, () => new THREE.SphereGeometry(r, seg, Math.max(6, seg * 0.66)))} material={plastic(c, { rough, emissive: e ? c : undefined, ei: e })} position={p} scale={s} castShadow={cast} receiveShadow />
 );
 /** a flat text / picture card */
 export const Card: React.FC<{ tex: THREE.Texture; w: number; h: number; p: V3; r?: V3; e?: number }> = ({ tex, w, h, p, r, e = 0 }) => (
