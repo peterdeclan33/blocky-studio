@@ -240,9 +240,11 @@ const CAP_UNTIL = SHOTS[SHOTS.length - 1].t; // the last look plays without word
 const memo = new Map<string, ReturnType<typeof Fit>>();
 // ---- the hits frame FACES: about half the shots are close-ups. These shots are framed on the heads alone (everyone whose
 // head the wide framing shows stays in); in the others a prop, a sign or a whole body has to read, so they only come closer.
-const TIGHT = new Set("world shake rule weird nobodyasks gus notgood teachers doorface walkin gusays birthday nocake tableforone nosoup didnt no imkid prove yelled nothing understood iwashis honked honk2 honk3 stopped girl looked nobodylooks late backtowork midnight school who hands gusvisits tea fteach madeup gus10".split(" "));
+const TIGHT = new Set("world shake rule weird nobodyasks gus notgood teachers doorface walkin gusays birthday nocake tableforone nosoup didnt no imkid prove yelled nothing understood iwashis honked honk2 honk3 stopped girl looked nobodylooks late backtowork midnight school who hands gusvisits tea fteach madeup gus10 gustalks retires lonely crying closet curtain".split(" "));
 const OUT = new Set(["street", "night", "mom", "road", "house"]); // everywhere else the lens has walls around it
 const FULL = new Set("sign full onekid drove tinyhouse thatswho ninefeet name fplate honk1 twocups doors fdoors".split(" "));
+/** wide shots that sit lower in the frame: town and sky behind them, not bare ground under them */
+const LOW = new Set("sister fourmen ninefeet full drove alone tea stuck sofa".split(" "));
 const lens = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.05, 500), hv = new THREE.Vector3();
 const headBox = (x: Item): V3[] => { const p = x.pose, s = x.s; return box([p.x - 0.27 * s, p.y + 0.6 * s, p.z - 0.2 * s], [p.x + 0.27 * s, p.y + topOf(x) * s, p.z + 0.2 * s]); };
 const proj = (c: Cam, p: V3) => { lens.fov = c.fov; lens.position.set(...c.pos); lens.lookAt(...c.look); lens.updateProjectionMatrix(); lens.updateMatrixWorld(); return hv.set(...p).project(lens); };
@@ -257,8 +259,8 @@ const tightFor = (i: number, base: (t: number) => Cam) => {
   const sets = ts.map((t) => at(i, t).st.act.filter((x) => keys.has(x.key)).flatMap(headBox)).filter((p) => p.length);
   const cs = sets.map(mid), still = Math.max(...cs.map((q) => Math.hypot(q[0] - cs[0][0], q[2] - cs[0][2]))) < 0.35;
   const c0 = [0, 1, 2].map((k) => cs.reduce((a, q) => a + q[k], 0) / cs.length) as V3;
-  const L0 = Math.hypot(...c.pos.map((x, k) => x - c.look[k])), dir = c.pos.map((x, k) => (x - c.look[k]) / L0) as V3, pad = ["understood", "honk3", "looked", "nobodylooks", "gus10", "weird", "no"].includes(s.id) ? 0.8 : keys.size === 1 ? 0.55 : 0.9;
-  const ok = (d: number) => sets.every((P, n) => { const m = still ? c0 : cs[n], a = aim([m[0] + dir[0] * d, m[1] + dir[1] * d, m[2] + dir[2] * d], m, c.fov, 0.38); return P.every((q) => { const h = proj(a, q); return h.z < 1 && Math.abs(h.x) < pad && h.y < 0.9 && h.y > -0.27; }); });
+  const L0 = Math.hypot(...c.pos.map((x, k) => x - c.look[k])), dir = c.pos.map((x, k) => (x - c.look[k]) / L0) as V3, pad = ["understood", "honk3", "looked", "nobodylooks", "gus10", "weird", "no"].includes(s.id) ? 0.8 : keys.size === 1 ? 0.55 : 0.98;
+  const ok = (d: number) => sets.every((P, n) => { const m = still ? c0 : cs[n], a = aim([m[0] + dir[0] * d, m[1] + dir[1] * d, m[2] + dir[2] * d], m, c.fov, keys.size === 1 ? 0.31 : 0.45); return P.every((q) => { const h = proj(a, q); return h.z < 1 && Math.abs(h.x) < pad && h.y < 0.94 && h.y > -0.34; }); });
   let lo = 0.6, hi = 30;
   for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (ok(m)) hi = m; else lo = m; }
   const r = { d: OUT.has(s.place) ? hi : Math.min(hi, Math.max(L0, 2.6)), keys, c0, still }; tightMemo.set(s.id, r); return r;
@@ -275,15 +277,17 @@ export const camFor = (i: number, t: number): Cam => {
   const L = Math.hypot(...c.pos.map((x, j) => x - c.look[j]));
   const room = OUT.has(s.place) ? 99 : Math.max(L * 1.02, 2.7);
   let v = c.pos.map((x, j) => (x - c.look[j]) / L) as V3;
+  { const y = v[1] * (FULL.has(s.id) ? 1 : OUT.has(s.place) ? 0.3 : 0.65), h = Math.sqrt((1 - y * y) / Math.max(1e-6, 1 - v[1] * v[1])); v = [v[0] * h, y, v[2] * h]; } // the hits shoot from low down
   v = [v[0] * Math.cos(turn) + v[2] * Math.sin(turn), v[1], -v[0] * Math.sin(turn) + v[2] * Math.cos(turn)];
   if (T) {
     const P = T.still ? null : at(i, t).st.act.filter((x) => T.keys.has(x.key)).flatMap(headBox), m = P && P.length ? mid(P) : T.c0;
     const dd = Math.min(room, T.d * k);
-    c = aim([m[0] + v[0] * dd, room < 99 ? Math.min(2.5, m[1] + v[1] * dd) : m[1] + v[1] * dd, m[2] + v[2] * dd], m, c.fov, 0.38);
+    c = aim([m[0] + v[0] * dd, room < 99 ? Math.min(2.5, m[1] + v[1] * dd) : m[1] + v[1] * dd, m[2] + v[2] * dd], m, c.fov, T.keys.size === 1 ? 0.31 : 0.45);
   } else {
-    const dd = Math.min(room, L * k * (FULL.has(s.id) ? 0.97 : 0.86));
+    const dd = Math.min(room, L * k * (FULL.has(s.id) ? 0.93 : 0.76));
     c = { ...c, pos: [c.look[0] + v[0] * dd, c.look[1] + v[1] * dd, c.look[2] + v[2] * dd] };
   }
+  if (LOW.has(s.id)) c = { ...c, look: [c.look[0], c.look[1] + (["alone", "tea", "ninefeet"].includes(s.id) ? 0.05 : 0.13) * L, c.look[2]] };
   // a hand holds it
   const w = 0.011 * Math.min(3, L);
   c = { ...c, look: [c.look[0] + w * Math.sin(t * 5.3 + i), c.look[1] + w * Math.sin(t * 6.7 + 2 * i), c.look[2]] };

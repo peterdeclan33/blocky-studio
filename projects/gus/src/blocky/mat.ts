@@ -6,7 +6,7 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 const mats = new Map<string, THREE.MeshStandardMaterial>();
 export type PlasticOpts = { rough?: number; flat?: boolean; map?: THREE.Texture; alphaMap?: THREE.Texture; transparent?: boolean; opacity?: number; decal?: boolean; side?: THREE.Side; emissive?: string; ei?: number; tex?: Tex };
 /** surface detail drawn by the shader in world metres, so every wall and floor of a kind matches and none is a flat plate */
-export type Tex = "grass" | "siding" | "brick" | "shingle" | "slab" | "asphalt" | "ceil" | "panel" | "rib";
+export type Tex = "grass" | "siding" | "brick" | "shingle" | "slab" | "asphalt" | "ceil" | "panel" | "rib" | "knit" | "denim";
 const TEX: Record<Tex, string> = {
   grass: `float a = gn(vW.xz * vec2(34.0, 9.0)) * 0.5 + gn(vW.xz * vec2(11.0, 38.0) + 7.0) * 0.5; float b = gn(vW.xz * 1.7); d = mix(0.5, 1.55, a) * mix(0.78, 1.2, b);`,
   siding: `float r = fract(q.y / 0.24); d = mix(0.62, 1.0, smoothstep(0.0, 0.14, r)) * mix(1.06, 0.92, r) * (0.94 + 0.12 * gn(vec2(q.x * 1.5, floor(q.y / 0.24) * 9.0)));`,
@@ -16,6 +16,8 @@ const TEX: Record<Tex, string> = {
   asphalt: `d = 0.72 + 0.4 * gn(vW.xz * 38.0) + 0.25 * gn(vW.xz * 1.3);`,
   ceil: `vec2 f = abs(fract(vW.xz / 0.8) - 0.5); d = mix(0.72, 1.0, smoothstep(0.5, 0.475, max(f.x, f.y)));`,
   panel: `float lo = step(vW.y, 0.98); float f = fract(q.x / 0.2); float bead = mix(0.72, 1.0, smoothstep(0.0, 0.09, f)) * 0.93; float rail = step(0.94, vW.y) * step(vW.y, 1.04); d = mix(1.0, bead, lo); d = mix(d, 1.18, rail); d *= mix(0.6, 1.0, smoothstep(1.04, 1.12, vW.y) + step(vW.y, 1.04));`,
+  knit: `vec2 c = vO.xy * 95.0; float fold = gn(vO.xy * vec2(9.0, 4.0) + vO.z * 6.0); d = (0.95 + 0.05 * sin(c.x * 2.2) * sin(c.y * 2.2)) * mix(0.8, 1.1, fold);`,
+  denim: `d = (0.94 + 0.06 * sin((vO.x + vO.y + vO.z) * 330.0)) * mix(0.74, 1.16, gn(vO.xy * vec2(7.0, 4.0) + 3.0)) * mix(0.6, 1.0, smoothstep(0.0, 0.006, abs(abs(vO.x) - 0.105)));`,
   rib: `float f = fract(q.x / 0.13); d = mix(0.7, 1.0, smoothstep(0.0, 0.16, f));`,
 };
 export const plastic = (color: string, o: PlasticOpts = {}) => {
@@ -41,10 +43,11 @@ export const plastic = (color: string, o: PlasticOpts = {}) => {
       const code = TEX[o.tex];
       m.customProgramCacheKey = () => `tex:${o.tex}`;
       m.onBeforeCompile = (sh) => {
-        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vW; varying vec3 vWN;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.0)).xyz; vWN = mat3(modelMatrix) * normal;");
+        sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vW; varying vec3 vWN; varying vec3 vO;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvO = position; vW = (modelMatrix * vec4(position, 1.0)).xyz; vWN = mat3(modelMatrix) * normal;");
         sh.fragmentShader = sh.fragmentShader
-          .replace("#include <common>", "#include <common>\nvarying vec3 vW; varying vec3 vWN;\nfloat gh(vec2 p) { return fract(sin(dot(floor(p + 0.5), vec2(127.1, 311.7))) * 43758.5453); }\nfloat gn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }")
-          .replace("#include <map_fragment>", `#include <map_fragment>\n{ vec2 q = abs(vWN.x) > abs(vWN.z) ? vec2(vW.z, vW.y) : vec2(vW.x, vW.y); float d = 1.0; ${code} float far = smoothstep(26.0, 9.0, length(vViewPosition)); diffuseColor.rgb *= mix(1.0, d, far); }`);
+          .replace("#include <common>", "#include <common>\nvarying vec3 vW; varying vec3 vWN; varying vec3 vO; float gD;\nfloat gh(vec2 p) { return fract(sin(dot(floor(p + 0.5), vec2(127.1, 311.7))) * 43758.5453); }\nfloat gn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }")
+          .replace("#include <map_fragment>", `#include <map_fragment>\n{ vec2 q = abs(vWN.x) > abs(vWN.z) ? vec2(vW.z, vW.y) : vec2(vW.x, vW.y); float d = 1.0; ${code} float far = smoothstep(26.0, 9.0, length(vViewPosition)); diffuseColor.rgb *= mix(1.0, d, far); gD = mix(1.0, d, far); }`)
+          .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); vec3 r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1); float amp = ${o.tex === "knit" || o.tex === "denim" ? "0.004" : "0.022"}; vec3 gr = sign(det) * (clamp(dFdx(gD), -0.5, 0.5) * r1 + clamp(dFdy(gD), -0.5, 0.5) * r2) * amp; normal = normalize(abs(det) * normal - gr); }`);
       };
     }
     if (o.decal) {

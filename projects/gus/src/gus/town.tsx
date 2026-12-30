@@ -8,6 +8,10 @@ import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
 import type { V3 } from "../blocky/motion";
 import { Blob } from "../blocky/Contact";
 import { Tree } from "../blocky/World";
+import { Blades } from "../blocky/Blades";
+import { Blocky } from "../blocky/Blocky";
+import { L } from "../blocky/motion";
+import { C1, C3, LADY, NEIGHBOR } from "./cast";
 import { HALL, Hallway, NightHouse, Park } from "../library/places";
 import { textTex } from "../library/props";
 
@@ -89,10 +93,16 @@ export const Doghouse: React.FC<{ p: V3 }> = ({ p }) => {
     </group>
   );
 };
+const PASSERS = [
+  { look: LADY, x: -4.6, z: -5.6, yaw: 0.3, v: 0, s: 1, wave: true }, { look: NEIGHBOR, x: 4.9, z: -5.4, yaw: -0.4, v: 0, s: 1.05, wave: false },
+  { look: C1, x: -3.0, z: -7.2, yaw: 1.57, v: 0.35, s: 0.8, wave: false }, { look: C3, x: 3.2, z: -6.9, yaw: -0.2, v: 0, s: 0.8, wave: true },
+];
 export const Street: React.FC<{ t: number; children?: React.ReactNode }> = ({ t, children }) => (
   <>
     <Lawn />
     <Hills />
+    <Blades strips={[[-9, 9, -8.6, -4.3, 330], [-7, 7, 4.3, 6.4, 520], [-9, 9, 6.6, 10, 160]]} />
+    {PASSERS.map((q, k) => <Blocky key={k} look={q.look} emotion="happy" blink={Math.sin(t * 1.7 + k * 2) > 0.985} scale={q.s} pose={{ x: q.x + q.v * (t % 6), y: L * q.s, z: q.z, yaw: q.yaw, pitch: 0, legL: q.v ? 0.45 * Math.sin(t * 9 + k) : 0, legR: q.v ? -0.45 * Math.sin(t * 9 + k) : 0, armL: q.v ? -0.45 * Math.sin(t * 9 + k) : 0.1, armR: q.wave ? 2.7 + 0.25 * Math.sin(t * 8 + k) : q.v ? 0.45 * Math.sin(t * 9 + k) : 0.1, outL: 0.06, outR: q.wave ? 0.3 : 0.06, headPitch: 0, headYaw: 0.15 * Math.sin(t + k) }} />)}
     <mesh geometry={geoOf("roadFH", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#55586a", { rough: 0.85, tex: "asphalt" })} position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
     {Array.from({ length: 24 }, (_, i) => (
       <mesh key={i} geometry={geoOf("dashFH", () => new THREE.PlaneGeometry(1.2, 0.12))} material={plastic("#f0e0a0", { rough: 0.6 })} position={[-58 + i * 5, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} />

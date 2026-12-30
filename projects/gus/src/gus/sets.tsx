@@ -1,5 +1,6 @@
 // Sets and props of "Your Imaginary Friend Retires" that the studio did not have yet: the classroom, the automatic
 // door, Mom's lit window, the girl's room, the night road, Canada; the suitcase, the sofa friend, soup, cake, signs.
+import { Blades } from "../blocky/Blades";
 import React from "react";
 import * as THREE from "three";
 import { canvasTexture, geoOf, plastic } from "../blocky/mat";
@@ -274,6 +275,7 @@ const Hill: React.FC<{ p: V3; r: number; c: string }> = ({ p, r, c }) => <mesh g
 export const NightRoad: React.FC<{ house?: boolean; children?: React.ReactNode }> = ({ house = false, children }) => (
   <>
     <mesh geometry={geoOf("nrGround", () => new THREE.CircleGeometry(80, 48))} material={plastic("#2c5a4a", { rough: 0.95, tex: "grass" })} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
+    <Blades tint="#5f6e50" strips={[[-8, 8, -5, -1.4, 260], [-7, 7, 3.8, 6.5, 420]]} />
     <mesh geometry={geoOf("nrRoad", () => new THREE.PlaneGeometry(120, 5))} material={plastic("#3a3e52", { rough: 0.9, tex: "asphalt" })} position={[0, 0.006, 1.2]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
     {Array.from({ length: 24 }, (_, i) => <Bx key={i} s={[1.3, 0.01, 0.13]} p={[-36 + i * 3, 0.012, 1.2]} c="#ffe08a" cast={false} />)}
     <Hill p={[-16, -5, -34]} r={13} c="#24505a" /><Hill p={[18, -6, -40]} r={16} c="#1f4454" /><Hill p={[2, -4, -46]} r={14} c="#1c3c50" />

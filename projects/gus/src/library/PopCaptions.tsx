@@ -31,10 +31,10 @@ export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; 
           textAlign: "center",
           fontFamily: "Poppins",
           fontWeight: 800,
-          fontSize: 124 * k,
+          fontSize: 104 * k,
           lineHeight: 1.06,
           color: "#ffffff",
-          WebkitTextStroke: `${7 * k}px #140c1c`,
+          WebkitTextStroke: `${20 * k}px #0a0608`,
           paintOrder: "stroke fill",
           textShadow: `0 ${6 * k}px ${18 * k}px rgba(8,4,16,0.6), 0 0 ${4 * k}px rgba(8,4,16,0.5)`,
           maxWidth: width * 0.76,
@@ -44,7 +44,7 @@ export const PopCaptions: React.FC<{ chunks: Chunk[]; t: number; until: number; 
           overflow: "visible",
         }}
       >
-        {c.words.join(" ")}
+        {c.words.join(" ").replace(/[.,!]+$/, "").replace(/\bi\b/g, "I").replace(/\bgus\b/g, "Gus").replace(/\bcanada\b/g, "Canada")}
       </div>
     </div>
   );

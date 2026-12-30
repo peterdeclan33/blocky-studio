@@ -13,6 +13,7 @@ float vnoise(vec3 p){
   return mix(mix(mix(h13(i), h13(i+vec3(1,0,0)), f.x), mix(h13(i+vec3(0,1,0)), h13(i+vec3(1,1,0)), f.x), f.y),
              mix(mix(h13(i+vec3(0,0,1)), h13(i+vec3(1,0,1)), f.x), mix(h13(i+vec3(0,1,1)), h13(i+vec3(1,1,1)), f.x), f.y), f.z);
 }
+float fbm6(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 6; i++){ s += a * vnoise(p); p = p * 2.07 + 3.1; a *= 0.52; } return s; }
 float fbm(vec3 p){ float a = 0.5, s = 0.0; for (int i = 0; i < 4; i++){ s += a * vnoise(p); p *= 2.03; a *= 0.5; } return s; }
 `;
 
@@ -29,7 +30,7 @@ const SKY_F = /* glsl */ `
 uniform vec3 uTop; uniform vec3 uMid; uniform vec3 uBot;
 uniform vec3 uSunDir; uniform vec3 uSunCol; uniform float uSunSize; uniform float uSunOn; uniform float uRays;
 uniform vec3 uMoonDir; uniform vec3 uMoonCol; uniform float uMoonSize; uniform float uMoonOn;
-uniform float uStars; uniform float uT; uniform float uHorizon; uniform float uBrush;
+uniform float uStars; uniform float uT; uniform float uHorizon; uniform float uBrush; uniform vec3 uCl; uniform vec3 uCd; uniform float uCov;
 varying vec3 vDir;
 ${NOISE}
 void main(){
@@ -87,6 +88,13 @@ void main(){
       float s = (1.0 - smoothstep(size - fw, size + fw, dist)) + exp(-dist / (size * 1.6)) * 0.25;
       c += vec3(1.0, 0.96, 0.9) * s * tw * uStars * smoothstep(0.02, 0.25, e);
     }
+  }
+  if (uCov > 0.0 && e > 0.0) {
+    vec2 q = d.xz / (e + 0.22) * 1.55; vec3 p = vec3(q.x * 0.8 + uT * 0.02, q.y * 1.15, 4.0);
+    p.xy += 0.35 * vec2(fbm(p * 1.3), fbm(p * 1.3 + 9.0));
+    float th = 0.62 - 0.17 * uCov, n0 = fbm6(p * 1.25), n1 = fbm6((p + vec3(0.07, 0.11, 0.0)) * 1.25);
+    float cv = smoothstep(th, th + 0.17, n0) * smoothstep(0.0, 0.1, e), li = clamp(0.62 + (n0 - n1) * 4.5 - smoothstep(th + 0.1, th + 0.4, n0) * 0.25, 0.0, 1.0);
+    c = mix(c, mix(uCd, uCl, li), cv * 0.94);
   }
   gl_FragColor = vec4(c, 1.0);
   #include <colorspace_fragment>
@@ -446,7 +454,7 @@ export const SkyDome: React.FC<SkyDomeProps> = ({ top, mid, bottom, cloudColor, 
           uStars: { value: 0 },
           uT: { value: 0 },
           uHorizon: { value: 0.2 },
-          uBrush: { value: 0.06 },
+          uBrush: { value: 0.06 }, uCl: { value: new THREE.Color() }, uCd: { value: new THREE.Color() }, uCov: { value: 0 },
         },
       }),
     [],
@@ -487,7 +495,7 @@ export const SkyDome: React.FC<SkyDomeProps> = ({ top, mid, bottom, cloudColor, 
   u.uBot.value.set(bottom);
   u.uT.value = t;
   u.uHorizon.value = horizon;
-  u.uBrush.value = brush;
+  u.uBrush.value = brush; u.uCl.value.set(cloudLit); u.uCd.value.set(cloudColor); u.uCov.value = clouds;
   u.uStars.value = stars;
   u.uRays.value = rays;
   if (sun) {
@@ -521,7 +529,7 @@ export const SkyDome: React.FC<SkyDomeProps> = ({ top, mid, bottom, cloudColor, 
       <mesh material={skyMat} renderOrder={-100} frustumCulled={false}>
         <sphereGeometry args={[1, 64, 32]} />
       </mesh>
-      {clouds > 0 ? <mesh geometry={geo} material={cloudMat} renderOrder={-99} frustumCulled={false} /> : null}
+      {clouds > 9 ? <mesh geometry={geo} material={cloudMat} renderOrder={-99} frustumCulled={false} /> : null}
     </group>
   );
 };

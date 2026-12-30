@@ -16,7 +16,7 @@ export const SPEC = {
   leg: { w: 1, h: 2, d: 1 },
   shoe: { w: 1.06, h: 0.42, d: 1.08 },
   // head 1.02 / 2 = 0.51 of the torso width (style.md: 0.50-0.58); 5.12 / 1.12 = 4.6 heads tall
-  head: { w: 1.02, h: 1.12, d: 1.0, r: 0.17, gap: 0.06 },
+  head: { w: 1.2, h: 1.16, d: 1.2, r: 0.17, gap: 0.0 },
   sleeve: 0.8,
   shoulderX: 1.46, // arm inner face touches the torso side
   hipX: 0.5,

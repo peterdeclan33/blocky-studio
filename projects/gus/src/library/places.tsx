@@ -12,6 +12,7 @@
 //
 // Fake AO: dark soft blobs under everything that touches the ground. Point lights are few (software GL is slow) and
 // never cast shadows; the key light from the mood does the shadows.
+import { Blades } from "../blocky/Blades";
 import React from "react";
 import * as THREE from "three";
 import { canvasTexture, geoOf, plastic, rbox } from "../blocky/mat";
@@ -264,6 +265,7 @@ export const NightStreet: React.FC<{ t: number; lamps?: number | number[]; porch
   return (
     <>
       <Ground c="#2f4a2a" />
+      <Blades tint="#5f6e50" strips={[[-9, 9, -6.8, -4.25, 330], [-8, 8, 4.25, 7.2, 480], [-8, 8, 7.2, 10.5, 170]]} />
       <mesh geometry={geoOf("roadV2", () => new THREE.PlaneGeometry(80, STREET.road.w))} material={plastic(road, { rough: 0.85, tex: "asphalt" })} position={[0, 0.005, STREET.road.z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />
       {Array.from({ length: 20 }, (_, i) => (
         <mesh key={i} geometry={geoOf("dash", () => new THREE.PlaneGeometry(1.2, 0.12))} material={plastic("#e8d890", { rough: 0.6 })} position={[-38 + i * 4, 0.008, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow />

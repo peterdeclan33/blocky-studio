@@ -54,12 +54,14 @@ export type Held = { side: "L" | "R"; node: React.ReactNode; tilt?: [number, num
 export type ConeProps = { side: "L" | "R"; scoops: number; colors: string[]; pop?: [number, number] };
 
 const EDGE = 0.05 * U; // edge rounding of body parts
+import { faceGeo, hairGeo, hairMat, headGeo, hitFace } from "./hits";
 const DECAL_OFF = 0.0045; // m, decal planes stand this far off their surface
 
 // ------------------------------------------------------------------ face decal
 const FW = SPEC.head.w - 2 * SPEC.head.r; // flat front of the head (U)
 const FH = SPEC.head.h - 2 * SPEC.head.r;
-const faceTex = (emotion0: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, gap = false, eyes?: Look["eyes"], fangs = 0) =>
+const faceTex = (e: Emotion, b: boolean, c: Look["cheeks"], es = 1, gap = false, eyes?: Look["eyes"], fangs = 0) => hitFace(e, b, c, es, gap, eyes as [number, number, number][] | undefined, fangs);
+export const oldFaceTex = (emotion0: Emotion, blink: boolean, cheeks: Look["cheeks"], es = 1, gap = false, eyes?: Look["eyes"], fangs = 0) =>
   canvasTexture(`face|${emotion0}|${blink ? 1 : 0}|${cheeks}|${es}|${gap ? 1 : 0}|${JSON.stringify(eyes ?? 0)}|${fangs}`, 512, Math.round((512 * FH) / FW), (g, W, H) => {
     const crying = emotion0 === "cry";
     const emotion: Emotion = crying ? "sad" : emotion0;
@@ -368,6 +370,20 @@ const lerpN = (a: number, b: number, u: number) => a + (b - a) * Math.min(1, Mat
 const Hair: React.FC<{ look: Look; ant?: number; wob?: number }> = ({ look, ant = 0, wob = 0 }) => {
   if (look.hairStyle === "none") return null;
   if (look.hairStyle === "antennae" || look.hairStyle === "antenna1") return <Antennae look={look} ant={ant} wob={wob} lift={topLift(look)} />;
+  if (look.hairStyle === "shaggy" || look.hairStyle === "puffs") {
+    const hm = hairMat(look.hair), s = look.hairStyle === "shaggy";
+    return (
+      <>
+        <mesh geometry={hairGeo(s ? "messy" : "bob", U)} material={hm} castShadow receiveShadow />
+        {s ? null : [-1, 1].map((k) => (
+          <group key={k} position={[k * 0.6 * U, 0.6 * U, -0.1 * U]} rotation={[0, 0, -k * 0.7]}>
+            <mesh geometry={hairGeo("messy", U * 0.5)} material={hm} castShadow />
+            <mesh geometry={geoOf("tie", () => new THREE.CylinderGeometry(0.15 * U, 0.15 * U, 0.1 * U, 14))} material={plastic(look.accent, { rough: 0.35 })} position={[0, -0.22 * U, 0]} />
+          </group>
+        ))}
+      </>
+    );
+  }
   const H = SPEC.head;
   const m = plastic(look.hair, { rough: 0.62 });
   const shaggy = look.hairStyle === "shaggy";
@@ -473,9 +489,9 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
   React.useLayoutEffect(() => { if (root.current) ghostify(root.current, ghost); });
   const S = SPEC;
   const skin = plastic(look.skin, { rough: 0.42 });
-  const hand = plastic(mix(look.skin, "#fff4e8", 0.28), { rough: 0.4 });
-  const shirt = plastic(look.shirt, { rough: 0.55 });
-  const pants = plastic(look.pants, { rough: 0.6 });
+  const hand = skin;
+  const shirt = plastic(look.shirt, { rough: 0.8, tex: "knit" });
+  const pants = plastic(look.pants, { rough: 0.85, tex: "denim" });
   const shoes = plastic(look.shoes, { rough: 0.45 });
   const sole = plastic(look.sole, { rough: 0.5 });
   const face = plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(emotion, blink, look.cheeks, look.eyeScale ?? 1, look.gap ?? false, look.eyes, look.fangs ?? 0) });
@@ -550,8 +566,8 @@ export const Blocky: React.FC<{ pose: Pose; look: Look; emotion: Emotion; blink?
         <group position={[look.acc?.head2 ? -0.42 * U : 0, (S.torso.h + H.gap) * U, 0]} rotation={[0, p.headYaw, 0]}>
           <group rotation={[p.headPitch, 0, 0]}>
             <group position={[0, (H.h * U) / 2, 0]}>
-              <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, H.r * U)} material={skin} castShadow receiveShadow />
-              <mesh geometry={geoOf("facePlane", () => new THREE.PlaneGeometry(FW * U, FH * U))} material={face} position={[0, 0, (H.d * U) / 2 + DECAL_OFF]} />
+              <mesh geometry={headGeo(U)} material={skin} castShadow receiveShadow />
+              <mesh geometry={faceGeo(U)} material={face} />
               <Hair look={look} ant={p.ant ?? 0} wob={p.antWob ?? 0} />
               <HeadAcc look={look} />
             </group>
@@ -725,8 +741,8 @@ const Head2: React.FC<{ look: Look; emotion: Emotion; blink: boolean; yaw: numbe
     <group position={[0.62 * U, SPEC.torso.h * U, -0.05 * U]} rotation={[0, yaw * 0.6, -0.2]}>
       {[0, 1, 2].map((i) => <mesh key={i} geometry={rbox(0.5 * U, 0.3 * U, 0.5 * U, 0.09 * U)} material={plastic(i % 2 ? look.skin : mix(look.skin, "#000000", 0.14), { rough: 0.5 })} position={[0, (0.08 + i * 0.26) * U, 0]} castShadow />)}
       <group position={[0, (0.72 + H.h * 0.45) * U, 0.05 * U]} scale={0.9}>
-        <mesh geometry={rbox(H.w * U, H.h * U, H.d * U, H.r * U)} material={plastic(look.skin, { rough: 0.42 })} castShadow receiveShadow />
-        <mesh geometry={geoOf("facePlane", () => new THREE.PlaneGeometry(FW * U, FH * U))} material={plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(OTHER[emotion], blink, look.cheeks, look.eyeScale ?? 1, false, look.eyes, look.fangs ?? 0) })} position={[0, 0, (H.d * U) / 2 + DECAL_OFF]} />
+        <mesh geometry={headGeo(U)} material={plastic(look.skin, { rough: 0.42 })} castShadow receiveShadow />
+        <mesh geometry={faceGeo(U)} material={plastic("#ffffff", { decal: true, rough: 0.45, map: faceTex(OTHER[emotion], blink, look.cheeks, look.eyeScale ?? 1, false, look.eyes, look.fangs ?? 0) })} />
         <HeadAcc look={look} />
       </group>
     </group>
